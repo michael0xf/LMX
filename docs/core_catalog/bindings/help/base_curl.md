@@ -307,8 +307,8 @@ After the transfer, check whether the connection has an active socket.
 
 ```lm2
 net\curl\curl_socket_t: socket
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_activesocket(easy, @socket)
-int: connected status = 0 && socket != CurlNative\CURL_SOCKET_BAD()
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_activesocket(easy, @socket)
+int: connected := status = 0 && socket != CurlNative\CURL_SOCKET_BAD()
 ```
 
 A successful query may still return `CURL_SOCKET_BAD`. In that case there is no socket for the event loop to monitor.
@@ -349,8 +349,8 @@ Enable `CURLOPT_CERTINFO` before the HTTPS request and read the certificate chai
 
 ```lm2
 @net\curl\struct_curl_certinfo: chain
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_certinfo(easy, @chain)
-int: readable status = 0 && chain != 0
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_certinfo(easy, @chain)
+int: readable := status = 0 && chain != 0
 ```
 
 When `readable` is 1, check `num_of_certs` for the certificate count. It can be zero. Libcurl owns the storage.
@@ -391,8 +391,8 @@ Ask for a copy of the cookie list to find out whether libcurl has stored any coo
 
 ```lm2
 @net\curl\struct_curl_slist: cookies
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_cookielist(easy, @cookies)
-int: hasCookies status = 0 && cookies != 0
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_cookielist(easy, @cookies)
+int: hasCookies := status = 0 && cookies != 0
 if: hasCookies
     net\curl\curl_slist_free_all(cookies)
 ```
@@ -435,8 +435,8 @@ After following a redirect from `/old` to `/new`, retrieve the final request URL
 
 ```lm2
 @char: finalUrl
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_effective_url(easy, @finalUrl)
-int: canRead status = 0 && finalUrl != 0
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_effective_url(easy, @finalUrl)
+int: canRead := status = 0 && finalUrl != 0
 ```
 
 When `canRead` is 1, `finalUrl` points to the full URL. Copy the string if you need it after releasing the handle.
@@ -476,9 +476,9 @@ net\curl\curl_easy_getinfo_response_code(input_easy input_status)
 After an HTTP request, check whether the server returned 404. The easy handle retains details of the last transfer.
 
 ```lm2
-long: response 0
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_response_code(easy, @response)
-int: notFound status = 0 && response = 404
+long: response := 0
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_response_code(easy, @response)
+int: notFound := status = 0 && response = 404
 ```
 
 A zero status means the query succeeded. Only then do we compare the server response with 404.
@@ -518,9 +518,9 @@ net\curl\curl_easy_getinfo_size_download_t(input_easy input_bytes)
 Check the downloaded data against an expected length of 4,096 bytes using the easy handle after a transfer.
 
 ```lm2
-net\curl\curl_off_t: bytes 0
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_size_download_t(easy, @bytes)
-int: completeLength status = 0 && bytes = 4096
+net\curl\curl_off_t: bytes := 0
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_size_download_t(easy, @bytes)
+int: completeLength := status = 0 && bytes = 4096
 ```
 
 The check succeeds only if we obtained the length and it equals 4,096. Headers are excluded.
@@ -561,8 +561,8 @@ Query the TLS implementation during an HTTPS transfer.
 
 ```lm2
 @net\curl\struct_curl_tlssessioninfo: session
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_tls_ssl_ptr(easy, @session)
-int: hasInfo status = 0 && session != 0
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_tls_ssl_ptr(easy, @session)
+int: hasInfo := status = 0 && session != 0
 ```
 
 When `hasInfo` is 1, inspect the `internals` field. It can be null. Use the information pointer immediately while libcurl owns the data.
@@ -602,9 +602,9 @@ net\curl\curl_easy_getinfo_total_time(input_easy input_seconds)
 Did the last transfer on the easy handle take more than a quarter of a second?
 
 ```lm2
-double: seconds 0.0
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_total_time(easy, @seconds)
-int: slow status = 0 && seconds > 0.25
+double: seconds := 0.0
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_total_time(easy, @seconds)
+int: slow := status = 0 && seconds > 0.25
 ```
 
 A duration of 0.30 seconds exceeds the threshold. Exactly 0.25 seconds is within the limit.
@@ -1194,8 +1194,8 @@ net\curl\curl_easy_setopt_chunk_bgn_function(input_easy input_onBegin)
 For a wildcard download, have `onBegin` check the size of each file before reading it.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_chunk_bgn_function(easy onBegin)
-int: filterReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_chunk_bgn_function(easy onBegin)
+int: filterReady := status = 0
 ```
 
 The callback can return `CURL_CHUNK_BGN_FUNC_SKIP` for an oversized file. The transfer then moves on to the next file.
@@ -1235,8 +1235,8 @@ net\curl\curl_easy_setopt_chunk_end_function(input_easy input_onEnd)
 Use `onEnd` to close the current output file during a wildcard download.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_chunk_end_function(easy onEnd)
-int: finishReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_chunk_end_function(easy onEnd)
+int: finishReady := status = 0
 ```
 
 Return `CURL_CHUNK_END_FUNC_OK` after handling the file successfully.
@@ -1276,8 +1276,8 @@ net\curl\curl_easy_setopt_closesocketfunction(input_easy input_closeSocket)
 The application tracks open sockets. Register `closeSocket` to remove each socket from the list when it closes.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_closesocketfunction(easy closeSocket)
-int: closeReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_closesocketfunction(easy closeSocket)
+int: closeReady := status = 0
 ```
 
 The callback closes the socket and removes its entry. It returns 0 on success.
@@ -1317,8 +1317,8 @@ net\curl\curl_easy_setopt_conv_from_network_function(input_easy input_convert)
 Check whether the legacy `convert` callback can convert incoming data.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_conv_from_network_function(easy convert)
-int: unsupported status = CurlNative\CURLE_UNKNOWN_OPTION()
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_conv_from_network_function(easy convert)
+int: unsupported := status = CurlNative\CURLE_UNKNOWN_OPTION()
 ```
 
 This library returns `CURLE_UNKNOWN_OPTION`. The application must convert the received bytes itself.
@@ -1358,8 +1358,8 @@ net\curl\curl_easy_setopt_curlu(input_easy input_address)
 The application has assembled a host and path in the `CURLU` handle `address`. Pass the complete handle.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_curlu(easy address)
-int: targetSet status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_curlu(easy address)
+int: targetSet := status = 0
 ```
 
 Libcurl will use that URL for the next request. Keep the handle alive until the transfer finishes.
@@ -1399,8 +1399,8 @@ net\curl\curl_easy_setopt_debugfunction(input_easy input_onDebug)
 With `CURLOPT_VERBOSE` enabled, have `onDebug` count incoming response headers.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_debugfunction(easy onDebug)
-int: traceReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_debugfunction(easy onDebug)
+int: traceReady := status = 0
 ```
 
 Filter by the `CURLINFO_HEADER_IN` message type. A separate argument supplies the data length.
@@ -1441,8 +1441,8 @@ Reserve 256 bytes for diagnostic text, matching `CURL_ERROR_SIZE` in the library
 
 ```lm2
 [256]char: message
-net\curl\CURLcode: status net\curl\curl_easy_setopt_errorbuffer(easy, @message[0])
-int: attached status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_errorbuffer(easy, @message[0])
+int: attached := status = 0
 ```
 
 When `attached = 1`, keep the buffer alive until detached or until the handle is released. On failure, read the message if present.
@@ -1482,8 +1482,8 @@ net\curl\curl_easy_setopt_fnmatch_function(input_easy input_match)
 For a wildcard transfer using `*.csv`, have `match` treat `csv` and `CSV` as equivalent.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_fnmatch_function(easy match)
-int: matcherReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_fnmatch_function(easy match)
+int: matcherReady := status = 0
 ```
 
 For `table.CSV` this callback returns `CURL_FNMATCHFUNC_MATCH`.
@@ -1523,8 +1523,8 @@ net\curl\curl_easy_setopt_hstsreadfunction(input_easy input_readEntry)
 Enable HSTS to require HTTPS for known hosts. Use `readEntry` to restore saved rules.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_hstsreadfunction(easy readEntry)
-int: readerReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_hstsreadfunction(easy readEntry)
+int: readerReady := status = 0
 ```
 
 The callback supplies one entry per call and returns `CURLSTS_DONE` when it reaches the end.
@@ -1564,8 +1564,8 @@ net\curl\curl_easy_setopt_hstswritefunction(input_easy input_writeEntry)
 Use `writeEntry` to save each host name and the expiry time of its HTTPS requirement in the HSTS cache.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_hstswritefunction(easy writeEntry)
-int: writerReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_hstswritefunction(easy writeEntry)
+int: writerReady := status = 0
 ```
 
 The library supplies one entry at a time. Copy the fields that must survive the callback.
@@ -1605,8 +1605,8 @@ net\curl\curl_easy_setopt_httpheader(input_easy input_headers)
 The headers list contains an Accept header requesting JSON. Attach the list to the easy handle.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_httpheader(easy headers)
-int: attached status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_httpheader(easy headers)
+int: attached := status = 0
 ```
 
 A zero status means the list was attached. Keep it alive while libcurl uses these headers.
@@ -1646,8 +1646,8 @@ net\curl\curl_easy_setopt_httppost(input_easy input_form)
 In an older client, `form` points to an existing `curl_httppost` field list. Attach it to the request.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_httppost(easy form)
-int: attached status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_httppost(easy form)
+int: attached := status = 0
 ```
 
 Keep the list alive through the transfer. New forms can use `curl_easy_setopt_mimepost` with a `curl_mime` object.
@@ -1687,9 +1687,9 @@ net\curl\curl_easy_setopt_infilesize_large(input_easy input_bytes)
 Set the upload size on easy before sending an 8 MiB file.
 
 ```lm2
-net\curl\curl_off_t: bytes 8388608
-net\curl\CURLcode: status net\curl\curl_easy_setopt_infilesize_large(easy bytes)
-int: sizeSet status = 0
+net\curl\curl_off_t: bytes := 8388608
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_infilesize_large(easy bytes)
+int: sizeSet := status = 0
 ```
 
 One mebibyte is 1,048,576 bytes. The option supplies the length of 8,388,608 bytes. A callback reads the data later.
@@ -1729,8 +1729,8 @@ net\curl\curl_easy_setopt_interleavefunction(input_easy input_receiveFrame)
 A camera sends RTP media over its RTSP control connection. Route these data blocks to `receiveFrame`.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_interleavefunction(easy receiveFrame)
-int: receiverReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_interleavefunction(easy receiveFrame)
+int: receiverReady := status = 0
 ```
 
 The callback receives the block with its channel header and returns the number of bytes consumed.
@@ -1770,8 +1770,8 @@ net\curl\curl_easy_setopt_ioctlfunction(input_easy input_onControl)
 An older client may resend a file after a redirect. Register `onControl` to restart reading from the beginning.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_ioctlfunction(easy onControl)
-int: controlReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_ioctlfunction(easy onControl)
+int: controlReady := status = 0
 ```
 
 The `CURLIOCMD_RESTARTREAD` command requests a restart. A new client can use `curl_easy_setopt_seekfunction` to reposition the file.
@@ -1811,8 +1811,8 @@ net\curl\curl_easy_setopt_mimepost(input_easy input_form)
 Attach a photo to a report. Assume `form` contains two MIME parts, the text and the image file.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_mimepost(easy form)
-int: attached status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_mimepost(easy form)
+int: attached := status = 0
 ```
 
 Status 0 confirms that the form is attached. Starting the transfer sends both parts. Keep the form alive until it finishes.
@@ -1852,8 +1852,8 @@ net\curl\curl_easy_setopt_opensocketfunction(input_easy input_openSocket)
 Use `openSocket` to create sockets and log the descriptors in the application.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_opensocketfunction(easy openSocket)
-int: openerReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_opensocketfunction(easy openSocket)
+int: openerReady := status = 0
 ```
 
 Return the new socket descriptor, or `CURL_SOCKET_BAD` if socket creation failed.
@@ -1893,8 +1893,8 @@ net\curl\curl_easy_setopt_postfields(input_easy input_body)
 Let `body` point to the null-terminated C string `page=2&limit=10`. Use it as the POST request body.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_postfields(easy body)
-int: bodySet status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_postfields(easy body)
+int: bodySet := status = 0
 ```
 
 The library retains the pointer. Keep these bytes unchanged until the transfer ends.
@@ -1934,8 +1934,8 @@ net\curl\curl_easy_setopt_prereqfunction(input_easy input_beforeRequest)
 The client logs the peer address after connecting. Register `beforeRequest` for this step.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_prereqfunction(easy beforeRequest)
-int: checkReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_prereqfunction(easy beforeRequest)
+int: checkReady := status = 0
 ```
 
 The address is available when the callback runs. Returning `CURL_PREREQFUNC_OK` allows the request to proceed.
@@ -1975,8 +1975,8 @@ net\curl\curl_easy_setopt_progressfunction(input_easy input_onProgress)
 A legacy progress display `onProgress` takes `double` counters. Register it with `CURLOPT_NOPROGRESS` disabled.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_progressfunction(easy onProgress)
-int: progressReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_progressfunction(easy onProgress)
+int: progressReady := status = 0
 ```
 
 When the total size is unknown, display only the bytes received. For integer counters use `curl_easy_setopt_xferinfofunction`.
@@ -2016,8 +2016,8 @@ net\curl\curl_easy_setopt_readfunction(input_easy input_readBody)
 Send a file in chunks. Use `readBody` to fill the next buffer supplied by libcurl.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_readfunction(easy readBody)
-int: readerReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_readfunction(easy readBody)
+int: readerReady := status = 0
 ```
 
 The callback returns the number of bytes placed in the buffer. Zero signals the end of the input.
@@ -2057,8 +2057,8 @@ net\curl\curl_easy_setopt_resolver_start_function(input_easy input_beforeResolve
 Use `beforeResolve` to record when the lookup of a host address starts.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_resolver_start_function(easy beforeResolve)
-int: clockReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_resolver_start_function(easy beforeResolve)
+int: clockReady := status = 0
 ```
 
 The timestamp is taken when libcurl starts name resolution. A cache hit may avoid a new lookup.
@@ -2098,8 +2098,8 @@ net\curl\curl_easy_setopt_seekfunction(input_easy input_seek)
 Resending a file may require reading earlier data again. Register `seek` to reposition the file.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_seekfunction(easy seek)
-int: seekReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_seekfunction(easy seek)
+int: seekReady := status = 0
 ```
 
 Return `CURL_SEEKFUNC_OK` after reaching the requested position.
@@ -2139,8 +2139,8 @@ net\curl\curl_easy_setopt_share(input_easy input_share)
 Attach a `share` handle configured for a shared DNS cache.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_share(easy share)
-int: sharedDns status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_share(easy share)
+int: sharedDns := status = 0
 ```
 
 Other transfers using that handle can reuse the cached records. Detach every transfer before releasing the shared handle.
@@ -2180,8 +2180,8 @@ net\curl\curl_easy_setopt_sockoptfunction(input_easy input_configureSocket)
 Let `configureSocket` choose the socket buffer size before connecting.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_sockoptfunction(easy configureSocket)
-int: setupReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_sockoptfunction(easy configureSocket)
+int: setupReady := status = 0
 ```
 
 Libcurl supplies the socket descriptor. Return `CURL_SOCKOPT_OK` once setup is complete.
@@ -2221,8 +2221,8 @@ net\curl\curl_easy_setopt_ssh_hostkeyfunction(input_easy input_checkHostKey)
 For an SFTP connection, delegate host key verification to `checkHostKey` with a known expected key.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_ssh_hostkeyfunction(easy checkHostKey)
-int: checkReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_ssh_hostkeyfunction(easy checkHostKey)
+int: checkReady := status = 0
 ```
 
 The callback compares the key type, length and bytes. It returns `CURLE_OK` to accept a match.
@@ -2262,8 +2262,8 @@ net\curl\curl_easy_setopt_ssh_keyfunction(input_easy input_compareKeys)
 With a `known_hosts` file configured, have `compareKeys` check the server key against the stored key.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_ssh_keyfunction(easy compareKeys)
-int: comparisonReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_ssh_keyfunction(easy compareKeys)
+int: comparisonReady := status = 0
 ```
 
 If the key differs, the callback can reject the connection with `CURLKHSTAT_REJECT`.
@@ -2303,8 +2303,8 @@ net\curl\curl_easy_setopt_ssl_ctx_function(input_easy input_configureTls)
 The application supplies a set of trusted certificates. Use `configureTls` to add them to the TLS context.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_ssl_ctx_function(easy configureTls)
-int: setupReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_ssl_ctx_function(easy configureTls)
+int: setupReady := status = 0
 ```
 
 The callback receives the context before the TLS handshake. The TLS backend determines how to add certificates.
@@ -2344,8 +2344,8 @@ net\curl\curl_easy_setopt_stderr(input_easy input_stream)
 Choose an open file stream `stream` for diagnostic output.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_stderr(easy stream)
-int: logSelected status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_stderr(easy stream)
+int: logSelected := status = 0
 ```
 
 With verbose output enabled, the stream receives the messages. Keep it open until logging finishes.
@@ -2385,8 +2385,8 @@ net\curl\curl_easy_setopt_stream_depends(input_easy input_parentTransfer)
 A legacy client marks an image transfer as dependent on the page transfer `parentTransfer`.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_stream_depends(easy parentTransfer)
-int: accepted status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_stream_depends(easy parentTransfer)
+int: accepted := status = 0
 ```
 
 The library accepts this option for compatibility. Even with `accepted = 1` either request can finish first.
@@ -2426,9 +2426,9 @@ net\curl\curl_easy_setopt_timeout_ms(input_easy input_milliseconds)
 Allow one and a half seconds for the next request on easy, including connection setup.
 
 ```lm2
-long: milliseconds 1500
-net\curl\CURLcode: status net\curl\curl_easy_setopt_timeout_ms(easy milliseconds)
-int: configured status = 0
+long: milliseconds := 1500
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_timeout_ms(easy milliseconds)
+int: configured := status = 0
 ```
 
 The limit is expressed in milliseconds. A zero status means libcurl accepted the setting.
@@ -2468,8 +2468,8 @@ net\curl\curl_easy_setopt_trailerfunction(input_easy input_appendHeaders)
 The checksum becomes known only after reading the entire file. Use `appendHeaders` to add it to the trailing headers.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_trailerfunction(easy appendHeaders)
-int: trailerReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_trailerfunction(easy appendHeaders)
+int: trailerReady := status = 0
 ```
 
 For a chunked HTTP upload, the callback builds the list of headers following the body and returns `CURL_TRAILERFUNC_OK` on success.
@@ -2509,7 +2509,7 @@ net\curl\curl_easy_setopt_url(input_easy input_url)
 Let `url` point to the null-terminated C string `https://example.org/`. Start the request once libcurl accepts the address.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_url(easy url)
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_url(easy url)
 if: status = 0
     status := net\curl\curl_easy_perform(easy)
 ```
@@ -2551,8 +2551,8 @@ net\curl\curl_easy_setopt_writedata(input_easy input_context)
 The installed write callback adds each block size to a counter. Supply the address of `received` through the transfer handle.
 
 ```lm2
-size_t: received 0
-net\curl\CURLcode: status net\curl\curl_easy_setopt_writedata(easy, @received)
+size_t: received := 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_writedata(easy, @received)
 ```
 
 Two 512-byte blocks bring the count to 1024. Keep the counter alive throughout the callbacks.
@@ -2592,8 +2592,8 @@ net\curl\curl_easy_setopt_writefunction(input_easy input_receiveBody)
 Collect the response in memory. Register `receiveBody` to append each block to the bytes already stored.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_writefunction(easy receiveBody)
-int: receiverReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_writefunction(easy receiveBody)
+int: receiverReady := status = 0
 ```
 
 Block sizes vary. After storing a 512-byte block successfully, the callback returns 512.
@@ -2633,8 +2633,8 @@ net\curl\curl_easy_setopt_xferinfofunction(input_easy input_onProgress)
 Report download progress in bytes using `onProgress`. Disable `CURLOPT_NOPROGRESS` first.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_xferinfofunction(easy onProgress)
-int: progressReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_xferinfofunction(easy onProgress)
+int: progressReady := status = 0
 ```
 
 Receiving 512 of 2048 bytes gives 25% progress. Skip the division when the total is unknown.
@@ -2787,8 +2787,8 @@ net\curl\curl_easy_strerror(input_error)
 Save the address returned by `curl_easy_strerror` and check it before accessing the data.
 
 ```lm2
-const: @char: address net\curl\curl_easy_strerror(givenError)
-int: hasAddress address != 0
+const: @char: address := net\curl\curl_easy_strerror(givenError)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4369,8 +4369,8 @@ net\curl\curl_multi_get_handles(input_m)
 Save the address returned by `curl_multi_get_handles` and check it before accessing the data.
 
 ```lm2
-@@net\curl\CURL: address net\curl\curl_multi_get_handles(m)
-int: hasAddress address != 0
+@@net\curl\CURL: address := net\curl\curl_multi_get_handles(m)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4880,8 +4880,8 @@ net\curl\curl_multi_setopt_content_length_penalty_size(input_multi input_bytes)
 A legacy HTTP pipeline used a 1 MiB response threshold. Check whether libcurl still accepts it.
 
 ```lm2
-net\curl\curl_off_t: bytes 1048576
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_content_length_penalty_size(multi bytes)
+net\curl\curl_off_t: bytes := 1048576
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_content_length_penalty_size(multi bytes)
 ```
 
 The status is 0. The option remains for compatibility and no longer changes the scheduling of requests.
@@ -4921,9 +4921,9 @@ net\curl\curl_multi_setopt_max_total_connections(input_multi input_limit)
 Limit the multi handle to six simultaneous connections.
 
 ```lm2
-long: limit 6
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_max_total_connections(multi limit)
-int: configured status = 0
+long: limit := 6
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_max_total_connections(multi limit)
+int: configured := status = 0
 ```
 
 Once configured, new connections beyond the limit wait for capacity. Several requests may share a connection.
@@ -4963,8 +4963,8 @@ net\curl\curl_multi_setopt_notifyfunction(input_multi input_onNotify)
 Let `onNotify` wake the event loop when transfer completion messages arrive.
 
 ```lm2
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_notifyfunction(multi onNotify)
-int: notifierReady status = 0
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_notifyfunction(multi onNotify)
+int: notifierReady := status = 0
 ```
 
 After registering the callback, enable `CURLMNOTIFY_INFO_READ` with `curl_multi_notify_enable`. Registration and event selection are separate steps.
@@ -5004,8 +5004,8 @@ net\curl\curl_multi_setopt_pipelining_site_bl(input_multi input_sites)
 A legacy client passes a null-terminated list `sites` of hosts excluded from HTTP pipelining.
 
 ```lm2
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_pipelining_site_bl(multi sites)
-int: accepted status = 0
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_pipelining_site_bl(multi sites)
+int: accepted := status = 0
 ```
 
 Libcurl accepts the list for compatibility and leaves request scheduling unchanged.
@@ -5045,8 +5045,8 @@ net\curl\curl_multi_setopt_pushfunction(input_multi input_onPush)
 An HTTP/2 server offers additional files. Register `onPush` to accept only resources the client needs.
 
 ```lm2
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_pushfunction(multi onPush)
-int: pushReady status = 0
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_pushfunction(multi onPush)
+int: pushReady := status = 0
 ```
 
 For a file that is already cached, the callback can decline the offer with `CURL_PUSH_DENY`.
@@ -5086,8 +5086,8 @@ net\curl\curl_multi_setopt_socketdata(input_multi input_context)
 One event loop manages the transfer group. Pass the pointer `context` to the socket callback.
 
 ```lm2
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_socketdata(multi context)
-int: contextSet status = 0
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_socketdata(multi context)
+int: contextSet := status = 0
 ```
 
 Each event delivers that same pointer to the callback. Keep the data available for every call.
@@ -5127,8 +5127,8 @@ net\curl\curl_multi_setopt_socketfunction(input_multi input_onSocket)
 Integrate the transfer group into an event loop. Use `onSocket` to update the list of watched sockets.
 
 ```lm2
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_socketfunction(multi onSocket)
-int: watcherReady status = 0
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_socketfunction(multi onSocket)
+int: watcherReady := status = 0
 ```
 
 On `CURL_POLL_REMOVE` the callback stops watching that socket. Libcurl manages its lifetime.
@@ -5168,8 +5168,8 @@ net\curl\curl_multi_setopt_timerfunction(input_multi input_onTimer)
 Attach the onTimer callback to multi so it can update the event loop timer.
 
 ```lm2
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_timerfunction(multi onTimer)
-int: installed status = 0
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_timerfunction(multi onTimer)
+int: installed := status = 0
 ```
 
 A zero result confirms registration. When libcurl supplies an interval of −1, the callback should cancel the previous timer.
@@ -5697,8 +5697,8 @@ net\curl\curl_pushheader_bynum(input_h input_num)
 Save the address returned by `curl_pushheader_bynum` and check it before accessing the data.
 
 ```lm2
-@char: address net\curl\curl_pushheader_bynum(h num)
-int: hasAddress address != 0
+@char: address := net\curl\curl_pushheader_bynum(h num)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5829,8 +5829,8 @@ net\curl\curl_share_strerror(input_error)
 Save the address returned by `curl_share_strerror` and check it before accessing the data.
 
 ```lm2
-const: @char: address net\curl\curl_share_strerror(givenError)
-int: hasAddress address != 0
+const: @char: address := net\curl\curl_share_strerror(givenError)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -6156,10 +6156,10 @@ include: "../bindings/extensions/base_curl.lm2"
 MoreSystemsCurlUrlParts:
     return: int
     run:
-        @net\curl\CURLU: url net\curl\curl_url()
+        @net\curl\CURLU: url := net\curl\curl_url()
         Standard\assert(url != 0)
         Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative\CURLUE_OK())
-        @char: text 0
+        @char: text := 0
         Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text 0) = CurlNative\CURLUE_OK() && Standard\strcmp(text "/b") = 0)
         net\curl\curl_free(text)
         Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_PATH() "/red blue" CurlNative\CURLU_URLENCODE()) = CurlNative\CURLUE_OK())
@@ -6476,8 +6476,8 @@ net\curl\curl_version_info(input_stamp)
 Save the address returned by `curl_version_info` and check it before accessing the data.
 
 ```lm2
-@net\curl\curl_version_info_data: address net\curl\curl_version_info(stamp)
-int: hasAddress address != 0
+@net\curl\curl_version_info_data: address := net\curl\curl_version_info(stamp)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -6530,8 +6530,8 @@ net\curl\curl_ws_meta(input_curl)
 Save the address returned by `curl_ws_meta` and check it before accessing the data.
 
 ```lm2
-const: @net\curl\struct_curl_ws_frame: address net\curl\curl_ws_meta(curl)
-int: hasAddress address != 0
+const: @net\curl\struct_curl_ws_frame: address := net\curl\curl_ws_meta(curl)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

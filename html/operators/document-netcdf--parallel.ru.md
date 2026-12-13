@@ -497,8 +497,8 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   Проверим, успешно ли завершился вызов `ncmpi_sync_numrecs`.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_sync_numrecs(ncid)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_sync_numrecs(ncid)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -566,8 +566,8 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   Проверим, успешно ли завершился вызов `ncmpi_inq_buffer_size`.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_inq_buffer_size(ncid buf_size)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_inq_buffer_size(ncid buf_size)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -726,8 +726,8 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   Сверим ответ `ncaux_parse_provenance` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed document\netcdf\netcdf\ncaux_parse_provenance(ncprop pairsp)
-  int: matches observed = expected
+  int: observed := document\netcdf\netcdf\ncaux_parse_provenance(ncprop pairsp)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -999,8 +999,8 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   Проверим, успешно ли завершился вызов `ncmpi_inq_malloc_size`.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_inq_malloc_size(size)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_inq_malloc_size(size)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

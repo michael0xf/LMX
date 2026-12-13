@@ -199,8 +199,8 @@
   Сохраним адрес, возвращённый `CreateWindowWithProperties`, и проверим его перед обращением к данным.
 
   ```lm2
-  @ui\window\sdl\SDL_Window: address ui\window\sdl\CreateWindowWithProperties(props)
-  int: hasAddress address != 0
+  @ui\window\sdl\SDL_Window: address := ui\window\sdl\CreateWindowWithProperties(props)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -434,8 +434,8 @@
   Сохраним ответ `GL_DestroyContext` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\GL_DestroyContext(context)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\GL_DestroyContext(context)
   if: flag
       matches += 1
   ```
@@ -582,8 +582,8 @@ Window выбирает окно для запроса захвата клави
   Сохраним ответ `GetWindowMouseGrab` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\GetWindowMouseGrab(window)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\GetWindowMouseGrab(window)
   if: flag
       matches += 1
   ```
@@ -670,8 +670,8 @@ Window выбирает окно для запроса захвата клави
   Сохраним ответ `HideWindow` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\HideWindow(window)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\HideWindow(window)
   if: flag
       matches += 1
   ```
@@ -1012,8 +1012,8 @@ Window выбирает окно для запроса захвата клави
   Сохраним ответ `SetWindowModal` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\SetWindowModal(window modal)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\SetWindowModal(window modal)
   if: flag
       matches += 1
   ```
@@ -1282,8 +1282,8 @@ Window выбирает окно для запроса захвата клави
   Сохраним ответ `GetDisplayBounds` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\GetDisplayBounds(displayID rect)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\GetDisplayBounds(displayID rect)
   if: flag
       matches += 1
   ```
@@ -2375,8 +2375,8 @@ Window выбирает окно для запроса захвата клави
   Сохраним ответ `SetWindowSize` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\SetWindowSize(window w h)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\SetWindowSize(window w h)
   if: flag
       matches += 1
   ```
@@ -2774,8 +2774,8 @@ Window выбирает окно для запроса захвата клави
   Сохраним ответ `GetWindowSurfaceVSync` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\GetWindowSurfaceVSync(window vsync)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\GetWindowSurfaceVSync(window vsync)
   if: flag
       matches += 1
   ```
@@ -3059,8 +3059,8 @@ Window выбирает окно для запроса захвата клави
   Сохраним ответ `SetWindowTitle` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\SetWindowTitle(window title)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\SetWindowTitle(window title)
   if: flag
       matches += 1
   ```
@@ -3189,8 +3189,8 @@ Window выбирает окно для запроса захвата клави
   Сохраним ответ `WindowHasSurface` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\WindowHasSurface(window)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\WindowHasSurface(window)
   if: flag
       matches += 1
   ```
@@ -3387,8 +3387,8 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   Запросим смену кадра при каждом вертикальном обновлении экрана.
 
   ```lm2
-  int: interval 1
-  native_bool: accepted ui\window\sdl\GL_SetSwapInterval(interval)
+  int: interval := 1
+  native_bool: accepted := ui\window\sdl\GL_SetSwapInterval(interval)
   ```
 
   Если драйвер отклонит запрос, `accepted` будет ложным.
@@ -3832,8 +3832,8 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   Сохраним ответ `GL_GetSwapInterval` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\GL_GetSwapInterval(interval)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\GL_GetSwapInterval(interval)
   if: flag
       matches += 1
   ```
@@ -4241,8 +4241,8 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   Сохраним ответ `GL_LoadLibrary` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\GL_LoadLibrary(path)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\GL_LoadLibrary(path)
   if: flag
       matches += 1
   ```

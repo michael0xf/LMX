@@ -762,8 +762,8 @@ The following methods operate on the selected family’s state and data.
   Check whether `mbedtls_ssl_conf_max_frag_len` succeeded.
 
   ```lm2
-  int: status net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
-  int: succeeded status = 0
+  int: status := net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1942,8 +1942,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `mbedtls_ssl_get_version` and check it before accessing the data.
 
   ```lm2
-  const: @char: address net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
-  int: hasAddress address != 0
+  const: @char: address := net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2454,8 +2454,8 @@ Settings control subsequent work; a callback connects an event to an application
   Check whether `mbedtls_ssl_set_hs_ecjpake_password_opaque` succeeded.
 
   ```lm2
-  int: status net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
-  int: succeeded status = 0
+  int: status := net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -2882,8 +2882,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Compare the result of `mbedtls_ssl_ciphersuite_get_cipher_key_bitlen` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
-  int: matches observed = expected
+  size_t: observed := net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3342,8 +3342,8 @@ The following methods operate on the selected family’s state and data.
   Check whether `mbedtls_ssl_conf_psk_opaque` succeeded.
 
   ```lm2
-  int: status net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
-  int: succeeded status = 0
+  int: status := net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -3712,8 +3712,8 @@ Settings control subsequent work; a callback connects an event to an application
   Check whether `mbedtls_ssl_set_hs_psk_opaque` succeeded.
 
   ```lm2
-  int: status net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
-  int: succeeded status = 0
+  int: status := net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -4190,8 +4190,8 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   Record the answer from `mbedtls_ssl_is_handshake_over` and count true results.
 
   ```lm2
-  int: matches 0
-  int: flag net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
+  int: matches := 0
+  int: flag := net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
   if: flag
       matches += 1
   ```
@@ -4476,8 +4476,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Compare the result of `mbedtls_ssl_session_get_id_len` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
-  int: matches observed = expected
+  size_t: observed := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4662,8 +4662,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Check whether `mbedtls_ssl_session_reset` succeeded.
 
   ```lm2
-  int: status net\tls\mbedtls\mbedtls_ssl_session_reset(ssl)
-  int: succeeded status = 0
+  int: status := net\tls\mbedtls\mbedtls_ssl_session_reset(ssl)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -4741,8 +4741,8 @@ The following methods operate on the selected family’s state and data.
   Check whether `mbedtls_ssl_cache_remove` succeeded.
 
   ```lm2
-  int: status net\tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
-  int: succeeded status = 0
+  int: status := net\tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -5122,8 +5122,8 @@ Settings control subsequent work; a callback connects an event to an application
   Check whether `mbedtls_ssl_set_session` succeeded.
 
   ```lm2
-  int: status net\tls\mbedtls\mbedtls_ssl_set_session(ssl session)
-  int: succeeded status = 0
+  int: status := net\tls\mbedtls\mbedtls_ssl_set_session(ssl session)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -5234,8 +5234,8 @@ Read and write process application bytes through an established TLS session.
   Compare the result of `mbedtls_ssl_check_pending` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed net\tls\mbedtls\mbedtls_ssl_check_pending(ssl)
-  int: matches observed = expected
+  int: observed := net\tls\mbedtls\mbedtls_ssl_check_pending(ssl)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

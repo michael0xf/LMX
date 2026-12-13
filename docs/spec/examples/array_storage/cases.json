@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-02",
+  "revision": "2026-12-13",
   "positive": [
     {
       "id": "001_flat_and_coordinates",
@@ -47,7 +47,7 @@
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
       "lmx_runtime": "NOT_RUN",
-      "source_revision": "2026-12-02"
+      "source_revision": "2026-12-13"
     },
     {
       "id": "002_same_place",
@@ -114,7 +114,8 @@
       "entry_point": "Example\\run",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
-      "lmx_runtime": "NOT_RUN"
+      "lmx_runtime": "NOT_RUN",
+      "source_revision": "2026-12-13"
     },
     {
       "id": "004_ordinary_structure_paths",
@@ -129,13 +130,13 @@
         "replacement_record_shared": true,
         "slot_name_preserved": true
       },
-      "note_ru": "Обычный указатель named адресует исходную вложенную Structure. Указатель @[]@ indexed открывает её raw pointer storage: запись indexed[1] меняет адрес, хранимый в слоте second, на адрес из replacement[0]. Имя привязано к прежнему слоту; записи и их parent не копируются.",
+      "note_ru": "Полный путь `struct\\struct2\\field\\int` и индексный путь `struct[0]\\[0]\\[0]` приводят к одной структуре. Запись `indexed[1] := replacement[0]` меняет адрес в слоте `second`. Все три чтения дают 21. Имя остаётся у слота.",
       "source": "004_ordinary_structure_paths.lm3",
       "entry_point": "Example\\run",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
       "lmx_runtime": "NOT_RUN",
-      "source_revision": "2026-12-02"
+      "source_revision": "2026-12-13"
     },
     {
       "id": "005_axis_depth",
@@ -184,7 +185,7 @@
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
       "lmx_runtime": "NOT_RUN",
-      "source_revision": "2026-12-02"
+      "source_revision": "2026-12-13"
     },
     {
       "id": "006_rectangular_initializers",
@@ -242,7 +243,8 @@
       "entry_point": "Example\\run",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
-      "lmx_runtime": "NOT_RUN"
+      "lmx_runtime": "NOT_RUN",
+      "source_revision": "2026-12-13"
     },
     {
       "id": "009_data_structure_groups",
@@ -269,7 +271,7 @@
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
       "lmx_runtime": "NOT_RUN",
-      "source_revision": "2026-12-01"
+      "source_revision": "2026-12-13"
     },
     {
       "id": "012_flatten_rank1",
@@ -441,7 +443,7 @@
         "fixed_has_capacity": false
       },
       "note_ru": "Объявления сразу создают экземпляры. Fixed destination получает элементы source; прежний alias видит запись, последующая запись source не меняет destination. Примитивы не читаются до присваивания.",
-      "source_revision": "2026-12-02",
+      "source_revision": "2026-12-13",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
       "lmx_runtime": "NOT_RUN",
@@ -463,7 +465,7 @@
         "numeric_rhs": "bare @ admits 16384 as an address without a target-type requirement"
       },
       "note_ru": "Array RHS копирует элементы через p, pointer RHS меняет p. Числовой RHS проходит адресный допуск: bare @ принимает 16384, ноль проходит тот же договор и сбрасывает указатель, scalar остаётся 7.",
-      "source_revision": "2026-12-02",
+      "source_revision": "2026-12-13",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
       "lmx_runtime": "NOT_RUN",
@@ -501,7 +503,8 @@
       "entry_point": "Example\\run",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
-      "lmx_runtime": "NOT_RUN"
+      "lmx_runtime": "NOT_RUN",
+      "source_revision": "2026-12-13"
     },
     {
       "id": "008_unequal_grouped_rows",
@@ -515,7 +518,8 @@
       "entry_point": "Example\\run",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
-      "lmx_runtime": "NOT_RUN"
+      "lmx_runtime": "NOT_RUN",
+      "source_revision": "2026-12-13"
     },
     {
       "id": "010_unequal_three_three_four",
@@ -529,7 +533,8 @@
       "entry_point": "Example\\run",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
-      "lmx_runtime": "NOT_RUN"
+      "lmx_runtime": "NOT_RUN",
+      "source_revision": "2026-12-13"
     },
     {
       "id": "011_ragged_rank2",

@@ -203,8 +203,8 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   Compare the result of `xmlPatternMaxDepth` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured document\xml\libxml2\xmlPatternMaxDepth(comp)
-  int: atLeast16 measured >= 16
+  int: measured := document\xml\libxml2\xmlPatternMaxDepth(comp)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1160,8 +1160,8 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   Save the address returned by `xmlRegexpCompile` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\xmlRegexp: address document\xml\libxml2\xmlRegexpCompile(regexp)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlRegexp: address := document\xml\libxml2\xmlRegexpCompile(regexp)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1279,8 +1279,8 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   Save the address returned by `xmlXPtrEval` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\xmlXPathObject: address document\xml\libxml2\xmlXPtrEval(str ctx)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlXPathObject: address := document\xml\libxml2\xmlXPtrEval(str ctx)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

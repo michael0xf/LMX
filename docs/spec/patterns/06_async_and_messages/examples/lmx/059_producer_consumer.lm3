@@ -10,9 +10,9 @@ ProducerMessage:
 
 ConsumerMessage:
     int: value
-    int: total 0
+    int: total := 0
     @: sink
     accept:
-        node\total += value
+        node\int\total += value
     finish:
-        sink\write(node\total)
+        sink\write(node\int\total)

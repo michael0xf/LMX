@@ -209,8 +209,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Compare the result of `column_count` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured db\sql\sqlite3\column_count(pStmt)
-  int: atLeast16 measured >= 16
+  int: measured := db\sql\sqlite3\column_count(pStmt)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -668,8 +668,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Compare the result of `value_bytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured db\sql\sqlite3\value_bytes(inputSqlite3Value1)
-  int: atLeast16 measured >= 16
+  int: measured := db\sql\sqlite3\value_bytes(inputSqlite3Value1)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2102,8 +2102,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Compare the result of `PQresultMemorySize` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured db\sql\postgresql_libpq\PQresultMemorySize(res)
-  int: atLeast16 measured >= 16
+  size_t: measured := db\sql\postgresql_libpq\PQresultMemorySize(res)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

@@ -130,8 +130,8 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   Save the address returned by `createStream` and check it before accessing the data.
 
   ```lm2
-  @archive\lz4\LZ4_stream_t: address archive\lz4\createStream()
-  int: hasAddress address != 0
+  @archive\lz4\LZ4_stream_t: address := archive\lz4\createStream()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2184,8 +2184,8 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   Compare the result of `DStreamInSize` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured archive\zstd\DStreamInSize()
-  int: atLeast16 measured >= 16
+  size_t: measured := archive\zstd\DStreamInSize()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2672,7 +2672,7 @@ Check for Zstandard 1.6.0 or later. The version number combines the major part t
 HasZstd16:
     return: int
     run:
-        uint: version archive\zstd\versionNumber()
+        uint: version := archive\zstd\versionNumber()
         return: version >= 10600
 ```
 

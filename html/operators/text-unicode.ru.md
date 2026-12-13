@@ -213,13 +213,13 @@
   ParserutilsUtf8:
       return: int
       run:
-          [2]uint8_t: input [0xce, 0xbb]
+          [2]uint8_t: input := [0xce, 0xbb]
           [4]uint8_t: output
-          uint32_t: codepoint 0
-          size_t: length 0
+          uint32_t: codepoint := 0
+          size_t: length := 0
           Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
           Standard\assert(codepoint = 0x03bb && length = 2)
-          @uint8_t: cursor @output[0]
+          @uint8_t: cursor := @output[0]
           length := 4
           Standard\assert(text\unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
           Standard\assert(cursor = @output[2])
@@ -251,8 +251,8 @@
   Сохраним адрес, возвращённый `parserutils_vector_iterate`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @: address text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
-  int: hasAddress address != 0
+  const: @: address := text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -300,8 +300,8 @@
   Сравним две широкие строки с названиями команды, Open и OPEN, без учёта регистра.
 
   ```lm2
-  int: order text\unicode\sdl\wcscasecmp(typed command)
-  int: recognized order = 0
+  int: order := text\unicode\sdl\wcscasecmp(typed command)
+  int: recognized := order = 0
   ```
 
   Строки равны по этому правилу. Команда будет распознана.
@@ -729,8 +729,8 @@
   Сохраним адрес, возвращённый `parserutils_charset_mibenum_to_name`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
-  int: hasAddress address != 0
+  const: @char: address := text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1118,7 +1118,7 @@
   UnibreakGraphemes:
       return: int
       run:
-          [4]uint8_t: characters ['a', 0xcc, 0x81, 'b']
+          [4]uint8_t: characters := ['a', 0xcc, 0x81, 'b']
           [4]char: marks
           text\unicode\init_graphemebreak()
           text\unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
@@ -1212,7 +1212,7 @@ CharsetNumber:
     const: @char: alias
     return: uint16_t
     run:
-        size_t: length 5
+        size_t: length := 5
         return: text\unicode\libparserutils\parserutils_charset_mibenum_from_name(alias length)
 ```
 
@@ -1336,8 +1336,8 @@ CharsetNumber:
   Проверим, успешно ли завершился вызов `iconv_close`.
 
   ```lm2
-  int: status text\unicode\sdl\iconv_close(cd)
-  int: succeeded status = 0
+  int: status := text\unicode\sdl\iconv_close(cd)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1717,8 +1717,8 @@ CharsetNumber:
   Сравним результат `wcslen` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured text\unicode\sdl\wcslen(wstr)
-  int: atLeast16 measured >= 16
+  size_t: measured := text\unicode\sdl\wcslen(wstr)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2818,9 +2818,9 @@ CharsetNumber:
   Проверим, допустима ли цифра «7» в поле, которое принимает только буквы и цифры. Её кодовая точка равна 55.
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_wint_t: point 55
-  int: classification text\unicode\ea_libc\lmx_ea_iswalnum(point)
-  int: allowed classification != 0
+  text\unicode\ea_libc\lmx_ea_wint_t: point := 55
+  int: classification := text\unicode\ea_libc\lmx_ea_iswalnum(point)
+  int: allowed := classification != 0
   ```
 
   Для «7» результат проверки ненулевой, поэтому `allowed` равно 1. Точное ненулевое значение сравнивать с единицей не требуется.
@@ -3206,8 +3206,8 @@ BetweenLetters:
     const: @char: language
     return: int
     run:
-        text\unicode\libunibreak\utf32_t: left 97
-        text\unicode\libunibreak\utf32_t: right 98
+        text\unicode\libunibreak\utf32_t: left := 97
+        text\unicode\libunibreak\utf32_t: right := 98
         return: text\unicode\libunibreak\is_line_breakable(left right language)
 ```
 

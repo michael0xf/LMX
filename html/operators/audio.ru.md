@@ -211,10 +211,10 @@ PCM-кадр содержит по одному отсчёту каждого к
           format\channels := 1
           format\sampleRate := 8000
           format\bitsPerSample := 16
-          []short: samples [-1000 0 1000 2000]
+          []short: samples := [-1000 0 1000 2000]
           [4]short: restored
-          @: bytes 0
-          size_t: size 0
+          @: bytes := 0
+          size_t: size := 0
           Standard\assert(audio\dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
           Standard\assert(audio\dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
           Standard\assert(audio\dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
@@ -533,13 +533,13 @@ PCM-кадр содержит по одному отсчёту каждого к
           frame[0] := 0xff
           frame[1] := 0xff
           frame[2] := 0x40
-          @short: pcm 0
-          int: count 0
-          int: rate 0
-          int: channels 0
+          @short: pcm := 0
+          int: count := 0
+          int: rate := 0
+          int: channels := 0
           Standard\assert(audio\jo_mp1\jo_read_mp1(@frame[0] 136 @pcm @count @rate @channels))
           Standard\assert(pcm != 0 && count = 768 && rate = 44100 && channels = 2)
-          int: i 0
+          int: i := 0
           while: i < count
               Standard\assert(pcm[i] = 0)
               i += 1
@@ -804,7 +804,7 @@ CheckAudioHeader:
     @int: channels
     return: native_bool
     run:
-        int: length 8
+        int: length := 8
         return: audio\jo_mp1\jo_read_mp1(data length samples sampleCount rate channels)
 ```
 
@@ -1274,7 +1274,7 @@ CheckAudioHeader:
       @audio\miniaudio\ma_resampler: resampler
       return: audio\miniaudio\ma_result
       run:
-          float: ratio 0.5
+          float: ratio := 0.5
           return: audio\miniaudio\ma_resampler_set_rate_ratio(resampler ratio)
   ```
 
@@ -2081,7 +2081,7 @@ CheckAudioHeader:
   HalfAmplitude:
       return: float
       run:
-          float: factor 0.5
+          float: factor := 0.5
           return: audio\miniaudio\ma_volume_linear_to_db(factor)
   ```
 
@@ -2104,8 +2104,8 @@ CheckAudioHeader:
 UnchangedSample:
     return: float
     run:
-        float: decibels 0.0
-        float: gain audio\miniaudio\ma_volume_db_to_linear(decibels)
+        float: decibels := 0.0
+        float: gain := audio\miniaudio\ma_volume_db_to_linear(decibels)
         return: gain * 0.25
 ```
 

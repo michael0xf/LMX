@@ -5,8 +5,8 @@ include: "../bindings/extensions/llhttp.lm2"
 HttpRequestInPieces:
     return: int
     run:
-        []char: first "GET /status HTTP/1.1\r\nHo"
-        []char: second "st: localhost\r\n\r\n"
+        []char: first := "GET /status HTTP/1.1\r\nHo"
+        []char: second := "st: localhost\r\n\r\n"
         net\http\llhttp\llhttp_t: parser
         net\http\llhttp\llhttp_settings_t: settings
         net\http\llhttp_settings_init(@settings)

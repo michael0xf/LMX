@@ -14,7 +14,7 @@ TryPng:
     @uint32_t: height
     return: @uint8_t
     run:
-        uint32_t: size 8
+        uint32_t: size := 8
         return: image\tpng\tpng_get_rgba(signature size width height)
 ```
 
@@ -81,10 +81,10 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsTpngRgba:
     return: int
     run:
-        uint: width 0
-        uint: height 0
-        []uchar: expected [255 0 0 255 0 255 0 128]
-        @uchar: rgba image\tpng\tpng_get_rgba(@SystemsFixtures\png[0] length(SystemsFixtures\png) @width @height)
+        uint: width := 0
+        uint: height := 0
+        []uchar: expected := [255 0 0 255 0 255 0 128]
+        @uchar: rgba := image\tpng\tpng_get_rgba(@SystemsFixtures\png[0] length(SystemsFixtures\png) @width @height)
         Standard\assert(rgba != 0 && width = 2 && height = 1)
         Standard\assert(Standard\memcmp(rgba @expected[0] 8) = 0)
         Standard\free(rgba)

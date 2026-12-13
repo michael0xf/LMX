@@ -59,14 +59,14 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
   QuadraticMinimum:
       return: int
       run:
-          @math\optimize\liblbfgs\lbfgsfloatval_t: x math\optimize\lbfgs_malloc(2)
+          @math\optimize\liblbfgs\lbfgsfloatval_t: x := math\optimize\lbfgs_malloc(2)
           math\optimize\liblbfgs\lbfgsfloatval_t: value
           Standard\assert(x != 0)
           x[0] := 0
           x[1] := 0
           math\optimize\liblbfgs\lbfgs_parameter_t: parameters
           math\optimize\lbfgs_parameter_init(@parameters)
-          int: status math\optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
+          int: status := math\optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
           Standard\assert(status = LbfgsNative\success())
           Standard\assert(math\fabs(x[0] - 3) < 1e-6 && math\fabs(x[1] + 2) < 1e-6)
           Standard\assert(value < 1e-12)
@@ -113,8 +113,8 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
   Save the address returned by `lbfgs_malloc` and check it before accessing the data.
 
   ```lm2
-  @math\optimize\liblbfgs\lbfgsfloatval_t: address math\optimize\liblbfgs\lbfgs_malloc(n)
-  int: hasAddress address != 0
+  @math\optimize\liblbfgs\lbfgsfloatval_t: address := math\optimize\liblbfgs\lbfgs_malloc(n)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -197,7 +197,7 @@ AtMinimum:
     @math\optimize\liblbfgs\lbfgs_parameter_t: options
     return: int
     run:
-        int: count 16
+        int: count := 16
         return: math\optimize\liblbfgs\lbfgs(count point value evaluate progress context options)
 ```
 

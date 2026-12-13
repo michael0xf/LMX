@@ -38,14 +38,14 @@ merge задаёт limit в модельном слоте отдельного �
 
 ```lmx
 Squares:
-    int: limit 0
+    int: limit := 0
     Next:
         return: int
         next:
             throws: Stop
-            @: owner parent(node)
-            int: i 0
-            while: i < owner\limit
+            @: owner := parent(node)
+            int: i := 0
+            while: i < owner\int\limit
                 yield: i * i
                 i += 1
             throw: Stop()
@@ -57,10 +57,10 @@ Example:
     return: @
     run:
         throws: copy(@Squares\Next\next\throws) copy(@FxSeqPush\append\throws) copy(@record\throws)
-        @: source (merge(@Squares, (int: limit limit)))
-        []@: out []
+        @: source := (merge(@Squares, (int: limit := limit)))
+        []@: out := []
         while: 1
-            int: value source\Next\next()
+            int: value := source\Next\next()
             FxSeqPush\append(out, (value record))
         catch:
             Stop:
@@ -73,14 +73,14 @@ Example:
 
 ```lmx
 Squares:
-    int: limit 0
+    int: limit := 0
     Next:
         return: int
         next:
             throws: Stop
-            @: owner parent(node)
-            int: i 0
-            while: i < owner\limit
+            @: owner := parent(node)
+            int: i := 0
+            while: i < owner\int\limit
                 yield: i * i
                 i += 1
             throw: Stop()
@@ -90,7 +90,7 @@ Example:
     return: @
     run:
         throws: copy(@collect\throws)
-        @: source (merge(@Squares, (int: limit limit)))
+        @: source := (merge(@Squares, (int: limit := limit)))
         return: collect(source\Next\next)
 ```
 

@@ -757,8 +757,8 @@ document\dom\libdom\dom_characterdata_get_length(input_cdata input_length)
 Вызовем `dom_characterdata_get_length` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_characterdata_get_length(cdata length)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_characterdata_get_length(cdata length)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1090,8 +1090,8 @@ document\dom\libdom\dom_document_create_document_fragment(input_doc input_result
 Вызовем `dom_document_create_document_fragment` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_document_create_document_fragment(doc givenResult)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_document_create_document_fragment(doc givenResult)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1702,8 +1702,8 @@ document\dom\libdom\dom_document_get_xml_version(input_doc input_result)
 Вызовем `dom_document_get_xml_version` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_document_get_xml_version(doc givenResult)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_document_get_xml_version(doc givenResult)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1777,8 +1777,8 @@ document\dom\libdom\dom_document_normalize(input_doc)
 Вызовем `dom_document_normalize` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_document_normalize(doc)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_document_normalize(doc)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -3300,8 +3300,8 @@ document\dom\libdom\dom_html_anchor_element_blur(input_ele)
 Вызовем `dom_html_anchor_element_blur` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_anchor_element_blur(ele)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_anchor_element_blur(ele)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -4429,8 +4429,8 @@ document\dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
 Вызовем `dom_html_applet_element_get_width` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_applet_element_get_width(applet width)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_applet_element_get_width(applet width)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -5600,8 +5600,8 @@ document\dom\libdom\dom_html_base_font_element_set_size(input_element input_size
 Вызовем `dom_html_base_font_element_set_size` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_base_font_element_set_size(element size)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_base_font_element_set_size(element size)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -8210,8 +8210,8 @@ document\dom\libdom\dom_html_form_element_get_length(input_ele input_len)
 Вызовем `dom_html_form_element_get_length` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_form_element_get_length(ele len)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_form_element_get_length(ele len)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -8972,8 +8972,8 @@ document\dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resi
 Вызовем `dom_html_frame_element_set_no_resize` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_frame_element_set_no_resize(ele no_resize)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_frame_element_set_no_resize(ele no_resize)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -9577,8 +9577,8 @@ document\dom\libdom\dom_html_html_element_get_version(input_element input_versio
 Вызовем `dom_html_html_element_get_version` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_html_element_get_version(element version)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_html_element_get_version(element version)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -10647,8 +10647,8 @@ document\dom\libdom\dom_html_image_element_get_width(input_image input_width)
 Вызовем `dom_html_image_element_get_width` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_image_element_get_width(image width)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_image_element_get_width(image width)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -12111,8 +12111,8 @@ document\dom\libdom\dom_html_input_element_set_size(input_input input_size)
 Вызовем `dom_html_input_element_set_size` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_input_element_set_size(input size)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_input_element_set_size(input size)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -12406,8 +12406,8 @@ document\dom\libdom\dom_html_label_element_get_form(input_ele input_form)
 Вызовем `dom_html_label_element_get_form` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_label_element_get_form(ele form)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_label_element_get_form(ele form)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -17628,8 +17628,8 @@ document\dom\libdom\dom_html_select_element_set_size(input_ele input_size)
 Вызовем `dom_html_select_element_set_size` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_select_element_set_size(ele size)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_select_element_set_size(ele size)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -18431,8 +18431,8 @@ document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input
 Вызовем `dom_html_table_cell_element_get_width` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_table_cell_element_get_width(table_cell width)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_table_cell_element_get_width(table_cell width)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -19071,8 +19071,8 @@ document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_w
 Вызовем `dom_html_table_col_element_get_width` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_table_col_element_get_width(table_col width)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_table_col_element_get_width(table_col width)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -19751,8 +19751,8 @@ document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
 Вызовем `dom_html_table_element_get_rows` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_table_element_get_rows(element rows)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_table_element_get_rows(element rows)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -20495,8 +20495,8 @@ document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cel
 Вызовем `dom_html_table_row_element_get_cells` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_table_row_element_get_cells(element cells)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_table_row_element_get_cells(element cells)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -21521,8 +21521,8 @@ document\dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_ro
 Вызовем `dom_html_text_area_element_get_rows` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -22613,8 +22613,8 @@ document\dom\libdom\dom_namednodemap_get_length(input_map input_length)
 Вызовем `dom_namednodemap_get_length` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_namednodemap_get_length(map length)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_namednodemap_get_length(map length)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -24008,8 +24008,8 @@ document\dom\libdom\dom_nodelist_get_length(input_list input_length)
 Вызовем `dom_nodelist_get_length` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_nodelist_get_length(list length)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_nodelist_get_length(list length)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -24637,8 +24637,8 @@ document\dom\libdom\dom_string_length(input_str)
 Сравним результат `dom_string_length` с порогом 16, включая саму границу.
 
 ```lm2
-uint32_t: measured document\dom\libdom\dom_string_length(str)
-int: atLeast16 measured >= 16
+uint32_t: measured := document\dom\libdom\dom_string_length(str)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

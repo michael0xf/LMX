@@ -1,23 +1,23 @@
 Model:
-    int: count 5
+    int: count := 5
 
 Screen:
-    int: shown 0
+    int: shown := 0
     int: value
     show:
-        node\shown := value
+        node\int\shown := value
 
 Presenter:
-    @: model @Model
-    @: view @Screen
+    @: model := @Model
+    @: view := @Screen
     int: delta
     click:
-        model\count += delta
-        view\show(value := model\count)
+        model\int\count += delta
+        view\show(value := model\int\count)
 
 Demo:
     return: int
     run:
-        Model\count := 5
+        Model\int\count := 5
         Presenter\click(delta := 2)
-        return: Model\count * 10 + Screen\shown
+        return: Model\int\count * 10 + Screen\int\shown

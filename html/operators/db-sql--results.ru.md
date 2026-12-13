@@ -209,8 +209,8 @@
   Сравним результат `column_count` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured db\sql\sqlite3\column_count(pStmt)
-  int: atLeast16 measured >= 16
+  int: measured := db\sql\sqlite3\column_count(pStmt)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -668,8 +668,8 @@
   Сравним результат `value_bytes` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured db\sql\sqlite3\value_bytes(inputSqlite3Value1)
-  int: atLeast16 measured >= 16
+  int: measured := db\sql\sqlite3\value_bytes(inputSqlite3Value1)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2087,8 +2087,8 @@
   Сравним результат `PQresultMemorySize` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured db\sql\postgresql_libpq\PQresultMemorySize(res)
-  int: atLeast16 measured >= 16
+  size_t: measured := db\sql\postgresql_libpq\PQresultMemorySize(res)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

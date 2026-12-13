@@ -1,6 +1,6 @@
 # Операнды и библиотечные компоненты в сравнениях
 
-Редакция: 1 декабря 2026 года. Примеры следуют текущим правилам `lmx`,
+Редакция: 13 декабря 2026 года. Примеры следуют текущим правилам `lmx`,
 единственного правого аргумента и потребления выбранных вхождений.
 
 ## Общий заголовок бинарной операции
@@ -10,10 +10,11 @@
 ```lmx
 sys:
     OPERANDS_TEMPLATE:
+        lmx: T
         @: left
-        int: depth
+        operatorPriority: "+"
         @: right
-        const: int: PRIORITY priority("+")
+        required: left right
 ```
 
 `copy: sys\OPERANDS_TEMPLATE` поставляет эти поля в DATA конкретной операции и
@@ -23,15 +24,15 @@ sys:
 Общая библиотека использует собственный фрагмент `FxPreparedOperands` и явно
 задаёт приоритет каждой операции.
 
-| Форма | Входы в порядке передачи |
-| --- | --- |
-| Infix | `left`, `depth`, `right` |
-| Prefix | `depth`, `right` |
-| Suffix | `left`, `depth` |
+Первый вход `lmx` получает общий тип операции. `operatorPriority` разделяет левую и правую стороны, по одному аргументу с каждой стороны. Способ применения определяется присутствующими сторонами и `required`. Явный `depth` передают последним по имени.
 
-Сначала сверяется двусторонний шаблон, затем односторонние. Suffix не получает
-фиктивного пустого `right`, а prefix не получает фиктивного `left`.
-`right` — один аргумент; его значением может быть группа или массив.
+| Употребление | Подача при разрешённых пропусках |
+| --- | --- |
+| `a op b` | Общий тип, a слева, b справа |
+| `op b` | Общий тип, b справа |
+| `a op` | Общий тип, a слева |
+
+У пропущенной объявленной стороны при каждом применении `nil` и статус неподанного аргумента. В показанном выше фрагменте обе стороны обязательны, поэтому он допускает только `a op b`. Сама группа остаётся одним аргументом.
 Повторно объявить переменную уже скопированного заголовка на том же уровне
 нельзя. Для другого профиля строится соответствующий заголовок без дубликатов.
 
@@ -83,7 +84,7 @@ sys:
 
 `::` извлекает требования переменных кадра. Имена и инициализаторы не входят в
 тождество сигнатуры, обычные определения структур не добавляют входов.
-`int: x producer()` сохраняет вход `int`; извлечение сигнатуры не выполняет
+`int: x := producer()` сохраняет вход `int`; извлечение сигнатуры не выполняет
 `producer()`. Многотипное описание справа группируется явно:
 `f :: (int: x; int: y; return: int)` или `f :: (int -> (int int))`.
 
@@ -122,7 +123,7 @@ Message-протоколы сохраняют явные `post`, корреля�
 
 ## English note
 
-An operator declares `left/depth/right`, `depth/right` or `left/depth`. A two-sided operator receives one occurrence on each side, even when an occurrence is a whole group. Grouping selects these occurrences; the operation decides whether it needs their values, writable places or unevaluated forms.
+The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument.
 
 An array retains its group boundary inside an expression, including when it is a computed result. Thus `10 * S`, where `S` contains `2 + 3`, groups as `10 * (2 + 3)`. With `S1: 3` and `S2: 5`, `1 + 2 + S1 S2 + 4` instead contains two expressions and produces `(6 9)`. Evaluation can remove redundant single-element groups; the stored graph retains the written structure.
 

@@ -36,21 +36,21 @@
 
 ```lmx
 Resource:
-    int: value 42
-    int: width 8
+    int: value := 42
+    int: width := 8
 
 Trace:
-    int: mode 0
-    int: events 0
+    int: mode := 0
+    int: events := 0
     lib:
         int: x
         int: failureMode
         eval:
-            Trace\events := Trace\events * 10 + x
+            Trace\int\events := Trace\int\events * 10 + x
         code:
             throws: ResourceFailure
             eval()
-            if: Trace\mode = failureMode
+            if: Trace\int\mode = failureMode
                 throw: ResourceFailure()
         end: code
     Acquire:
@@ -65,7 +65,7 @@ Trace:
         use:
             throws: copy(@Trace\lib\code\throws)
             lib\code(2 1)
-        return: resource\value + resource\width
+        return: resource\int\value + resource\int\width
     Release:
         @: resource
         close:
@@ -76,7 +76,7 @@ Use:
     return: int
     run:
         throws: copy(@Trace\Acquire\open\throws) copy(@Trace\Action\use\throws)
-        @: resource Trace\Acquire\open()
+        @: resource := Trace\Acquire\open()
         finally:
             Trace\Release\close(resource)
         return: Trace\Action\use(resource)
@@ -87,13 +87,13 @@ Example:
     return: @
     run:
         throws: copy(@Use\run\throws)
-        Trace\mode := mode
-        Trace\events := 0
-        int: value Use\run()
-        return: (value; Trace\events)
+        Trace\int\mode := mode
+        Trace\int\events := 0
+        int: value := Use\run()
+        return: (value; Trace\int\events)
         catch:
             ResourceFailure:
-                return: (0; Trace\events)
+                return: (0; Trace\int\events)
 ```
 
 [Полный исходник](source/lmx/procedural/P24.lm3). 801 непробельных символов; 54 непустых строк. Все объявления и Throws включены.
@@ -102,21 +102,21 @@ Example:
 
 ```lmx
 Resource:
-    int: value 42
-    int: width 8
+    int: value := 42
+    int: width := 8
 
 Trace:
-    int: mode 0
-    int: events 0
+    int: mode := 0
+    int: events := 0
     lib:
         int: x
         int: failureMode
         eval:
-            Trace\events := Trace\events * 10 + x
+            Trace\int\events := Trace\int\events * 10 + x
         code:
             throws: ResourceFailure
             eval()
-            if: Trace\mode = failureMode
+            if: Trace\int\mode = failureMode
                 throw: ResourceFailure()
         end: code
     Acquire:
@@ -131,7 +131,7 @@ Trace:
         use:
             throws: copy(@Trace\lib\code\throws)
             lib\code(2 1)
-        return: resource\value + resource\width
+        return: resource\int\value + resource\int\width
     Release:
         @: resource
         close:
@@ -142,14 +142,14 @@ Example:
     return: @
     run:
         throws: copy(@bracket\throws)
-        Trace\mode := mode
-        Trace\events := 0
-        int: value \bracket(@Trace\Acquire\open, @Trace\Release\close, @Trace\Action\use)
-        return: (value; Trace\events)
+        Trace\int\mode := mode
+        Trace\int\events := 0
+        int: value := \bracket(@Trace\Acquire\open, @Trace\Release\close, @Trace\Action\use)
+        return: (value; Trace\int\events)
         catch:
             @: failure
             FxCallFailure:
-                return: (0; Trace\events)
+                return: (0; Trace\int\events)
 ```
 
 [Полный исходник](source/lmx/P24.lm3). 680 непробельных символов; 47 непустых строк. Все объявления и Throws включены.

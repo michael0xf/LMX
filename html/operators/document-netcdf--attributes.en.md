@@ -76,8 +76,8 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   Check whether `nc_get_att` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_get_att(ncid varid name ip)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_get_att(ncid varid name ip)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1097,8 +1097,8 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   Check whether `nc_put_att_text` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_put_att_text(ncid varid name len op)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_put_att_text(ncid varid name len op)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1786,8 +1786,8 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   Check whether `nc_inq_attlen` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_inq_attlen(ncid varid name lenp)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_inq_attlen(ncid varid name lenp)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

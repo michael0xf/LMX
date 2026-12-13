@@ -28,7 +28,7 @@ StateProbe:
     @: action
     return: int
     run:
-        dynamic: int: y 0
+        dynamic: int: y := 0
         action()
         return: y
 ```

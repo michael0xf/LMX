@@ -700,8 +700,8 @@ Design filters and process sample sequences.
   Measure how far the result of `iirdes_freqprewarp` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\iirdes_freqprewarp(_btype _fc _f0)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\iirdes_freqprewarp(_btype _fc _f0)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1532,8 +1532,8 @@ Design filters and process sample sequences.
   Compare the result of `iirfilt_cccf_get_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\iirfilt_cccf_get_length(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\iirfilt_cccf_get_length(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -3808,8 +3808,8 @@ Design filters and process sample sequences.
   Measure how far the result of `liquid_filter_autocorr` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\liquid_filter_autocorr(_h _h_len _lag)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\liquid_filter_autocorr(_h _h_len _lag)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -4263,8 +4263,8 @@ Design filters and process sample sequences.
   Compare the result of `resamp2_cccf_filter_execute` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\resamp2_cccf_filter_execute(_q _x _y0 _y1)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\resamp2_cccf_filter_execute(_q _x _y0 _y1)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

@@ -81,8 +81,8 @@
   Сверим ответ `dbd_transaction_mode_get` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed db\sql\apr_util\dbd_transaction_mode_get(driver trans)
-  int: matches observed = expected
+  int: observed := db\sql\apr_util\dbd_transaction_mode_get(driver trans)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -230,13 +230,13 @@
   SqliteRollback:
       return: int
       run:
-          []char: databasePath ":memory:\0"
-          []char: createAccountSql "CREATE TABLE account(balance INT); INSERT INTO account VALUES(50)\0"
-          []char: withdrawSql "BEGIN; UPDATE account SET balance=balance-20\0"
-          []char: rollbackSql "ROLLBACK\0"
-          []char: readBalanceSql "SELECT balance FROM account\0"
-          @db\sql\sqlite3\sqlite3: connection 0
-          @db\sql\sqlite3\sqlite3_stmt: query 0
+          []char: databasePath := ":memory:\0"
+          []char: createAccountSql := "CREATE TABLE account(balance INT); INSERT INTO account VALUES(50)\0"
+          []char: withdrawSql := "BEGIN; UPDATE account SET balance=balance-20\0"
+          []char: rollbackSql := "ROLLBACK\0"
+          []char: readBalanceSql := "SELECT balance FROM account\0"
+          @db\sql\sqlite3\sqlite3: connection := 0
+          @db\sql\sqlite3\sqlite3_stmt: query := 0
           Standard\assert(db\sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\exec(connection, @createAccountSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\exec(connection, @withdrawSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
@@ -245,7 +245,7 @@
           Standard\assert(db\sql\get_autocommit(connection) != 0)
           Standard\assert(db\sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW())
-          int: balance db\sql\column_int(query, 0)
+          int: balance := db\sql\column_int(query, 0)
           Standard\assert(balance = 50)
           Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_DONE())
           Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK())
@@ -413,8 +413,8 @@
   Сравним результат `backup_pagecount` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured db\sql\sqlite3\backup_pagecount(p)
-  int: atLeast16 measured >= 16
+  int: measured := db\sql\sqlite3\backup_pagecount(p)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -476,25 +476,25 @@
   SqliteSnapshot:
       return: int
       run:
-          []char: databasePath ":memory:\0"
-          []char: seedCounterSql "CREATE TABLE counter(value INT); INSERT INTO counter VALUES(7)\0"
-          []char: mainSchema "main\0"
-          []char: changeCounterSql "UPDATE counter SET value=99\0"
-          []char: readCounterSql "SELECT value FROM counter\0"
-          @db\sql\sqlite3\sqlite3: original 0
-          @db\sql\sqlite3\sqlite3: snapshot 0
-          @db\sql\sqlite3\sqlite3_stmt: query 0
+          []char: databasePath := ":memory:\0"
+          []char: seedCounterSql := "CREATE TABLE counter(value INT); INSERT INTO counter VALUES(7)\0"
+          []char: mainSchema := "main\0"
+          []char: changeCounterSql := "UPDATE counter SET value=99\0"
+          []char: readCounterSql := "SELECT value FROM counter\0"
+          @db\sql\sqlite3\sqlite3: original := 0
+          @db\sql\sqlite3\sqlite3: snapshot := 0
+          @db\sql\sqlite3\sqlite3_stmt: query := 0
           Standard\assert(db\sql\open(@databasePath[0], @original) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\open(@databasePath[0], @snapshot) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\exec(original, @seedCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-          @db\sql\sqlite3\sqlite3_backup: backup db\sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
+          @db\sql\sqlite3\sqlite3_backup: backup := db\sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
           Standard\assert(backup != 0)
           Standard\assert(db\sql\backup_step(backup, -1) = SqliteNative\SQLITE_DONE())
           Standard\assert(db\sql\backup_finish(backup) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\exec(original, @changeCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\prepare_v2(snapshot, @readCounterSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW())
-          int: saved db\sql\column_int(query, 0)
+          int: saved := db\sql\column_int(query, 0)
           Standard\assert(saved = 7)
           Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\close(snapshot) = SqliteNative\SQLITE_OK())

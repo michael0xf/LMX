@@ -11,7 +11,7 @@ Stroud supplies the volume of a unit ball. Find the volume of a ball of radius 2
 BallOfRadiusTwo:
     return: double
     run:
-        double: unitVolume math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
+        double: unitVolume := math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
         return: unitVolume * 8.0
 ```
 
@@ -384,8 +384,8 @@ math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(input_r)
 Measure how far the result of `lmx_stroud_ball_volume_3d` lies from `reference`.
 
 ```lm2
-double: observed math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(r)
-double: difference observed - reference
+double: observed := math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(r)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -684,8 +684,8 @@ math\integrate\stroud_rule\lmx_stroud_circle_area_2d(input_r)
 Find the area of a round table 1.2 metres across. The function takes a radius.
 
 ```lm2
-double: diameter 1.2
-double: area math\integrate\stroud_rule\lmx_stroud_circle_area_2d(diameter / 2.0)
+double: diameter := 1.2
+double: area := math\integrate\stroud_rule\lmx_stroud_circle_area_2d(diameter / 2.0)
 ```
 
 The tabletop covers about 1.131 square metres.
@@ -1742,14 +1742,14 @@ SquareEnergyIntegral:
     run:
         [8]double: nodes
         [4]double: weights
-        double: integral 0
-        double: mass 0
+        double: integral := 0
+        double: mass := 0
         Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
         math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
-        int: i 0
+        int: i := 0
         while: i < 4
-            double: x nodes[2 * i]
-            double: y nodes[2 * i + 1]
+            double: x := nodes[2 * i]
+            double: y := nodes[2 * i + 1]
             integral := integral + weights[i] * (x * x + y * y)
             mass := mass + weights[i]
             i := i + 1
@@ -3924,8 +3924,8 @@ math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(input_n)
 Compare the result of `lmx_stroud_gw_02_xiu_size` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(n)
-int: atLeast16 measured >= 16
+int: measured := math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(n)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -3966,8 +3966,8 @@ math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(input_r)
 Measure how far the result of `lmx_stroud_hexagon_area_2d` lies from `reference`.
 
 ```lm2
-double: observed math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(r)
-double: difference observed - reference
+double: observed := math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(r)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -4537,8 +4537,8 @@ math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(input_r input_h)
 Measure how far the result of `lmx_stroud_lens_half_h_area_2d` lies from `reference`.
 
 ```lm2
-double: observed math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(r h)
-double: difference observed - reference
+double: observed := math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(r h)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -5638,8 +5638,8 @@ math\integrate\stroud_rule\lmx_stroud_r8_psi(input_xx)
 Compute Euler’s constant using the digamma function. Its value at 1 is the negative of this constant.
 
 ```lm2
-double: x 1.0
-double: gamma 0.0 - math\integrate\stroud_rule\lmx_stroud_r8_psi(x)
+double: x := 1.0
+double: gamma := 0.0 - math\integrate\stroud_rule\lmx_stroud_r8_psi(x)
 ```
 
 The result is approximately 0.577216.
@@ -7457,8 +7457,8 @@ math\integrate\stroud_rule\lmx_stroud_square_unit_size(input_rule)
 Compare the result of `lmx_stroud_square_unit_size` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured math\integrate\stroud_rule\lmx_stroud_square_unit_size(rule)
-int: atLeast16 measured >= 16
+int: measured := math\integrate\stroud_rule\lmx_stroud_square_unit_size(rule)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -7703,8 +7703,8 @@ math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(input_rule)
 Compare the result of `lmx_stroud_tetra_unit_size` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(rule)
-int: atLeast16 measured >= 16
+int: measured := math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(rule)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -8517,8 +8517,8 @@ math\integrate\stroud_rule\lmx_stroud_tvec_even(input_nt)
 Save the address returned by `lmx_stroud_tvec_even` and check it before accessing the data.
 
 ```lm2
-@double: address math\integrate\stroud_rule\lmx_stroud_tvec_even(nt)
-int: hasAddress address != 0
+@double: address := math\integrate\stroud_rule\lmx_stroud_tvec_even(nt)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

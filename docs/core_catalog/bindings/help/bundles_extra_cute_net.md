@@ -1230,8 +1230,8 @@ net\cute_net\cn_server_is_client_connected(input_server input_client_index)
 Record the answer from `cn_server_is_client_connected` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag net\cute_net\cn_server_is_client_connected(server client_index)
+int: matches := 0
+native_bool: flag := net\cute_net\cn_server_is_client_connected(server client_index)
 if: flag
     matches += 1
 ```
@@ -1277,8 +1277,8 @@ net\cute_net\cn_server_pop_event(input_server input_event)
 Record the answer from `cn_server_pop_event` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag net\cute_net\cn_server_pop_event(server event)
+int: matches := 0
+native_bool: flag := net\cute_net\cn_server_pop_event(server event)
 if: flag
     matches += 1
 ```

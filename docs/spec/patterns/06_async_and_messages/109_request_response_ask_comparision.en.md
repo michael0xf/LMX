@@ -15,8 +15,8 @@ The timer sends `expire(token)` as a separate message. A service reply reaches `
 ```lmx
 # Handle one pending business request. Ordinary post owns transport correlation.
 AskReply:
-    i64: token 0
-    int: value 0
+    i64: token := 0
+    int: value := 0
 
 AskClientMessage:
     int: value
@@ -26,46 +26,46 @@ AskClientMessage:
     @: timer
     @: selfAddress
     @: events
-    int: active 0
-    i64: next 0
-    i64: current 0
+    int: active := 0
+    i64: next := 0
+    i64: current := 0
     start:
-        if: node\active = 1
+        if: node\int\active = 1
             events\rejected(1)
             return
-        if: node\next = 9223372036854775807
+        if: node\i64\next = 9223372036854775807
             events\rejected(2)
             return
-        node\next += 1
-        node\current := node\next
-        node\active := 1
-        timer\schedule(node\current selfAddress)
+        node\i64\next += 1
+        node\i64\current := node\i64\next
+        node\int\active := 1
+        timer\schedule(node\i64\current selfAddress)
         post:
             ask:
-                service\compute(token := node\current, value := value)
+                service\compute(token := node\i64\current, value := value)
             answer:
                 selfAddress\received
     received:
-        if: node\active = 0 || response\token != node\current
+        if: node\int\active = 0 || response\i64\token != node\i64\current
             return
-        node\active := 0
-        events\finished(response\token 0 response\value)
+        node\int\active := 0
+        events\finished(response\i64\token 0 response\int\value)
     expire:
-        if: node\active = 0 || token != node\current
+        if: node\int\active = 0 || token != node\i64\current
             return
-        node\active := 0
+        node\int\active := 0
         events\finished(token 1 0)
     query:
-        events\status(node\active node\current)
+        events\status(node\int\active node\i64\current)
 
 AskServiceMessage:
     i64: token
     int: value
     return: @AskReply
     compute:
-        @AskReply: result (i64: token 0; int: value 0)
-        result\token := token
-        result\value := value * 2
+        @AskReply: result := (i64: token := 0; int: value := 0)
+        result\i64\token := token
+        result\int\value := value * 2
         return: result
 ```
 

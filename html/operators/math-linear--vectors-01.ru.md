@@ -707,8 +707,8 @@
   Измерим отклонение результата `vec3_hadd` от опорного значения `reference`.
 
   ```lm2
-  float: observed math\linear\cglm\vec3_hadd(v)
-  float: difference observed - reference
+  float: observed := math\linear\cglm\vec3_hadd(v)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2265,8 +2265,8 @@
   Проверим, перпендикулярны ли два ненулевых вектора сетки с координатами (2, 1) и (−1, 2).
 
   ```lm2
-  int: product math\linear\cglm\ivec2_dot(first second)
-  int: perpendicular product = 0
+  int: product := math\linear\cglm\ivec2_dot(first second)
+  int: perpendicular := product = 0
   ```
 
   Скалярное произведение равно −2 + 2 = 0. Направления образуют прямой угол.
@@ -3475,8 +3475,8 @@
   Сверим ответ `ivec3_norm` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed math\linear\cglm\ivec3_norm(v)
-  int: matches observed = expected
+  int: observed := math\linear\cglm\ivec3_norm(v)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3957,8 +3957,8 @@
   Измерим отклонение результата `ivec4_distance` от опорного значения `reference`.
 
   ```lm2
-  float: observed math\linear\cglm\ivec4_distance(a b)
-  float: difference observed - reference
+  float: observed := math\linear\cglm\ivec4_distance(a b)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -5439,8 +5439,8 @@
   Указатель мыши сместился на 6 пикселей по горизонтали и 8 по вертикали. Проверим порог перетаскивания в 5 пикселей.
 
   ```lm2
-  float: pixels math\linear\cglm\vec2_norm(delta)
-  int: dragging pixels >= 5.0
+  float: pixels := math\linear\cglm\vec2_norm(delta)
+  int: dragging := pixels >= 5.0
   ```
 
   Длина смещения delta равна 10 пикселям. Можно начинать перетаскивание.
@@ -5922,8 +5922,8 @@
   Измерим отклонение результата `perlin_vec4` от опорного значения `reference`.
 
   ```lm2
-  float: observed math\linear\cglm\perlin_vec4(point)
-  float: difference observed - reference
+  float: observed := math\linear\cglm\perlin_vec4(point)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

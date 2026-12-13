@@ -12,7 +12,7 @@ The call `Demo\run()` returns **7**.
 
 ```lmx
 Settings:
-    int: value 0
+    int: value := 0
     return: @
     get:
         return: Settings
@@ -20,10 +20,10 @@ Settings:
 Demo:
     return: int
     run:
-        @: first Settings\get()
-        @: second Settings\get()
-        first\value := 7
-        return: second\value
+        @: first := Settings\get()
+        @: second := Settings\get()
+        first\int\value := 7
+        return: second\int\value
 ```
 
 ## 2. Python

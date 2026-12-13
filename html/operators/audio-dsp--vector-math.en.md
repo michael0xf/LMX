@@ -614,10 +614,10 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   ThreeTapSmoothing:
       return: int
       run:
-          [3]float: weights [0.25, 0.5, 0.25]
-          [3]float: samples [2, 4, 6]
+          [3]float: weights := [0.25, 0.5, 0.25]
+          [3]float: samples := [2, 4, 6]
           float: result
-          audio\dsp\liquid_dsp\dotprod_rrrf: filter audio\dsp\dotprod_rrrf_create(@weights[0] 3)
+          audio\dsp\liquid_dsp\dotprod_rrrf: filter := audio\dsp\dotprod_rrrf_create(@weights[0] 3)
           Standard\assert(filter != 0)
           Standard\assert(audio\dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
           Standard\assert(result = 4)
@@ -916,8 +916,8 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   Compare the result of `liquid_compare_float` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\liquid_compare_float(_a _b)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\liquid_compare_float(_a _b)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1364,8 +1364,8 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   Compare the result of `liquid_vlog` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\liquid_vlog(_q _level _file _line _format _ap)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\liquid_vlog(_q _level _file _line _format _ap)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1861,9 +1861,9 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   Each row of a two-row matrix holds three readings. Swap the rows in the original buffer.
 
   ```lm2
-  uint: rows 2
-  uint: columns 3
-  int: status audio\dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
+  uint: rows := 2
+  uint: columns := 3
+  int: status := audio\dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
   ```
 
   On success the status is zero. The first three elements of `readings` now hold the former second row and the next three hold the first.
@@ -3450,9 +3450,9 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   Swap the first and last rows of a three-by-two complex matrix.
 
   ```lm2
-  uint: rows 3
-  uint: columns 2
-  int: status audio\dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)
+  uint: rows := 3
+  uint: columns := 2
+  int: status := audio\dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)
   ```
 
   Row numbers start at zero. Swapping rows 0 and 2 leaves the middle row intact. Zero in `status` means success.
@@ -3647,8 +3647,8 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   Measure how far the result of `poly_val` lies from `reference`.
 
   ```lm2
-  double: observed audio\dsp\liquid_dsp\poly_val(_p _k _x)
-  double: difference observed - reference
+  double: observed := audio\dsp\liquid_dsp\poly_val(_p _k _x)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -4384,10 +4384,10 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   Check whether a sparse matrix is square. Pass two addresses for the row and column counts.
 
   ```lm2
-  uint: rows 0
-  uint: columns 0
-  int: status audio\dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
-  int: square status = 0 && rows = columns
+  uint: rows := 0
+  uint: columns := 0
+  int: status := audio\dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
+  int: square := status = 0 && rows = columns
   ```
 
   The dimensions are written to `rows` and `columns`. If the call succeeds and the two counts agree, `square` equals 1.

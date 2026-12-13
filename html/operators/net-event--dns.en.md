@@ -153,8 +153,8 @@ Settings control subsequent work; a callback connects an event to an application
   Compare the result of `evdns_base_count_nameservers` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured net\event\libevent\evdns_base_count_nameservers(base)
-  int: atLeast16 measured >= 16
+  int: measured := net\event\libevent\evdns_base_count_nameservers(base)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1319,8 +1319,8 @@ Parsing reads fields of a particular record type; server operations construct a 
   Compare the result of `evdns_server_request_drop` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed net\event\libevent\evdns_server_request_drop(req)
-  int: matches observed = expected
+  int: observed := net\event\libevent\evdns_server_request_drop(req)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

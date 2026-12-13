@@ -157,8 +157,8 @@
   Сохраним ответ `cn_server_is_client_connected` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag net\cute_net\cn_server_is_client_connected(server client_index)
+  int: matches := 0
+  native_bool: flag := net\cute_net\cn_server_is_client_connected(server client_index)
   if: flag
       matches += 1
   ```
@@ -1007,8 +1007,8 @@
   Сохраним адрес, возвращённый `enet_peer_receive`, и проверим его перед обращением к данным.
 
   ```lm2
-  @net\enet\ENetPacket: address net\enet\enet_peer_receive(inputENetPeer1 channelID)
-  int: hasAddress address != 0
+  @net\enet\ENetPacket: address := net\enet\enet_peer_receive(inputENetPeer1 channelID)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1093,8 +1093,8 @@
   Сохраним ответ `cn_server_pop_event` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag net\cute_net\cn_server_pop_event(server event)
+  int: matches := 0
+  native_bool: flag := net\cute_net\cn_server_pop_event(server event)
   if: flag
       matches += 1
   ```

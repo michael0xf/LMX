@@ -85,8 +85,8 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   Check the HDF5 status after `H5TSmutex_get_attempt_count`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5TSmutex_get_attempt_count(count)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5TSmutex_get_attempt_count(count)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -3407,8 +3407,8 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   Compare the result of `H5Tget_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\hdf5\hdf5\H5Tget_size(type_id)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\hdf5\hdf5\H5Tget_size(type_id)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

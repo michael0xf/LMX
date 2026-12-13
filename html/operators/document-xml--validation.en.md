@@ -43,8 +43,8 @@ A DTD declares elements, attributes and entities. Validation compares a document
   Compare the result of `xmlTextWriterEndDTD` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed document\xml\libxml2\xmlTextWriterEndDTD(writer)
-  int: matches observed = expected
+  int: observed := document\xml\libxml2\xmlTextWriterEndDTD(writer)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1405,8 +1405,8 @@ A DTD declares elements, attributes and entities. Validation compares a document
   Compare the result of `xmlValidateNameValue` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed document\xml\libxml2\xmlValidateNameValue(givenValue)
-  int: matches observed = expected
+  int: observed := document\xml\libxml2\xmlValidateNameValue(givenValue)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2138,8 +2138,8 @@ A DTD declares elements, attributes and entities. Validation compares a document
   Save the address returned by `xmlCopyEnumeration` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\XML_DEPRECATED_xmlEnumeration: address document\xml\libxml2\xmlCopyEnumeration(cur)
-  int: hasAddress address != 0
+  @document\xml\libxml2\XML_DEPRECATED_xmlEnumeration: address := document\xml\libxml2\xmlCopyEnumeration(cur)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

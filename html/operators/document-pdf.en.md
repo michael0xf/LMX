@@ -86,13 +86,13 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
   PdfgenPage:
       return: int
       run:
-          @document\pdf\pdfgen\struct_pdf_doc: pdfDocument document\pdf\pdf_create(200, 100, 0)
+          @document\pdf\pdfgen\struct_pdf_doc: pdfDocument := document\pdf\pdf_create(200, 100, 0)
           float: width
           [5]char: signature
-          @Standard\File: file Standard\tmpfile()
+          @Standard\File: file := Standard\tmpfile()
           Standard\assert(pdfDocument != 0 && file != 0)
           Standard\assert(document\pdf\pdf_set_font(pdfDocument, "Courier") = 0)
-          @document\pdf\pdfgen\struct_pdf_object: page document\pdf\pdf_append_page(pdfDocument)
+          @document\pdf\pdfgen\struct_pdf_object: page := document\pdf\pdf_append_page(pdfDocument)
           Standard\assert(page != 0)
           Standard\assert(document\pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative\PDF_BLACK()) = 0)
           Standard\assert(document\pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
@@ -907,8 +907,8 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
   Compare the result of `pdfioObjGetLength` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\pdf\pdfio\pdfioObjGetLength(obj)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\pdf\pdfio\pdfioObjGetLength(obj)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1504,8 +1504,8 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
   Compare the result of `pdfioDictGetNumPairs` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\pdf\pdfio\pdfioDictGetNumPairs(dict)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\pdf\pdfio\pdfioDictGetNumPairs(dict)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1747,8 +1747,8 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
   Record the answer from `pdfioStreamClose` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\pdf\pdfio\pdfioStreamClose(st)
+  int: matches := 0
+  native_bool: flag := document\pdf\pdfio\pdfioStreamClose(st)
   if: flag
       matches += 1
   ```
@@ -2071,8 +2071,8 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
   Record the answer from `pdfioContentSave` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\pdf\pdfio\pdfioContentSave(st)
+  int: matches := 0
+  native_bool: flag := document\pdf\pdfio\pdfioContentSave(st)
   if: flag
       matches += 1
   ```
@@ -2367,8 +2367,8 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
   Save the address returned by `ttfGetVersion` and check it before accessing the data.
 
   ```lm2
-  const: @char: address document\pdf\pdfio\ttfGetVersion(font)
-  int: hasAddress address != 0
+  const: @char: address := document\pdf\pdfio\ttfGetVersion(font)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2462,8 +2462,8 @@ Create a page with dimensions and content, then add it to the document. Page num
   Measure how far the result of `pdf_height` lies from `reference`.
 
   ```lm2
-  float: observed document\pdf\pdfgen\pdf_height(pdf)
-  float: difference observed - reference
+  float: observed := document\pdf\pdfgen\pdf_height(pdf)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2583,12 +2583,12 @@ Create a page with dimensions and content, then add it to the document. Page num
           box\y1 := 0
           box\x2 := 200
           box\y2 := 100
-          @document\pdf\pdfio\pdfio_file_t: file document\pdf\pdfioFileCreate("notes.pdf", "1.7", @box, @box, 0, 0)
+          @document\pdf\pdfio\pdfio_file_t: file := document\pdf\pdfioFileCreate("notes.pdf", "1.7", @box, @box, 0, 0)
           Standard\assert(file != 0)
           document\pdf\pdfioFileSetTitle(file, "Field notes")
-          @document\pdf\pdfio\pdfio_dict_t: page document\pdf\pdfioDictCreate(file)
+          @document\pdf\pdfio\pdfio_dict_t: page := document\pdf\pdfioDictCreate(file)
           Standard\assert(page != 0)
-          @document\pdf\pdfio\pdfio_stream_t: stream document\pdf\pdfioFileCreatePage(file, page)
+          @document\pdf\pdfio\pdfio_stream_t: stream := document\pdf\pdfioFileCreatePage(file, page)
           Standard\assert(stream != 0)
           Standard\assert(document\pdf\pdfioStreamClose(stream))
           Standard\assert(document\pdf\pdfioFileClose(file))
@@ -2743,7 +2743,7 @@ TextWidth:
     const: @document\pdf\pdfgen\struct_pdf_doc: page
     return: float
     run:
-        float: width document\pdf\pdfgen\pdf_width(page)
+        float: width := document\pdf\pdfgen\pdf_width(page)
         return: width - 40.0
 ```
 
@@ -3434,8 +3434,8 @@ Select a font, size and placement settings before writing text. Width measuremen
   Compare the result of `ttfGetNumFonts` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\pdf\pdfio\ttfGetNumFonts(font)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\pdf\pdfio\ttfGetNumFonts(font)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4155,8 +4155,8 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
   Record the answer from `pdfioContentStroke` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\pdf\pdfio\pdfioContentStroke(st)
+  int: matches := 0
+  native_bool: flag := document\pdf\pdfio\pdfioContentStroke(st)
   if: flag
       matches += 1
   ```
@@ -4336,8 +4336,8 @@ Create an image from a file or pixel array, attach it to page resources and plac
   Compare the result of `pdfioImageGetBytesPerLine` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\pdf\pdfio\pdfioImageGetBytesPerLine(obj)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\pdf\pdfio\pdfioImageGetBytesPerLine(obj)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4426,8 +4426,8 @@ A bookmark connects a label to a document location and can belong to a bookmark 
   Compare the result of `pdf_add_bookmark` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed document\pdf\pdfgen\pdf_add_bookmark(pdf page parent name)
-  int: matches observed = expected
+  int: observed := document\pdf\pdfgen\pdf_add_bookmark(pdf page parent name)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

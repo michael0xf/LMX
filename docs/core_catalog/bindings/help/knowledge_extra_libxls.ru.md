@@ -11,8 +11,8 @@
 PaletteColour:
     return: document\sheet\libxls\DWORD
     run:
-        const: document\sheet\libxls\WORD: index 8
-        document\sheet\libxls\WORD: fallback 0
+        const: document\sheet\libxls\WORD: index := 8
+        document\sheet\libxls\WORD: fallback := 0
         return: document\sheet\libxls\xls_getColor(index fallback)
 ```
 
@@ -466,8 +466,8 @@ document\sheet\libxls\xls_getVersion()
 Сохраним адрес, возвращённый `xls_getVersion`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address document\sheet\libxls\xls_getVersion()
-int: hasAddress address != 0
+const: @char: address := document\sheet\libxls\xls_getVersion()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -621,13 +621,13 @@ include: "fixtures/more_data_xls_cells.lm3"
 XlsCells:
     return: int
     run:
-        document\sheet\libxls\xls_error_t: error XlsNative\LIBXLS_OK()
-        @document\sheet\libxls\xlsWorkBook: book document\sheet\xls_open_buffer(@XlsCellsFixture\bytes[0], 35840, "UTF-8", @error)
+        document\sheet\libxls\xls_error_t: error := XlsNative\LIBXLS_OK()
+        @document\sheet\libxls\xlsWorkBook: book := document\sheet\xls_open_buffer(@XlsCellsFixture\bytes[0], 35840, "UTF-8", @error)
         Standard\assert(book != 0 && error = XlsNative\LIBXLS_OK() && book\sheets\count > 0)
-        @document\sheet\libxls\xlsWorkSheet: worksheet document\sheet\xls_getWorkSheet(book, 0)
+        @document\sheet\libxls\xlsWorkSheet: worksheet := document\sheet\xls_getWorkSheet(book, 0)
         Standard\assert(worksheet != 0 && document\sheet\xls_parseWorkSheet(worksheet) = XlsNative\LIBXLS_OK())
-        @document\sheet\libxls\xlsCell: first document\sheet\xls_cell(worksheet, 0, 0)
-        @document\sheet\libxls\xlsCell: eighth document\sheet\xls_cell(worksheet, 0, 7)
+        @document\sheet\libxls\xlsCell: first := document\sheet\xls_cell(worksheet, 0, 0)
+        @document\sheet\libxls\xlsCell: eighth := document\sheet\xls_cell(worksheet, 0, 7)
         Standard\assert(first != 0 && first\str != 0 && Standard\strcmp(first\str, "a") = 0)
         Standard\assert(eighth != 0 && eighth\str != 0 && Standard\strcmp(eighth\str, "h") = 0)
         document\sheet\xls_close_WS(worksheet)

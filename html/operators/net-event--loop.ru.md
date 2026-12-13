@@ -197,8 +197,8 @@
   Вызовем `pollcb_wakeup` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  net\event\apr\apr_status_t: observed net\event\apr\pollcb_wakeup(pollcb)
-  int: matched observed = expectedStatus
+  net\event\apr\apr_status_t: observed := net\event\apr\pollcb_wakeup(pollcb)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1166,8 +1166,8 @@
   Сохраним адрес, возвращённый `get_version`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address net\event\libevent\get_version()
-  int: hasAddress address != 0
+  const: @char: address := net\event\libevent\get_version()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1984,8 +1984,8 @@
   Сравним результат `base_get_num_events` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured net\event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
-  int: atLeast16 measured >= 16
+  int: measured := net\event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2816,8 +2816,8 @@
   Проверим, успешно ли завершился вызов `evthread_make_base_notifiable`.
 
   ```lm2
-  int: status net\event\libevent\evthread_make_base_notifiable(base)
-  int: succeeded status = 0
+  int: status := net\event\libevent\evthread_make_base_notifiable(base)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -3090,8 +3090,8 @@
   Сверим ответ `evutil_configure_monotonic_time` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed net\event\libevent\evutil_configure_monotonic_time(timer flags)
-  int: matches observed = expected
+  int: observed := net\event\libevent\evutil_configure_monotonic_time(timer flags)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3208,8 +3208,8 @@
   Проверим, успешно ли завершился вызов `evutil_parse_sockaddr_port`.
 
   ```lm2
-  int: status net\event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
-  int: succeeded status = 0
+  int: status := net\event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

@@ -4499,8 +4499,8 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   Check the HDF5 status after `H5PLsize`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5PLsize(num_paths)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5PLsize(num_paths)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -6390,8 +6390,8 @@ An identifier denotes an open object and its category. Reference counts control 
   Check the HDF5 status after `H5Mget_count`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.

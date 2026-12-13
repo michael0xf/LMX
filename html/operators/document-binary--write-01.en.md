@@ -2048,8 +2048,8 @@ An encoder writes values and container boundaries in sequence. Close each array 
           document\binary\qcbor\UsefulBufC: encoded
           document\binary\qcbor\QCBOREncodeContext: encoder
           document\binary\qcbor\QCBORDecodeContext: decoder
-          int64_t: first 0
-          int64_t: second 0
+          int64_t: first := 0
+          int64_t: second := 0
           document\binary\QCBOREncode_Init(@encoder, storage)
           document\binary\QCBOREncode_OpenArray(@encoder)
           document\binary\QCBOREncode_AddInt64(@encoder, 7)
@@ -2578,12 +2578,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
   CmpMessagepack:
       return: int
       run:
-          @Standard\File: file Standard\tmpfile()
+          @Standard\File: file := Standard\tmpfile()
           document\binary\cmp\cmp_ctx_t: writer
           document\binary\cmp\cmp_ctx_t: reader
-          uint32_t: count 0
-          uint32_t: capacity 8
-          int32_t: number 0
+          uint32_t: count := 0
+          uint32_t: capacity := 8
+          int32_t: number := 0
           [8]char: text
           Standard\assert(file != 0)
           document\binary\cmp_init(@writer, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
@@ -3524,8 +3524,8 @@ An encoder writes values and container boundaries in sequence. Close each array 
   Record the answer from `cmp_write_bool` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\cmp\cmp_write_bool(ctx b)
+  int: matches := 0
+  native_bool: flag := document\binary\cmp\cmp_write_bool(ctx b)
   if: flag
       matches += 1
   ```
@@ -4724,8 +4724,8 @@ An encoder writes values and container boundaries in sequence. Close each array 
   Compare the result of `cbor_encoder_get_extra_bytes_needed` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -6095,7 +6095,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
           Standard\assert(document\binary\cbor_encoder_create_array(@encoder, @array, 2) = TinyCborNative\CborNoError())
           Standard\assert(document\binary\cbor_encode_int(@array, 7) = TinyCborNative\CborNoError() && document\binary\cbor_encode_int(@array, -2) = TinyCborNative\CborNoError())
           Standard\assert(document\binary\cbor_encoder_close_container_checked(@encoder, @array) = TinyCborNative\CborNoError())
-          size_t: length document\binary\cbor_encoder_get_buffer_size(@encoder, @bytes[0])
+          size_t: length := document\binary\cbor_encoder_get_buffer_size(@encoder, @bytes[0])
           Standard\assert(length = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
           Standard\assert(document\binary\cbor_parser_init(@bytes[0], length, 0, @parser, @root) = TinyCborNative\CborNoError())
           Standard\assert(document\binary\cbor_value_enter_container(@root, @item) = TinyCborNative\CborNoError())
@@ -6240,7 +6240,7 @@ Size a Base64 destination for three input bytes, including the terminating zero.
 Base64Capacity:
     return: int
     run:
-        int: sourceBytes 3
+        int: sourceBytes := 3
         return: document\binary\apr_util\base64_encode_len(sourceBytes)
 ```
 

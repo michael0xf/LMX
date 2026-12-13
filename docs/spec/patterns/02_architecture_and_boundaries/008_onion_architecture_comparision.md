@@ -14,17 +14,17 @@ In-memory сохранение не обеспечивает долговечн�
 
 ```lmx
 Order:
-    int: quantity 3
-    int: price 10
+    int: quantity := 3
+    int: price := 10
     return: int
     total:
         return: quantity * price
 
 Repository:
-    @: last 0
+    @: last := 0
     @: order
     save:
-        node\last := order
+        node\@\last := order
 
 Application:
     @: order

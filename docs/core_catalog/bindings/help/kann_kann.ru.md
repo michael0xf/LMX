@@ -534,8 +534,8 @@ ml\kann\kad_concat_array(input_axis input_n input_p)
 Сохраним адрес, возвращённый `kad_concat_array`, и проверим его перед обращением к данным.
 
 ```lm2
-@ml\kann\kad_node_t: address ml\kann\kad_concat_array(axis n p)
-int: hasAddress address != 0
+@ml\kann\kad_node_t: address := ml\kann\kad_concat_array(axis n p)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -959,16 +959,16 @@ include: "../bindings/extensions/kann_kann.lm2"
 SquareGradient:
     return: int
     run:
-        @ml\kann\kad_node_t: x ml\kann_new_scalar(KannNative\variableFlag() 3)
+        @ml\kann\kad_node_t: x := ml\kann_new_scalar(KannNative\variableFlag() 3)
         Standard\assert(x != 0)
-        float: gradient 0
+        float: gradient := 0
         x\g := @gradient
-        @ml\kann\kad_node_t: y ml\kad_mul(x x)
-        [1]@ml\kann\kad_node_t: roots [y]
+        @ml\kann\kad_node_t: y := ml\kad_mul(x x)
+        [1]@ml\kann\kad_node_t: roots := [y]
         int: count
-        @@ml\kann\kad_node_t: graph ml\kad_compile_array(@count 1 @roots[0])
+        @@ml\kann\kad_node_t: graph := ml\kad_compile_array(@count 1 @roots[0])
         Standard\assert(graph != 0)
-        const: @float: value ml\kad_eval_at(count graph count - 1)
+        const: @float: value := ml\kad_eval_at(count graph count - 1)
         Standard\assert(value[0] = 9)
         ml\kad_grad(count graph count - 1)
         Standard\assert(x\g[0] = 6)
@@ -1108,8 +1108,8 @@ ml\kann\kad_matmul(input_x input_y)
 Сохраним адрес, возвращённый `kad_matmul`, и проверим его перед обращением к данным.
 
 ```lm2
-@ml\kann\kad_node_t: address ml\kann\kad_matmul(x y)
-int: hasAddress address != 0
+@ml\kann\kad_node_t: address := ml\kann\kad_matmul(x y)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1153,8 +1153,8 @@ ml\kann\kad_max(input_n input_x)
 Сохраним адрес, возвращённый `kad_max`, и проверим его перед обращением к данным.
 
 ```lm2
-@ml\kann\kad_node_t: address ml\kann\kad_max(n x)
-int: hasAddress address != 0
+@ml\kann\kad_node_t: address := ml\kann\kad_max(n x)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1849,8 +1849,8 @@ ml\kann\kad_size_var(input_n input_v)
 Сравним результат `kad_size_var` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured ml\kann\kad_size_var(n v)
-int: atLeast16 measured >= 16
+int: measured := ml\kann\kad_size_var(n v)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1935,8 +1935,8 @@ ml\kann\kad_softmax(input_x)
 Сохраним адрес, возвращённый `kad_softmax`, и проверим его перед обращением к данным.
 
 ```lm2
-@ml\kann\kad_node_t: address ml\kann\kad_softmax(x)
-int: hasAddress address != 0
+@ml\kann\kad_node_t: address := ml\kann\kad_softmax(x)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2552,8 +2552,8 @@ ml\kann\kann_cost(input_a input_cost_label input_cal_grad)
 Измерим отклонение результата `kann_cost` от опорного значения `reference`.
 
 ```lm2
-float: observed ml\kann\kann_cost(a cost_label cal_grad)
-float: difference observed - reference
+float: observed := ml\kann\kann_cost(a cost_label cal_grad)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -3015,8 +3015,8 @@ ml\kann\kann_layer_cost(input_t input_n_out input_cost_type)
 Сохраним адрес, возвращённый `kann_layer_cost`, и проверим его перед обращением к данным.
 
 ```lm2
-@ml\kann\kad_node_t: address ml\kann\kann_layer_cost(t n_out cost_type)
-int: hasAddress address != 0
+@ml\kann\kad_node_t: address := ml\kann\kann_layer_cost(t n_out cost_type)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

@@ -12,7 +12,7 @@ IsDigit:
     const: @char: text
     return: native_bool
     run:
-        long: length 1
+        long: length := 1
         return: ui\terminal\isocline\ic_char_is_digit(text length)
 ```
 
@@ -557,8 +557,8 @@ ui\terminal\isocline\ic_char_is_white(input_s input_len)
 Record the answer from `ic_char_is_white` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\terminal\isocline\ic_char_is_white(s len)
+int: matches := 0
+native_bool: flag := ui\terminal\isocline\ic_char_is_white(s len)
 if: flag
     matches += 1
 ```
@@ -953,8 +953,8 @@ ui\terminal\isocline\ic_enable_color(input_enable)
 Record the answer from `ic_enable_color` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\terminal\isocline\ic_enable_color(enable)
+int: matches := 0
+native_bool: flag := ui\terminal\isocline\ic_enable_color(enable)
 if: flag
     matches += 1
 ```
@@ -1063,8 +1063,8 @@ ui\terminal\isocline\ic_enable_hint(input_enable)
 Record the answer from `ic_enable_hint` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\terminal\isocline\ic_enable_hint(enable)
+int: matches := 0
+native_bool: flag := ui\terminal\isocline\ic_enable_hint(enable)
 if: flag
     matches += 1
 ```
@@ -1109,8 +1109,8 @@ ui\terminal\isocline\ic_enable_history_duplicates(input_enable)
 Record the answer from `ic_enable_history_duplicates` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\terminal\isocline\ic_enable_history_duplicates(enable)
+int: matches := 0
+native_bool: flag := ui\terminal\isocline\ic_enable_history_duplicates(enable)
 if: flag
     matches += 1
 ```
@@ -1354,8 +1354,8 @@ ui\terminal\isocline\ic_has_completions(input_cenv)
 Record the answer from `ic_has_completions` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\terminal\isocline\ic_has_completions(cenv)
+int: matches := 0
+native_bool: flag := ui\terminal\isocline\ic_has_completions(cenv)
 if: flag
     matches += 1
 ```
@@ -1651,8 +1651,8 @@ ui\terminal\isocline\ic_malloc(input_sz)
 Save the address returned by `ic_malloc` and check it before accessing the data.
 
 ```lm2
-@: address ui\terminal\isocline\ic_malloc(sz)
-int: hasAddress address != 0
+@: address := ui\terminal\isocline\ic_malloc(sz)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1797,7 +1797,7 @@ include: "../bindings/standard.lm2"
 MoreSystemsIsoclineUtf8Positions:
     return: int
     run:
-        []char: text "Aé猫"
+        []char: text := "Aé猫"
         Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 0) = 1)
         Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 1) = 3)
         Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 3) = 6)
@@ -1847,8 +1847,8 @@ ui\terminal\isocline\ic_prev_char(input_s input_pos)
 Compare the result of `ic_prev_char` with a reference value `expected` of the same type.
 
 ```lm2
-long: observed ui\terminal\isocline\ic_prev_char(s pos)
-int: matches observed = expected
+long: observed := ui\terminal\isocline\ic_prev_char(s pos)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2012,8 +2012,8 @@ ui\terminal\isocline\ic_readline(input_prompt_text)
 Save the address returned by `ic_readline` and check it before accessing the data.
 
 ```lm2
-@char: address ui\terminal\isocline\ic_readline(prompt_text)
-int: hasAddress address != 0
+@char: address := ui\terminal\isocline\ic_readline(prompt_text)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2384,8 +2384,8 @@ ui\terminal\isocline\ic_stop_completing(input_cenv)
 Record the answer from `ic_stop_completing` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\terminal\isocline\ic_stop_completing(cenv)
+int: matches := 0
+native_bool: flag := ui\terminal\isocline\ic_stop_completing(cenv)
 if: flag
     matches += 1
 ```

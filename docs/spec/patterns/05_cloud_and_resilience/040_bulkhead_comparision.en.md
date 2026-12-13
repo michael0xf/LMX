@@ -14,15 +14,15 @@ Admission isolation is shown, not process or memory isolation. Crash recovery re
 
 ```lmx
 BulkheadMessage:
-    int: used 0
+    int: used := 0
     return: int
     acquire:
-        if: node\used = 1
+        if: node\int\used = 1
             return: 0
-        node\used := 1
+        node\int\used := 1
         return: 1
     release:
-        node\used := 0
+        node\int\used := 0
         return: 1
 ```
 

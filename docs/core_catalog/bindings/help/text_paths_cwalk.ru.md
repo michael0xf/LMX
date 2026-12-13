@@ -13,7 +13,7 @@ SimplifyPath:
     @char: buffer
     return: size_t
     run:
-        size_t: capacity 8
+        size_t: capacity := 8
         return: os\path\cwalk\cwk_path_normalize(path buffer capacity)
 ```
 
@@ -135,11 +135,11 @@ include: "../bindings/extensions/cwalk.lm2"
 PathExtension:
     return: int
     run:
-        []char: sourcePath "archive/report.csv\0"
-        []char: newExtension ".json\0"
-        @char: output Standard\malloc(128)
-        @char: extension 0
-        size_t: length 0
+        []char: sourcePath := "archive/report.csv\0"
+        []char: newExtension := ".json\0"
+        @char: output := Standard\malloc(128)
+        @char: extension := 0
+        size_t: length := 0
         Standard\assert(output != 0)
         os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
         Standard\assert(os\path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
@@ -653,10 +653,10 @@ include: "../bindings/extensions/cwalk.lm2"
 PathRelative:
     return: int
     run:
-        []char: basePath "/srv/site/pages\0"
-        []char: imagePath "/srv/site/assets/logo.svg\0"
-        @char: relative Standard\malloc(128)
-        @char: restored Standard\malloc(128)
+        []char: basePath := "/srv/site/pages\0"
+        []char: imagePath := "/srv/site/assets/logo.svg\0"
+        @char: relative := Standard\malloc(128)
+        @char: restored := Standard\malloc(128)
         Standard\assert(relative != 0 && restored != 0)
         os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
         Standard\assert(os\path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
@@ -859,8 +859,8 @@ os\path\cwalk\cwk_path_has_extension(input_path)
 Сохраним ответ `cwk_path_has_extension` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\path\cwalk\cwk_path_has_extension(path)
+int: matches := 0
+native_bool: flag := os\path\cwalk\cwk_path_has_extension(path)
 if: flag
     matches += 1
 ```
@@ -913,8 +913,8 @@ os\path\cwalk\cwk_path_is_absolute(input_path)
 Сохраним ответ `cwk_path_is_absolute` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\path\cwalk\cwk_path_is_absolute(path)
+int: matches := 0
+native_bool: flag := os\path\cwalk\cwk_path_is_absolute(path)
 if: flag
     matches += 1
 ```
@@ -1005,8 +1005,8 @@ os\path\cwalk\cwk_path_is_separator(input_str)
 Сохраним ответ `cwk_path_is_separator` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\path\cwalk\cwk_path_is_separator(str)
+int: matches := 0
+native_bool: flag := os\path\cwalk\cwk_path_is_separator(str)
 if: flag
     matches += 1
 ```
@@ -1169,11 +1169,11 @@ include: "../bindings/extensions/cwalk.lm2"
 PathNormalize:
     return: int
     run:
-        []char: sourcePath "/home/ana/./notes/../report.txt\0"
-        @char: normalized Standard\malloc(128)
+        []char: sourcePath := "/home/ana/./notes/../report.txt\0"
+        @char: normalized := Standard\malloc(128)
         Standard\assert(normalized != 0)
         os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
-        size_t: length os\path\cwk_path_normalize(@sourcePath[0], normalized, 128)
+        size_t: length := os\path\cwk_path_normalize(@sourcePath[0], normalized, 128)
         Standard\assert(length < 128 && length = Standard\strlen(normalized))
         Standard\assert(Standard\strcmp(normalized, "/home/ana/report.txt") = 0)
         Standard\puts(normalized)

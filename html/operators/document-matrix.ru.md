@@ -969,11 +969,11 @@
   MatioMatrix:
       return: int
       run:
-          [2]size_t: dimensions [2, 2]
-          [4]double: values [1, 2, 3, 4]
-          @document\matrix\matio\mat_t: file document\matrix\Mat_CreateVer("matrix.mat", "Example matrix", MatioNative\MAT_FT_MAT5())
+          [2]size_t: dimensions := [2, 2]
+          [4]double: values := [1, 2, 3, 4]
+          @document\matrix\matio\mat_t: file := document\matrix\Mat_CreateVer("matrix.mat", "Example matrix", MatioNative\MAT_FT_MAT5())
           Standard\assert(file != 0)
-          @document\matrix\matio\matvar_t: variable document\matrix\Mat_VarCreate("samples", MatioNative\MAT_C_DOUBLE(), MatioNative\MAT_T_DOUBLE(), 2, @dimensions[0], @values[0], 0)
+          @document\matrix\matio\matvar_t: variable := document\matrix\Mat_VarCreate("samples", MatioNative\MAT_C_DOUBLE(), MatioNative\MAT_T_DOUBLE(), 2, @dimensions[0], @values[0], 0)
           Standard\assert(variable != 0 && document\matrix\Mat_VarWrite(file, variable, MatioNative\MAT_COMPRESSION_NONE()) = 0)
           document\matrix\Mat_VarFree(variable)
           Standard\assert(document\matrix\Mat_Close(file) = 0)
@@ -1767,7 +1767,7 @@ LastMatrixOffset:
     const: @int: indices
     return: document\matrix\matio\EXTERN_int
     run:
-        int: rank 2
+        int: rank := 2
         return: document\matrix\matio\Mat_CalcSingleSubscript(rank dimensions indices)
 ```
 

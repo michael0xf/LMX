@@ -723,8 +723,8 @@
   Сверим ответ `ncaux_plugin_path_stringlen` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed document\netcdf\netcdf\ncaux_plugin_path_stringlen()
-  int: matches observed = expected
+  int: observed := document\netcdf\netcdf\ncaux_plugin_path_stringlen()
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1119,8 +1119,8 @@
   Проверим, успешно ли завершился вызов `nc_inq_dimlen`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_inq_dimlen(ncid dimid lenp)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_inq_dimlen(ncid dimid lenp)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1970,8 +1970,8 @@
   Проверим, успешно ли завершился вызов `nc_set_meta_block_size`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_set_meta_block_size(size)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_set_meta_block_size(size)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

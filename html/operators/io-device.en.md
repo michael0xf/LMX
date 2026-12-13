@@ -52,8 +52,8 @@ Reading returns data and the length actually received; handle end of input and e
   Compare the result of `hid_get_input_report` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed io\device\sdl\hid_get_input_report(dev data length)
-  int: matches observed = expected
+  int: observed := io\device\sdl\hid_get_input_report(dev data length)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -243,8 +243,8 @@ Writing sends prepared data and reports how much of the operation completed.
   Compare the result of `hid_write` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed io\device\sdl\hid_write(dev data length)
-  int: matches observed = expected
+  int: observed := io\device\sdl\hid_write(dev data length)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -406,8 +406,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   Save the address returned by `hid_enumerate` and check it before accessing the data.
 
   ```lm2
-  @io\device\sdl\SDL_hid_device_info: address io\device\sdl\hid_enumerate(vendor_id product_id)
-  int: hasAddress address != 0
+  @io\device\sdl\SDL_hid_device_info: address := io\device\sdl\hid_enumerate(vendor_id product_id)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

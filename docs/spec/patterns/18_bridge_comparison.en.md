@@ -25,9 +25,9 @@ bridge:
         level += 1
         return: output(level)
     demo:
-        @: control @basic
-        @: output @radio
-        int: total control(4 output)
+        @: control := @basic
+        @: output := @radio
+        int: total := control(4 output)
         output := @speaker
         total += control(4 output)
         control := @boost

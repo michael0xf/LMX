@@ -20,9 +20,9 @@ Functions:
 CompositionProbe:
     return: int
     run:
-        int: first Functions\twice(4)
+        int: first := Functions\twice(4)
         first := Functions\next(first)
-        int: second Functions\next(4)
+        int: second := Functions\next(4)
         second := Functions\twice(second)
         return: first * 100 + second
 ```

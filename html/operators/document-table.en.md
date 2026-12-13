@@ -95,8 +95,8 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   Check the HDF5 status after `H5TBAget_title`.
 
   ```lm2
-  document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBAget_title(loc_id table_title)
-  int: failed status < 0
+  document\table\hdf5\H5HL_DLL_herr_t: status := document\table\hdf5\H5TBAget_title(loc_id table_title)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -467,8 +467,8 @@ Overwriting records preserves table structure and replaces data from a specified
   Check the HDF5 status after `H5TBwrite_records`.
 
   ```lm2
-  document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBwrite_records(loc_id dset_name start nrecords type_size field_offset dst_sizes buf)
-  int: failed status < 0
+  document\table\hdf5\H5HL_DLL_herr_t: status := document\table\hdf5\H5TBwrite_records(loc_id dset_name start nrecords type_size field_offset dst_sizes buf)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -721,8 +721,8 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   Check the HDF5 status after `H5TBdelete_record`.
 
   ```lm2
-  document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBdelete_record(loc_id dset_name start nrecords)
-  int: failed status < 0
+  document\table\hdf5\H5HL_DLL_herr_t: status := document\table\hdf5\H5TBdelete_record(loc_id dset_name start nrecords)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.

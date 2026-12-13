@@ -21,15 +21,15 @@ FxCompose:
     return: @
     compose:
         throws: copy(@FxThrows\adapter)
-        @: a FxKernel\signature(subject := outer)
-        @: b FxKernel\signature(subject := inner)
+        @: a := FxKernel\signature(subject := outer)
+        @: b := FxKernel\signature(subject := inner)
         if: length(a\inputTypes) != 1 || b\hasResult = 0
             throw: FxArity()
-        @: contract FxSignatures\make(b\inputTypes a\resultType)
-        @: state (@: outer 0; @: inner 0)
-        state\outer := outer
-        state\inner := inner
-        @: failures FxFailures\union(a\throws b\throws)
+        @: contract := FxSignatures\make(b\inputTypes a\resultType)
+        @: state := (@: outer := 0; @: inner := 0)
+        state\@\outer := outer
+        state\@\inner := inner
+        @: failures := FxFailures\union(a\throws b\throws)
         return: FxWrap\make(contract, @FxCompositionEngine\run, state, failures, FxFullPolicy\make(inner))
 ```
 

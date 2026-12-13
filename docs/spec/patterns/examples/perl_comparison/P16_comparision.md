@@ -47,19 +47,19 @@ Example:
     return: @
     run:
         throws: copy(@sys\resize\throws)
-        int: at 0
+        int: at := 0
         while: at < length(text) && Ascii\letter(text[at]) != 0
             at += 1
         if: at = 0 || at = length(text) || text[at] != '='
             return: (0; ""; "")
-        int: begin at + 1
+        int: begin := at + 1
         if: begin = length(text)
             return: (0; ""; "")
-        []char: key []
-        []char: value []
+        []char: key := []
+        []char: value := []
         sys\resize(key at)
         sys\resize(value, length(text) - begin)
-        int: i 0
+        int: i := 0
         while: i < at
             key[i] := text[i]
             i += 1
@@ -82,11 +82,11 @@ Example:
     return: @
     run:
         throws: copy(@byteText\throws) copy(@atLeast\throws) copy(@capture\throws) copy(@RxThenOperand\then\throws) copy(@wholeMatch\throws) copy(@captureValue\throws)
-        @: parsed wholeMatch(byteText(text), then(patterns := (capture("key", (asciiLetter atLeast 1)) "=" capture("value", (asciiDigit atLeast 1)))))
+        @: parsed := wholeMatch(byteText(text), then(patterns := (capture("key", (asciiLetter atLeast 1)) "=" capture("value", (asciiDigit atLeast 1)))))
         if: parsed\present = 0
             return: (0; ""; "")
-        @: key captureValue(parsed\value "key")
-        @: value captureValue(parsed\value "value")
+        @: key := captureValue(parsed\@\value "key")
+        @: value := captureValue(parsed\@\value "value")
         return: (1; \key\value; \value\value)
 ```
 

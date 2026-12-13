@@ -266,8 +266,8 @@ document\config\inih\ini_parse_string_length(input_string input_length input_han
 Буфер содержит текст INI известной длины. Передадим обработчику пары имён и значений и сохраним номер первой ошибочной строки.
 
 ```lm2
-int: status document\config\inih\ini_parse_string_length(source byteCount handler context)
-int: errorLine 0
+int: status := document\config\inih\ini_parse_string_length(source byteCount handler context)
+int: errorLine := 0
 if: status > 0
     errorLine := status
 ```

@@ -12,7 +12,7 @@ CaptionStorage:
     const: @char: text
     return: int
     run:
-        int: length ui\nuklear\nk_strlen(text)
+        int: length := ui\nuklear\nk_strlen(text)
         return: length + 1
 ```
 
@@ -81,8 +81,8 @@ ui\nuklear\nk__begin(input_arg1)
 Save the address returned by `nk__begin` and check it before accessing the data.
 
 ```lm2
-const: @ui\nuklear\struct_nk_command: address ui\nuklear\nk__begin(inputStructNkContext1)
-int: hasAddress address != 0
+const: @ui\nuklear\struct_nk_command: address := ui\nuklear\nk__begin(inputStructNkContext1)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -920,8 +920,8 @@ ui\nuklear\nk_button_image(input_arg1 input_img)
 Record the answer from `nk_button_image` and count true results.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_button_image(inputStructNkContext1 img)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_button_image(inputStructNkContext1 img)
 if: flag
     matches += 1
 ```
@@ -1215,8 +1215,8 @@ ui\nuklear\nk_button_pop_behavior(input_arg1)
 Record the answer from `nk_button_pop_behavior` and count true results.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_button_pop_behavior(inputStructNkContext1)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_button_pop_behavior(inputStructNkContext1)
 if: flag
     matches += 1
 ```
@@ -2112,8 +2112,8 @@ ui\nuklear\nk_check_label(input_arg1 input_arg2 input_active)
 Record the answer from `nk_check_label` and count true results.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_check_label(inputStructNkContext1 inputCharPtr2 active)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_check_label(inputStructNkContext1 inputCharPtr2 active)
 if: flag
     matches += 1
 ```
@@ -6964,8 +6964,8 @@ ui\nuklear\nk_font_default_glyph_ranges()
 Save the address returned by `nk_font_default_glyph_ranges` and check it before accessing the data.
 
 ```lm2
-const: @ui\nuklear\nk_rune: address ui\nuklear\nk_font_default_glyph_ranges()
-int: hasAddress address != 0
+const: @ui\nuklear\nk_rune: address := ui\nuklear\nk_font_default_glyph_ranges()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -8235,8 +8235,8 @@ ui\nuklear\nk_init_default(input_arg1 input_arg2)
 Record the answer from `nk_init_default` and count true results.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_init_default(inputStructNkContext1 inputStructNkUserFont2)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_init_default(inputStructNkContext1 inputStructNkUserFont2)
 if: flag
     matches += 1
 ```
@@ -8593,8 +8593,8 @@ ui\nuklear\nk_input_has_mouse_click(input_arg1 input_arg2)
 Record the answer from `nk_input_has_mouse_click` and count true results.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_input_has_mouse_click(inputStructNkInput1 inputEnumNkButtons2)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_input_has_mouse_click(inputStructNkInput1 inputEnumNkButtons2)
 if: flag
     matches += 1
 ```
@@ -11829,8 +11829,8 @@ ui\nuklear\nk_link_text_no_underline(input_arg1 input_title input_len input_alig
 Record the answer from `nk_link_text_no_underline` and count true results.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_link_text_no_underline(inputStructNkContext1 title len align)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_link_text_no_underline(inputStructNkContext1 title len align)
 if: flag
     matches += 1
 ```
@@ -12799,8 +12799,8 @@ ui\nuklear\nk_nine_slice_is_sub9slice(input_img)
 Record the answer from `nk_nine_slice_is_sub9slice` and count true results.
 
 ```lm2
-int: matches 0
-int: flag ui\nuklear\nk_nine_slice_is_sub9slice(img)
+int: matches := 0
+int: flag := ui\nuklear\nk_nine_slice_is_sub9slice(img)
 if: flag
     matches += 1
 ```
@@ -16562,8 +16562,8 @@ ui\nuklear\nk_str_len(input_arg1)
 Compare the result of `nk_str_len` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured ui\nuklear\nk_str_len(inputStructNkStr1)
-int: atLeast16 measured >= 16
+int: measured := ui\nuklear\nk_str_len(inputStructNkStr1)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -17508,8 +17508,8 @@ ui\nuklear\nk_style_get_color_by_name(input_arg1)
 Save the address returned by `nk_style_get_color_by_name` and check it before accessing the data.
 
 ```lm2
-const: @char: address ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
-int: hasAddress address != 0
+const: @char: address := ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -17957,8 +17957,8 @@ ui\nuklear\nk_style_pop_vec2(input_arg1)
 Record the answer from `nk_style_pop_vec2` and count true results.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_style_pop_vec2(inputStructNkContext1)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_style_pop_vec2(inputStructNkContext1)
 if: flag
     matches += 1
 ```
@@ -19922,8 +19922,8 @@ ui\nuklear\nk_utf_len(input_arg1 input_byte_len)
 Compare the result of `nk_utf_len` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured ui\nuklear\nk_utf_len(inputCharPtr1 byte_len)
-int: atLeast16 measured >= 16
+int: measured := ui\nuklear\nk_utf_len(inputCharPtr1 byte_len)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -20696,8 +20696,8 @@ ui\nuklear\nk_widget_width(input_arg1)
 Measure how far the result of `nk_widget_width` lies from `reference`.
 
 ```lm2
-float: observed ui\nuklear\nk_widget_width(inputStructNkContext1)
-float: difference observed - reference
+float: observed := ui\nuklear\nk_widget_width(inputStructNkContext1)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -20996,8 +20996,8 @@ ui\nuklear\nk_window_get_canvas(input_ctx)
 Save the address returned by `nk_window_get_canvas` and check it before accessing the data.
 
 ```lm2
-@ui\nuklear\struct_nk_command_buffer: address ui\nuklear\nk_window_get_canvas(ctx)
-int: hasAddress address != 0
+@ui\nuklear\struct_nk_command_buffer: address := ui\nuklear\nk_window_get_canvas(ctx)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -21548,8 +21548,8 @@ ui\nuklear\nk_window_get_width(input_ctx)
 Measure how far the result of `nk_window_get_width` lies from `reference`.
 
 ```lm2
-float: observed ui\nuklear\nk_window_get_width(ctx)
-float: difference observed - reference
+float: observed := ui\nuklear\nk_window_get_width(ctx)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -21756,8 +21756,8 @@ ui\nuklear\nk_window_is_closed(input_ctx input_name)
 Record the answer from `nk_window_is_closed` and count true results.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_window_is_closed(ctx name)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_window_is_closed(ctx name)
 if: flag
     matches += 1
 ```

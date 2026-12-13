@@ -12,7 +12,7 @@ RestartFlac:
     @audio\dr_flac\drflac: decoder
     return: audio\dr_flac\drflac_bool32
     run:
-        audio\dr_flac\drflac_uint64: firstFrame 0
+        audio\dr_flac\drflac_uint64: firstFrame := 0
         return: audio\dr_flac\drflac_seek_to_pcm_frame(decoder firstFrame)
 ```
 
@@ -853,7 +853,7 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsFlacSamples:
     return: int
     run:
-        @audio\dr_flac\drflac: decoder audio\dr_flac\drflac_open_memory(@SystemsFixtures\flac[0] length(SystemsFixtures\flac) 0)
+        @audio\dr_flac\drflac: decoder := audio\dr_flac\drflac_open_memory(@SystemsFixtures\flac[0] length(SystemsFixtures\flac) 0)
         Standard\assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
         [4]short: pcm
         Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
@@ -1552,8 +1552,8 @@ audio\dr_flac\drflac_version_string()
 Save the address returned by `drflac_version_string` and check it before accessing the data.
 
 ```lm2
-const: @char: address audio\dr_flac\drflac_version_string()
-int: hasAddress address != 0
+const: @char: address := audio\dr_flac\drflac_version_string()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

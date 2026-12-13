@@ -502,8 +502,8 @@ image\gpu\sokol\sapp_frame_duration()
 Переведём среднюю длительность кадра из секунд в миллисекунды.
 
 ```lm2
-double: seconds image\gpu\sokol\sapp_frame_duration()
-double: milliseconds seconds * 1000.0
+double: seconds := image\gpu\sokol\sapp_frame_duration()
+double: milliseconds := seconds * 1000.0
 ```
 
 При частоте 60 кадров в секунду кадр длится около 16,67 мс.
@@ -786,8 +786,8 @@ image\gpu\sokol\sapp_gl_is_gles()
 Сохраним ответ `sapp_gl_is_gles` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sapp_gl_is_gles()
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sapp_gl_is_gles()
 if: flag
     matches += 1
 ```
@@ -860,8 +860,8 @@ image\gpu\sokol\sapp_heightf()
 Разделим экран горизонтально между двумя игроками.
 
 ```lm2
-float: height image\gpu\sokol\sapp_heightf()
-float: halfHeight height / 2.0
+float: height := image\gpu\sokol\sapp_heightf()
+float: halfHeight := height / 2.0
 ```
 
 При высоте 1080 пикселей каждый вид получит по 540.
@@ -994,8 +994,8 @@ image\gpu\sokol\sapp_html5_get_dropped_file_size(input_index)
 Сравним результат `sapp_html5_get_dropped_file_size` с порогом 16, включая саму границу.
 
 ```lm2
-uint32_t: measured image\gpu\sokol\sapp_html5_get_dropped_file_size(index)
-int: atLeast16 measured >= 16
+uint32_t: measured := image\gpu\sokol\sapp_html5_get_dropped_file_size(index)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1733,8 +1733,8 @@ image\gpu\sokol\sapp_widthf()
 Измерим отклонение результата `sapp_widthf` от опорного значения `reference`.
 
 ```lm2
-float: observed image\gpu\sokol\sapp_widthf()
-float: difference observed - reference
+float: observed := image\gpu\sokol\sapp_widthf()
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1775,8 +1775,8 @@ image\gpu\sokol\sapp_win32_get_hwnd()
 Сохраним адрес, возвращённый `sapp_win32_get_hwnd`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @: address image\gpu\sokol\sapp_win32_get_hwnd()
-int: hasAddress address != 0
+const: @: address := image\gpu\sokol\sapp_win32_get_hwnd()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1847,8 +1847,8 @@ image\gpu\sokol\sapp_x11_get_window()
 Сохраним адрес, возвращённый `sapp_x11_get_window`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @: address image\gpu\sokol\sapp_x11_get_window()
-int: hasAddress address != 0
+const: @: address := image\gpu\sokol\sapp_x11_get_window()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2018,8 +2018,8 @@ image\gpu\sokol\sargs_isvalid()
 Сохраним ответ `sargs_isvalid` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sargs_isvalid()
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sargs_isvalid()
 if: flag
     matches += 1
 ```
@@ -2137,10 +2137,10 @@ include: "../bindings/extensions/graphics_sokol.lm2"
 MoreSystemsSokolArguments:
     return: int
     run:
-        []char: program "viewer"
-        []char: width "width=640"
-        []char: sync "vsync=true"
-        []@char: args [@program[0] @width[0] @sync[0]]
+        []char: program := "viewer"
+        []char: width := "width=640"
+        []char: sync := "vsync=true"
+        []@char: args := [@program[0] @width[0] @sync[0]]
         SokolNative\Arguments: config
         Standard\memset(@config 0 sizeof(config))
         config\argc := 3
@@ -4393,8 +4393,8 @@ image\gpu\sokol\sfb_resize(input_fb input_desc)
 Сохраним ответ `sfb_resize` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sfb_resize(fb desc)
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sfb_resize(fb desc)
 if: flag
     matches += 1
 ```
@@ -4677,8 +4677,8 @@ image\gpu\sokol\sfetch_handle_valid(input_h)
 Сохраним ответ `sfetch_handle_valid` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sfetch_handle_valid(h)
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sfetch_handle_valid(h)
 if: flag
     matches += 1
 ```
@@ -4963,8 +4963,8 @@ image\gpu\sokol\sg_add_commit_listener(input_listener)
 Сохраним ответ `sg_add_commit_listener` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sg_add_commit_listener(listener)
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sg_add_commit_listener(listener)
 if: flag
     matches += 1
 ```
@@ -7014,8 +7014,8 @@ image\gpu\sokol\sg_isvalid()
 Сохраним ответ `sg_isvalid` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sg_isvalid()
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sg_isvalid()
 if: flag
     matches += 1
 ```
@@ -7841,8 +7841,8 @@ image\gpu\sokol\sg_query_buffer_size(input_buf)
 Сравним результат `sg_query_buffer_size` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured image\gpu\sokol\sg_query_buffer_size(buf)
-int: atLeast16 measured >= 16
+size_t: measured := image\gpu\sokol\sg_query_buffer_size(buf)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -9112,8 +9112,8 @@ image\gpu\sokol\sg_remove_commit_listener(input_listener)
 Сохраним ответ `sg_remove_commit_listener` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sg_remove_commit_listener(listener)
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sg_remove_commit_listener(listener)
 if: flag
     matches += 1
 ```
@@ -9305,8 +9305,8 @@ image\gpu\sokol\sg_stats_enabled()
 Сохраним ответ `sg_stats_enabled` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sg_stats_enabled()
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sg_stats_enabled()
 if: flag
     matches += 1
 ```
@@ -9799,8 +9799,8 @@ image\gpu\sokol\sg_wgpu_queue()
 Сохраним адрес, возвращённый `sg_wgpu_queue`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @: address image\gpu\sokol\sg_wgpu_queue()
-int: hasAddress address != 0
+const: @: address := image\gpu\sokol\sg_wgpu_queue()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -10493,8 +10493,8 @@ image\gpu\sokol\sgl_deg(input_rad)
 Камера повернулась на пол-оборота. Выведем угол в градусах.
 
 ```lm2
-float: radians 3.14159265
-float: degrees image\gpu\sokol\sgl_deg(radians)
+float: radians := 3.14159265
+float: degrees := image\gpu\sokol\sgl_deg(radians)
 ```
 
 Пол-оборота соответствует 180°.
@@ -11287,8 +11287,8 @@ image\gpu\sokol\sgl_num_vertices()
 Сравним результат `sgl_num_vertices` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured image\gpu\sokol\sgl_num_vertices()
-int: atLeast16 measured >= 16
+int: measured := image\gpu\sokol\sgl_num_vertices()
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -13791,8 +13791,8 @@ image\gpu\sokol\sshape_vertex_size(input_components)
 Сравним результат `sshape_vertex_size` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured image\gpu\sokol\sshape_vertex_size(components)
-int: atLeast16 measured >= 16
+size_t: measured := image\gpu\sokol\sshape_vertex_size(components)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -13982,8 +13982,8 @@ image\gpu\sokol\stm_round_to_common_refresh_rate(input_frame_ticks)
 Сравним результат `stm_round_to_common_refresh_rate` с порогом 16, включая саму границу.
 
 ```lm2
-uint64_t: measured image\gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks)
-int: atLeast16 measured >= 16
+uint64_t: measured := image\gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

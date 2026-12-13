@@ -614,8 +614,8 @@
   Вызовем `psa_generate_random` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_generate_random(output output_size)
-  int: matched observed = expectedStatus
+  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_generate_random(output output_size)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -790,8 +790,8 @@
   Проверим, успешно ли завершился вызов `mbedtls_ctr_drbg_set_nonce_len`.
 
   ```lm2
-  int: status crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
-  int: succeeded status = 0
+  int: status := crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -992,8 +992,8 @@
   Проверим, успешно ли завершился вызов `mbedtls_psa_get_random`.
 
   ```lm2
-  int: status crypto\mbedtls\mbedtls_psa_get_random(p_rng output output_size)
-  int: succeeded status = 0
+  int: status := crypto\mbedtls\mbedtls_psa_get_random(p_rng output output_size)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1564,8 +1564,8 @@
   Сохраним ответ `psa_key_id_is_builtin` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  int: flag crypto\mbedtls\psa_key_id_is_builtin(key_id)
+  int: matches := 0
+  int: flag := crypto\mbedtls\psa_key_id_is_builtin(key_id)
   if: flag
       matches += 1
   ```
@@ -2003,8 +2003,8 @@
   Вызовем `psa_generate_key` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_generate_key(attributes key)
-  int: matched observed = expectedStatus
+  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_generate_key(attributes key)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2716,8 +2716,8 @@
   Вызовем `psa_close_key` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_close_key(handle)
-  int: matched observed = expectedStatus
+  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_close_key(handle)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -3210,8 +3210,8 @@ Encapsulation получает общий секрет и передаваемо
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_kem_seedbytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_kem_seedbytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_kem_seedbytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -3481,9 +3481,9 @@ Key wrapping защищает материал ключа для хранени�
   Проверим `NIST_KW` без промежуточного вывода.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_nist_kw_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_nist_kw_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -3703,8 +3703,8 @@ Key wrapping защищает материал ключа для хранени�
   Сверим ответ `mbedtls_mpi_bitlen` с контрольным значением `expected` того же типа.
 
   ```lm2
-  size_t: observed crypto\mbedtls\mbedtls_mpi_bitlen(X)
-  int: matches observed = expected
+  size_t: observed := crypto\mbedtls\mbedtls_mpi_bitlen(X)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4934,8 +4934,8 @@ Key wrapping защищает материал ключа для хранени�
   Сверим ответ `mbedtls_mpi_size` с контрольным значением `expected` того же типа.
 
   ```lm2
-  size_t: observed crypto\mbedtls\mbedtls_mpi_size(X)
-  int: matches observed = expected
+  size_t: observed := crypto\mbedtls\mbedtls_mpi_size(X)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5033,8 +5033,8 @@ Key wrapping защищает материал ключа для хранени�
   Проверим, успешно ли завершился вызов `mbedtls_mpi_lset`.
 
   ```lm2
-  int: status crypto\mbedtls\mbedtls_mpi_lset(X z)
-  int: succeeded status = 0
+  int: status := crypto\mbedtls\mbedtls_mpi_lset(X z)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -5106,9 +5106,9 @@ Key wrapping защищает материал ключа для хранени�
   Узнаем, сколько символов займёт идентификатор сеанса в шестнадцатеричной записи.
 
   ```lm2
-  const: @uchar: data crypto\mbedtls\session_id_bytes(session)
-  size_t: used net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
-  size_t: digits used * 2
+  const: @uchar: data := crypto\mbedtls\session_id_bytes(session)
+  size_t: used := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+  size_t: digits := used * 2
   ```
 
   В буфере 32 байта, но длина может быть меньше. При длине 12 достаточно 24 знаков. При нулевой длине читать `data` не нужно.

@@ -642,8 +642,8 @@
   Сохраним ответ `SetGPUAllowedFramesInFlight` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\SetGPUAllowedFramesInFlight(device allowed_frames_in_flight)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\SetGPUAllowedFramesInFlight(device allowed_frames_in_flight)
   if: flag
       matches += 1
   ```

@@ -147,8 +147,8 @@ Framebuffer определяет, куда попадают цвет, глуби
   Сохраним ответ `SetRenderTarget` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\SetRenderTarget(renderer texture)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\SetRenderTarget(renderer texture)
   if: flag
       matches += 1
   ```
@@ -2471,8 +2471,8 @@ Framebuffer определяет, куда попадают цвет, глуби
   Сохраним ответ `sfb_resize` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sokol\sfb_resize(fb desc)
+  int: matches := 0
+  native_bool: flag := image\gpu\sokol\sfb_resize(fb desc)
   if: flag
       matches += 1
   ```

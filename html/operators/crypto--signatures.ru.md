@@ -126,8 +126,8 @@
   Сохраним ответ `crypto_core_ed25519_is_valid_point` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  int: flag crypto\libsodium\crypto_core_ed25519_is_valid_point(p)
+  int: matches := 0
+  int: flag := crypto\libsodium\crypto_core_ed25519_is_valid_point(p)
   if: flag
       matches += 1
   ```
@@ -480,14 +480,14 @@
           [64]uint8_t: secret
           [32]uint8_t: publicKey
           [64]uint8_t: signature
-          []uint8_t: message [112 97 121 58]
-          size_t: i 0
+          []uint8_t: message := [112 97 121 58]
+          size_t: i := 0
           while: i < 32
               seed[i] := i + 7
               i += 1
           crypto\crypto_eddsa_key_pair(@secret[0] @publicKey[0] @seed[0])
           crypto\crypto_eddsa_sign(@signature[0] @secret[0] @message[0] 4)
-          int: ok crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+          int: ok := crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
           message[0] ^= 1
           if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
               ok := 0
@@ -669,8 +669,8 @@
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_sign_bytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_sign_bytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_sign_bytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -1380,8 +1380,8 @@
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_scalarmult_ed25519_bytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_scalarmult_ed25519_bytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_scalarmult_ed25519_bytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -2156,8 +2156,8 @@
   Сверим ответ `mbedtls_ecdsa_can_do` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed crypto\mbedtls\mbedtls_ecdsa_can_do(gid)
-  int: matches observed = expected
+  int: observed := crypto\mbedtls\mbedtls_ecdsa_can_do(gid)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3157,8 +3157,8 @@
   Сравним результат `psa_sign_hash_get_num_ops` с порогом 16, включая саму границу.
 
   ```lm2
-  uint32_t: measured crypto\mbedtls\psa_sign_hash_get_num_ops(operation)
-  int: atLeast16 measured >= 16
+  uint32_t: measured := crypto\mbedtls\psa_sign_hash_get_num_ops(operation)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

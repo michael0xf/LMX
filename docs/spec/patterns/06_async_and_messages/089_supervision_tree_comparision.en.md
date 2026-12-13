@@ -15,18 +15,18 @@ Budget policies differ: LMX/Go allow one restart over the lifetime of the exampl
 ```lmx
 SupervisorMessage:
     int: failed
-    int: restarts 0
+    int: restarts := 0
     @: template
     @: lifecycle
-    @: child 0
+    @: child := 0
     stopped:
         if: failed = 0
             return
-        if: node\restarts >= 1
+        if: node\int\restarts >= 1
             lifecycle\reportExhausted()
             return
-        node\restarts += 1
-        node\child := lifecycle\startChild(template)
+        node\int\restarts += 1
+        node\@\child := lifecycle\startChild(template)
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.

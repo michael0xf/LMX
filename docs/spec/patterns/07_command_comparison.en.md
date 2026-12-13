@@ -12,23 +12,23 @@ The call `commands\demo()` returns **4**.
 
 ```lmx
 CommandState:
-    int: value 0
+    int: value := 0
 
 commands:
     @: state
-    @: command @add_two
+    @: command := @add_two
     return: int
     add_two:
-        state\value += 2
+        state\int\value += 2
     twice:
-        state\value *= 2
+        state\int\value *= 2
     invoke:
         command(state)
     demo:
-        @: state (int: value 0)
+        @: state := (int: value := 0)
         invoke(state)
         invoke(state, @twice)
-        return: state\value
+        return: state\int\value
 ```
 
 ## 2. Python

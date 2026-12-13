@@ -3,10 +3,10 @@ TopoProcedural:
     return: int
     run:
         throws: copy(@TopoCount\run\throws) copy(@TopoEnqueue\run\throws) copy(@TopoRemove\run\throws)
-        int: i 0
+        int: i := 0
         while: i < state\n
-            @: row state\graph[i]
-            int: j 0
+            @: row := state\graph[i]
+            int: j := 0
             while: j < length(row)
                 TopoCount\run(state, 0, row[j])
                 j += 1
@@ -16,9 +16,9 @@ TopoProcedural:
             TopoEnqueue\run(state i)
             i += 1
         while: state\head < state\tail
-            @: row state\graph[state\queue[state\head]]
+            @: row := state\graph[state\queue[state\head]]
             state\head += 1
-            int: j 0
+            int: j := 0
             while: j < length(row)
                 state\tail := TopoRemove\run(state, state\tail, row[j])
                 j += 1

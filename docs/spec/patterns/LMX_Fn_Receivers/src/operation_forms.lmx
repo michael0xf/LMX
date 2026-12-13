@@ -2,8 +2,8 @@
 # Descriptors are consumed by the existing actor publication context.
 
 FxOperationForms:
-    @: call 0
-    @: operand 0
+    @: call := 0
+    @: operand := 0
 
 FxForms:
     @: operation
@@ -11,21 +11,25 @@ FxForms:
     return: @
     make:
         throws: copy(@FxThrows\selection)
-        @: forms (@: call 0; @: operand 0)
-        forms\call := operation
-        forms\operand := FxAsOperand\asOperand(operation priority)
+        @: forms := (@: call := 0; @: operand := 0)
+        forms\@\call := operation
+        forms\@\operand := FxAsOperand\asOperand(operation priority)
         return: forms
 
+# The core type operation reads the declared type of the received record.
 FxValueType:
-    @: value
-    return: @
+    dynamic: value
+    required: value
+    return: lmx
     type:
-        return: sys\typeof(value)
+        return: type(value)
 
+# A library projection with one input. Its operation type is that input's type.
 FxTypeOperand:
-    @: left
-    int: depth
-    const: int: PRIORITY sys\priority("+")
-    return: @
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    required: left
+    return: lmx
     type:
-        return: FxValueType\type(value := left)
+        return: T

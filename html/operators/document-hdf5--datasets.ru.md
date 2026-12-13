@@ -998,8 +998,8 @@ Dataset связывает значения с типом элемента и da
   Проверим ответ HDF5 после `H5Dget_num_chunks`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Dget_num_chunks(dset_id fspace_id nchunks)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Dget_num_chunks(dset_id fspace_id nchunks)
+  int: failed := status < 0
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -1643,8 +1643,8 @@ Dataset связывает значения с типом элемента и da
   Проверим ответ HDF5 после `H5Dvlen_reclaim`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Dvlen_reclaim(type_id space_id dxpl_id buf)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Dvlen_reclaim(type_id space_id dxpl_id buf)
+  int: failed := status < 0
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -1801,14 +1801,14 @@ Dataset связывает значения с типом элемента и da
   Hdf5Dataset:
       return: int
       run:
-          [1]document\hdf5\hdf5\hsize_t: dimensions [3]
-          [3]int: input [2, 4, 8]
+          [1]document\hdf5\hdf5\hsize_t: dimensions := [3]
+          [3]int: input := [2, 4, 8]
           [3]int: output
-          document\hdf5\hdf5\hid_t: file document\hdf5\H5Fcreate("samples.h5", Hdf5Native\H5F_ACC_TRUNC(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+          document\hdf5\hdf5\hid_t: file := document\hdf5\H5Fcreate("samples.h5", Hdf5Native\H5F_ACC_TRUNC(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
           Standard\assert(file >= 0)
-          document\hdf5\hdf5\hid_t: space document\hdf5\H5Screate_simple(1, @dimensions[0], 0)
+          document\hdf5\hdf5\hid_t: space := document\hdf5\H5Screate_simple(1, @dimensions[0], 0)
           Standard\assert(space >= 0)
-          document\hdf5\hdf5\hid_t: dataset document\hdf5\H5Dcreate2(file, "samples", Hdf5Native\H5T_STD_I32LE(), space, Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+          document\hdf5\hdf5\hid_t: dataset := document\hdf5\H5Dcreate2(file, "samples", Hdf5Native\H5T_STD_I32LE(), space, Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
           Standard\assert(dataset >= 0)
           Standard\assert(document\hdf5\H5Dwrite(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @input[0]) >= 0)
           Standard\assert(document\hdf5\H5Dclose(dataset) >= 0 && document\hdf5\H5Sclose(space) >= 0 && document\hdf5\H5Fclose(file) >= 0)

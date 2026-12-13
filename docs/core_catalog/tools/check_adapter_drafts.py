@@ -146,7 +146,7 @@ def main():
     by_alias = {row["alias_path"]: row for row in (*index.values(), *unavailable.values())}
     policy_seen = set()
     for line in (root / "bindings/defaults.lmx").read_text(encoding="utf-8").splitlines():
-        match = re.fullmatch(r"    @: choice\d+ (.*)", line)
+        match = re.fullmatch(r"    @: choice\d+ (?::= )?(.*)", line)
         if not match:
             continue
         public, target = census.NativeReader(match[1]).read()
@@ -266,7 +266,7 @@ def main():
                 target = row.get("default_target_path", target)
                 if target != row.get("prefixed_path", row["body_path"]):
                     errors.append(eid + ": default alias does not select its library-prefixed reference")
-            if not line.startswith("@") or not line.endswith(": " + name + " " + target):
+            if not line.startswith("@") or not line.endswith(": " + name + " := " + target):
                 errors.append(eid + ": alias does not reference its exact native body")
         if row["body_path"] not in row["old_routes"]:
             errors.append(eid + ": current native route would change the next index projection")

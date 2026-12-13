@@ -1,14 +1,14 @@
 Resource:
-    int: value 42
-    int: width 8
+    int: value := 42
+    int: width := 8
 
 Event:
     int: phase
     int: failed
-    int: events 0
+    int: events := 0
     run:
         throws: ResourceFailure
-        node\events := node\events * 10 + phase
+        node\int\events := node\int\events * 10 + phase
         if: failed
             throw: ResourceFailure(phase)
 
@@ -18,20 +18,20 @@ Work:
     use:
         throws: ResourceFailure
         Event\run(1, mode = 2)
-        @: resource @Resource
+        @: resource := @Resource
         finally:
             Event\run(3, mode = 3 || mode = 4)
         Event\run(2, mode = 1 || mode = 4)
-        return: resource\value + resource\width
+        return: resource\int\value + resource\int\width
 
 Example:
     int: mode
     return: @
     run:
-        Event\events := 0
-        int: result Work\use(mode)
-        return: (result; Event\events)
+        Event\int\events := 0
+        int: result := Work\use(mode)
+        return: (result; Event\int\events)
         catch:
             int: phase
             ResourceFailure:
-                return: (-phase; Event\events)
+                return: (-phase; Event\int\events)

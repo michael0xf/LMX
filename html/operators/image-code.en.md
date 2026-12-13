@@ -105,7 +105,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
       run:
           [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: data
           [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: code
-          int: i 0
+          int: i := 0
           while: i < 40
               data[i] := (i * 7) & 255
               i += 1
@@ -345,20 +345,20 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   QrTextGrid:
       return: int
       run:
-          []char: payload "HELLO WORLD\0"
+          []char: payload := "HELLO WORLD\0"
           [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: work
           [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: code
           if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_0() 0) = 0
               return: 1
-          int: size image\code\qrcodegen_getSize(@code[0])
+          int: size := image\code\qrcodegen_getSize(@code[0])
           if: size != 21 || image\code\qrcodegen_getModule(@code[0] 0 0) = 0
               return: 1
           if: image\code\qrcodegen_getModule(@code[0] 1 1) != 0 || image\code\qrcodegen_getModule(@code[0] 3 3) = 0
               return: 1
-          int: dark 0
-          int: y 0
+          int: dark := 0
+          int: y := 0
           while: y < size
-              int: x 0
+              int: x := 0
               while: x < size
                   dark += image\code\qrcodegen_getModule(@code[0] x y)
                   x += 1
@@ -692,8 +692,8 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
   Compare the result of `qrcodegen_getSize` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured image\code\qrcodegen\qrcodegen_getSize(qrcode)
-  int: atLeast16 measured >= 16
+  int: measured := image\code\qrcodegen\qrcodegen_getSize(qrcode)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -968,27 +968,27 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   MoreSystemsQuircReadCode:
       return: int
       run:
-          @image\code\quirc\struct_quirc: reader image\code\quirc\quirc_new()
+          @image\code\quirc\struct_quirc: reader := image\code\quirc\quirc_new()
           Standard\assert(reader != 0)
           [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar: temporary
           [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar: qr
           Standard\assert(image\code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative\qrcodegen_Ecc_LOW() 1 1 QrcodeNative\qrcodegen_Mask_0() 0))
-          int: modules image\code\qrcodegen\qrcodegen_getSize(@qr[0])
-          int: side (modules + 8) * 4
+          int: modules := image\code\qrcodegen\qrcodegen_getSize(@qr[0])
+          int: side := (modules + 8) * 4
           Standard\assert(image\code\quirc\quirc_resize(reader side side) = 0)
-          int: width 0
-          int: height 0
-          @uchar: pixels image\code\quirc\quirc_begin(reader @width @height)
+          int: width := 0
+          int: height := 0
+          @uchar: pixels := image\code\quirc\quirc_begin(reader @width @height)
           Standard\assert(pixels != 0 && width = side && height = side)
           Standard\memset(pixels 255 side * side)
-          int: y 0
+          int: y := 0
           while: y < modules
-              int: x 0
+              int: x := 0
               while: x < modules
                   if: image\code\qrcodegen\qrcodegen_getModule(@qr[0] x y)
-                      int: dy 0
+                      int: dy := 0
                       while: dy < 4
-                          int: dx 0
+                          int: dx := 0
                           while: dx < 4
                               pixels[((y + 4) * 4 + dy) * side + (x + 4) * 4 + dx] := 0
                               dx += 1
@@ -1045,8 +1045,8 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   Save the address returned by `quirc_version` and check it before accessing the data.
 
   ```lm2
-  const: @char: address image\code\quirc\quirc_version()
-  int: hasAddress address != 0
+  const: @char: address := image\code\quirc\quirc_version()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1091,7 +1091,7 @@ FoundQr:
     const: @image\code\quirc\struct_quirc: decoder
     return: int
     run:
-        int: count image\code\quirc\quirc_count(decoder)
+        int: count := image\code\quirc\quirc_count(decoder)
         return: count > 0
 ```
 

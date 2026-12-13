@@ -187,8 +187,8 @@ Tiled-карта содержит слои, объекты и наборы та�
   MoreSystemsTiledMap:
       return: int
       run:
-          []char: json "{\"height\":1,\"width\":2,\"infinite\":false,\"orientation\":\"orthogonal\",\"tileheight\":16,\"tilewidth\":16,\"type\":\"map\",\"layers\":[{\"data\":[1,2],\"height\":1,\"width\":2,\"name\":\"ground\",\"opacity\":1,\"type\":\"tilelayer\",\"visible\":true,\"x\":0,\"y\":0}],\"tilesets\":[]}"
-          @document\map\cute_tiled\cute_tiled_map_t: map document\map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
+          []char: json := "{\"height\":1,\"width\":2,\"infinite\":false,\"orientation\":\"orthogonal\",\"tileheight\":16,\"tilewidth\":16,\"type\":\"map\",\"layers\":[{\"data\":[1,2],\"height\":1,\"width\":2,\"name\":\"ground\",\"opacity\":1,\"type\":\"tilelayer\",\"visible\":true,\"x\":0,\"y\":0}],\"tilesets\":[]}"
+          @document\map\cute_tiled\cute_tiled_map_t: map := document\map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
           Standard\assert(map != 0 && map\width = 2 && map\height = 1)
           Standard\assert(map\tilewidth = 16 && map\tileheight = 16)
           Standard\assert(map\layers != 0 && map\layers\data_count = 2)
@@ -255,7 +255,7 @@ Tiled-карта содержит слои, объекты и наборы та�
 TileNumber:
     return: int
     run:
-        int: encodedTile 0x40000007
+        int: encodedTile := 0x40000007
         return: document\map\cute_tiled\cute_tiled_unset_flags(encodedTile)
 ```
 

@@ -24,11 +24,11 @@ math:
                     return: c.SDL_atan(x)
         ---
         SDL_double_x :: math\sdl\double\x
-        @SDL_double_x: sqrt math\sdl\double\x\sqrt
-        @SDL_double_x: atan math\sdl\double\x\atan
+        @SDL_double_x: sqrt := math\sdl\double\x\sqrt
+        @SDL_double_x: atan := math\sdl\double\x\atan
     ---
-    @math\sdl\SDL_double_x: sqrt math\sdl\double\x\sqrt
-    @math\sdl\SDL_double_x: atan math\sdl\double\x\atan
+    @math\sdl\SDL_double_x: sqrt := math\sdl\double\x\sqrt
+    @math\sdl\SDL_double_x: atan := math\sdl\double\x\atan
 ```
 
 `math\sdl\double\x` — путь к общему описанию. Под ним записаны два разных тела, `sqrt` и `atan`. Знак `::` даёт описанию имя `SDL_double_x`, а записи с `@` связывают короткие имена методов с их телами.
@@ -50,7 +50,7 @@ sqrt(81.0)
 
 ## Аргументы и связывание
 
-В записи `sqrt(81.0)` значение 81 попадает в поле `x`. Когда несколько методов используют один активный DATA, поле доступно каждому из них. Явно переданный аргумент обновляет соответствующее поле.
+При `sqrt(81.0)` значение 81 получает собственный формал `x` этого вызова. У `atan` своя переменная `x` по той же шапке. Ни явный аргумент, ни заполнение значением из активного кадра не превращают эти переменные в одну. В реальном адаптере полные пути к телам имеют вид `math\sdl\double\x\sqrt` и `math\sdl\float\x\sqrtf`. В учебном примере с одинаковыми именами методов шаг `choose(T)` выбирает ветвь перед обращением к методу.
 
 Если значение берётся из другой области имён вызывающего метода, принимающая сторона должна разрешить это с помощью `dynamic`. Пометка `required` требует передать аргумент именно в этом вызове, даже когда поле уже заполнено. Подробности приведены в [правилах приёма аргументов](../spec/LMX_semantics.ru.md#required-receiver).
 

@@ -151,8 +151,8 @@
   Сравним результат `evdns_base_count_nameservers` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured net\event\libevent\evdns_base_count_nameservers(base)
-  int: atLeast16 measured >= 16
+  int: measured := net\event\libevent\evdns_base_count_nameservers(base)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1247,8 +1247,8 @@
   Сверим ответ `evdns_server_request_drop` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed net\event\libevent\evdns_server_request_drop(req)
-  int: matches observed = expected
+  int: observed := net\event\libevent\evdns_server_request_drop(req)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

@@ -67,8 +67,8 @@ geo\minmea\minmea_check(input_sentence input_strict)
 Record the answer from `minmea_check` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag geo\minmea\minmea_check(sentence strict)
+int: matches := 0
+native_bool: flag := geo\minmea\minmea_check(sentence strict)
 if: flag
     matches += 1
 ```
@@ -525,7 +525,7 @@ include: "../bindings/math.lm2"
 GpsPosition:
     return: int
     run:
-        const: @char: sentence "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
+        const: @char: sentence := "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
         geo\minmea\struct_minmea_sentence_rmc: fix
         Standard\assert(geo\minmea_check(sentence 1))
         Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)

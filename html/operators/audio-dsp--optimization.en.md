@@ -164,8 +164,8 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   Compare the result of `qs1dsearch_get_num_steps` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -482,8 +482,8 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   Compare the result of `chromosome_get_num_traits` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\chromosome_get_num_traits(_c)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\chromosome_get_num_traits(_c)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1131,8 +1131,8 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   Compare the result of `qnsearch_step` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\qnsearch_step(_g)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\qnsearch_step(_g)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1219,8 +1219,8 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   Measure how far the result of `liquid_spiral` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\liquid_spiral(_userdata _v _n)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\liquid_spiral(_userdata _v _n)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

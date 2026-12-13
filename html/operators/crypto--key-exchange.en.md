@@ -449,8 +449,8 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
   Compare the result of `crypto_box_curve25519xsalsa20poly1305_boxzerobytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
-  int: atLeast16 measured >= 16
+  size_t: measured := crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -759,8 +759,8 @@ Client and server forms derive separate receive and transmit keys.
   How much space does a hexadecimal display of `crypto_kx_seedbytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_kx_seedbytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_kx_seedbytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -1101,7 +1101,7 @@ The computation uses a local private key and a peer public key; choose group par
           [32]uint8_t: leftKey
           [32]uint8_t: rightKey
           [32]uint8_t: zero
-          size_t: i 0
+          size_t: i := 0
           while: i < 32
               alice[i] := i + 1
               bob[i] := 64 - i
@@ -1111,7 +1111,7 @@ The computation uses a local private key and a peer public key; choose group par
           crypto\crypto_x25519_public_key(@bobPublic[0] @bob[0])
           crypto\crypto_x25519(@left[0] @alice[0] @bobPublic[0])
           crypto\crypto_x25519(@right[0] @bob[0] @alicePublic[0])
-          int: ok crypto\crypto_verify32(@left[0] @right[0]) = 0 && crypto\crypto_verify32(@left[0] @zero[0]) != 0
+          int: ok := crypto\crypto_verify32(@left[0] @right[0]) = 0 && crypto\crypto_verify32(@left[0] @zero[0]) != 0
           crypto\crypto_blake2b(@leftKey[0] 32 @left[0] 32)
           crypto\crypto_blake2b(@rightKey[0] 32 @right[0] 32)
           if: crypto\crypto_verify32(@leftKey[0] @rightKey[0]) != 0
@@ -1310,8 +1310,8 @@ The computation uses a local private key and a peer public key; choose group par
   Compare the result of `mbedtls_dhm_get_len` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed crypto\mbedtls\mbedtls_dhm_get_len(ctx)
-  int: matches observed = expected
+  size_t: observed := crypto\mbedtls\mbedtls_dhm_get_len(ctx)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

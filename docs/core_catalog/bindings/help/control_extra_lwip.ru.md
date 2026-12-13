@@ -11,7 +11,7 @@
 SingleAddressMask:
     return: net\lwip\u8_t
     run:
-        net\lwip\u32_t: mask 0xFFFFFFFF
+        net\lwip\u32_t: mask := 0xFFFFFFFF
         return: net\lwip\ip4_addr_netmask_valid(mask)
 ```
 
@@ -2663,8 +2663,8 @@ net\lwip\dhcp_start(input_netif)
 Вызовем `dhcp_start` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\lwip\err_t: observed net\lwip\dhcp_start(netif)
-int: matched observed = expectedStatus
+net\lwip\err_t: observed := net\lwip\dhcp_start(netif)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2833,8 +2833,8 @@ net\lwip\dns_getserver(input_numdns)
 Сохраним адрес, возвращённый `dns_getserver`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @net\lwip\ip_addr_t: address net\lwip\dns_getserver(numdns)
-int: hasAddress address != 0
+const: @net\lwip\ip_addr_t: address := net\lwip\dns_getserver(numdns)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -4162,8 +4162,8 @@ net\lwip\igmp_lookfor_group(input_ifp input_addr)
 Сохраним адрес, возвращённый `igmp_lookfor_group`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\lwip\struct_igmp_group: address net\lwip\igmp_lookfor_group(ifp addr)
-int: hasAddress address != 0
+@net\lwip\struct_igmp_group: address := net\lwip\igmp_lookfor_group(ifp addr)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -4918,8 +4918,8 @@ net\lwip\ip4_reass(input_p)
 Сохраним адрес, возвращённый `ip4_reass`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\lwip\struct_pbuf: address net\lwip\ip4_reass(p)
-int: hasAddress address != 0
+@net\lwip\struct_pbuf: address := net\lwip\ip4_reass(p)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -4962,8 +4962,8 @@ net\lwip\ip4_route(input_dest)
 Сохраним адрес, возвращённый `ip4_route`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\lwip\struct_netif: address net\lwip\ip4_route(dest)
-int: hasAddress address != 0
+@net\lwip\struct_netif: address := net\lwip\ip4_route(dest)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5129,8 +5129,8 @@ net\lwip\ip4addr_ntoa(input_addr)
 Сохраним адрес, возвращённый `ip4addr_ntoa`, и проверим его перед обращением к данным.
 
 ```lm2
-@char: address net\lwip\ip4addr_ntoa(addr)
-int: hasAddress address != 0
+@char: address := net\lwip\ip4addr_ntoa(addr)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5756,8 +5756,8 @@ net\lwip\ip6addr_ntoa(input_addr)
 Сохраним адрес, возвращённый `ip6addr_ntoa`, и проверим его перед обращением к данным.
 
 ```lm2
-@char: address net\lwip\ip6addr_ntoa(addr)
-int: hasAddress address != 0
+@char: address := net\lwip\ip6addr_ntoa(addr)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -7435,8 +7435,8 @@ net\lwip\lwip_stricmp(input_str1 input_str2)
 Сравним имена узлов Example.ORG и example.org без учёта регистра латинских букв.
 
 ```lm2
-int: order net\lwip\lwip_stricmp(host canonical)
-int: sameHost order = 0
+int: order := net\lwip\lwip_stricmp(host canonical)
+int: sameHost := order = 0
 ```
 
 При разном регистре букв имена всё равно совпадают.
@@ -7675,8 +7675,8 @@ net\lwip\mem_calloc(input_count input_size)
 Сохраним адрес, возвращённый `mem_calloc`, и проверим его перед обращением к данным.
 
 ```lm2
-@: address net\lwip\mem_calloc(count size)
-int: hasAddress address != 0
+@: address := net\lwip\mem_calloc(count size)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -8649,8 +8649,8 @@ net\lwip\nd6_find_route(input_ip6addr)
 Сохраним адрес, возвращённый `nd6_find_route`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\lwip\struct_netif: address net\lwip\nd6_find_route(ip6addr)
-int: hasAddress address != 0
+@net\lwip\struct_netif: address := net\lwip\nd6_find_route(ip6addr)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -13804,8 +13804,8 @@ net\lwip\sys_mbox_valid(input_mbox)
 Сверим ответ `sys_mbox_valid` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\lwip\sys_mbox_valid(mbox)
-int: matches observed = expected
+int: observed := net\lwip\sys_mbox_valid(mbox)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -13932,8 +13932,8 @@ net\lwip\sys_mutex_new(input_mutex)
 Вызовем `sys_mutex_new` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\lwip\err_t: observed net\lwip\sys_mutex_new(mutex)
-int: matched observed = expectedStatus
+net\lwip\err_t: observed := net\lwip\sys_mutex_new(mutex)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -14988,8 +14988,8 @@ net\lwip\tcp_new()
 Сохраним адрес, возвращённый `tcp_new`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\lwip\struct_tcp_pcb: address net\lwip\tcp_new()
-int: hasAddress address != 0
+@net\lwip\struct_tcp_pcb: address := net\lwip\tcp_new()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -15060,8 +15060,8 @@ net\lwip\tcp_output(input_pcb)
 Вызовем `tcp_output` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\lwip\err_t: observed net\lwip\tcp_output(pcb)
-int: matched observed = expectedStatus
+net\lwip\err_t: observed := net\lwip\tcp_output(pcb)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -15459,8 +15459,8 @@ net\lwip\tcpip_callbackmsg_trycallback(input_msg)
 Вызовем `tcpip_callbackmsg_trycallback` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\lwip\err_t: observed net\lwip\tcpip_callbackmsg_trycallback(msg)
-int: matched observed = expectedStatus
+net\lwip\err_t: observed := net\lwip\tcpip_callbackmsg_trycallback(msg)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -16017,8 +16017,8 @@ net\lwip\udp_new()
 Сохраним адрес, возвращённый `udp_new`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\lwip\struct_udp_pcb: address net\lwip\udp_new()
-int: hasAddress address != 0
+@net\lwip\struct_udp_pcb: address := net\lwip\udp_new()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

@@ -122,8 +122,8 @@
   Сверим ответ `mongoc_bulkwriteresult_insertedcount` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int64_t: observed db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(self)
-  int: matches observed = expected
+  int64_t: observed := db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(self)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -771,8 +771,8 @@
   Сохраним ответ `mongoc_find_and_modify_opts_get_bypass_document_validation` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(opts)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(opts)
   if: flag
       matches += 1
   ```
@@ -1257,8 +1257,8 @@
   Сверим ответ `mongoc_bulkwriteresult_deletedcount` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int64_t: observed db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(self)
-  int: matches observed = expected
+  int64_t: observed := db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(self)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1390,8 +1390,8 @@
   Сверим ответ `mongoc_bulkwriteresult_matchedcount` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int64_t: observed db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(self)
-  int: matches observed = expected
+  int64_t: observed := db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(self)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1492,8 +1492,8 @@
   Сохраним ответ `mongoc_bulk_operation_get_bypass_document_validation` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(bulk)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(bulk)
   if: flag
       matches += 1
   ```

@@ -416,8 +416,8 @@
   Сравним результат `crypto_box_sealbytes` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured crypto\libsodium\crypto_box_sealbytes()
-  int: atLeast16 measured >= 16
+  size_t: measured := crypto\libsodium\crypto_box_sealbytes()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -847,8 +847,8 @@
   Сверим ответ `mbedtls_pk_get_len` с контрольным значением `expected` того же типа.
 
   ```lm2
-  size_t: observed crypto\mbedtls\mbedtls_pk_get_len(ctx)
-  int: matches observed = expected
+  size_t: observed := crypto\mbedtls\mbedtls_pk_get_len(ctx)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2180,8 +2180,8 @@
   Сверим ответ `mbedtls_rsa_get_len` с контрольным значением `expected` того же типа.
 
   ```lm2
-  size_t: observed crypto\mbedtls\mbedtls_rsa_get_len(ctx)
-  int: matches observed = expected
+  size_t: observed := crypto\mbedtls\mbedtls_rsa_get_len(ctx)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

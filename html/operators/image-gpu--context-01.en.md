@@ -274,8 +274,8 @@ For example, window rendering creates a graphics device, associates the window w
   Save the address returned by `CreateRendererWithProperties` and check it before accessing the data.
 
   ```lm2
-  @image\gpu\sdl\SDL_Renderer: address image\gpu\sdl\CreateRendererWithProperties(props)
-  int: hasAddress address != 0
+  @image\gpu\sdl\SDL_Renderer: address := image\gpu\sdl\CreateRendererWithProperties(props)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1461,8 +1461,8 @@ For example, window rendering creates a graphics device, associates the window w
   Record the answer from `Vulkan_GetPresentationSupport` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\Vulkan_GetPresentationSupport(instance physicalDevice queueFamilyIndex)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\Vulkan_GetPresentationSupport(instance physicalDevice queueFamilyIndex)
   if: flag
       matches += 1
   ```
@@ -3078,8 +3078,8 @@ For example, window rendering creates a graphics device, associates the window w
   Record the answer from `Vulkan_LoadLibrary` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\Vulkan_LoadLibrary(path)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\Vulkan_LoadLibrary(path)
   if: flag
       matches += 1
   ```
@@ -4771,8 +4771,8 @@ For example, window rendering creates a graphics device, associates the window w
   Compare the result of `sapp_html5_get_dropped_file_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint32_t: measured image\gpu\sokol\sapp_html5_get_dropped_file_size(index)
-  int: atLeast16 measured >= 16
+  uint32_t: measured := image\gpu\sokol\sapp_html5_get_dropped_file_size(index)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -5480,8 +5480,8 @@ For example, window rendering creates a graphics device, associates the window w
   Divide the screen horizontally between two players.
 
   ```lm2
-  float: height image\gpu\sokol\sapp_heightf()
-  float: halfHeight height / 2.0
+  float: height := image\gpu\sokol\sapp_heightf()
+  float: halfHeight := height / 2.0
   ```
 
   At 1080 pixels high, each view gets 540 pixels.
@@ -5681,8 +5681,8 @@ For example, window rendering creates a graphics device, associates the window w
   Convert average frame duration from seconds to milliseconds.
 
   ```lm2
-  double: seconds image\gpu\sokol\sapp_frame_duration()
-  double: milliseconds seconds * 1000.0
+  double: seconds := image\gpu\sokol\sapp_frame_duration()
+  double: milliseconds := seconds * 1000.0
   ```
 
   At 60 frames per second each frame takes about 16.67 ms.
@@ -5788,8 +5788,8 @@ For example, window rendering creates a graphics device, associates the window w
   Record the answer from `sapp_gl_is_gles` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sokol\sapp_gl_is_gles()
+  int: matches := 0
+  native_bool: flag := image\gpu\sokol\sapp_gl_is_gles()
   if: flag
       matches += 1
   ```

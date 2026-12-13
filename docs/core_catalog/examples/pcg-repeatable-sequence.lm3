@@ -9,7 +9,7 @@ PcgRepeatableSequence:
         [6]uint32_t: sequence
         random\pcg_setseq_64_srandom_r(@first 42 54)
         random\pcg_setseq_64_srandom_r(@second 42 54)
-        int: i 0
+        int: i := 0
         while: i < 6
             sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
             Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))

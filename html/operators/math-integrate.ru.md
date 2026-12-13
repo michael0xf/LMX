@@ -393,14 +393,14 @@
       run:
           [8]double: nodes
           [4]double: weights
-          double: integral 0
-          double: mass 0
+          double: integral := 0
+          double: mass := 0
           Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
           math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
-          int: i 0
+          int: i := 0
           while: i < 4
-              double: x nodes[2 * i]
-              double: y nodes[2 * i + 1]
+              double: x := nodes[2 * i]
+              double: y := nodes[2 * i + 1]
               integral := integral + weights[i] * (x * x + y * y)
               mass := mass + weights[i]
               i := i + 1
@@ -1324,8 +1324,8 @@
   Сравним результат `lmx_stroud_gw_02_xiu_size` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(n)
-  int: atLeast16 measured >= 16
+  int: measured := math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(n)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1364,8 +1364,8 @@
   Измерим отклонение результата `lmx_stroud_hexagon_area_2d` от опорного значения `reference`.
 
   ```lm2
-  double: observed math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(r)
-  double: difference observed - reference
+  double: observed := math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(r)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1900,8 +1900,8 @@
   Сохраним адрес, возвращённый `lmx_stroud_tvec_even`, и проверим его перед обращением к данным.
 
   ```lm2
-  @double: address math\integrate\stroud_rule\lmx_stroud_tvec_even(nt)
-  int: hasAddress address != 0
+  @double: address := math\integrate\stroud_rule\lmx_stroud_tvec_even(nt)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2186,8 +2186,8 @@
   Измерим отклонение результата `lmx_stroud_ball_volume_3d` от опорного значения `reference`.
 
   ```lm2
-  double: observed math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(r)
-  double: difference observed - reference
+  double: observed := math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(r)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2785,7 +2785,7 @@
 BallOfRadiusTwo:
     return: double
     run:
-        double: unitVolume math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
+        double: unitVolume := math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
         return: unitVolume * 8.0
 ```
 
@@ -3016,8 +3016,8 @@ BallOfRadiusTwo:
   Сравним результат `lmx_stroud_tetra_unit_size` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(rule)
-  int: atLeast16 measured >= 16
+  int: measured := math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(rule)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3392,8 +3392,8 @@ BallOfRadiusTwo:
   Сравним результат `lmx_stroud_square_unit_size` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured math\integrate\stroud_rule\lmx_stroud_square_unit_size(rule)
-  int: atLeast16 measured >= 16
+  int: measured := math\integrate\stroud_rule\lmx_stroud_square_unit_size(rule)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3577,8 +3577,8 @@ BallOfRadiusTwo:
   Найдём площадь круглого стола диаметром 1,2 м. Функция принимает радиус.
 
   ```lm2
-  double: diameter 1.2
-  double: area math\integrate\stroud_rule\lmx_stroud_circle_area_2d(diameter / 2.0)
+  double: diameter := 1.2
+  double: area := math\integrate\stroud_rule\lmx_stroud_circle_area_2d(diameter / 2.0)
   ```
 
   Столешница занимает около 1,131 м².
@@ -4080,8 +4080,8 @@ BallOfRadiusTwo:
   Сверим ответ `lmx_sparse_ccl_order` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(l)
-  int: matches observed = expected
+  int: observed := math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(l)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4188,10 +4188,10 @@ BallOfRadiusTwo:
       run:
           [3]double: x
           [3]double: w
-          double: value 0
-          double: mass 0
+          double: value := 0
+          double: mass := 0
           math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
-          int: i 0
+          int: i := 0
           while: i < 3
               value := value + w[i] * x[i] * x[i] * x[i] * x[i]
               mass := mass + w[i]
@@ -4359,8 +4359,8 @@ BallOfRadiusTwo:
 GridPoints:
     return: int
     run:
-        int: level 3
-        int: nodes math\integrate\sparse_grid_hw\lmx_sparse_cce_order(level)
+        int: level := 3
+        int: nodes := math\integrate\sparse_grid_hw\lmx_sparse_cce_order(level)
         return: nodes * nodes
 ```
 
@@ -4719,8 +4719,8 @@ GridPoints:
   Сравним результат `lmx_sparse_nwspgr_size` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(rule_order dim k)
-  int: atLeast16 measured >= 16
+  int: measured := math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(rule_order dim k)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -5169,8 +5169,8 @@ GridPoints:
   Измерим отклонение результата `c99_quad_qmc_sobol` от опорного значения `reference`.
 
   ```lm2
-  double: observed math\integrate\cquadpack\c99_quad_qmc_sobol(func dim num_samples userdata)
-  double: difference observed - reference
+  double: observed := math\integrate\cquadpack\c99_quad_qmc_sobol(func dim num_samples userdata)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -5246,7 +5246,7 @@ GridPoints:
           double: error
           int: evaluations
           int: status
-          double: integral math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+          double: integral := math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
           Standard\assert(status = 0 && evaluations > 0)
           Standard\assert(math\fabs(integral - 1) < 1e-9 && error < 1e-9)
           Standard\puts("integral exp(-x) on [0,+infinity) = 1 within 1e-9")
@@ -5610,13 +5610,13 @@ GridPoints:
 WeightedValue:
     return: double
     run:
-        double: point 3.0
-        double: centre 1.0
-        double: unused2 0.0
-        double: unused3 0.0
-        double: unused4 0.0
-        int: rule 0
-        double: weight math\integrate\cquadpack\lmx_quadpack_dqwgtc(point centre unused2 unused3 unused4 rule)
+        double: point := 3.0
+        double: centre := 1.0
+        double: unused2 := 0.0
+        double: unused3 := 0.0
+        double: unused4 := 0.0
+        int: rule := 0
+        double: weight := math\integrate\cquadpack\lmx_quadpack_dqwgtc(point centre unused2 unused3 unused4 rule)
         return: weight * 8.0
 ```
 
@@ -5765,8 +5765,8 @@ WeightedValue:
   Измерим отклонение результата `lmx_stroud_lens_half_h_area_2d` от опорного значения `reference`.
 
   ```lm2
-  double: observed math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(r h)
-  double: difference observed - reference
+  double: observed := math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(r h)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -6171,8 +6171,8 @@ WeightedValue:
   Вычислим постоянную Эйлера с помощью дигамма-функции. В точке 1 её значение равно этой постоянной с обратным знаком.
 
   ```lm2
-  double: x 1.0
-  double: gamma 0.0 - math\integrate\stroud_rule\lmx_stroud_r8_psi(x)
+  double: x := 1.0
+  double: gamma := 0.0 - math\integrate\stroud_rule\lmx_stroud_r8_psi(x)
   ```
 
   Получим приблизительно 0,577216.

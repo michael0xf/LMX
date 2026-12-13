@@ -94,12 +94,12 @@ PCRE2 сначала компилирует шаблон с выбранными
       run:
           int: error
           size_t: offset
-          @text\regex\pcre2\pcre2_code_8: pattern text\regex\pcre2_compile_8((cast: (text\regex\pcre2\PCRE2_SPTR8) "^([a-z]+)=([0-9]+)$"), Pcre2Native\PCRE2_ZERO_TERMINATED(), 0, @error, @offset, 0)
+          @text\regex\pcre2\pcre2_code_8: pattern := text\regex\pcre2_compile_8((cast: (text\regex\pcre2\PCRE2_SPTR8) "^([a-z]+)=([0-9]+)$"), Pcre2Native\PCRE2_ZERO_TERMINATED(), 0, @error, @offset, 0)
           Standard\assert(pattern != 0)
-          @text\regex\pcre2\pcre2_match_data_8: match text\regex\pcre2_match_data_create_from_pattern_8(pattern, 0)
+          @text\regex\pcre2\pcre2_match_data_8: match := text\regex\pcre2_match_data_create_from_pattern_8(pattern, 0)
           Standard\assert(match != 0)
           Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=42"), 7, 0, 0, match, 0) = 3)
-          @size_t: bounds text\regex\pcre2_get_ovector_pointer_8(match)
+          @size_t: bounds := text\regex\pcre2_get_ovector_pointer_8(match)
           Standard\assert(bounds[2] = 0 && bounds[3] = 4 && bounds[4] = 5 && bounds[5] = 7)
           Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=x"), 6, 0, 0, match, 0) = Pcre2Native\PCRE2_ERROR_NOMATCH())
           text\regex\pcre2_match_data_free_8(match)
@@ -734,8 +734,8 @@ PCRE2 сначала компилирует шаблон с выбранными
   Сверим ответ `pcre2_set_max_pattern_length_8` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed text\regex\pcre2\pcre2_set_max_pattern_length_8(inputPcre2CompileContext81 inputSizeT2)
-  int: matches observed = expected
+  int: observed := text\regex\pcre2\pcre2_set_max_pattern_length_8(inputPcre2CompileContext81 inputSizeT2)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -997,8 +997,8 @@ PCRE2 сначала компилирует шаблон с выбранными
   Сверим ответ `pcre2_set_match_limit_8` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed text\regex\pcre2\pcre2_set_match_limit_8(inputPcre2MatchContext81 inputUint32T2)
-  int: matches observed = expected
+  int: observed := text\regex\pcre2\pcre2_set_match_limit_8(inputPcre2MatchContext81 inputUint32T2)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1111,8 +1111,8 @@ PCRE2 сначала компилирует шаблон с выбранными
   Сравним результат `pcre2_get_match_data_size_8` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured text\regex\pcre2\pcre2_get_match_data_size_8(inputPcre2MatchData81)
-  int: atLeast16 measured >= 16
+  size_t: measured := text\regex\pcre2\pcre2_get_match_data_size_8(inputPcre2MatchData81)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1412,8 +1412,8 @@ PCRE2 сначала компилирует шаблон с выбранными
   Сверим ответ `pcre2_next_match_8` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed text\regex\pcre2\pcre2_next_match_8(inputPcre2MatchData81 inputSizeT2 inputUint32T3)
-  int: matches observed = expected
+  int: observed := text\regex\pcre2\pcre2_next_match_8(inputPcre2MatchData81 inputSizeT2 inputUint32T3)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1686,8 +1686,8 @@ PCRE2 сначала компилирует шаблон с выбранными
   В регулярном выражении у одной группы захвата есть имя. Найдём по нему номер группы для последующего чтения совпадения.
 
   ```lm2
-  int: groupNumber text\regex\pcre2\pcre2_substring_number_from_name_8(pattern groupName)
-  int: found groupNumber > 0
+  int: groupNumber := text\regex\pcre2\pcre2_substring_number_from_name_8(pattern groupName)
+  int: found := groupNumber > 0
   ```
 
   Положительное число обозначает номер группы. Если имя отсутствует или ему соответствуют разные номера, получим отрицательный код.
@@ -1757,8 +1757,8 @@ Substitute применяет шаблон и формирует строку з
   Сверим ответ `pcre2_set_substitute_callout_8` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed text\regex\pcre2\pcre2_set_substitute_callout_8(inputPcre2MatchContext81 inputPcre2SetSubstituteCallout8Arg2Callback2 arg3)
-  int: matches observed = expected
+  int: observed := text\regex\pcre2\pcre2_set_substitute_callout_8(inputPcre2MatchContext81 inputPcre2SetSubstituteCallout8Arg2Callback2 arg3)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2213,8 +2213,8 @@ Substitute применяет шаблон и формирует строку з
   Сравним результат `pcre2_serialize_get_number_of_codes_8` с порогом 16, включая саму границу.
 
   ```lm2
-  int32_t: measured text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(inputUint8TPtr1)
-  int: atLeast16 measured >= 16
+  int32_t: measured := text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(inputUint8TPtr1)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2951,8 +2951,8 @@ Substitute применяет шаблон и формирует строку з
   Сверим ответ `pcre2_set_heap_limit_8` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed text\regex\pcre2\pcre2_set_heap_limit_8(inputPcre2MatchContext81 inputUint32T2)
-  int: matches observed = expected
+  int: observed := text\regex\pcre2\pcre2_set_heap_limit_8(inputPcre2MatchContext81 inputUint32T2)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3604,8 +3604,8 @@ Substitute применяет шаблон и формирует строку з
   Сравним результат `pcre2_get_ovector_count_16` с порогом 16, включая саму границу.
 
   ```lm2
-  uint32_t: measured text\regex\pcre2\pcre2_get_ovector_count_16(inputPcre2MatchData161)
-  int: atLeast16 measured >= 16
+  uint32_t: measured := text\regex\pcre2\pcre2_get_ovector_count_16(inputPcre2MatchData161)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4108,7 +4108,7 @@ CaptureCapacity:
     @text\regex\pcre2\pcre2_match_data_8: matchData
     return: uint32_t
     run:
-        uint32_t: pairs text\regex\pcre2\pcre2_get_ovector_count_8(matchData)
+        uint32_t: pairs := text\regex\pcre2\pcre2_get_ovector_count_8(matchData)
         return: pairs - 1
 ```
 

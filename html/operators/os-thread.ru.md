@@ -121,8 +121,8 @@
   Сохраним ответ `SetTLS` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\thread\sdl\SetTLS(id givenValue destructor)
+  int: matches := 0
+  native_bool: flag := os\thread\sdl\SetTLS(id givenValue destructor)
   if: flag
       matches += 1
   ```
@@ -357,11 +357,11 @@
       return: int
       run:
           os\thread\tinycthread\tss_t: key
-          int: counter 42
+          int: counter := 42
           Standard\assert(os\thread\tinycthread\tss_create(@key 0) = TinycthreadNative\thrd_success())
           Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
           Standard\assert(os\thread\tinycthread\tss_set(key @counter) = TinycthreadNative\thrd_success())
-          @int: saved os\thread\tinycthread\tss_get(key)
+          @int: saved := os\thread\tinycthread\tss_get(key)
           Standard\assert(saved = @counter && saved[0] = 42)
           Standard\assert(os\thread\tinycthread\tss_set(key 0) = TinycthreadNative\thrd_success())
           Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
@@ -804,7 +804,7 @@
   NormalPriority:
       return: native_bool
       run:
-          os\thread\sdl\SDL_ThreadPriority: priority 1
+          os\thread\sdl\SDL_ThreadPriority: priority := 1
           return: os\thread\sdl\SetCurrentThreadPriority(priority)
   ```
 
@@ -1556,8 +1556,8 @@ SameThread:
   Вызовем `setup_signal_thread` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  os\thread\apr\apr_status_t: observed os\thread\apr\setup_signal_thread()
-  int: matched observed = expectedStatus
+  os\thread\apr\apr_status_t: observed := os\thread\apr\setup_signal_thread()
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1624,8 +1624,8 @@ SameThread:
   Вызовем `thread_once` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  os\thread\apr\apr_status_t: observed os\thread\apr\thread_once(control func)
-  int: matched observed = expectedStatus
+  os\thread\apr\apr_status_t: observed := os\thread\apr\thread_once(control func)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1696,8 +1696,8 @@ SameThread:
   Вызовем `threadattr_guardsize_set` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  os\thread\apr\apr_status_t: observed os\thread\apr\threadattr_guardsize_set(attr guardsize)
-  int: matched observed = expectedStatus
+  os\thread\apr\apr_status_t: observed := os\thread\apr\threadattr_guardsize_set(attr guardsize)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1777,8 +1777,8 @@ SameThread:
   Сверим ответ `thrd_sleep` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed os\thread\tinycthread\thrd_sleep(time_point remaining)
-  int: matches observed = expected
+  int: observed := os\thread\tinycthread\thrd_sleep(time_point remaining)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2203,8 +2203,8 @@ SameThread:
   Вызовем `global_mutex_destroy` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  os\thread\apr\apr_status_t: observed os\thread\apr\global_mutex_destroy(mutex)
-  int: matched observed = expectedStatus
+  os\thread\apr\apr_status_t: observed := os\thread\apr\global_mutex_destroy(mutex)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -3551,8 +3551,8 @@ SameThread:
   Сохраним адрес, возвращённый `global_mutex_name`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address os\thread\apr\global_mutex_name(mutex)
-  int: hasAddress address != 0
+  const: @char: address := os\thread\apr\global_mutex_name(mutex)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3621,8 +3621,8 @@ SameThread:
   Сохраним ответ `ShouldInit` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\thread\sdl\ShouldInit(state)
+  int: matches := 0
+  native_bool: flag := os\thread\sdl\ShouldInit(state)
   if: flag
       matches += 1
   ```
@@ -3735,7 +3735,7 @@ SameThread:
   MoreSystemsCuteSemaphore:
       return: int
       run:
-          os\thread\cute_sync\cute_semaphore_t: slots os\thread\cute_sync\cute_semaphore_create(2)
+          os\thread\cute_sync\cute_semaphore_t: slots := os\thread\cute_sync\cute_semaphore_create(2)
           Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
           Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
           Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)
@@ -4114,8 +4114,8 @@ SameThread:
   Сохраним ответ `TryWaitSemaphore` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\thread\sdl\TryWaitSemaphore(sem)
+  int: matches := 0
+  native_bool: flag := os\thread\sdl\TryWaitSemaphore(sem)
   if: flag
       matches += 1
   ```
@@ -4694,8 +4694,8 @@ SameThread:
   Сохраним ответ `WaitConditionTimeout` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\thread\sdl\WaitConditionTimeout(cond mutex timeoutMS)
+  int: matches := 0
+  native_bool: flag := os\thread\sdl\WaitConditionTimeout(cond mutex timeoutMS)
   if: flag
       matches += 1
   ```
@@ -4913,8 +4913,8 @@ SameThread:
   Сохраним ответ `CompareAndSwapAtomicInt` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\thread\sdl\CompareAndSwapAtomicInt(a oldval newval)
+  int: matches := 0
+  native_bool: flag := os\thread\sdl\CompareAndSwapAtomicInt(a oldval newval)
   if: flag
       matches += 1
   ```
@@ -6249,7 +6249,7 @@ JobsLeft:
     @os\thread\cute_sync\cute_atomic_int_t: completed
     return: int
     run:
-        int: finished os\thread\cute_sync\cute_atomic_get(completed)
+        int: finished := os\thread\cute_sync\cute_atomic_get(completed)
         return: 50 - finished
 ```
 
@@ -7378,8 +7378,8 @@ JobsLeft:
   Сохраним ответ `KillProcess` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\thread\sdl\KillProcess(process force)
+  int: matches := 0
+  native_bool: flag := os\thread\sdl\KillProcess(process force)
   if: flag
       matches += 1
   ```
@@ -8577,8 +8577,8 @@ JobsLeft:
   Сохраним адрес, возвращённый `signal_description_get`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address os\thread\apr\signal_description_get(signum)
-  int: hasAddress address != 0
+  const: @char: address := os\thread\apr\signal_description_get(signum)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -8656,8 +8656,8 @@ JobsLeft:
   Расположим счётчики в разных строках кеша. Найдём смещение четвёртого счётчика от начала выровненного буфера.
 
   ```lm2
-  int: lineBytes os\thread\cute_sync\cute_cacheline_size()
-  int: offset lineBytes > 0 ? 3 * lineBytes : 0
+  int: lineBytes := os\thread\cute_sync\cute_cacheline_size()
+  int: offset := lineBytes > 0 ? 3 * lineBytes : 0
   ```
 
   Для строки в 64 байта смещение равно 192 байтам. Нулевое смещение здесь означает, что длину строки определить не удалось.
@@ -8684,8 +8684,8 @@ JobsLeft:
   Оставим один логический процессор для интерфейса программы, остальные выделим рабочим потокам.
 
   ```lm2
-  int: cores os\thread\cute_sync\cute_core_count()
-  int: workers cores > 1 ? cores - 1 : 1
+  int: cores := os\thread\cute_sync\cute_core_count()
+  int: workers := cores > 1 ? cores - 1 : 1
   ```
 
   При восьми процессорах получим семь рабочих потоков. Если процессор один или число неизвестно, создадим один поток.
@@ -8712,8 +8712,8 @@ JobsLeft:
   Ограничим размер кеша изображений одной шестнадцатой всей оперативной памяти.
 
   ```lm2
-  int: memoryMB os\thread\cute_sync\cute_ram_size()
-  int: cacheMB memoryMB > 0 ? memoryMB / 16 : 0
+  int: memoryMB := os\thread\cute_sync\cute_ram_size()
+  int: cacheMB := memoryMB > 0 ? memoryMB / 16 : 0
   ```
 
   Если функция вернула 8192 МБ, верхняя граница равна 512 МБ. Свободной памяти может оказаться меньше.

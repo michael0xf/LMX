@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-03",
-  "scope": "Language expectations; phase observations are for s5i03.",
+  "revision": "2026-12-13",
+  "scope": "Language expectations; phase observations for s5i03 refer only to the original December 3 sources.",
   "cases": [
     {
       "source": "001_static_expansion.lm3",
@@ -23,8 +23,8 @@
     {
       "source": "003_operator_sides.lm3",
       "entry": "Example\\run",
-      "expected": 8,
-      "contract": "infix, prefix and suffix have fixed declared sides",
+      "expected": [4, 16, 16, 0, 4],
+      "contract": "one method, three uses, supplied zero and fresh nil for later omission",
       "production_parser": "NOT_RUN",
       "production_translator": "NOT_RUN",
       "lmx_runtime": "NOT_RUN"

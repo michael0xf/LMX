@@ -1083,8 +1083,8 @@ Vector components, arithmetic, norms, directions and products.
   Record the answer from `glmc_vec4_isvalid` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glmc_vec4_isvalid(v)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glmc_vec4_isvalid(v)
   if: flag
       matches += 1
   ```

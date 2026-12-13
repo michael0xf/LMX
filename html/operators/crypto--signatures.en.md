@@ -126,8 +126,8 @@ These operations perform group arithmetic and validate element representations.
   Record the answer from `crypto_core_ed25519_is_valid_point` and count true results.
 
   ```lm2
-  int: matches 0
-  int: flag crypto\libsodium\crypto_core_ed25519_is_valid_point(p)
+  int: matches := 0
+  int: flag := crypto\libsodium\crypto_core_ed25519_is_valid_point(p)
   if: flag
       matches += 1
   ```
@@ -480,14 +480,14 @@ Key preparation, signing and verification use a matching variant and message for
           [64]uint8_t: secret
           [32]uint8_t: publicKey
           [64]uint8_t: signature
-          []uint8_t: message [112 97 121 58]
-          size_t: i 0
+          []uint8_t: message := [112 97 121 58]
+          size_t: i := 0
           while: i < 32
               seed[i] := i + 7
               i += 1
           crypto\crypto_eddsa_key_pair(@secret[0] @publicKey[0] @seed[0])
           crypto\crypto_eddsa_sign(@signature[0] @secret[0] @message[0] 4)
-          int: ok crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+          int: ok := crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
           message[0] ^= 1
           if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
               ok := 0
@@ -669,8 +669,8 @@ Key preparation, signing and verification use a matching variant and message for
   How much space does a hexadecimal display of `crypto_sign_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_sign_bytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_sign_bytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -1381,8 +1381,8 @@ Select a key and message or hash format; verification reports whether the signat
   How much space does a hexadecimal display of `crypto_scalarmult_ed25519_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_scalarmult_ed25519_bytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_scalarmult_ed25519_bytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -2238,8 +2238,8 @@ An ECDSA context connects curve parameters, a key and the message hash.
   Compare the result of `mbedtls_ecdsa_can_do` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed crypto\mbedtls\mbedtls_ecdsa_can_do(gid)
-  int: matches observed = expected
+  int: observed := crypto\mbedtls\mbedtls_ecdsa_can_do(gid)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3398,8 +3398,8 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   Compare the result of `psa_sign_hash_get_num_ops` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint32_t: measured crypto\mbedtls\psa_sign_hash_get_num_ops(operation)
-  int: atLeast16 measured >= 16
+  uint32_t: measured := crypto\mbedtls\psa_sign_hash_get_num_ops(operation)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

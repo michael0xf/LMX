@@ -51,10 +51,10 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqBounds\count\throws) copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws)
-        int: count FxSeqBounds\count(xs lo hi)
-        @: info FxSeqInfo\get(xs)
-        @: out FxSeqAllocate\make(info\arrayType count)
-        int: i 0
+        int: count := FxSeqBounds\count(xs lo hi)
+        @: info := FxSeqInfo\get(xs)
+        @: out := FxSeqAllocate\make(info\arrayType count)
+        int: i := 0
         while: i < count
             FxSeqStore\write(out, i, FxSeqRead\read(xs, lo + i))
             i += 1

@@ -38,8 +38,8 @@
   Поместим звук в центр стереополя.
 
   ```lm2
-  float: left 0.0
-  float: right 1.0
+  float: left := 0.0
+  float: right := 1.0
   audio\cute_sound\cs_set_global_pan((left + right) / 2.0)
   ```
 
@@ -77,8 +77,8 @@
   Измерим отклонение результата `cs_sound_get_pan` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\cute_sound\cs_sound_get_pan(sound)
-  float: difference observed - reference
+  float: observed := audio\cute_sound\cs_sound_get_pan(sound)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -890,7 +890,7 @@
   ChannelName:
       return: const: @char
       run:
-          audio\miniaudio\ma_channel: channel 2
+          audio\miniaudio\ma_channel: channel := 2
           return: audio\miniaudio\ma_channel_position_to_string(channel)
   ```
 
@@ -1059,7 +1059,7 @@
       const: @audio\miniaudio\ma_engine: engine
       return: int
       run:
-          audio\miniaudio\ma_uint32: listeners audio\miniaudio\ma_engine_get_listener_count(engine)
+          audio\miniaudio\ma_uint32: listeners := audio\miniaudio\ma_engine_get_listener_count(engine)
           return: listeners >= 2
   ```
 
@@ -1486,8 +1486,8 @@
       const: @audio\miniaudio\ma_spatializer_listener_config: listener
       return: int
       run:
-          size_t: bytes 0
-          audio\miniaudio\ma_result: status audio\miniaudio\ma_spatializer_listener_get_heap_size(listener, @bytes)
+          size_t: bytes := 0
+          audio\miniaudio\ma_result: status := audio\miniaudio\ma_spatializer_listener_get_heap_size(listener, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 128
@@ -1869,8 +1869,8 @@
       const: @audio\miniaudio\ma_spatializer_config: monoToStereo
       return: int
       run:
-          size_t: bytes 0
-          audio\miniaudio\ma_result: status audio\miniaudio\ma_spatializer_get_heap_size(monoToStereo, @bytes)
+          size_t: bytes := 0
+          audio\miniaudio\ma_result: status := audio\miniaudio\ma_spatializer_get_heap_size(monoToStereo, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 256

@@ -56,10 +56,10 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []@: out []
-        int: i 0
+        []@: out := []
+        int: i := 0
         while: i < length(left)
-            int: j 0
+            int: j := 0
             while: j < length(right)
                 if: left[i] + right[j] <= budget
                     FxSeqPush\append(out, ((left[i]; right[j]) record))

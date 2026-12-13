@@ -13,24 +13,24 @@ The call `observer\demo()` returns **11**.
 ```lmx
 observer:
     int: value
-    int: last 0
-    int: total 0
-    @: first @remember
-    @: second @accumulate
+    int: last := 0
+    int: total := 0
+    @: first := @remember
+    @: second := @accumulate
     return: int
     remember:
-        node\last := value
+        node\int\last := value
     accumulate:
-        node\total += value
+        node\int\total += value
     notify:
         first(value)
         second(value)
     demo:
-        node\last := 0
-        node\total := 0
+        node\int\last := 0
+        node\int\total := 0
         notify(3)
         notify(8)
-        return: node\total
+        return: node\int\total
 ```
 
 ## 2. Python

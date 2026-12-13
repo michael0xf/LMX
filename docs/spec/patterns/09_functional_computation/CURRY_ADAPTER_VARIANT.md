@@ -19,10 +19,10 @@
 
 ```lmx
 FxCurryState:
-    @: target 0
-    @: info 0
-    @: prefix 0
-    @: stageBuilder 0
+    @: target := 0
+    @: info := 0
+    @: prefix := 0
+    @: stageBuilder := 0
 ```
 
 ### FxLambdaMiddleEngine
@@ -36,12 +36,12 @@ FxLambdaMiddleEngine:
     return: @
     run:
         throws: copy(@FxThrows\retry)
-        @: activeState state
-        @: activeFrame frame
-        int: k length(activeState\prefix)
-        @: value FxFrameRead\read(activeFrame 0)
-        @: captured FxCaptureOne\capture(activeState\info\inputTypes[k], value)
-        @: next FxAppend\append(activeState\prefix, FxOne\make(captured))
+        @: activeState := state
+        @: activeFrame := frame
+        int: k := length(activeState\prefix)
+        @: value := FxFrameRead\read(activeFrame 0)
+        @: captured := FxCaptureOne\capture(activeState\info\inputTypes[k], value)
+        @: next := FxAppend\append(activeState\prefix, FxOne\make(captured))
         return: activeState\stageBuilder(operation := activeState\target, info := activeState\info, prefix := next)
 ```
 
@@ -57,29 +57,29 @@ FxLambdaStages:
     return: @
     build:
         throws: copy(@FxThrows\adapter)
-        @: inputs info\inputTypes
-        int: n length(inputs)
-        int: k length(prefix)
+        @: inputs := info\inputTypes
+        int: n := length(inputs)
+        int: k := length(prefix)
         if: k > n
             throw: FxArity()
-        int: count 0
+        int: count := 0
         if: k < n
             count := 1
-        @: ownInputs FxSlice\slice(inputs k count)
-        @: ownResult info\resultType
-        @: engine @FxForwardEngine\run
-        @: failures info\throws
+        @: ownInputs := FxSlice\slice(inputs k count)
+        @: ownResult := info\resultType
+        @: engine := @FxForwardEngine\run
+        @: failures := info\throws
         if: k + 1 < n
             ownResult := FxKernel\normalizeType(token := FxTypeTokens\reference[0])
             engine := @FxLambdaMiddleEngine\run
             failures := FxFailures\union(failures, FxStageFailures\names())
-        @: contract FxSignatures\make(ownInputs ownResult)
-        @: state (@: target 0; @: info 0; @: prefix 0; @: stageBuilder 0)
-        state\target := operation
-        state\info := info
-        state\prefix := prefix
-        state\stageBuilder := @FxLambdaStages\build
-        @: policy FxSourcePolicy\make(operation, FxIndices\make(k count), FxIndices\make(0 k), prefix, FxIndices\make(k + count, n - k - count))
+        @: contract := FxSignatures\make(ownInputs ownResult)
+        @: state := (@: target := 0; @: info := 0; @: prefix := 0; @: stageBuilder := 0)
+        state\@\target := operation
+        state\@\info := info
+        state\@\prefix := prefix
+        state\@\stageBuilder := @FxLambdaStages\build
+        @: policy := FxSourcePolicy\make(operation, FxIndices\make(k count), FxIndices\make(0 k), prefix, FxIndices\make(k + count, n - k - count))
         return: FxWrap\make(contract engine state failures policy)
 ```
 
@@ -93,8 +93,8 @@ FxLambda:
     return: @
     lambda:
         throws: copy(@FxThrows\adapter)
-        @: info FxKernel\signature(subject := operation)
-        @: emptyPrefix ()
+        @: info := FxKernel\signature(subject := operation)
+        @: emptyPrefix := ()
         return: FxLambdaStages\build(operation info emptyPrefix)
 ```
 

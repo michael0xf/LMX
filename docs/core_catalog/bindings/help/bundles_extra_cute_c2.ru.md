@@ -594,8 +594,8 @@ geo\collision\cute_c2\c2CircletoCapsule(input_A input_B)
 Сверим ответ `c2CircletoCapsule` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed geo\collision\cute_c2\c2CircletoCapsule(A B)
-int: matches observed = expected
+int: observed := geo\collision\cute_c2\c2CircletoCapsule(A B)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1026,8 +1026,8 @@ geo\collision\cute_c2\c2Dot(input_a input_b)
 Измерим отклонение результата `c2Dot` от опорного значения `reference`.
 
 ```lm2
-float: observed geo\collision\cute_c2\c2Dot(a b)
-float: difference observed - reference
+float: observed := geo\collision\cute_c2\c2Dot(a b)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

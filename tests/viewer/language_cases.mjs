@@ -22,7 +22,6 @@ export const comparisonCases = [
   {
     "language": "c",
     "path": "html/operators/ui--text.en.md",
-    "fenceIndex": 32,
     "label": "c"
   },
   {
@@ -157,7 +156,7 @@ export const rawLanguageCases = [
 export function loadComparisonCase(definition) {
   const bytes = readFileSync(resolve(project, definition.path));
   const fences = md.parse(bytes.toString("utf8"), {}).filter(token => token.type === "fence");
-  // Grammar examples can be inserted before the formal productions.
+  // Generated help and grammar examples can shift blocks within a document.
   const fenceIndex = definition.fenceIndex ?? fences.findIndex(
     item => item.info.trim().split(/\s+/)[0] === definition.label
   );

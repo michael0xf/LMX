@@ -11,8 +11,8 @@ The eight-bit code word `00000001` has value 1. Supply length 8 as well to prese
 LeadingZeros:
     return: video\h264bsd\u32
     run:
-        video\h264bsd\u32: word 1
-        video\h264bsd\u32: bitCount 8
+        video\h264bsd\u32: word := 1
+        video\h264bsd\u32: bitCount := 8
         return: video\h264bsd\h264bsdCountLeadingZeros(word bitCount)
 ```
 
@@ -1712,15 +1712,15 @@ include: "../bindings/extensions/media_h264bsd.lm2"
 MoreSystemsH264Golomb:
     return: int
     run:
-        []uchar: bytes [0xa6]
+        []uchar: bytes := [0xa6]
         video\h264bsd\strmData_t: stream
         stream\pStrmBuffStart := @bytes[0]
         stream\pStrmCurrPos := @bytes[0]
         stream\bitPosInWord := 0
         stream\strmBuffSize := 1
         stream\strmBuffReadBits := 0
-        uint: value 99
-        uint: expected 0
+        uint: value := 99
+        uint: expected := 0
         while: expected < 3
             Standard\assert(video\h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative\HANTRO_OK())
             Standard\assert(value = expected)

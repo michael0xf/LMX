@@ -92,8 +92,8 @@ The following methods operate on the selected family’s state and data.
   Call `MQTT_CheckConnectStatus` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_CheckConnectStatus(pContext)
-  int: matched observed = expectedStatus
+  net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_CheckConnectStatus(pContext)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -401,8 +401,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Call `MQTT_GetDisconnectPacketSize` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties pRemainingLength pPacketSize maxPacketSize pReasonCode)
-  int: matched observed = expectedStatus
+  net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties pRemainingLength pPacketSize maxPacketSize pReasonCode)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -437,8 +437,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Call `MQTT_InitConnect` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_InitConnect(pConnectProperties)
-  int: matched observed = expectedStatus
+  net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_InitConnect(pConnectProperties)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -478,8 +478,8 @@ Set the client identifier, credentials and TLS settings before connecting.
   Call `MQTTPropAdd_AuthData` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder authData authDataLength pOptionalMqttPacketType)
-  int: matched observed = expectedStatus
+  net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder authData authDataLength pOptionalMqttPacketType)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -736,8 +736,8 @@ A subscription associates a topic filter with message delivery; unsubscribe remo
   Call `MQTT_ValidateUnsubscribeProperties` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder)
-  int: matched observed = expectedStatus
+  net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -968,7 +968,7 @@ The following methods operate on the selected family’s state and data.
   MoreSystemsMqttTopicFilter:
       return: int
       run:
-          native_bool: matches 0
+          native_bool: matches := 0
           Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
           Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
           Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
@@ -1123,8 +1123,8 @@ The following methods operate on the selected family’s state and data.
   Call `MQTT_ValidatePublishAckProperties` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder)
-  int: matched observed = expectedStatus
+  net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1289,8 +1289,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Call `MQTT_GetPublishPacketSize` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo pPublishProperties pRemainingLength pPacketSize maxPacketSize)
-  int: matched observed = expectedStatus
+  net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo pPublishProperties pRemainingLength pPacketSize maxPacketSize)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1374,8 +1374,8 @@ The following methods operate on the selected family’s state and data.
   Call `MQTTPropAdd_MaxPacketSize` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder maxPacketSize pOptionalMqttPacketType)
-  int: matched observed = expectedStatus
+  net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder maxPacketSize pOptionalMqttPacketType)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2266,8 +2266,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Call `MQTT_GetPingreqPacketSize` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize)
-  int: matched observed = expectedStatus
+  net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2364,8 +2364,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Call `MQTTPropertyBuilder_Init` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder buffer length)
-  int: matched observed = expectedStatus
+  net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder buffer length)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2454,8 +2454,8 @@ Settings control subsequent work; a callback connects an event to an application
   Call `MQTT_CancelCallback` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_CancelCallback(pContext packetId)
-  int: matched observed = expectedStatus
+  net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_CancelCallback(pContext packetId)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.

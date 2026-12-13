@@ -121,15 +121,15 @@ Example:
     return: @
     run:
         throws: copy(@sys\resize\throws)
-        int: count length(quantities)
+        int: count := length(quantities)
         if: length(prices) < count
             count := length(prices)
-        []int: totals []
+        []int: totals := []
         sys\resize(totals count)
-        int: total 0
-        int: i 0
+        int: total := 0
+        int: i := 0
         while: i < count
-            int: value quantities[i] * prices[i]
+            int: value := quantities[i] * prices[i]
             totals[i] := value
             total += value
             i += 1
@@ -147,8 +147,8 @@ Example:
     return: @
     run:
         throws: copy(@zipWith\throws) copy(@sum\throws)
-        @: totals (zipWith quantities prices `*`)
-        int: count length(totals)
+        @: totals := (zipWith quantities prices `*`)
+        int: count := length(totals)
         return: (totals; \(sum totals); length(quantities) - count; length(prices) - count)
 ```
 

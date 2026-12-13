@@ -2284,8 +2284,8 @@ Numerical comparison, classification and total ordering of representations answe
   Record the answer from `decimal32IsCanonical` and count true results.
 
   ```lm2
-  int: matches 0
-  uint32_t: flag number\decimal\decnumber\decimal32IsCanonical(inputDecimal321)
+  int: matches := 0
+  uint32_t: flag := number\decimal\decnumber\decimal32IsCanonical(inputDecimal321)
   if: flag
       matches += 1
   ```

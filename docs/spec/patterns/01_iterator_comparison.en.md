@@ -24,24 +24,24 @@ cycles:
             body()
 
 numbers:
-    int: position 0
+    int: position := 0
     return: int
     next:
         throws: Stop
-        if: node\position >= 3
+        if: node\int\position >= 3
             throw: Stop()
-        node\position += 1
-        return: node\position
+        node\int\position += 1
+        return: node\int\position
     demo:
-        node\position := 0
-        int: total 0
-        cycles\iterate: int: item numbers\next()
+        node\int\position := 0
+        int: total := 0
+        cycles\iterate: int: item := numbers\next()
             item *= 2
             total += item
         return: total
 ```
 
-`node\position` names the field retained between calls to `next`. Before starting the loop, `demo` resets the position. The `Stop` handler also ends the loop if the body signals `Stop`.
+`node\int\position` names the field retained between calls to `next`. Before starting the loop, `demo` resets the position. The `Stop` handler also ends the loop if the body signals `Stop`.
 
 ## 2. Python
 

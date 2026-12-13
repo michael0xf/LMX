@@ -34,7 +34,7 @@
 
 `graph` · Именованных операций: 26.
 
-[Базовые операции с графом](operators/graph.ru.md#base-graph-operations)
+[Базовые операции с графом](operators/graph.ru.md#base-graph-operations) · [`type`, `type@`, `choose`](operators/graph.ru.md#base-graph-composition)
 
 ### [Необязательные значения](operators/maybe.ru.md)
 

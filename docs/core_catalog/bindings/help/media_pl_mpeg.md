@@ -12,7 +12,7 @@ CanReadStartCode:
     @video\pl_mpeg\plm_buffer_t: buffer
     return: int
     run:
-        size_t: remaining video\pl_mpeg\plm_buffer_get_remaining(buffer)
+        size_t: remaining := video\pl_mpeg\plm_buffer_get_remaining(buffer)
         return: remaining >= 4
 ```
 
@@ -1581,9 +1581,9 @@ include: "../bindings/standard.lm2"
 MoreSystemsPlmpegYuvRgb:
     return: int
     run:
-        []uchar: luma [16 235 16 235]
-        []uchar: cb [128]
-        []uchar: cr [128]
+        []uchar: luma := [16 235 16 235]
+        []uchar: cb := [128]
+        []uchar: cr := [128]
         [12]uchar: rgb
         video\pl_mpeg\plm_frame_t: frame
         Standard\memset(@frame 0 sizeof(frame))
@@ -1599,12 +1599,12 @@ MoreSystemsPlmpegYuvRgb:
         frame\cr\height := 1
         frame\cr\data := @cr[0]
         video\pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
-        int: i 0
+        int: i := 0
         while: i < 4
-            int: expected 0
+            int: expected := 0
             if: i % 2 != 0
                 expected := 254
-            int: channel 0
+            int: channel := 0
             while: channel < 3
                 Standard\assert(rgb[3 * i + channel] = expected)
                 channel += 1
@@ -2059,8 +2059,8 @@ video\pl_mpeg\plm_get_width(input_self)
 Compare the result of `plm_get_width` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured video\pl_mpeg\plm_get_width(self)
-int: atLeast16 measured >= 16
+int: measured := video\pl_mpeg\plm_get_width(self)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

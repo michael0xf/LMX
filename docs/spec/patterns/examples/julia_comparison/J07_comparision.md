@@ -38,8 +38,8 @@ Example:
     int: seed
     return: int
     run:
-        int: balance seed
-        int: i 0
+        int: balance := seed
+        int: i := 0
         while: i < length(xs)
             balance -= xs[i]
             if: balance < 0
@@ -58,7 +58,7 @@ BudgetStep:
     int: amount
     return: int
     apply:
-        int: next balance - amount
+        int: next := balance - amount
         if: next < 0
             return: 0
         return: next

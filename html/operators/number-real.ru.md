@@ -87,8 +87,8 @@
   Сверим ответ `mpf_const_0` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed number\real\libtomfloat\mpf_const_0(a)
-  int: matches observed = expected
+  int: observed := number\real\libtomfloat\mpf_const_0(a)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -723,8 +723,8 @@
   Сравним результат `get_fft_size` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured number\real\libbf\get_fft_size(pdpl pnb_mods len)
-  int: atLeast16 measured >= 16
+  int: measured := number\real\libbf\get_fft_size(pdpl pnb_mods len)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1423,8 +1423,8 @@
   Сверим ответ `bfdec_get_int32` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed number\real\libbf\bfdec_get_int32(pres a)
-  int: matches observed = expected
+  int: observed := number\real\libbf\bfdec_get_int32(pres a)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1709,8 +1709,8 @@
   Сверим ответ `is_nan` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed number\real\libbf\is_nan(a)
-  int: matches observed = expected
+  int: observed := number\real\libbf\is_nan(a)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2056,7 +2056,7 @@ AscendingPair:
     const: @number\real\libbf\bf_t: second
     return: int
     run:
-        int: order number\real\libbf\cmp(first second)
+        int: order := number\real\libbf\cmp(first second)
         return: order < 0
 ```
 
@@ -2478,8 +2478,8 @@ ComparePrecise:
   Сверим ответ `mpf_abs` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed number\real\libtomfloat\mpf_abs(a b)
-  int: matches observed = expected
+  int: observed := number\real\libtomfloat\mpf_abs(a b)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3220,8 +3220,8 @@ ComparePrecise:
   Сколько двоичных цифр требуется для числа 37? Из длины 32-битного слова вычтем число начальных нулей.
 
   ```lm2
-  uint: value 37
-  int: digits 32 - number\real\libbf\clz32(value)
+  uint: value := 37
+  int: digits := 32 - number\real\libbf\clz32(value)
   ```
 
   Запись 100101 занимает шесть разрядов.
@@ -3447,8 +3447,8 @@ ComparePrecise:
   Сверим ответ `mpf_normalize` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed number\real\libtomfloat\mpf_normalize(a)
-  int: matches observed = expected
+  int: observed := number\real\libtomfloat\mpf_normalize(a)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3735,8 +3735,8 @@ ComparePrecise:
   Сверим ответ `mpf_cos` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed number\real\libtomfloat\mpf_cos(a b)
-  int: matches observed = expected
+  int: observed := number\real\libtomfloat\mpf_cos(a b)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4018,8 +4018,8 @@ ComparePrecise:
   Сверим ответ `mpf_ln` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed number\real\libtomfloat\mpf_ln(a b)
-  int: matches observed = expected
+  int: observed := number\real\libtomfloat\mpf_ln(a b)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4283,8 +4283,8 @@ ComparePrecise:
   Сверим ответ `resize` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed number\real\libbf\resize(r len)
-  int: matches observed = expected
+  int: observed := number\real\libbf\resize(r len)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

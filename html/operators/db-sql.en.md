@@ -334,8 +334,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Compare the result of `PQsendQuery` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed db\sql\postgresql_libpq\PQsendQuery(conn query)
-  int: matches observed = expected
+  int: observed := db\sql\postgresql_libpq\PQsendQuery(conn query)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1635,12 +1635,12 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   SqliteBoundTotal:
       return: int
       run:
-          []char: databasePath ":memory:\0"
-          []char: createItemsSql "CREATE TABLE item(quantity INT, price INT)\0"
-          []char: insertItemSql "INSERT INTO item VALUES(?1, ?2)\0"
-          []char: selectTotalSql "SELECT sum(quantity * price) FROM item\0"
-          @db\sql\sqlite3\sqlite3: connection 0
-          @db\sql\sqlite3\sqlite3_stmt: statement 0
+          []char: databasePath := ":memory:\0"
+          []char: createItemsSql := "CREATE TABLE item(quantity INT, price INT)\0"
+          []char: insertItemSql := "INSERT INTO item VALUES(?1, ?2)\0"
+          []char: selectTotalSql := "SELECT sum(quantity * price) FROM item\0"
+          @db\sql\sqlite3\sqlite3: connection := 0
+          @db\sql\sqlite3\sqlite3_stmt: statement := 0
           Standard\assert(db\sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\exec(connection, @createItemsSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\prepare_v2(connection, @insertItemSql[0], -1, @statement, 0) = SqliteNative\SQLITE_OK())
@@ -1655,7 +1655,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
           statement := 0
           Standard\assert(db\sql\prepare_v2(connection, @selectTotalSql[0], -1, @statement, 0) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\step(statement) = SqliteNative\SQLITE_ROW())
-          int: total db\sql\column_int(statement, 0)
+          int: total := db\sql\column_int(statement, 0)
           Standard\assert(total = 42)
           Standard\assert(db\sql\step(statement) = SqliteNative\SQLITE_DONE())
           Standard\assert(db\sql\finalize(statement) = SqliteNative\SQLITE_OK())
@@ -1717,8 +1717,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Compare the result of `bind_parameter_count` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured db\sql\sqlite3\bind_parameter_count(inputSqlite3Stmt1)
-  int: atLeast16 measured >= 16
+  int: measured := db\sql\sqlite3\bind_parameter_count(inputSqlite3Stmt1)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2451,8 +2451,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
   Compare the result of `lo_tell` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed db\sql\postgresql_libpq\lo_tell(conn fd)
-  int: matches observed = expected
+  int: observed := db\sql\postgresql_libpq\lo_tell(conn fd)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3334,8 +3334,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Compare the result of `vfs_unregister` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed db\sql\sqlite3\vfs_unregister(inputSqlite3Vfs1)
-  int: matches observed = expected
+  int: observed := db\sql\sqlite3\vfs_unregister(inputSqlite3Vfs1)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

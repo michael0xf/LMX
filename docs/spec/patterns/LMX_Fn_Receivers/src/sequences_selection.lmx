@@ -10,13 +10,13 @@ FxSeqIndices:
         throws: copy(@FxThrows\sequence)
         FxSeqInfo\get(source)
         FxSeqInfo\get(indices)
-        int: total length(source)
-        int: count length(indices)
-        @: checked FxSeqAllocate\make([]int, count)
-        int: i 0
+        int: total := length(source)
+        int: count := length(indices)
+        @: checked := FxSeqAllocate\make([]int, count)
+        int: i := 0
         while: i < count
-            @: value FxSeqRead\read(indices i)
-            int: at \value
+            @: value := FxSeqRead\read(indices i)
+            int: at := \value
             if: at < 0 || at >= total
                 throw: ReceiverIndex()
             checked[i] := at
@@ -31,12 +31,12 @@ FxSeqSelection:
     return: @
     copySelected:
         throws: copy(@FxThrows\sequence)
-        @: info FxSeqInfo\get(source)
-        int: count length(positions)
-        @: out FxSeqAllocate\make(info\arrayType count)
-        int: i 0
+        @: info := FxSeqInfo\get(source)
+        int: count := length(positions)
+        @: out := FxSeqAllocate\make(info\arrayType count)
+        int: i := 0
         while: i < count
-            @: value FxSeqRead\read(source, positions[i])
+            @: value := FxSeqRead\read(source, positions[i])
             FxKernel\arrayWrite(target := out, index := i, value := value)
             i += 1
         return: out
@@ -47,7 +47,7 @@ FxSeqSelect:
     return: @
     select:
         throws: copy(@FxThrows\sequence)
-        @: positions FxSeqIndices\check(source indices)
+        @: positions := FxSeqIndices\check(source indices)
         return: FxSeqSelection\copySelected(source positions)
 
 FxSeqOmit:
@@ -56,11 +56,11 @@ FxSeqOmit:
     return: @
     omit:
         throws: copy(@FxThrows\sequence)
-        @: positions FxSeqIndices\check(source indices)
-        @: info FxSeqInfo\get(source)
-        int: count length(source)
-        @: excluded FxSeqAllocate\make([]int, count)
-        int: i 0
+        @: positions := FxSeqIndices\check(source indices)
+        @: info := FxSeqInfo\get(source)
+        int: count := length(source)
+        @: excluded := FxSeqAllocate\make([]int, count)
+        int: i := 0
         while: i < count
             excluded[i] := 0
             i += 1
@@ -68,12 +68,12 @@ FxSeqOmit:
         while: i < length(positions)
             excluded[positions[i]] := 1
             i += 1
-        @: out FxSeqAllocate\make(info\arrayType count)
-        int: used 0
+        @: out := FxSeqAllocate\make(info\arrayType count)
+        int: used := 0
         i := 0
         while: i < count
             if: excluded[i] = 0
-                @: value FxSeqRead\read(source i)
+                @: value := FxSeqRead\read(source i)
                 FxKernel\arrayWrite(target := out, index := used, value := value)
                 used += 1
             i += 1
@@ -88,18 +88,18 @@ FxSeqReorder:
         throws: copy(@FxThrows\reorder)
         FxSeqInfo\get(source)
         FxSeqInfo\get(permutation)
-        int: count length(source)
+        int: count := length(source)
         if: length(permutation) != count
             throw: ReceiverPermutation()
-        @: positions FxSeqIndices\check(source permutation)
-        @: seen FxSeqAllocate\make([]int, count)
-        int: i 0
+        @: positions := FxSeqIndices\check(source permutation)
+        @: seen := FxSeqAllocate\make([]int, count)
+        int: i := 0
         while: i < count
             seen[i] := 0
             i += 1
         i := 0
         while: i < count
-            int: at positions[i]
+            int: at := positions[i]
             if: seen[at] != 0
                 throw: ReceiverPermutation()
             seen[at] := 1
@@ -112,7 +112,7 @@ FxSeqProject:
     return: @
     project:
         throws: copy(@FxThrows\sequence)
-        @: selected FxSeqSelect\select(source indices)
+        @: selected := FxSeqSelect\select(source indices)
         # One merge map, including repeated targets, cycles and owners.
         # The empty overlay supplies the second explicit merge source.
         return: (merge(selected, ()))
@@ -130,24 +130,24 @@ FxSeqBind:
     return: @
     bind:
         throws: copy(@FxThrows\traversal)
-        @: heldItems items
+        @: heldItems := items
         FxSeqInfo\get(heldItems)
-        int: count length(heldItems)
-        @: out FxSeqAllocate\make([]@, 0)
-        @: info FxSeqInfo\get(out)
+        int: count := length(heldItems)
+        @: out := FxSeqAllocate\make([]@, 0)
+        @: info := FxSeqInfo\get(out)
         if: count = 0
             return: out
-        @: heldNext next
-        int: i 0
+        @: heldNext := next
+        int: i := 0
         while: i < count
-            @: item FxSeqRead\read(heldItems i)
-            @: part FxApply\apply(heldNext, FxOne\make(item))
+            @: item := FxSeqRead\read(heldItems i)
+            @: part := FxApply\apply(heldNext, FxOne\make(item))
             FxSeqInfo\get(part)
-            int: before length(out)
-            int: added length(part)
-            int: after FxSeqSize\sum(before added info\maxLength)
+            int: before := length(out)
+            int: added := length(part)
+            int: after := FxSeqSize\sum(before added info\maxLength)
             sys\resize(out after)
-            int: j 0
+            int: j := 0
             while: j < added
                 out[before + j] := FxSeqRead\read(part j)
                 j += 1

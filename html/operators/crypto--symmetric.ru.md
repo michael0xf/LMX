@@ -275,8 +275,8 @@
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_stream_chacha20_ietf_keybytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -1262,8 +1262,8 @@
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_stream_salsa208_keybytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_stream_salsa208_keybytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_stream_salsa208_keybytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -1571,8 +1571,8 @@
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_ipcrypt_bytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_ipcrypt_bytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_ipcrypt_bytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -1992,8 +1992,8 @@
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_stream_keybytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_stream_keybytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_stream_keybytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -2422,9 +2422,9 @@
   Проверим `AES` без промежуточного вывода.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_aes_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_aes_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -2978,8 +2978,8 @@
   Сверим ответ `mbedtls_cipher_info_has_variable_iv_size` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
-  int: matches observed = expected
+  int: observed := crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3230,9 +3230,9 @@
   Проверим `CAMELLIA` без промежуточного вывода.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_camellia_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_camellia_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -3585,8 +3585,8 @@
   Сверим ответ `mbedtls_cipher_get_iv_size` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed crypto\mbedtls\mbedtls_cipher_get_iv_size(ctx)
-  int: matches observed = expected
+  int: observed := crypto\mbedtls\mbedtls_cipher_get_iv_size(ctx)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5486,9 +5486,9 @@
   Проверим `DES` без промежуточного вывода.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_des_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_des_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -5604,8 +5604,8 @@
   Проверим, успешно ли завершился вызов `mbedtls_oid_get_cipher_alg`.
 
   ```lm2
-  int: status crypto\mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
-  int: succeeded status = 0
+  int: status := crypto\mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

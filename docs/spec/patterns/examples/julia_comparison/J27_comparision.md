@@ -57,10 +57,10 @@ Example:
     return: @
     run:
         throws: copy(@sys\resize\throws)
-        int: n length(values)
-        []int: same []
+        int: n := length(values)
+        []int: same := []
         sys\resize(same n)
-        int: i n - 1
+        int: i := n - 1
         while: i > 0
             same[i] := values[i] = values[i - 1]
             values[i] := values[i - 1]
@@ -82,7 +82,7 @@ Example:
     return: @
     run:
         throws: copy(@slice\throws) copy(@`.:`\throws) copy(@`:=`\throws) copy(@`=`\throws)
-        @: before values[:]
+        @: before := values[:]
         values[1:] .: values[:-1]
         if: length(values) > 0
             values[0] := next

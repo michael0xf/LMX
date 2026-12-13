@@ -13,8 +13,8 @@ SameEntryName:
     const: @char: second
     return: int
     run:
-        int: mode 2
-        int: order archive\minizip\unzStringFileNameCompare(first second mode)
+        int: mode := 2
+        int: order := archive\minizip\unzStringFileNameCompare(first second mode)
         return: order = 0
 ```
 
@@ -259,8 +259,8 @@ archive\minizip\unzClose(input_file)
 Compare the result of `unzClose` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed archive\minizip\unzClose(file)
-int: matches observed = expected
+int: observed := archive\minizip\unzClose(file)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1860,14 +1860,14 @@ include: "../bindings/extensions/xlsxio_minizip.lm2"
 MinizipEntry:
     return: int
     run:
-        archive\minizip\zipFile: writer archive\zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
+        archive\minizip\zipFile: writer := archive\zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
         [3]char: text
         Standard\memset(@text[0], 0, 3)
         Standard\assert(writer != 0)
         Standard\assert(archive\zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative\Z_DEFLATED(), 6) = MinizipNative\ZIP_OK())
         Standard\assert(archive\zipWriteInFileInZip(writer, "42", 2) = MinizipNative\ZIP_OK())
         Standard\assert(archive\zipCloseFileInZip(writer) = MinizipNative\ZIP_OK() && archive\zipClose(writer, 0) = MinizipNative\ZIP_OK())
-        archive\minizip\unzFile: reader archive\unzOpen("value.zip")
+        archive\minizip\unzFile: reader := archive\unzOpen("value.zip")
         Standard\assert(reader != 0)
         Standard\assert(archive\unzLocateFile(reader, "value.txt", 1) = MinizipNative\UNZ_OK() && archive\unzOpenCurrentFile(reader) = MinizipNative\UNZ_OK())
         Standard\assert(archive\unzReadCurrentFile(reader, @text[0], 2) = 2 && Standard\strcmp(@text[0], "42") = 0)

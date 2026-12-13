@@ -15,7 +15,7 @@ ReadJpegHeader:
     @: source
     return: image\tjpgdec\JRESULT
     run:
-        size_t: capacity 4096
+        size_t: capacity := 4096
         return: image\tjpgdec\jd_prepare(decoder readBytes pool capacity source)
 ```
 

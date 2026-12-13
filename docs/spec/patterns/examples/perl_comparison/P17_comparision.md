@@ -51,21 +51,21 @@ Example:
     return: @
     run:
         throws: copy(@sys\resize\throws) copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []@: out []
-        int: skipped 0
-        int: i 0
+        []@: out := []
+        int: skipped := 0
+        int: i := 0
         while: i < length(text)
             while: i < length(text) && Ascii\letter(text[i]) = 0
                 i += 1
-            int: begin i
+            int: begin := i
             while: i < length(text) && Ascii\letter(text[i]) != 0
                 i += 1
             if: i > begin && i - begin < minimum
                 skipped += 1
             if: i > begin && i - begin >= minimum
-                []char: word []
+                []char: word := []
                 sys\resize(word, i - begin)
-                int: j 0
+                int: j := 0
                 while: j < length(word)
                     word[j] := text[begin + j]
                     j += 1
@@ -92,8 +92,8 @@ Example:
     return: @
     run:
         throws: copy(@partial\throws) copy(@byteText\throws) copy(@atLeast\throws) copy(@eachMatch\throws) copy(@collect\throws) copy(@map\throws) copy(@matchedValue\throws) copy(@filter\throws)
-        @: words map(collect(eachMatch(byteText(text), (asciiLetter atLeast 1))), matchedValue)
-        @: selected filter(words, partial(@LongWord\test, (minimum)))
+        @: words := map(collect(eachMatch(byteText(text), (asciiLetter atLeast 1))), matchedValue)
+        @: selected := filter(words, partial(@LongWord\test, (minimum)))
         return: (selected; length(words) - length(selected))
 ```
 

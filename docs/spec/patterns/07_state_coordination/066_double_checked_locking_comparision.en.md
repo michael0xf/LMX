@@ -15,14 +15,14 @@ Equal fast-path cost is not promised: an LMX client sends a request. A reentrant
 ```lmx
 LazyMessage:
     @: build
-    int: ready 0
-    int: value 0
+    int: ready := 0
+    int: value := 0
     return: int
     get:
-        if: node\ready = 0
-            node\value := build()
-            node\ready := 1
-        return: node\value
+        if: node\int\ready = 0
+            node\int\value := build()
+            node\int\ready := 1
+        return: node\int\value
 ```
 
 In LMX a single owner receives [messages](../MESSAGE_HTTP_PROFILE.md) and processes them one at a time. Only that owner can change the data.

@@ -559,8 +559,8 @@ A calendar representation splits time into a date and time of day under the sele
   Record the answer from `GetDateTimeLocalePreferences` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\time\sdl\GetDateTimeLocalePreferences(dateFormat timeFormat)
+  int: matches := 0
+  native_bool: flag := os\time\sdl\GetDateTimeLocalePreferences(dateFormat timeFormat)
   if: flag
       matches += 1
   ```
@@ -842,8 +842,8 @@ Waiting pauses work for an interval or until a specified condition.
   Record the answer from `GetCurrentTime` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\time\sdl\GetCurrentTime(ticks)
+  int: matches := 0
+  native_bool: flag := os\time\sdl\GetCurrentTime(ticks)
   if: flag
       matches += 1
   ```

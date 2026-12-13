@@ -12,7 +12,7 @@ CaptureCapacity:
     @text\regex\pcre2\pcre2_match_data_8: matchData
     return: uint32_t
     run:
-        uint32_t: pairs text\regex\pcre2\pcre2_get_ovector_count_8(matchData)
+        uint32_t: pairs := text\regex\pcre2\pcre2_get_ovector_count_8(matchData)
         return: pairs - 1
 ```
 
@@ -519,12 +519,12 @@ Pcre2Capture:
     run:
         int: error
         size_t: offset
-        @text\regex\pcre2\pcre2_code_8: pattern text\regex\pcre2_compile_8((cast: (text\regex\pcre2\PCRE2_SPTR8) "^([a-z]+)=([0-9]+)$"), Pcre2Native\PCRE2_ZERO_TERMINATED(), 0, @error, @offset, 0)
+        @text\regex\pcre2\pcre2_code_8: pattern := text\regex\pcre2_compile_8((cast: (text\regex\pcre2\PCRE2_SPTR8) "^([a-z]+)=([0-9]+)$"), Pcre2Native\PCRE2_ZERO_TERMINATED(), 0, @error, @offset, 0)
         Standard\assert(pattern != 0)
-        @text\regex\pcre2\pcre2_match_data_8: match text\regex\pcre2_match_data_create_from_pattern_8(pattern, 0)
+        @text\regex\pcre2\pcre2_match_data_8: match := text\regex\pcre2_match_data_create_from_pattern_8(pattern, 0)
         Standard\assert(match != 0)
         Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=42"), 7, 0, 0, match, 0) = 3)
-        @size_t: bounds text\regex\pcre2_get_ovector_pointer_8(match)
+        @size_t: bounds := text\regex\pcre2_get_ovector_pointer_8(match)
         Standard\assert(bounds[2] = 0 && bounds[3] = 4 && bounds[4] = 5 && bounds[5] = 7)
         Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=x"), 6, 0, 0, match, 0) = Pcre2Native\PCRE2_ERROR_NOMATCH())
         text\regex\pcre2_match_data_free_8(match)
@@ -1992,8 +1992,8 @@ text\regex\pcre2\pcre2_get_match_data_size_8(input_arg1)
 Compare the result of `pcre2_get_match_data_size_8` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured text\regex\pcre2\pcre2_get_match_data_size_8(inputPcre2MatchData81)
-int: atLeast16 measured >= 16
+size_t: measured := text\regex\pcre2\pcre2_get_match_data_size_8(inputPcre2MatchData81)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -2034,8 +2034,8 @@ text\regex\pcre2\pcre2_get_ovector_count_16(input_arg1)
 Compare the result of `pcre2_get_ovector_count_16` with a threshold of 16, including the boundary.
 
 ```lm2
-uint32_t: measured text\regex\pcre2\pcre2_get_ovector_count_16(inputPcre2MatchData161)
-int: atLeast16 measured >= 16
+uint32_t: measured := text\regex\pcre2\pcre2_get_ovector_count_16(inputPcre2MatchData161)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -3739,8 +3739,8 @@ text\regex\pcre2\pcre2_next_match_8(input_arg1 input_arg2 input_arg3)
 Compare the result of `pcre2_next_match_8` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed text\regex\pcre2\pcre2_next_match_8(inputPcre2MatchData81 inputSizeT2 inputUint32T3)
-int: matches observed = expected
+int: observed := text\regex\pcre2\pcre2_next_match_8(inputPcre2MatchData81 inputSizeT2 inputUint32T3)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4473,8 +4473,8 @@ text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(input_arg1)
 Compare the result of `pcre2_serialize_get_number_of_codes_8` with a threshold of 16, including the boundary.
 
 ```lm2
-int32_t: measured text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(inputUint8TPtr1)
-int: atLeast16 measured >= 16
+int32_t: measured := text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(inputUint8TPtr1)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -5328,8 +5328,8 @@ text\regex\pcre2\pcre2_set_heap_limit_8(input_arg1 input_arg2)
 Compare the result of `pcre2_set_heap_limit_8` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed text\regex\pcre2\pcre2_set_heap_limit_8(inputPcre2MatchContext81 inputUint32T2)
-int: matches observed = expected
+int: observed := text\regex\pcre2\pcre2_set_heap_limit_8(inputPcre2MatchContext81 inputUint32T2)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5433,8 +5433,8 @@ text\regex\pcre2\pcre2_set_match_limit_8(input_arg1 input_arg2)
 Compare the result of `pcre2_set_match_limit_8` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed text\regex\pcre2\pcre2_set_match_limit_8(inputPcre2MatchContext81 inputUint32T2)
-int: matches observed = expected
+int: observed := text\regex\pcre2\pcre2_set_match_limit_8(inputPcre2MatchContext81 inputUint32T2)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5631,8 +5631,8 @@ text\regex\pcre2\pcre2_set_max_pattern_length_8(input_arg1 input_arg2)
 Compare the result of `pcre2_set_max_pattern_length_8` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed text\regex\pcre2\pcre2_set_max_pattern_length_8(inputPcre2CompileContext81 inputSizeT2)
-int: matches observed = expected
+int: observed := text\regex\pcre2\pcre2_set_max_pattern_length_8(inputPcre2CompileContext81 inputSizeT2)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6396,8 +6396,8 @@ text\regex\pcre2\pcre2_set_substitute_callout_8(input_arg1 input_arg2 input_arg3
 Compare the result of `pcre2_set_substitute_callout_8` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed text\regex\pcre2\pcre2_set_substitute_callout_8(inputPcre2MatchContext81 inputPcre2SetSubstituteCallout8Arg2Callback2 arg3)
-int: matches observed = expected
+int: observed := text\regex\pcre2\pcre2_set_substitute_callout_8(inputPcre2MatchContext81 inputPcre2SetSubstituteCallout8Arg2Callback2 arg3)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -7668,8 +7668,8 @@ text\regex\pcre2\pcre2_substring_number_from_name_8(input_arg1 input_arg2)
 A capture group in the regular expression has a unique name. Look up its number to retrieve the match later.
 
 ```lm2
-int: groupNumber text\regex\pcre2\pcre2_substring_number_from_name_8(pattern groupName)
-int: found groupNumber > 0
+int: groupNumber := text\regex\pcre2\pcre2_substring_number_from_name_8(pattern groupName)
+int: found := groupNumber > 0
 ```
 
 A positive result is the group number. A missing name or a name shared by different group numbers yields a negative error code.

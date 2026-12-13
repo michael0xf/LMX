@@ -51,28 +51,28 @@
 
 ```lmx
 AdderPrototype:
-    int: first 0
+    int: first := 0
     Add:
         int: second
         return: int
         add:
-            @: owner parent(node)
-            return: owner\first + second
+            @: owner := parent(node)
+            return: owner\int\first + second
 
 MakeAdder:
     int: first
     return: @
     make:
-        @: owner (merge(@AdderPrototype, ()))
+        @: owner := (merge(@AdderPrototype, ()))
         owner := parent(@owner\Add)
-        owner\first := first
+        owner\int\first := first
         return: @owner\Add\add
 
 Example:
     int: value
     return: int
     run:
-        @: add5 MakeAdder\make(5)
+        @: add5 := MakeAdder\make(5)
         return: add5(value)
 ```
 
@@ -93,7 +93,7 @@ Example:
     return: int
     run:
         throws: copy(@partial\throws)
-        @: add5 (partial Addition\add (5))
+        @: add5 := (partial Addition\add (5))
         return: add5(value)
 ```
 

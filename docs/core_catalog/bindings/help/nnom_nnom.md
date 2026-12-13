@@ -226,8 +226,8 @@ ml\nnom\Concat(input_axis)
 Save the address returned by `Concat` and check it before accessing the data.
 
 ```lm2
-@ml\nnom\nnom_layer_t: address ml\nnom\Concat(axis)
-int: hasAddress address != 0
+@ml\nnom\nnom_layer_t: address := ml\nnom\Concat(axis)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1090,8 +1090,8 @@ ml\nnom\act_get_dec_bit(input_type input_dec_bit)
 Compare the result of `act_get_dec_bit` with a reference value `expected` of the same type.
 
 ```lm2
-int32_t: observed ml\nnom\act_get_dec_bit(givenType dec_bit)
-int: matches observed = expected
+int32_t: observed := ml\nnom\act_get_dec_bit(givenType dec_bit)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1361,8 +1361,8 @@ ml\nnom\activation_free(input_layer)
 Call `activation_free` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnom\nnom_status_t: observed ml\nnom\activation_free(layer)
-int: matched observed = expectedStatus
+ml\nnom\nnom_status_t: observed := ml\nnom\activation_free(layer)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1467,8 +1467,8 @@ ml\nnom\add_s(input_config)
 Save the address returned by `add_s` and check it before accessing the data.
 
 ```lm2
-@ml\nnom\nnom_layer_t: address ml\nnom\add_s(config)
-int: hasAddress address != 0
+@ml\nnom\nnom_layer_t: address := ml\nnom\add_s(config)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1701,8 +1701,8 @@ ml\nnom\check_model_version(input_model_version)
 Call `check_model_version` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnom\nnom_status_t: observed ml\nnom\check_model_version(model_version)
-int: matched observed = expectedStatus
+ml\nnom\nnom_status_t: observed := ml\nnom\check_model_version(model_version)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1899,8 +1899,8 @@ ml\nnom\conv2d_free(input_layer)
 Call `conv2d_free` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnom\nnom_status_t: observed ml\nnom\conv2d_free(layer)
-int: matched observed = expectedStatus
+ml\nnom\nnom_status_t: observed := ml\nnom\conv2d_free(layer)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1975,8 +1975,8 @@ ml\nnom\conv2d_s(input_config)
 Save the address returned by `conv2d_s` and check it before accessing the data.
 
 ```lm2
-@ml\nnom\nnom_layer_t: address ml\nnom\conv2d_s(config)
-int: hasAddress address != 0
+@ml\nnom\nnom_layer_t: address := ml\nnom\conv2d_s(config)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2124,8 +2124,8 @@ ml\nnom\conv_output_length(input_input_length input_filter_size input_padding in
 Compare the result of `conv_output_length` with a threshold of 16, including the boundary.
 
 ```lm2
-uint32_t: measured ml\nnom\conv_output_length(input_length filter_size padding stride dilation)
-int: atLeast16 measured >= 16
+uint32_t: measured := ml\nnom\conv_output_length(input_length filter_size padding stride dilation)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -2446,8 +2446,8 @@ ml\nnom\dense_free(input_layer)
 Call `dense_free` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnom\nnom_status_t: observed ml\nnom\dense_free(layer)
-int: matched observed = expectedStatus
+ml\nnom\nnom_status_t: observed := ml\nnom\dense_free(layer)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2987,8 +2987,8 @@ ml\nnom\gru_cell_s(input_config)
 Save the address returned by `gru_cell_s` and check it before accessing the data.
 
 ```lm2
-@ml\nnom\nnom_rnn_cell_t: address ml\nnom\gru_cell_s(config)
-int: hasAddress address != 0
+@ml\nnom\nnom_rnn_cell_t: address := ml\nnom\gru_cell_s(config)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4477,9 +4477,9 @@ include: "../bindings/ml.lm2"
 QuantizedDenseRelu:
     return: int
     run:
-        [2]int8_t: input [2, 4]
-        [4]int8_t: weights [3, 1, -3, -1]
-        [2]int8_t: bias [0, 0]
+        [2]int8_t: input := [2, 4]
+        [4]int8_t: weights := [3, 1, -3, -1]
+        [2]int8_t: bias := [0, 0]
         [2]int8_t: output
         ml\local_fully_connected_q7(@input[0] @weights[0] 2 2 0 1 @bias[0] @output[0] 0)
         Standard\assert(output[0] = 5 && output[1] = -5)
@@ -6780,8 +6780,8 @@ ml\nnom\nnom_io_length(input_io)
 Compare the result of `nnom_io_length` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured ml\nnom\nnom_io_length(io)
-int: atLeast16 measured >= 16
+size_t: measured := ml\nnom\nnom_io_length(io)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -7894,8 +7894,8 @@ ml\nnom\softmax_s(input_config)
 Save the address returned by `softmax_s` and check it before accessing the data.
 
 ```lm2
-@ml\nnom\nnom_layer_t: address ml\nnom\softmax_s(config)
-int: hasAddress address != 0
+@ml\nnom\nnom_layer_t: address := ml\nnom\softmax_s(config)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -8356,8 +8356,8 @@ ml\nnom\tensor_size(input_t)
 Compare the result of `tensor_size` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured ml\nnom\tensor_size(t)
-int: atLeast16 measured >= 16
+size_t: measured := ml\nnom\tensor_size(t)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

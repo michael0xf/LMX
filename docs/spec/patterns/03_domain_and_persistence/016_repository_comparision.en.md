@@ -26,14 +26,14 @@ Repository:
         @: row
         return: int
         accepts:
-            return: row\id = id
+            return: row\int\id = id
     ---
     find:
         throws: copy(@FxThrows\predicate) copy(@partial\throws)
-        @: found findFirst(rows, partial(@Match\accepts, (id)))
+        @: found := findFirst(rows, partial(@Match\accepts, (id)))
         if: found\present != 0
             return: \found\value
-        @: missing 0
+        @: missing := 0
         return: missing
 ```
 

@@ -1392,8 +1392,8 @@ Vector components, arithmetic, norms, directions and products.
   In two seconds an object moves 2, 3 and 6 metres along the three axes. The vector shift stores those components.
 
   ```lm2
-  float: metres math\linear\linmath\vec3_len(shift)
-  float: speed metres / 2.0
+  float: metres := math\linear\linmath\vec3_len(shift)
+  float: speed := metres / 2.0
   ```
 
   The displacement is seven metres. Straight-line motion gives an average speed of 3.5 m/s.
@@ -1466,17 +1466,17 @@ Vector components, arithmetic, norms, directions and products.
   LinmathTriangleNormal:
       return: int
       run:
-          math\linear\linmath\vec3: a [0.0, 0.0, 0.0]
-          math\linear\linmath\vec3: b [3.0, 0.0, 0.0]
-          math\linear\linmath\vec3: c [0.0, 4.0, 0.0]
-          math\linear\linmath\vec3: ab [0.0, 0.0, 0.0]
-          math\linear\linmath\vec3: ac [0.0, 0.0, 0.0]
-          math\linear\linmath\vec3: cross [0.0, 0.0, 0.0]
-          math\linear\linmath\vec3: normal [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: a := [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: b := [3.0, 0.0, 0.0]
+          math\linear\linmath\vec3: c := [0.0, 4.0, 0.0]
+          math\linear\linmath\vec3: ab := [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: ac := [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: cross := [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: normal := [0.0, 0.0, 0.0]
           math\linear\linmath\vec3_sub(ab b a)
           math\linear\linmath\vec3_sub(ac c a)
           math\linear\vec3_mul_cross(cross ab ac)
-          float: area 0.5 * math\linear\vec3_len(cross)
+          float: area := 0.5 * math\linear\vec3_len(cross)
           Standard\assert(area > 0.0)
           math\linear\linmath\vec3_norm(normal cross)
           Standard\assert(area = 6.0)
@@ -1535,13 +1535,13 @@ Vector components, arithmetic, norms, directions and products.
   LinmathUnitDirection:
       return: int
       run:
-          math\linear\linmath\vec3: start [1.0, 2.0, 3.0]
-          math\linear\linmath\vec3: target [4.0, 6.0, 3.0]
-          math\linear\linmath\vec3: difference [0.0, 0.0, 0.0]
-          math\linear\linmath\vec3: direction [0.0, 0.0, 0.0]
-          math\linear\linmath\vec3: step [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: start := [1.0, 2.0, 3.0]
+          math\linear\linmath\vec3: target := [4.0, 6.0, 3.0]
+          math\linear\linmath\vec3: difference := [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: direction := [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: step := [0.0, 0.0, 0.0]
           math\linear\linmath\vec3_sub(difference target start)
-          float: distance math\linear\vec3_len(difference)
+          float: distance := math\linear\vec3_len(difference)
           Standard\assert(distance > 0.0)
           math\linear\linmath\vec3_norm(direction difference)
           math\linear\linmath\vec3_scale(step direction 2.0)
@@ -1585,9 +1585,9 @@ Vector components, arithmetic, norms, directions and products.
   LinmathReflection:
       return: int
       run:
-          math\linear\linmath\vec3: incoming [3.0, -4.0, 0.0]
-          math\linear\linmath\vec3: normal [0.0, 1.0, 0.0]
-          math\linear\linmath\vec3: reflected [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: incoming := [3.0, -4.0, 0.0]
+          math\linear\linmath\vec3: normal := [0.0, 1.0, 0.0]
+          math\linear\linmath\vec3: reflected := [0.0, 0.0, 0.0]
           math\linear\linmath\vec3_reflect(reflected incoming normal)
           Standard\assert(reflected[0] = 3.0)
           Standard\assert(reflected[1] = 4.0)
@@ -3023,8 +3023,8 @@ Vector components, arithmetic, norms, directions and products.
   Measure how far the result of `vec4_len` lies from `reference`.
 
   ```lm2
-  float: observed math\linear\linmath\vec4_len(v)
-  float: difference observed - reference
+  float: observed := math\linear\linmath\vec4_len(v)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -3587,8 +3587,8 @@ The dot product is 1 × 3 + 2 × 4, or 11. In the same fixed-point format this i
   The motion step is (−3, 2) and the east unit vector is (1, 0). Find the eastward component.
 
   ```lm2
-  float: along math\linear\linmath\vec2_mul_inner(step east)
-  int: westward along < 0.0
+  float: along := math\linear\linmath\vec2_mul_inner(step east)
+  int: westward := along < 0.0
   ```
 
   The projection is −3. The object moved three units west.
@@ -3659,7 +3659,7 @@ RoundTrip:
     const: math\linear\linmath\vec2: displacement
     return: float
     run:
-        float: distance math\linear\linmath\vec2_len(displacement)
+        float: distance := math\linear\linmath\vec2_len(displacement)
         return: distance * 2.0
 ```
 

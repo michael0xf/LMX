@@ -74,8 +74,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
   Record the answer from `crypto_core_ristretto255_is_valid_point` and count true results.
 
   ```lm2
-  int: matches 0
-  int: flag crypto\libsodium\crypto_core_ristretto255_is_valid_point(p)
+  int: matches := 0
+  int: flag := crypto\libsodium\crypto_core_ristretto255_is_valid_point(p)
   if: flag
       matches += 1
   ```
@@ -1120,8 +1120,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Compare the result of `mbedtls_ecp_is_zero` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed crypto\mbedtls\mbedtls_ecp_is_zero(pt)
-  int: matches observed = expected
+  int: observed := crypto\mbedtls\mbedtls_ecp_is_zero(pt)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

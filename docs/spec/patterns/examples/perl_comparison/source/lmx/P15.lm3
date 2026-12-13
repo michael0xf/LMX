@@ -10,5 +10,5 @@ Example:
     return: @
     run:
         throws: copy(@filter\throws)
-        @: accepted filter(items, @Identifier\test)
+        @: accepted := filter(items, @Identifier\test)
         return: (accepted; length(items) - length(accepted))

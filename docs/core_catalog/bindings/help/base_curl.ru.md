@@ -294,8 +294,8 @@ net\curl\curl_easy_getinfo_activesocket(input_easy input_socket)
 
 ```lm2
 net\curl\curl_socket_t: socket
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_activesocket(easy, @socket)
-int: connected status = 0 && socket != CurlNative\CURL_SOCKET_BAD()
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_activesocket(easy, @socket)
+int: connected := status = 0 && socket != CurlNative\CURL_SOCKET_BAD()
 ```
 
 Даже при успешном запросе libcurl может вернуть `CURL_SOCKET_BAD`. Тогда у цикла событий нет сокета для наблюдения.
@@ -336,8 +336,8 @@ net\curl\curl_easy_getinfo_certinfo(input_easy input_certificates)
 
 ```lm2
 @net\curl\struct_curl_certinfo: chain
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_certinfo(easy, @chain)
-int: readable status = 0 && chain != 0
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_certinfo(easy, @chain)
+int: readable := status = 0 && chain != 0
 ```
 
 Если `readable` равно 1, можно прочитать число сертификатов в поле `num_of_certs`. Оно может быть нулевым. Память принадлежит libcurl.
@@ -378,8 +378,8 @@ net\curl\curl_easy_getinfo_cookielist(input_easy input_cookies)
 
 ```lm2
 @net\curl\struct_curl_slist: cookies
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_cookielist(easy, @cookies)
-int: hasCookies status = 0 && cookies != 0
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_cookielist(easy, @cookies)
+int: hasCookies := status = 0 && cookies != 0
 if: hasCookies
     net\curl\curl_slist_free_all(cookies)
 ```
@@ -422,8 +422,8 @@ net\curl\curl_easy_getinfo_effective_url(input_easy input_url)
 
 ```lm2
 @char: finalUrl
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_effective_url(easy, @finalUrl)
-int: canRead status = 0 && finalUrl != 0
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_effective_url(easy, @finalUrl)
+int: canRead := status = 0 && finalUrl != 0
 ```
 
 Если `canRead` равно 1, `finalUrl` указывает на строку с полным адресом. Скопируйте строку, если она понадобится после удаления дескриптора.
@@ -463,9 +463,9 @@ net\curl\curl_easy_getinfo_response_code(input_easy input_status)
 После HTTP-запроса проверим, вернул ли сервер код 404. Дескриптор easy хранит сведения о последней передаче.
 
 ```lm2
-long: response 0
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_response_code(easy, @response)
-int: notFound status = 0 && response = 404
+long: response := 0
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_response_code(easy, @response)
+int: notFound := status = 0 && response = 404
 ```
 
 Значение 0 в status подтверждает, что код ответа прочитан. Только после этого проверяем сам ответ сервера.
@@ -505,9 +505,9 @@ net\curl\curl_easy_getinfo_size_download_t(input_easy input_bytes)
 Сверим размер загруженных данных с ожидаемыми 4096 байтами. Информацию берём из easy после передачи.
 
 ```lm2
-net\curl\curl_off_t: bytes 0
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_size_download_t(easy, @bytes)
-int: completeLength status = 0 && bytes = 4096
+net\curl\curl_off_t: bytes := 0
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_size_download_t(easy, @bytes)
+int: completeLength := status = 0 && bytes = 4096
 ```
 
 Условие истинно, только если размер прочитан и равен 4096. Заголовки в это число не входят.
@@ -548,8 +548,8 @@ net\curl\curl_easy_getinfo_tls_ssl_ptr(input_easy input_session)
 
 ```lm2
 @net\curl\struct_curl_tlssessioninfo: session
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_tls_ssl_ptr(easy, @session)
-int: hasInfo status = 0 && session != 0
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_tls_ssl_ptr(easy, @session)
+int: hasInfo := status = 0 && session != 0
 ```
 
 Если `hasInfo` равно 1, можно проверить поле `internals`. Оно бывает пустым. Указатель на сведения принадлежит libcurl и нужен лишь на время чтения.
@@ -589,9 +589,9 @@ net\curl\curl_easy_getinfo_total_time(input_easy input_seconds)
 Сколько заняла последняя передача по дескриптору easy? Найдём передачи дольше четверти секунды.
 
 ```lm2
-double: seconds 0.0
-net\curl\CURLcode: status net\curl\curl_easy_getinfo_total_time(easy, @seconds)
-int: slow status = 0 && seconds > 0.25
+double: seconds := 0.0
+net\curl\CURLcode: status := net\curl\curl_easy_getinfo_total_time(easy, @seconds)
+int: slow := status = 0 && seconds > 0.25
 ```
 
 Длительность 0,30 секунды превысит порог, а ровно 0,25 секунды ещё укладывается в него.
@@ -1170,8 +1170,8 @@ net\curl\curl_easy_setopt_chunk_bgn_function(input_easy input_onBegin)
 При загрузке файлов по маске поручим `onBegin` проверять размер каждого файла до чтения.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_chunk_bgn_function(easy onBegin)
-int: filterReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_chunk_bgn_function(easy onBegin)
+int: filterReady := status = 0
 ```
 
 Для слишком большого файла обработчик может вернуть `CURL_CHUNK_BGN_FUNC_SKIP`. Тогда загрузка перейдёт к следующему файлу.
@@ -1211,8 +1211,8 @@ net\curl\curl_easy_setopt_chunk_end_function(input_easy input_onEnd)
 При загрузке нескольких файлов по маске поручим `onEnd` закрывать текущий выходной файл.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_chunk_end_function(easy onEnd)
-int: finishReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_chunk_end_function(easy onEnd)
+int: finishReady := status = 0
 ```
 
 После успешной обработки очередного файла `onEnd` возвращает `CURL_CHUNK_END_FUNC_OK`.
@@ -1252,8 +1252,8 @@ net\curl\curl_easy_setopt_closesocketfunction(input_easy input_closeSocket)
 У приложения есть список открытых сокетов. Поручим `closeSocket` убирать из него закрываемые сокеты.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_closesocketfunction(easy closeSocket)
-int: closeReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_closesocketfunction(easy closeSocket)
+int: closeReady := status = 0
 ```
 
 Обработчик должен закрыть сам сокет и удалить запись. При успешном закрытии он возвращает 0.
@@ -1293,8 +1293,8 @@ net\curl\curl_easy_setopt_conv_from_network_function(input_easy input_convert)
 Проверим, поддерживает ли библиотека старый обработчик `convert` для перекодировки входящих данных.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_conv_from_network_function(easy convert)
-int: unsupported status = CurlNative\CURLE_UNKNOWN_OPTION()
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_conv_from_network_function(easy convert)
+int: unsupported := status = CurlNative\CURLE_UNKNOWN_OPTION()
 ```
 
 Здесь библиотека возвращает `CURLE_UNKNOWN_OPTION`. Поэтому приложение должно само преобразовать полученные байты.
@@ -1334,8 +1334,8 @@ net\curl\curl_easy_setopt_curlu(input_easy input_address)
 Приложение уже собрало адрес из имени узла и пути в объекте `address` типа `CURLU`. Передадим этот объект целиком.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_curlu(easy address)
-int: targetSet status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_curlu(easy address)
+int: targetSet := status = 0
 ```
 
 При следующем запросе libcurl возьмёт адрес из объекта. Сохраните его до окончания передачи.
@@ -1375,8 +1375,8 @@ net\curl\curl_easy_setopt_debugfunction(input_easy input_onDebug)
 В режиме `CURLOPT_VERBOSE` поручим `onDebug` считать полученные заголовки ответа.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_debugfunction(easy onDebug)
-int: traceReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_debugfunction(easy onDebug)
+int: traceReady := status = 0
 ```
 
 Обработчик может отбирать сообщения `CURLINFO_HEADER_IN` по типу. Длину данных он получает отдельным аргументом.
@@ -1417,8 +1417,8 @@ net\curl\curl_easy_setopt_errorbuffer(input_easy input_buffer)
 
 ```lm2
 [256]char: message
-net\curl\CURLcode: status net\curl\curl_easy_setopt_errorbuffer(easy, @message[0])
-int: attached status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_errorbuffer(easy, @message[0])
+int: attached := status = 0
 ```
 
 При `attached = 1` оставьте буфер доступным до отключения или удаления дескриптора. После ошибки прочитайте сообщение, если в нём есть текст.
@@ -1458,8 +1458,8 @@ net\curl\curl_easy_setopt_fnmatch_function(input_easy input_match)
 При загрузке по маске `*.csv` поручим `match` считать расширения `csv` и `CSV` равнозначными.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_fnmatch_function(easy match)
-int: matcherReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_fnmatch_function(easy match)
+int: matcherReady := status = 0
 ```
 
 Для имени `table.CSV` такой обработчик возвращает `CURL_FNMATCHFUNC_MATCH`.
@@ -1499,8 +1499,8 @@ net\curl\curl_easy_setopt_hstsreadfunction(input_easy input_readEntry)
 Включим в клиенте HSTS, то есть обязательное использование HTTPS для известных узлов. Поручим `readEntry` читать сохранённые правила.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_hstsreadfunction(easy readEntry)
-int: readerReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_hstsreadfunction(easy readEntry)
+int: readerReady := status = 0
 ```
 
 Обработчик передаёт по одной записи за вызов. Когда записи закончатся, он возвращает `CURLSTS_DONE`.
@@ -1540,8 +1540,8 @@ net\curl\curl_easy_setopt_hstswritefunction(input_easy input_writeEntry)
 При сохранении правил HSTS поручим `writeEntry` записывать имя узла и срок действия требования HTTPS.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_hstswritefunction(easy writeEntry)
-int: writerReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_hstswritefunction(easy writeEntry)
+int: writerReady := status = 0
 ```
 
 Библиотека передаёт по одной записи. Для её хранения после возврата из обработчика скопируйте нужные поля.
@@ -1581,8 +1581,8 @@ net\curl\curl_easy_setopt_httpheader(input_easy input_headers)
 Список headers содержит заголовок Accept для запроса JSON. Подключим этот список к дескриптору easy.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_httpheader(easy headers)
-int: attached status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_httpheader(easy headers)
+int: attached := status = 0
 ```
 
 Код 0 означает, что список подключён. Сохраните его, пока libcurl использует эти заголовки.
@@ -1622,8 +1622,8 @@ net\curl\curl_easy_setopt_httppost(input_easy input_form)
 В старом клиенте `form` указывает на готовый список полей `curl_httppost`. Подключим его к запросу.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_httppost(easy form)
-int: attached status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_httppost(easy form)
+int: attached := status = 0
 ```
 
 Сохраните список до конца передачи. Для новых форм используйте `curl_easy_setopt_mimepost` с объектом `curl_mime`.
@@ -1663,9 +1663,9 @@ net\curl\curl_easy_setopt_infilesize_large(input_easy input_bytes)
 Перед отправкой файла зададим его размер в дескрипторе easy. В файле ровно 8 МиБ.
 
 ```lm2
-net\curl\curl_off_t: bytes 8388608
-net\curl\CURLcode: status net\curl\curl_easy_setopt_infilesize_large(easy bytes)
-int: sizeSet status = 0
+net\curl\curl_off_t: bytes := 8388608
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_infilesize_large(easy bytes)
+int: sizeSet := status = 0
 ```
 
 В одном мебибайте 1 048 576 байт. Передаём размер 8 388 608 байт, а сами данные позднее читает обработчик.
@@ -1705,8 +1705,8 @@ net\curl\curl_easy_setopt_interleavefunction(input_easy input_receiveFrame)
 Камера отправляет медиаданные RTP по тому же соединению, что и команды RTSP. Передадим эти данные обработчику `receiveFrame`.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_interleavefunction(easy receiveFrame)
-int: receiverReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_interleavefunction(easy receiveFrame)
+int: receiverReady := status = 0
 ```
 
 Обработчик получает блок вместе с заголовком канала и возвращает число принятых байтов.
@@ -1746,8 +1746,8 @@ net\curl\curl_easy_setopt_ioctlfunction(input_easy input_onControl)
 Старый клиент повторно отправляет файл после перенаправления. Поручим `onControl` возвращать чтение к началу файла.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_ioctlfunction(easy onControl)
-int: controlReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_ioctlfunction(easy onControl)
+int: controlReady := status = 0
 ```
 
 Команда `CURLIOCMD_RESTARTREAD` означает повторное чтение. В новом клиенте для перемещения по файлу подходит `curl_easy_setopt_seekfunction`.
@@ -1787,8 +1787,8 @@ net\curl\curl_easy_setopt_mimepost(input_easy input_form)
 К отчёту приложим фотографию. Пусть `form` уже содержит две части MIME, текст и файл изображения.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_mimepost(easy form)
-int: attached status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_mimepost(easy form)
+int: attached := status = 0
 ```
 
 Код 0 подтверждает, что форма подключена. Обе части уйдут при запуске передачи. До её завершения форму нужно сохранить.
@@ -1828,8 +1828,8 @@ net\curl\curl_easy_setopt_opensocketfunction(input_easy input_openSocket)
 Поручим `openSocket` создавать сокеты и записывать их номера в журнал приложения.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_opensocketfunction(easy openSocket)
-int: openerReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_opensocketfunction(easy openSocket)
+int: openerReady := status = 0
 ```
 
 Обработчик возвращает новый дескриптор. Если создать сокет не удалось, он возвращает `CURL_SOCKET_BAD`.
@@ -1869,8 +1869,8 @@ net\curl\curl_easy_setopt_postfields(input_easy input_body)
 Пусть `body` указывает на строку C `page=2&limit=10` с завершающим нулём. Передадим её в теле запроса POST.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_postfields(easy body)
-int: bodySet status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_postfields(easy body)
+int: bodySet := status = 0
 ```
 
 Библиотека сохраняет указатель. Храните эти байты без изменений до конца передачи.
@@ -1910,8 +1910,8 @@ net\curl\curl_easy_setopt_prereqfunction(input_easy input_beforeRequest)
 Клиент записывает адрес узла после установления соединения. Подключим `beforeRequest` для этого шага.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_prereqfunction(easy beforeRequest)
-int: checkReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_prereqfunction(easy beforeRequest)
+int: checkReady := status = 0
 ```
 
 К моменту вызова адрес уже известен. Сам запрос будет отправлен после возврата `CURL_PREREQFUNC_OK`.
@@ -1951,8 +1951,8 @@ net\curl\curl_easy_setopt_progressfunction(input_easy input_onProgress)
 В старом интерфейсе индикатор загрузки `onProgress` получает числа типа `double`. Подключим его при отключённом `CURLOPT_NOPROGRESS`.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_progressfunction(easy onProgress)
-int: progressReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_progressfunction(easy onProgress)
+int: progressReady := status = 0
 ```
 
 Если полный размер ещё неизвестен, показывайте только число принятых байтов. Для целочисленных счётчиков есть `curl_easy_setopt_xferinfofunction`.
@@ -1992,8 +1992,8 @@ net\curl\curl_easy_setopt_readfunction(input_easy input_readBody)
 Файл нужно передать частями. Поручим `readBody` читать очередную порцию в буфер libcurl.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_readfunction(easy readBody)
-int: readerReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_readfunction(easy readBody)
+int: readerReady := status = 0
 ```
 
 Обработчик возвращает число записанных в буфер байтов. Нуль сообщает, что данных больше нет.
@@ -2033,8 +2033,8 @@ net\curl\curl_easy_setopt_resolver_start_function(input_easy input_beforeResolve
 Перед поиском сетевого адреса узла запомним время в обработчике `beforeResolve`.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_resolver_start_function(easy beforeResolve)
-int: clockReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_resolver_start_function(easy beforeResolve)
+int: clockReady := status = 0
 ```
 
 Отметка времени появится, когда libcurl начнёт разрешать имя. Для готовой записи из кеша новый поиск может не понадобиться.
@@ -2074,8 +2074,8 @@ net\curl\curl_easy_setopt_seekfunction(input_easy input_seek)
 При повторной отправке файла библиотеке может потребоваться начало уже прочитанных данных. Подключим `seek` для перемещения по файлу.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_seekfunction(easy seek)
-int: seekReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_seekfunction(easy seek)
+int: seekReady := status = 0
 ```
 
 При успешном переходе на запрошенную позицию обработчик возвращает `CURL_SEEKFUNC_OK`.
@@ -2115,8 +2115,8 @@ net\curl\curl_easy_setopt_share(input_easy input_share)
 Подключим к передаче объект `share` с общим кешем DNS.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_share(easy share)
-int: sharedDns status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_share(easy share)
+int: sharedDns := status = 0
 ```
 
 Другие передачи с тем же объектом смогут повторно использовать записи кеша. Перед удалением объекта отсоедините все дескрипторы.
@@ -2156,8 +2156,8 @@ net\curl\curl_easy_setopt_sockoptfunction(input_easy input_configureSocket)
 Пусть приложение задаёт размер буфера сокета перед соединением. Поручим это `configureSocket`.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_sockoptfunction(easy configureSocket)
-int: setupReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_sockoptfunction(easy configureSocket)
+int: setupReady := status = 0
 ```
 
 По завершении настройки обработчик возвращает `CURL_SOCKOPT_OK`. Дескриптор сокета ему передаёт libcurl.
@@ -2197,8 +2197,8 @@ net\curl\curl_easy_setopt_ssh_hostkeyfunction(input_easy input_checkHostKey)
 При подключении к серверу SFTP передадим приложению проверку ключа сервера. В `checkHostKey` уже есть ожидаемое значение.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_ssh_hostkeyfunction(easy checkHostKey)
-int: checkReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_ssh_hostkeyfunction(easy checkHostKey)
+int: checkReady := status = 0
 ```
 
 Обработчик сверяет тип, длину и байты ключа. Код `CURLE_OK` разрешает соединение при совпадении.
@@ -2238,8 +2238,8 @@ net\curl\curl_easy_setopt_ssh_keyfunction(input_easy input_compareKeys)
 При работе с файлом `known_hosts` поручим `compareKeys` сопоставлять ключ сервера с сохранённым ключом.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_ssh_keyfunction(easy compareKeys)
-int: comparisonReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_ssh_keyfunction(easy compareKeys)
+int: comparisonReady := status = 0
 ```
 
 Если ключ отличается, обработчик может отклонить соединение кодом `CURLKHSTAT_REJECT`.
@@ -2279,8 +2279,8 @@ net\curl\curl_easy_setopt_ssl_ctx_function(input_easy input_configureTls)
 Приложение загружает собственный набор доверенных сертификатов. Поручим `configureTls` добавить их в контекст TLS.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_ssl_ctx_function(easy configureTls)
-int: setupReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_ssl_ctx_function(easy configureTls)
+int: setupReady := status = 0
 ```
 
 Обработчик получает контекст перед началом согласования TLS. Порядок добавления сертификатов зависит от используемой библиотеки TLS.
@@ -2320,8 +2320,8 @@ net\curl\curl_easy_setopt_stderr(input_easy input_stream)
 Подготовим открытый поток `stream` для записи диагностики в файл.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_stderr(easy stream)
-int: logSelected status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_stderr(easy stream)
+int: logSelected := status = 0
 ```
 
 При включённом подробном выводе сообщения попадут в указанный поток. Оставьте его открытым до конца вывода.
@@ -2361,8 +2361,8 @@ net\curl\curl_easy_setopt_stream_depends(input_easy input_parentTransfer)
 Старый клиент связывает загрузку картинки с передачей страницы `parentTransfer`.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_stream_depends(easy parentTransfer)
-int: accepted status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_stream_depends(easy parentTransfer)
+int: accepted := status = 0
 ```
 
 Библиотека принимает этот параметр для совместимости. Значение `accepted = 1` ничего не говорит о том, какой запрос завершится первым.
@@ -2402,9 +2402,9 @@ net\curl\curl_easy_setopt_timeout_ms(input_easy input_milliseconds)
 Для следующего запроса через easy отведём полторы секунды вместе с установлением соединения.
 
 ```lm2
-long: milliseconds 1500
-net\curl\CURLcode: status net\curl\curl_easy_setopt_timeout_ms(easy milliseconds)
-int: configured status = 0
+long: milliseconds := 1500
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_timeout_ms(easy milliseconds)
+int: configured := status = 0
 ```
 
 Ограничение задаётся в миллисекундах. Нулевой код означает, что libcurl приняла настройку.
@@ -2444,8 +2444,8 @@ net\curl\curl_easy_setopt_trailerfunction(input_easy input_appendHeaders)
 Контрольная сумма станет известна лишь после чтения всего файла. Поручим `appendHeaders` добавить её к завершающим заголовкам.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_trailerfunction(easy appendHeaders)
-int: trailerReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_trailerfunction(easy appendHeaders)
+int: trailerReady := status = 0
 ```
 
 При отправке HTTP частями обработчик формирует список заголовков после тела запроса и возвращает `CURL_TRAILERFUNC_OK` при успехе.
@@ -2485,7 +2485,7 @@ net\curl\curl_easy_setopt_url(input_easy input_url)
 Пусть `url` указывает на строку C `https://example.org/` с завершающим нулём. Запустим запрос после того, как библиотека примет адрес.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_url(easy url)
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_url(easy url)
 if: status = 0
     status := net\curl\curl_easy_perform(easy)
 ```
@@ -2527,8 +2527,8 @@ net\curl\curl_easy_setopt_writedata(input_easy input_context)
 Пусть установленный обработчик записи прибавляет размер каждого блока к счётчику. Передадим ему адрес `received` через дескриптор передачи.
 
 ```lm2
-size_t: received 0
-net\curl\CURLcode: status net\curl\curl_easy_setopt_writedata(easy, @received)
+size_t: received := 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_writedata(easy, @received)
 ```
 
 После двух блоков по 512 байт счётчик станет равен 1024. Он должен оставаться доступным при каждом вызове обработчика.
@@ -2568,8 +2568,8 @@ net\curl\curl_easy_setopt_writefunction(input_easy input_receiveBody)
 Ответ сервера будем накапливать в памяти. Поручим `receiveBody` добавлять очередную порцию к уже принятым байтам.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_writefunction(easy receiveBody)
-int: receiverReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_writefunction(easy receiveBody)
+int: receiverReady := status = 0
 ```
 
 Размер порции может меняться. Для блока длиной 512 байт обработчик после успешной записи возвращает 512.
@@ -2609,8 +2609,8 @@ net\curl\curl_easy_setopt_xferinfofunction(input_easy input_onProgress)
 Покажем ход загрузки в байтах с помощью `onProgress`. Для уведомлений заранее отключим `CURLOPT_NOPROGRESS`.
 
 ```lm2
-net\curl\CURLcode: status net\curl\curl_easy_setopt_xferinfofunction(easy onProgress)
-int: progressReady status = 0
+net\curl\CURLcode: status := net\curl\curl_easy_setopt_xferinfofunction(easy onProgress)
+int: progressReady := status = 0
 ```
 
 Если получено 512 байт из 2048, индикатор покажет 25 %. При неизвестном полном размере деление нужно пропустить.
@@ -2760,8 +2760,8 @@ net\curl\curl_easy_strerror(input_error)
 Сохраним адрес, возвращённый `curl_easy_strerror`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address net\curl\curl_easy_strerror(givenError)
-int: hasAddress address != 0
+const: @char: address := net\curl\curl_easy_strerror(givenError)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -4306,8 +4306,8 @@ net\curl\curl_multi_get_handles(input_m)
 Сохраним адрес, возвращённый `curl_multi_get_handles`, и проверим его перед обращением к данным.
 
 ```lm2
-@@net\curl\CURL: address net\curl\curl_multi_get_handles(m)
-int: hasAddress address != 0
+@@net\curl\CURL: address := net\curl\curl_multi_get_handles(m)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -4795,8 +4795,8 @@ net\curl\curl_multi_setopt_content_length_penalty_size(input_multi input_bytes)
 Старое приложение задавало порог 1 МиБ для последовательной отправки запросов по одному соединению HTTP. Проверим, принимает ли библиотека это значение.
 
 ```lm2
-net\curl\curl_off_t: bytes 1048576
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_content_length_penalty_size(multi bytes)
+net\curl\curl_off_t: bytes := 1048576
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_content_length_penalty_size(multi bytes)
 ```
 
 Значение `status` равно 0. Параметр сохранён для совместимости и на порядок передачи запросов уже не влияет.
@@ -4836,9 +4836,9 @@ net\curl\curl_multi_setopt_max_total_connections(input_multi input_limit)
 Ограничим группу передач multi шестью одновременно открытыми соединениями.
 
 ```lm2
-long: limit 6
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_max_total_connections(multi limit)
-int: configured status = 0
+long: limit := 6
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_max_total_connections(multi limit)
+int: configured := status = 0
 ```
 
 Если настройка принята, новые соединения сверх лимита дождутся свободного места. Несколько запросов могут делить одно соединение.
@@ -4878,8 +4878,8 @@ net\curl\curl_multi_setopt_notifyfunction(input_multi input_onNotify)
 Поручим `onNotify` будить цикл событий, когда в очереди появляются сообщения о завершении передач.
 
 ```lm2
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_notifyfunction(multi onNotify)
-int: notifierReady status = 0
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_notifyfunction(multi onNotify)
+int: notifierReady := status = 0
 ```
 
 После регистрации выберите уведомление `CURLMNOTIFY_INFO_READ` через `curl_multi_notify_enable`. Установка обработчика и выбор события выполняются отдельно.
@@ -4919,8 +4919,8 @@ net\curl\curl_multi_setopt_pipelining_site_bl(input_multi input_sites)
 Старое приложение передаёт в `sites` список узлов, для которых оно отключало конвейерную обработку HTTP. Последний указатель в списке нулевой.
 
 ```lm2
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_pipelining_site_bl(multi sites)
-int: accepted status = 0
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_pipelining_site_bl(multi sites)
+int: accepted := status = 0
 ```
 
 Параметр сохранён для совместимости. Библиотека принимает список и оставляет порядок обработки запросов прежним.
@@ -4960,8 +4960,8 @@ net\curl\curl_multi_setopt_pushfunction(input_multi input_onPush)
 Сервер HTTP/2 предлагает дополнительные файлы. Подключим `onPush`, чтобы принимать только нужные ресурсы.
 
 ```lm2
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_pushfunction(multi onPush)
-int: pushReady status = 0
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_pushfunction(multi onPush)
+int: pushReady := status = 0
 ```
 
 Например, если файл уже есть в кеше, обработчик может отказаться от него кодом `CURL_PUSH_DENY`.
@@ -5001,8 +5001,8 @@ net\curl\curl_multi_setopt_socketdata(input_multi input_context)
 У группы передач один цикл событий. Передадим указатель `context` на его данные обработчику сокетов.
 
 ```lm2
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_socketdata(multi context)
-int: contextSet status = 0
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_socketdata(multi context)
+int: contextSet := status = 0
 ```
 
 Когда поступит событие, обработчик получит тот же указатель. Данные должны оставаться доступными при каждом вызове.
@@ -5042,8 +5042,8 @@ net\curl\curl_multi_setopt_socketfunction(input_multi input_onSocket)
 Встроим группу передач в цикл событий. Поручим `onSocket` обновлять список наблюдаемых сокетов.
 
 ```lm2
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_socketfunction(multi onSocket)
-int: watcherReady status = 0
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_socketfunction(multi onSocket)
+int: watcherReady := status = 0
 ```
 
 При `CURL_POLL_REMOVE` обработчик снимает сокет с наблюдения. Закрытием сокета управляет libcurl.
@@ -5083,8 +5083,8 @@ net\curl\curl_multi_setopt_timerfunction(input_multi input_onTimer)
 Свяжем группу передач multi с обработчиком onTimer, который обновляет таймер цикла событий.
 
 ```lm2
-net\curl\CURLMcode: status net\curl\curl_multi_setopt_timerfunction(multi onTimer)
-int: installed status = 0
+net\curl\CURLMcode: status := net\curl\curl_multi_setopt_timerfunction(multi onTimer)
+int: installed := status = 0
 ```
 
 Нулевой результат подтверждает регистрацию. Когда libcurl передаст интервал −1, обработчику нужно отменить прежний таймер.
@@ -5606,8 +5606,8 @@ net\curl\curl_pushheader_bynum(input_h input_num)
 Сохраним адрес, возвращённый `curl_pushheader_bynum`, и проверим его перед обращением к данным.
 
 ```lm2
-@char: address net\curl\curl_pushheader_bynum(h num)
-int: hasAddress address != 0
+@char: address := net\curl\curl_pushheader_bynum(h num)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5738,8 +5738,8 @@ net\curl\curl_share_strerror(input_error)
 Сохраним адрес, возвращённый `curl_share_strerror`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address net\curl\curl_share_strerror(givenError)
-int: hasAddress address != 0
+const: @char: address := net\curl\curl_share_strerror(givenError)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -6059,10 +6059,10 @@ include: "../bindings/extensions/base_curl.lm2"
 MoreSystemsCurlUrlParts:
     return: int
     run:
-        @net\curl\CURLU: url net\curl\curl_url()
+        @net\curl\CURLU: url := net\curl\curl_url()
         Standard\assert(url != 0)
         Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative\CURLUE_OK())
-        @char: text 0
+        @char: text := 0
         Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text 0) = CurlNative\CURLUE_OK() && Standard\strcmp(text "/b") = 0)
         net\curl\curl_free(text)
         Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_PATH() "/red blue" CurlNative\CURLU_URLENCODE()) = CurlNative\CURLUE_OK())
@@ -6377,8 +6377,8 @@ net\curl\curl_version_info(input_stamp)
 Сохраним адрес, возвращённый `curl_version_info`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\curl\curl_version_info_data: address net\curl\curl_version_info(stamp)
-int: hasAddress address != 0
+@net\curl\curl_version_info_data: address := net\curl\curl_version_info(stamp)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -6430,8 +6430,8 @@ net\curl\curl_ws_meta(input_curl)
 Сохраним адрес, возвращённый `curl_ws_meta`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @net\curl\struct_curl_ws_frame: address net\curl\curl_ws_meta(curl)
-int: hasAddress address != 0
+const: @net\curl\struct_curl_ws_frame: address := net\curl\curl_ws_meta(curl)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

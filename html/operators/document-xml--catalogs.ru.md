@@ -397,8 +397,8 @@ XML Catalog сопоставляет публичные или системны�
   Сохраним адрес, возвращённый `xmlCatalogGetPublic`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\XML_DEPRECATED_const_xmlChar: address document\xml\libxml2\xmlCatalogGetPublic(pubID)
-  int: hasAddress address != 0
+  @document\xml\libxml2\XML_DEPRECATED_const_xmlChar: address := document\xml\libxml2\xmlCatalogGetPublic(pubID)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1344,8 +1344,8 @@ XML Catalog сопоставляет публичные или системны�
   Сохраним адрес, возвращённый `xmlGetPredefinedEntity`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\xmlEntity: address document\xml\libxml2\xmlGetPredefinedEntity(name)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlEntity: address := document\xml\libxml2\xmlGetPredefinedEntity(name)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

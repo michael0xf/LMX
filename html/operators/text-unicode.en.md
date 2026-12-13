@@ -214,13 +214,13 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
   ParserutilsUtf8:
       return: int
       run:
-          [2]uint8_t: input [0xce, 0xbb]
+          [2]uint8_t: input := [0xce, 0xbb]
           [4]uint8_t: output
-          uint32_t: codepoint 0
-          size_t: length 0
+          uint32_t: codepoint := 0
+          size_t: length := 0
           Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
           Standard\assert(codepoint = 0x03bb && length = 2)
-          @uint8_t: cursor @output[0]
+          @uint8_t: cursor := @output[0]
           length := 4
           Standard\assert(text\unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
           Standard\assert(cursor = @output[2])
@@ -252,8 +252,8 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
   Save the address returned by `parserutils_vector_iterate` and check it before accessing the data.
 
   ```lm2
-  const: @: address text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
-  int: hasAddress address != 0
+  const: @: address := text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -303,8 +303,8 @@ Case-insensitive comparison and case conversion operate on wide characters and s
   Compare the wide command strings Open and OPEN ignoring case.
 
   ```lm2
-  int: order text\unicode\sdl\wcscasecmp(typed command)
-  int: recognized order = 0
+  int: order := text\unicode\sdl\wcscasecmp(typed command)
+  int: recognized := order = 0
   ```
 
   The strings compare equal and the command is recognized.
@@ -764,8 +764,8 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   Save the address returned by `parserutils_charset_mibenum_to_name` and check it before accessing the data.
 
   ```lm2
-  const: @char: address text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
-  int: hasAddress address != 0
+  const: @char: address := text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1158,7 +1158,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   UnibreakGraphemes:
       return: int
       run:
-          [4]uint8_t: characters ['a', 0xcc, 0x81, 'b']
+          [4]uint8_t: characters := ['a', 0xcc, 0x81, 'b']
           [4]char: marks
           text\unicode\init_graphemebreak()
           text\unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
@@ -1254,7 +1254,7 @@ CharsetNumber:
     const: @char: alias
     return: uint16_t
     run:
-        size_t: length 5
+        size_t: length := 5
         return: text\unicode\libparserutils\parserutils_charset_mibenum_from_name(alias length)
 ```
 
@@ -1391,8 +1391,8 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   Check whether `iconv_close` succeeded.
 
   ```lm2
-  int: status text\unicode\sdl\iconv_close(cd)
-  int: succeeded status = 0
+  int: status := text\unicode\sdl\iconv_close(cd)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1818,8 +1818,8 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   Compare the result of `wcslen` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured text\unicode\sdl\wcslen(wstr)
-  int: atLeast16 measured >= 16
+  size_t: measured := text\unicode\sdl\wcslen(wstr)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2990,9 +2990,9 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   Test whether the digit “7” is allowed in a field limited to letters and digits. Its code point is 55.
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_wint_t: point 55
-  int: classification text\unicode\ea_libc\lmx_ea_iswalnum(point)
-  int: allowed classification != 0
+  text\unicode\ea_libc\lmx_ea_wint_t: point := 55
+  int: classification := text\unicode\ea_libc\lmx_ea_iswalnum(point)
+  int: allowed := classification != 0
   ```
 
   The classification is nonzero for “7”, making `allowed` equal to 1. The classification itself need not equal 1.
@@ -3381,8 +3381,8 @@ BetweenLetters:
     const: @char: language
     return: int
     run:
-        text\unicode\libunibreak\utf32_t: left 97
-        text\unicode\libunibreak\utf32_t: right 98
+        text\unicode\libunibreak\utf32_t: left := 97
+        text\unicode\libunibreak\utf32_t: right := 98
         return: text\unicode\libunibreak\is_line_breakable(left right language)
 ```
 

@@ -472,8 +472,8 @@ There are no arguments: udp_init prepares the UDP subsystem, and udp_new returns
   Save the address returned by `udp_new` and check it before accessing the data.
 
   ```lm2
-  @net\lwip\struct_udp_pcb: address net\lwip\udp_new()
-  int: hasAddress address != 0
+  @net\lwip\struct_udp_pcb: address := net\lwip\udp_new()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -586,8 +586,8 @@ Group membership determines which multicast messages an interface receives.
   Call `mcast_loopback` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\apr\apr_status_t: observed net\apr\mcast_loopback(sock opt)
-  int: matched observed = expectedStatus
+  net\apr\apr_status_t: observed := net\apr\mcast_loopback(sock opt)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -869,8 +869,8 @@ Settings control subsequent work; a callback connects an event to an application
   Check whether `mbedtls_net_set_block` succeeded.
 
   ```lm2
-  int: status net\mbedtls\mbedtls_net_set_block(ctx)
-  int: succeeded status = 0
+  int: status := net\mbedtls\mbedtls_net_set_block(ctx)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1094,8 +1094,8 @@ The following methods operate on the selected family’s state and data.
   Compare the result of `mbedtls_net_poll` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed net\mbedtls\mbedtls_net_poll(ctx rw timeout)
-  int: matches observed = expected
+  int: observed := net\mbedtls\mbedtls_net_poll(ctx rw timeout)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1459,8 +1459,8 @@ Compression changes the representation of a transmitted block; a check value val
   Compare the result of `enet_protocol_command_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured net\enet\enet_protocol_command_size(inputEnetUint81)
-  int: atLeast16 measured >= 16
+  size_t: measured := net\enet\enet_protocol_command_size(inputEnetUint81)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

@@ -1,17 +1,17 @@
 Probe:
-    int: evaluations 0
+    int: evaluations := 0
 
 Initializer:
     return: int
     run:
-        Probe\evaluations := Probe\evaluations + 1
+        Probe\int\evaluations := Probe\int\evaluations + 1
         return: 77
 
 Outer:
-    int: value 3
+    int: value := 3
     return: @
     Middle:
-        int: unused Initializer\run()
+        int: unused := Initializer\run()
         Deep:
             return: int
             read:
@@ -20,7 +20,7 @@ Outer:
         end: Deep
     end: Middle
     run:
-        Probe\evaluations := 0
+        Probe\int\evaluations := 0
         value := 7
-        int: observed Middle\Deep\read()
-        return: (observed Probe\evaluations)
+        int: observed := Middle\Deep\read()
+        return: (observed Probe\int\evaluations)

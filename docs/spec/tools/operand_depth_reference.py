@@ -55,16 +55,27 @@ def resolve_depth(source, obtain: Callable):
 
 @dataclass(frozen=True)
 class OperandArguments:
+    operation_type: Any
     left: Any
-    depth: Any  # ABSENT is preserved; only the selected profile supplies a default
     right: Any
+    depth: Any = ABSENT
+
+    def fields(self, left_name, right_name):
+        """Bind this occurrence. None models nil, ABSENT tracks non-supply."""
+        result = {}
+        for name, occurrence in ((left_name, self.left), (right_name, self.right)):
+            if name is not None:
+                result[name] = None if occurrence is ABSENT else occurrence
+        if self.depth is not ABSENT:
+            result["depth"] = self.depth
+        return result
 
 
-def prepare_operand_arguments(left, depth_source, right, obtain):
-    """Prepare only the common depth input, preserving both argument sides.
+def prepare_operand_arguments(operation_type, left, right, *,
+                              depth_source=ABSENT, obtain=None):
+    """Transport the common type, one occurrence per side and optional depth.
 
-    The ordinary demand/role machinery owns all surrounding evaluation order.
-    In particular this helper neither reads a PLACE as VALUE nor promotes
-    a right value to an absent left. `right` is one argument and retains its identity; a suffix passes ABSENT instead of an empty Array.
+    A grouped occurrence retains its identity. The current application's
+    ABSENT bits are available for required checks before projection to nil.
     """
-    return OperandArguments(left, resolve_depth(depth_source, obtain), right)
+    return OperandArguments(operation_type, left, right, resolve_depth(depth_source, obtain))

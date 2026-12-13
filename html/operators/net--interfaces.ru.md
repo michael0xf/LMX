@@ -592,8 +592,8 @@
   Вызовем `dhcp_start` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  net\lwip\err_t: observed net\lwip\dhcp_start(netif)
-  int: matched observed = expectedStatus
+  net\lwip\err_t: observed := net\lwip\dhcp_start(netif)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1043,8 +1043,8 @@
   Сохраним адрес, возвращённый `nd6_find_route`, и проверим его перед обращением к данным.
 
   ```lm2
-  @net\lwip\struct_netif: address net\lwip\nd6_find_route(ip6addr)
-  int: hasAddress address != 0
+  @net\lwip\struct_netif: address := net\lwip\nd6_find_route(ip6addr)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1257,8 +1257,8 @@
   Сохраним адрес, возвращённый `ip4_route`, и проверим его перед обращением к данным.
 
   ```lm2
-  @net\lwip\struct_netif: address net\lwip\ip4_route(dest)
-  int: hasAddress address != 0
+  @net\lwip\struct_netif: address := net\lwip\ip4_route(dest)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2155,8 +2155,8 @@
   Сохраним адрес, возвращённый `igmp_lookfor_group`, и проверим его перед обращением к данным.
 
   ```lm2
-  @net\lwip\struct_igmp_group: address net\lwip\igmp_lookfor_group(ifp addr)
-  int: hasAddress address != 0
+  @net\lwip\struct_igmp_group: address := net\lwip\igmp_lookfor_group(ifp addr)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

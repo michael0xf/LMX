@@ -64,14 +64,14 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@FxSeqBounds\count\throws) copy(@FxSeqSize\sum\throws) copy(@FxKernel\arrayWrite\throws) copy(@sys\resize\throws)
-        int: removedCount FxSeqBounds\count(items begin end)
-        @: info FxSeqInfo\get(items)
+        int: removedCount := FxSeqBounds\count(items begin end)
+        @: info := FxSeqInfo\get(items)
         FxSeqInfo\get(values)
-        int: oldSize length(items)
-        int: newSize FxSeqSize\sum(oldSize - removedCount, length(values), info\maxLength)
-        @: removed FxSeqAllocate\make(info\arrayType removedCount)
-        @: staged FxSeqAllocate\make(info\arrayType newSize)
-        int: i 0
+        int: oldSize := length(items)
+        int: newSize := FxSeqSize\sum(oldSize - removedCount, length(values), info\maxLength)
+        @: removed := FxSeqAllocate\make(info\arrayType removedCount)
+        @: staged := FxSeqAllocate\make(info\arrayType newSize)
+        int: i := 0
         while: i < removedCount
             FxSeqStore\write(removed, i, FxSeqRead\read(items, begin + i))
             i += 1
@@ -109,7 +109,7 @@ Example:
     return: @
     run:
         throws: copy(@splice\throws)
-        @: removed splice(items begin end values)
+        @: removed := splice(items begin end values)
         return: (items; removed)
 ```
 

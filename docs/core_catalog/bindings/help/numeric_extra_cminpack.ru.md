@@ -12,7 +12,7 @@ ResidualLength:
     const: @double: residuals
     return: double
     run:
-        int: count 2
+        int: count := 2
         return: math\fit\cminpack\enorm(count residuals)
 ```
 
@@ -208,8 +208,8 @@ math\fit\cminpack\dpmpar(input_i)
 Узнаем расстояние от единицы до следующего большего числа выбранного машинного формата.
 
 ```lm2
-int: parameter 1
-double: epsilon math\fit\cminpack\dpmpar(parameter)
+int: parameter := 1
+double: epsilon := math\fit\cminpack\dpmpar(parameter)
 ```
 
 Для стандартной двойной точности получим около 2,22 × 10⁻¹⁶.
@@ -415,8 +415,8 @@ math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_t
 Сверим ответ `hybrd1` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed math\fit\cminpack\hybrd1(fcn_nn p n x fvec tol wa lwa)
-int: matches observed = expected
+int: observed := math\fit\cminpack\hybrd1(fcn_nn p n x fvec tol wa lwa)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -437,10 +437,10 @@ include: "../bindings/extensions/numeric_extra_cminpack.lm2"
 NonlinearSquareRoot:
     return: int
     run:
-        [1]double: x [1]
+        [1]double: x := [1]
         [1]double: residual
         [8]double: work
-        int: status math\fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+        int: status := math\fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
         Standard\assert(status = 1)
         Standard\assert(math\fabs(x[0] - math\sqrt(2.0)) < 1e-10)
         Standard\assert(math\fabs(residual[0]) < 1e-12)

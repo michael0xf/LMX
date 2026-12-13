@@ -16,12 +16,15 @@ Complete entry definitions, with no omitted branch:
 
 ```lmx
 FxBetween:
-    copy: FxPreparedOperands
-    const: int: PRIORITY sys\priority("<=")
+    lmx: T
+    @: left
+    operatorPriority: "<="
+    @: right
+    required: left right
     return: int
     between:
         throws: RangeArity
-        @: bounds \right
+        @: bounds := \right
         if: length(bounds) != 2
             throw: RangeArity()
         return: \bounds[0] <= \left && \left <= \bounds[1]

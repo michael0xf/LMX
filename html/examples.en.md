@@ -21,21 +21,21 @@ Some examples show a fragment of a program. Find the method first and then look 
 <a id="data-frames"></a>
 ## DATA and call frames
 
-Two calls can share the data of their parent. Compare those values with the local variables created for each call. The working places of a call make up its frame.
+Methods can share a header. Each call owns its declared inputs and CODE locals. A free name can refer to the active lexical owner’s place. Compare [two examples using `change`](LMX_semantics.en.md#retained-data-frame).
 
 [Description and expected results (Russian)](../docs/spec/examples/data_frames/README.md).
 
-- [001_own_and_retained_outer.lm3](../docs/spec/examples/data_frames/001_own_and_retained_outer.lm3) — Shared DATA and reads or writes to a retained outer place. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__001_own_and_retained_outer.lm3).
-- [002_multiple_depths.lm3](../docs/spec/examples/data_frames/002_multiple_depths.lm3) — Access to retained DATA through several nesting levels. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__002_multiple_depths.lm3).
-- [003_sibling_branches.lm3](../docs/spec/examples/data_frames/003_sibling_branches.lm3) — Sibling nested methods use their shared DATA owner’s places. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__003_sibling_branches.lm3).
-- [004_recursive_own_data.lm3](../docs/spec/examples/data_frames/004_recursive_own_data.lm3) — Recursive calls share DATA and keep separate CODE locals. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__004_recursive_own_data.lm3).
+- [001_own_and_retained_outer.lm3](../docs/spec/examples/data_frames/001_own_and_retained_outer.lm3) — An owned input and lexical access to an outer variable. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__001_own_and_retained_outer.lm3).
+- [002_multiple_depths.lm3](../docs/spec/examples/data_frames/002_multiple_depths.lm3) — Lexical access to an outer place across several levels. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__002_multiple_depths.lm3).
+- [003_sibling_branches.lm3](../docs/spec/examples/data_frames/003_sibling_branches.lm3) — Sibling methods and access to an outer variable without a declaration of their own. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__003_sibling_branches.lm3).
+- [004_recursive_own_data.lm3](../docs/spec/examples/data_frames/004_recursive_own_data.lm3) — Recursive calls keep their own inputs and CODE locals. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__004_recursive_own_data.lm3).
 - [005_independent_activations.lm3](../docs/spec/examples/data_frames/005_independent_activations.lm3) — Independent outer activations retain their own values. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__005_independent_activations.lm3).
 - [006_inactive_intermediate.lm3](../docs/spec/examples/data_frames/006_inactive_intermediate.lm3) — Lookup of an outer place skips an inactive intermediate DATA. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__006_inactive_intermediate.lm3).
 - [007_code_local_isolation.lm3](../docs/spec/examples/data_frames/007_code_local_isolation.lm3) — Explicit passage of a local value and an object; expected failure when implicitly capturing a CODE local. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__007_code_local_isolation.lm3).
 - [008_raw_graph_modifiers.lm3](../docs/spec/examples/data_frames/008_raw_graph_modifiers.lm3) — The source graph, a modifier and an active frame’s value. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__008_raw_graph_modifiers.lm3).
 - [009_primitive_graph_records.lm3](../docs/spec/examples/data_frames/009_primitive_graph_records.lm3) — Primitive value records in the graph arena. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__009_primitive_graph_records.lm3).
 - [010_root_without_data.lm3](../docs/spec/examples/data_frames/010_root_without_data.lm3) — Running root R0 with CODE locals and no DATA. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__010_root_without_data.lm3).
-- [011_repeated_argument_binding.lm3](../docs/spec/examples/data_frames/011_repeated_argument_binding.lm3) — Repeated argument binding into shared DATA, including an expected type-admission failure. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__011_repeated_argument_binding.lm3).
+- [011_repeated_argument_binding.lm3](../docs/spec/examples/data_frames/011_repeated_argument_binding.lm3) — Argument binding in separate frames and an expected type-admission failure. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__011_repeated_argument_binding.lm3).
 - [012_code_local_and_raw_record.lm3](../docs/spec/examples/data_frames/012_code_local_and_raw_record.lm3) — An explicit path reads the source CODE record independently of the frame’s local value. [Copy](../docs/spec/examples/data_frames/doc_examples/src/data_frames__012_code_local_and_raw_record.lm3).
 
 <a id="dynamic-binding"></a>
@@ -52,7 +52,7 @@ Where does a missing argument get its value? Lexical lookup follows the place wh
 - [005_lexical_and_default.lm3](../docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3) — Lexical binding, an existing initial value and explicit-argument priority. [Copy](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__005_lexical_and_default.lm3).
 - [006_unmarked_missing.lm3](../docs/spec/examples/dynamic_binding/006_unmarked_missing.lm3) — Expected error: a caller’s local does not fill an ordinary input without dynamic. [Copy](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__006_unmarked_missing.lm3).
 - [007_source_write_permission.lm3](../docs/spec/examples/dynamic_binding/007_source_write_permission.lm3) — Reading an ordinary source is allowed; a direct dynamic write to it must fail. [Copy](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__007_source_write_permission.lm3).
-- [008_frame_value_binding.lm3](../docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3) — Implicit and explicit argument passage read the frame value; shared DATA permits an omitted argument. [Copy](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__008_frame_value_binding.lm3).
+- [008_frame_value_binding.lm3](../docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3) — An omitted input can get a value from the active lexical frame. An explicit argument fills its own place. [Copy](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__008_frame_value_binding.lm3).
 - [009_uninit_graph_write_rejected.lm3](../docs/spec/examples/dynamic_binding/009_uninit_graph_write_rejected.lm3) — Expected error: assigning a frame value does not initialize the source graph record. [Copy](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__009_uninit_graph_write_rejected.lm3).
 
 <a id="assignment-forms"></a>
@@ -169,31 +169,31 @@ A condition selects one branch. A slice selects part of an array. When a conditi
 <a id="lmx-expression-revision"></a>
 ## Group boundaries and operator forms
 
-Which fields make up one argument? Compare a written group with a reference to it and then with a call that returns the reference.
+Which fields make up one argument? Compare a written group with a reference to it and then with a call that returns the reference. [One template](LMX_semantics.en.md#operand-receiver) with `operatorPriority` allows one operand on either side.
 
 [Description and expected results (Russian)](../docs/spec/examples/lmx_expression_revision/README.md).
 
 - [001_static_expansion.lm3](../docs/spec/examples/lmx_expression_revision/001_static_expansion.lm3) — A named data group retains its boundary as the right operand of multiplication.
 - [002_computed_expansion.lm3](../docs/spec/examples/lmx_expression_revision/002_computed_expansion.lm3) — A group returned by a call retains its boundary; the producer runs once.
-- [003_operator_sides.lm3](../docs/spec/examples/lmx_expression_revision/003_operator_sides.lm3) — Infix, prefix and suffix forms receive their declared sides.
+- [003_operator_sides.lm3](../docs/spec/examples/lmx_expression_revision/003_operator_sides.lm3) — Infix, prefix and suffix uses of an operator.
 
 <a id="operator-depth"></a>
 ## Elementwise traversal depth
 
-The `depth` argument specifies how many outer array axes to traverse. Compare a named method argument with the modifier next to an operator.
+The `depth` argument specifies how many outer array axes to traverse. Compare a named method argument with the modifier next to an operator. When the modifier is present, `depth := n` is passed last.
 
 [Description and expected results (Russian)](../docs/spec/examples/operator_depth/README.md).
 
 - [001_nested_values.lm3](../docs/spec/examples/operator_depth/001_nested_values.lm3) — Maximum-depth traversal of a matrix with a scalar right argument. [Copy](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__001_nested_values.lm3).
 - [002_assignment_levels.lm3](../docs/spec/examples/operator_depth/002_assignment_levels.lm3) — A group rotation followed by an update to one variable. [Copy](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__002_assignment_levels.lm3).
-- [003_custom_dynamic_depth.lm3](../docs/spec/examples/operator_depth/003_custom_dynamic_depth.lm3) — Custom infix and prefix operators receive an evaluated depth once. [Copy](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__003_custom_dynamic_depth.lm3).
+- [003_custom_dynamic_depth.lm3](../docs/spec/examples/operator_depth/003_custom_dynamic_depth.lm3) — Depth is evaluated once in infix and prefix uses. [Copy](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__003_custom_dynamic_depth.lm3).
 - [004_receiver_depth.lm3](../docs/spec/examples/operator_depth/004_receiver_depth.lm3) — An explicit call to `+` receives a named depth argument. [Copy](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__004_receiver_depth.lm3).
 - [005_lazy_depth.lm3](../docs/spec/examples/operator_depth/005_lazy_depth.lm3) — An unselected branch does not evaluate its depth expression. [Copy](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__005_lazy_depth.lm3).
 
 <a id="catch"></a>
 ## Failure handling
 
-- [catch_shared_handlers.lmx](../docs/spec/examples/catch_shared_handlers.lmx) — shared DATA of `catch` handlers, ordinary calls to nested methods and delivery of different failures.
+- [catch_shared_handlers.lmx](../docs/spec/examples/catch_shared_handlers.lmx) — A common header for `catch` handlers, calls to nested methods and delivery of distinct failures.
 
 <a id="external-operators"></a>
 ## Operators using external libraries

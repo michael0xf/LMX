@@ -92,8 +92,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Compare the result of `TIFFReadRGBAStrip` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed image\tiff\libtiff\TIFFReadRGBAStrip(inputTIFF1 inputUint32T2 inputUint32T3)
-  int: matches observed = expected
+  int: observed := image\tiff\libtiff\TIFFReadRGBAStrip(inputTIFF1 inputUint32T2 inputUint32T3)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -183,8 +183,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Record the answer from `TIFFIsTiled` and count true results.
 
   ```lm2
-  int: matches 0
-  int: flag image\tiff\libtiff\TIFFIsTiled(inputTIFF1)
+  int: matches := 0
+  int: flag := image\tiff\libtiff\TIFFIsTiled(inputTIFF1)
   if: flag
       matches += 1
   ```
@@ -462,10 +462,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   TiffScanline:
       return: int
       run:
-          @Standard\File: file Standard\fopen("pixels.tif", "wb")
+          @Standard\File: file := Standard\fopen("pixels.tif", "wb")
           Standard\assert(file != 0 && Standard\fwrite(@TiffScanlineFixture\bytes[0], 1, 124, file) = 124)
           Standard\assert(Standard\fclose(file) = 0)
-          @image\tiff\libtiff\TIFF: tiffImage image\tiff\TIFFOpen("pixels.tif", "r")
+          @image\tiff\libtiff\TIFF: tiffImage := image\tiff\TIFFOpen("pixels.tif", "r")
           [2]uint8_t: pixels
           Standard\assert(tiffImage != 0 && image\tiff\TIFFScanlineSize(tiffImage) = 2)
           Standard\assert(image\tiff\TIFFReadScanline(tiffImage, @pixels[0], 0, 0) = 1)
@@ -525,8 +525,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Compare the result of `TIFFReadDirectory` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed image\tiff\libtiff\TIFFReadDirectory(tif)
-  int: matches observed = expected
+  int: observed := image\tiff\libtiff\TIFFReadDirectory(tif)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -599,8 +599,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Compare the result of `uv_decode` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed image\tiff\libtiff\uv_decode(inputDouble1 inputDouble2 inputInt3)
-  int: matches observed = expected
+  int: observed := image\tiff\libtiff\uv_decode(inputDouble1 inputDouble2 inputInt3)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -936,8 +936,8 @@ Before writing, set dimensions, sample types and data organization through tags.
   Compare the result of `TIFFWriteDirectory` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed image\tiff\libtiff\TIFFWriteDirectory(inputTIFF1)
-  int: matches observed = expected
+  int: observed := image\tiff\libtiff\TIFFWriteDirectory(inputTIFF1)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -977,8 +977,8 @@ Before writing, set dimensions, sample types and data organization through tags.
   Compare the result of `TIFFFlush` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed image\tiff\libtiff\TIFFFlush(tif)
-  int: matches observed = expected
+  int: observed := image\tiff\libtiff\TIFFFlush(tif)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1080,8 +1080,8 @@ Before writing, set dimensions, sample types and data organization through tags.
   Compare the result of `uv_encode` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed image\tiff\libtiff\uv_encode(inputDouble1 inputDouble2 inputInt3)
-  int: matches observed = expected
+  int: observed := image\tiff\libtiff\uv_encode(inputDouble1 inputDouble2 inputInt3)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1338,8 +1338,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Compare the result of `TIFFGetTagListCount` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured image\tiff\libtiff\TIFFGetTagListCount(inputTIFF1)
-  int: atLeast16 measured >= 16
+  int: measured := image\tiff\libtiff\TIFFGetTagListCount(inputTIFF1)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1731,8 +1731,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Compare the result of `TIFFGetStrileOffset` with a reference value `expected` of the same type.
 
   ```lm2
-  uint64_t: observed image\tiff\libtiff\TIFFGetStrileOffset(tif strile)
-  int: matches observed = expected
+  uint64_t: observed := image\tiff\libtiff\TIFFGetStrileOffset(tif strile)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1962,8 +1962,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Compare the result of `TIFFGetStrileByteCount` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint64_t: measured image\tiff\libtiff\TIFFGetStrileByteCount(tif strile)
-  int: atLeast16 measured >= 16
+  uint64_t: measured := image\tiff\libtiff\TIFFGetStrileByteCount(tif strile)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2419,8 +2419,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Compare the result of `TIFFTileSize64` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint64_t: measured image\tiff\libtiff\TIFFTileSize64(tif)
-  int: atLeast16 measured >= 16
+  uint64_t: measured := image\tiff\libtiff\TIFFTileSize64(tif)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2978,8 +2978,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   Measure how far the result of `LogL16toY` lies from `reference`.
 
   ```lm2
-  double: observed image\tiff\libtiff\LogL16toY(inputInt1)
-  double: difference observed - reference
+  double: observed := image\tiff\libtiff\LogL16toY(inputInt1)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -3065,7 +3065,7 @@ TIFF LogL10 reserves code zero for black. Convert that code to linear luminance.
 BlackLuminance:
     return: double
     run:
-        int: sample 0
+        int: sample := 0
         return: image\tiff\libtiff\LogL10toY(sample)
 ```
 
@@ -3259,8 +3259,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   A TIFF file was opened through file descriptor `original`. Check which descriptor is associated with `tiff`.
 
   ```lm2
-  int: descriptor image\tiff\libtiff\TIFFFileno(tiff)
-  int: sameFileDescriptor descriptor = original
+  int: descriptor := image\tiff\libtiff\TIFFFileno(tiff)
+  int: sameFileDescriptor := descriptor = original
   ```
 
   If the descriptor has not been changed since opening, the original number is returned and `sameFileDescriptor` equals 1.
@@ -3681,8 +3681,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Save the address returned by `TIFFGetVersion` and check it before accessing the data.
 
   ```lm2
-  const: @char: address image\tiff\libtiff\TIFFGetVersion()
-  int: hasAddress address != 0
+  const: @char: address := image\tiff\libtiff\TIFFGetVersion()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3875,8 +3875,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Compare the result of `TIFFDataWidth` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured image\tiff\libtiff\TIFFDataWidth(inputTIFFDataType1)
-  int: atLeast16 measured >= 16
+  int: measured := image\tiff\libtiff\TIFFDataWidth(inputTIFFDataType1)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

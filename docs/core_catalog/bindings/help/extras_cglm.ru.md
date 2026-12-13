@@ -11,8 +11,8 @@
 AnimatedPosition:
     return: float
     run:
-        float: time 0.5
-        float: progress math\linear\cglm\glmc_ease_quad_in(time)
+        float: time := 0.5
+        float: progress := math\linear\cglm\glmc_ease_quad_in(time)
         return: progress * 100.0
 ```
 
@@ -1046,8 +1046,8 @@ math\linear\cglm\aabb_size(input_box)
 Коробка box имеет размеры 3 × 4 × 12. Найдём радиус сферы с центром в середине коробки, проходящей через её вершины.
 
 ```lm2
-float: diagonal math\linear\cglm\aabb_size(box)
-float: radius diagonal / 2.0
+float: diagonal := math\linear\cglm\aabb_size(box)
+float: radius := diagonal / 2.0
 ```
 
 Диагональ равна 13, радиус равен 6,5.
@@ -1228,8 +1228,8 @@ math\linear\cglm\bezier(input_s input_p0 input_c0 input_c1 input_p1)
 Измерим отклонение результата `bezier` от опорного значения `reference`.
 
 ```lm2
-float: observed math\linear\cglm\bezier(s p0 c0 c1 p1)
-float: difference observed - reference
+float: observed := math\linear\cglm\bezier(s p0 c0 c1 p1)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2042,8 +2042,8 @@ math\linear\cglm\ease_exp_in(input_t)
 Путь анимации равен 320 пикселям. Как далеко объект продвинется за первую половину времени при экспоненциальном разгоне?
 
 ```lm2
-float: elapsed 0.5
-float: pixels 320.0 * math\linear\cglm\ease_exp_in(elapsed)
+float: elapsed := 0.5
+float: pixels := 320.0 * math\linear\cglm\ease_exp_in(elapsed)
 ```
 
 Пройдена 1/32 пути, то есть 10 пикселей. Основное движение придётся на вторую половину.
@@ -4493,8 +4493,8 @@ math\linear\cglm\ivec2_dot(input_a input_b)
 Проверим, перпендикулярны ли два ненулевых вектора сетки с координатами (2, 1) и (−1, 2).
 
 ```lm2
-int: product math\linear\cglm\ivec2_dot(first second)
-int: perpendicular product = 0
+int: product := math\linear\cglm\ivec2_dot(first second)
+int: perpendicular := product = 0
 ```
 
 Скалярное произведение равно −2 + 2 = 0. Направления образуют прямой угол.
@@ -6467,8 +6467,8 @@ math\linear\cglm\ivec3_norm(input_v)
 Сверим ответ `ivec3_norm` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed math\linear\cglm\ivec3_norm(v)
-int: matches observed = expected
+int: observed := math\linear\cglm\ivec3_norm(v)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -7238,8 +7238,8 @@ math\linear\cglm\ivec4_distance(input_a input_b)
 Измерим отклонение результата `ivec4_distance` от опорного значения `reference`.
 
 ```lm2
-float: observed math\linear\cglm\ivec4_distance(a b)
-float: difference observed - reference
+float: observed := math\linear\cglm\ivec4_distance(a b)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -8993,8 +8993,8 @@ math\linear\cglm\luminance(input_rgb)
 Сравним яркость чистого зелёного цвета с половиной яркости белого. Компоненты rgb равны 0, 1 и 0.
 
 ```lm2
-float: brightness math\linear\cglm\luminance(rgb)
-int: bright brightness > 0.5
+float: brightness := math\linear\cglm\luminance(rgb)
+int: bright := brightness > 0.5
 ```
 
 Зелёный канал даёт около 0,715. Проверка вернёт единицу.
@@ -9128,8 +9128,8 @@ math\linear\cglm\mat2_det(input_m)
 Измерим отклонение результата `mat2_det` от опорного значения `reference`.
 
 ```lm2
-float: observed math\linear\cglm\mat2_det(m)
-float: difference observed - reference
+float: observed := math\linear\cglm\mat2_det(m)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -10197,8 +10197,8 @@ math\linear\cglm\mat3_det(input_mat)
 Измерим отклонение результата `mat3_det` от опорного значения `reference`.
 
 ```lm2
-float: observed math\linear\cglm\mat3_det(mat)
-float: difference observed - reference
+float: observed := math\linear\cglm\mat3_det(mat)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -11339,8 +11339,8 @@ math\linear\cglm\mat4_det(input_mat)
 Проверим, обратимо ли преобразование transform, которое сжимает все точки в одну плоскость.
 
 ```lm2
-float: determinant math\linear\cglm\mat4_det(transform)
-int: singular determinant = 0.0
+float: determinant := math\linear\cglm\mat4_det(transform)
+int: singular := determinant = 0.0
 ```
 
 При нулевом масштабе по одной из осей определитель равен нулю. Исходную высоту восстановить нельзя.
@@ -14134,12 +14134,12 @@ include: "../bindings/math.lm2"
 CglmBoundedProgress:
     return: int
     run:
-        [3]float: readings [10.0, 35.0, 90.0]
-        [3]float: expected [0.0, 50.0, 200.0]
-        int: i 0
+        [3]float: readings := [10.0, 35.0, 90.0]
+        [3]float: expected := [0.0, 50.0, 200.0]
+        int: i := 0
         while: i < 3
-            float: fraction math\linear\percentc(20.0 80.0 readings[i])
-            float: pixels math\linear\lerpc(0.0 200.0 fraction)
+            float: fraction := math\linear\percentc(20.0 80.0 readings[i])
+            float: pixels := math\linear\lerpc(0.0 200.0 fraction)
             Standard\assert(pixels = expected[i])
             i := i + 1
         Standard\puts("progress bars = 0, 50, 200 pixels")
@@ -14246,8 +14246,8 @@ math\linear\cglm\perlin_vec4(input_point)
 Измерим отклонение результата `perlin_vec4` от опорного значения `reference`.
 
 ```lm2
-float: observed math\linear\cglm\perlin_vec4(point)
-float: difference observed - reference
+float: observed := math\linear\cglm\perlin_vec4(point)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -17131,8 +17131,8 @@ math\linear\cglm\project_z(input_v input_m)
 Измерим отклонение результата `project_z` от опорного значения `reference`.
 
 ```lm2
-float: observed math\linear\cglm\project_z(v m)
-float: difference observed - reference
+float: observed := math\linear\cglm\project_z(v m)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -17376,8 +17376,8 @@ math\linear\cglm\quat_angle(input_q)
 Кватернион q задаёт поворот камеры на четверть оборота. Выразим угол в градусах.
 
 ```lm2
-float: radians math\linear\cglm\quat_angle(q)
-float: degrees radians * 57.29578
+float: radians := math\linear\cglm\quat_angle(q)
+float: degrees := radians * 57.29578
 ```
 
 Из 1,57 радиана получим примерно 90°.
@@ -17748,8 +17748,8 @@ math\linear\cglm\quat_imaglen(input_q)
 Измерим отклонение результата `quat_imaglen` от опорного значения `reference`.
 
 ```lm2
-float: observed math\linear\cglm\quat_imaglen(q)
-float: difference observed - reference
+float: observed := math\linear\cglm\quat_imaglen(q)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -19799,8 +19799,8 @@ math\linear\cglm\smooth(input_t)
 Найдём середину плавного перехода.
 
 ```lm2
-float: t 0.5
-float: weight math\linear\cglm\smooth(t)
+float: t := 0.5
+float: weight := math\linear\cglm\smooth(t)
 ```
 
 При `t = 0.5` вес равен 0,5.
@@ -19953,10 +19953,10 @@ include: "../bindings/math.lm2"
 SmoothMotion:
     return: int
     run:
-        float: elapsed 1.0
-        float: duration 4.0
-        float: fraction math\linear\smoothstep(0.0 1.0 elapsed / duration)
-        float: position math\linear\lerp(10.0 30.0 fraction)
+        float: elapsed := 1.0
+        float: duration := 4.0
+        float: fraction := math\linear\smoothstep(0.0 1.0 elapsed / duration)
+        float: position := math\linear\lerp(10.0 30.0 fraction)
         Standard\assert(fraction = 0.15625)
         Standard\assert(position = 13.125)
         Standard\assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
@@ -20242,9 +20242,9 @@ math\linear\cglm\step(input_edge input_x)
 Сравним уровень сигнала с порогом 0,6.
 
 ```lm2
-float: threshold 0.6
-float: level 0.8
-float: high math\linear\cglm\step(threshold level)
+float: threshold := 0.6
+float: level := 0.8
+float: high := math\linear\cglm\step(threshold level)
 ```
 
 Сигнал выше порога, поэтому `high` равен 1.
@@ -22799,8 +22799,8 @@ math\linear\cglm\vec2_norm(input_vec)
 Указатель мыши сместился на 6 пикселей по горизонтали и 8 по вертикали. Проверим порог перетаскивания в 5 пикселей.
 
 ```lm2
-float: pixels math\linear\cglm\vec2_norm(delta)
-int: dragging pixels >= 5.0
+float: pixels := math\linear\cglm\vec2_norm(delta)
+int: dragging := pixels >= 5.0
 ```
 
 Длина смещения delta равна 10 пикселям. Можно начинать перетаскивание.
@@ -24500,8 +24500,8 @@ math\linear\cglm\vec3_hadd(input_v)
 Измерим отклонение результата `vec3_hadd` от опорного значения `reference`.
 
 ```lm2
-float: observed math\linear\cglm\vec3_hadd(v)
-float: difference observed - reference
+float: observed := math\linear\cglm\vec3_hadd(v)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -27346,8 +27346,8 @@ math\linear\cglm\vec4_hadd(input_v)
 Вектор readings хранит четыре температуры — 18, 20, 21 и 21 градус. Вычислим среднее.
 
 ```lm2
-float: total math\linear\cglm\vec4_hadd(readings)
-float: mean total / 4.0
+float: total := math\linear\cglm\vec4_hadd(readings)
+float: mean := total / 4.0
 ```
 
 Сумма равна 80, средняя температура равна 20 градусам.
@@ -32576,8 +32576,8 @@ math\linear\cglm\glmc_ivec2_eq(input_v input_val)
 Сохраним ответ `glmc_ivec2_eq` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glmc_ivec2_eq(v val)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glmc_ivec2_eq(v val)
 if: flag
     matches += 1
 ```
@@ -33757,8 +33757,8 @@ math\linear\cglm\glmc_ivec3_eq(input_v input_val)
 Сохраним ответ `glmc_ivec3_eq` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glmc_ivec3_eq(v val)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glmc_ivec3_eq(v val)
 if: flag
     matches += 1
 ```
@@ -44453,8 +44453,8 @@ math\linear\cglm\glmc_sphere_point(input_s input_point)
 Сохраним ответ `glmc_sphere_point` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glmc_sphere_point(s point)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glmc_sphere_point(s point)
 if: flag
     matches += 1
 ```
@@ -45117,8 +45117,8 @@ math\linear\cglm\glmc_uniscaled(input_m)
 Сохраним ответ `glmc_uniscaled` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glmc_uniscaled(m)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glmc_uniscaled(m)
 if: flag
     matches += 1
 ```
@@ -45826,8 +45826,8 @@ math\linear\cglm\glmc_vec2_eq(input_v input_val)
 Сохраним ответ `glmc_vec2_eq` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glmc_vec2_eq(v val)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glmc_vec2_eq(v val)
 if: flag
     matches += 1
 ```
@@ -47964,8 +47964,8 @@ math\linear\cglm\glmc_vec3_isvalid(input_v)
 Сохраним ответ `glmc_vec3_isvalid` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glmc_vec3_isvalid(v)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glmc_vec3_isvalid(v)
 if: flag
     matches += 1
 ```
@@ -50466,8 +50466,8 @@ math\linear\cglm\glmc_vec4_isvalid(input_v)
 Сохраним ответ `glmc_vec4_isvalid` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glmc_vec4_isvalid(v)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glmc_vec4_isvalid(v)
 if: flag
     matches += 1
 ```
@@ -66037,8 +66037,8 @@ math\linear\cglm\glms_project_z(input_v input_m)
 Измерим отклонение результата `glms_project_z` от опорного значения `reference`.
 
 ```lm2
-float: observed math\linear\cglm\glms_project_z(v m)
-float: difference observed - reference
+float: observed := math\linear\cglm\glms_project_z(v m)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -67388,8 +67388,8 @@ math\linear\cglm\glms_ray_(input_arg1)
 Сохраним ответ `glms_ray_` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glms_ray_(inputTriangle1)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glms_ray_(inputTriangle1)
 if: flag
     matches += 1
 ```

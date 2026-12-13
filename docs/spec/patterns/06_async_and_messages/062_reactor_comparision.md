@@ -18,7 +18,7 @@ ReactorMessage:
     @: io
     @: sink
     ready:
-        int: n io\readReady(fd)
+        int: n := io\readReady(fd)
         if: n > 0
             sink\write(n)
         if: n < 0

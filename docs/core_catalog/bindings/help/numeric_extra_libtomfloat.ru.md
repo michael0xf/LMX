@@ -70,8 +70,8 @@ number\real\libtomfloat\mpf_abs(input_a input_b)
 Сверим ответ `mpf_abs` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed number\real\libtomfloat\mpf_abs(a b)
-int: matches observed = expected
+int: observed := number\real\libtomfloat\mpf_abs(a b)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -564,8 +564,8 @@ number\real\libtomfloat\mpf_const_0(input_a)
 Сверим ответ `mpf_const_0` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed number\real\libtomfloat\mpf_const_0(a)
-int: matches observed = expected
+int: observed := number\real\libtomfloat\mpf_const_0(a)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1362,8 +1362,8 @@ number\real\libtomfloat\mpf_cos(input_a input_b)
 Сверим ответ `mpf_cos` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed number\real\libtomfloat\mpf_cos(a b)
-int: matches observed = expected
+int: observed := number\real\libtomfloat\mpf_cos(a b)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1919,8 +1919,8 @@ number\real\libtomfloat\mpf_ln(input_a input_b)
 Сверим ответ `mpf_ln` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed number\real\libtomfloat\mpf_ln(a b)
-int: matches observed = expected
+int: observed := number\real\libtomfloat\mpf_ln(a b)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2166,8 +2166,8 @@ number\real\libtomfloat\mpf_normalize(input_a)
 Сверим ответ `mpf_normalize` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed number\real\libtomfloat\mpf_normalize(a)
-int: matches observed = expected
+int: observed := number\real\libtomfloat\mpf_normalize(a)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

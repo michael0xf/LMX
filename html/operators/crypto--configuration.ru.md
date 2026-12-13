@@ -43,8 +43,8 @@
   Вызовем `crypto_cleanup` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  crypto\apr_util\apr_status_t: observed crypto\apr_util\crypto_cleanup(f)
-  int: matched observed = expectedStatus
+  crypto\apr_util\apr_status_t: observed := crypto\apr_util\crypto_cleanup(f)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -236,8 +236,8 @@
   Сохраним адрес, возвращённый `mbedtls_low_level_strerr`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address crypto\mbedtls\mbedtls_low_level_strerr(error_code)
-  int: hasAddress address != 0
+  const: @char: address := crypto\mbedtls\mbedtls_low_level_strerr(error_code)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -671,9 +671,9 @@
   Узнаем, включена ли в сборку возможность, имя которой передано в `feature`, например `MBEDTLS_AES_C`.
 
   ```lm2
-  int: status crypto\mbedtls\mbedtls_version_check_feature(feature)
-  int: present status = 0
-  int: checkUnavailable status = -2
+  int: status := crypto\mbedtls\mbedtls_version_check_feature(feature)
+  int: present := status = 0
+  int: checkUnavailable := status = -2
   ```
 
   Ноль подтверждает наличие возможности. Код −1 означает, что её нет. При −2 сама проверка не входит в сборку.
@@ -969,7 +969,7 @@
 MbedMajorVersion:
     return: uint
     run:
-        uint: version crypto\mbedtls\mbedtls_version_get_number()
+        uint: version := crypto\mbedtls\mbedtls_version_get_number()
         return: version >> 24
 ```
 
@@ -1005,8 +1005,8 @@ MbedMajorVersion:
   Вызовем `crypto_init` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  crypto\apr_util\apr_status_t: observed crypto\apr_util\crypto_init(pool)
-  int: matched observed = expectedStatus
+  crypto\apr_util\apr_status_t: observed := crypto\apr_util\crypto_init(pool)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1111,9 +1111,9 @@ MbedMajorVersion:
       run:
           [SodiumNative\crypto_auth_hmacsha256_KEYBYTES()]uchar: key
           [SodiumNative\crypto_auth_hmacsha256_BYTES()]uchar: tag
-          []uchar: message [97 109 111 117 110 116 61 49 48 0]
+          []uchar: message := [97 109 111 117 110 116 61 49 48 0]
           Standard\assert(crypto\libsodium\init() >= 0)
-          uint: i 0
+          uint: i := 0
           while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
               key[i] := i
               i += 1
@@ -1183,8 +1183,8 @@ MbedMajorVersion:
   Проверим, успешно ли завершился вызов `mbedtls_platform_set_exit`.
 
   ```lm2
-  int: status crypto\mbedtls\mbedtls_platform_set_exit(exit_func)
-  int: succeeded status = 0
+  int: status := crypto\mbedtls\mbedtls_platform_set_exit(exit_func)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

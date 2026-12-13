@@ -50,8 +50,8 @@
   SqliteVecDistance:
       return: int
       run:
-          @db\sql\sqlite3\sqlite3: database 0
-          @db\sql\sqlite3\sqlite3_stmt: query 0
+          @db\sql\sqlite3\sqlite3: database := 0
+          @db\sql\sqlite3\sqlite3_stmt: query := 0
           Standard\assert(db\sql\open(":memory:", @database) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative\SQLITE_OK())
@@ -80,8 +80,8 @@
   Подключим чтение массивов NumPy в открытом соединении SQLite. Расширение получает указатели на сообщение об ошибке и таблицу функций SQLite.
 
   ```lm2
-  int: status db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(connection errorMessage api)
-  int: ready status = 0
+  int: status := db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(connection errorMessage api)
+  int: ready := status = 0
   ```
 
   Код 0 означает, что в этом соединении зарегистрированы функция `vec_npy_file` и модуль `vec_npy_each`.

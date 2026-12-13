@@ -11,7 +11,7 @@ The three parts of a liquid-dsp version occupy one byte each. Version 1.8.3 is e
 LiquidMajorVersion:
     return: int
     run:
-        int: version audio\dsp\liquid_dsp\liquid_libversion_number()
+        int: version := audio\dsp\liquid_dsp\liquid_libversion_number()
         return: version >> 16
 ```
 
@@ -273,8 +273,8 @@ audio\dsp\liquid_dsp\agc_crcf_get_bandwidth(input__q)
 Measure how far the result of `agc_crcf_get_bandwidth` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\agc_crcf_get_bandwidth(_q)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\agc_crcf_get_bandwidth(_q)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2176,8 +2176,8 @@ audio\dsp\liquid_dsp\ampmodem_get_delay_mod(input__q)
 Compare the result of `ampmodem_get_delay_mod` with a reference value `expected` of the same type.
 
 ```lm2
-uint: observed audio\dsp\liquid_dsp\ampmodem_get_delay_mod(_q)
-int: matches observed = expected
+uint: observed := audio\dsp\liquid_dsp\ampmodem_get_delay_mod(_q)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4082,8 +4082,8 @@ audio\dsp\liquid_dsp\bpacketgen_get_packet_len(input__q)
 Compare the result of `bpacketgen_get_packet_len` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\bpacketgen_get_packet_len(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\bpacketgen_get_packet_len(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -4915,8 +4915,8 @@ audio\dsp\liquid_dsp\bsequence_get_length(input__bs)
 Compare the result of `bsequence_get_length` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\bsequence_get_length(_bs)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\bsequence_get_length(_bs)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -6792,8 +6792,8 @@ audio\dsp\liquid_dsp\cbufferf_size(input__q)
 Compare the result of `cbufferf_size` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\cbufferf_size(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\cbufferf_size(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -6904,8 +6904,8 @@ audio\dsp\liquid_dsp\channel_cccf_add_awgn(input__q input__noise_floor input__sn
 Compare the result of `channel_cccf_add_awgn` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed audio\dsp\liquid_dsp\channel_cccf_add_awgn(_q _noise_floor _snr)
-int: matches observed = expected
+int: observed := audio\dsp\liquid_dsp\channel_cccf_add_awgn(_q _noise_floor _snr)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -7551,8 +7551,8 @@ audio\dsp\liquid_dsp\chromosome_get_num_traits(input__c)
 Compare the result of `chromosome_get_num_traits` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\chromosome_get_num_traits(_c)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\chromosome_get_num_traits(_c)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -7928,8 +7928,8 @@ audio\dsp\liquid_dsp\compress_mulaw(input__x input__mu)
 Measure how far the result of `compress_mulaw` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\compress_mulaw(_x _mu)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\compress_mulaw(_x _mu)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -8255,8 +8255,8 @@ audio\dsp\liquid_dsp\cpfskdem_get_beta(input__q)
 Measure how far the result of `cpfskdem_get_beta` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\cpfskdem_get_beta(_q)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\cpfskdem_get_beta(_q)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -9110,8 +9110,8 @@ audio\dsp\liquid_dsp\crc_get_length(input__scheme)
 Compare the result of `crc_get_length` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\crc_get_length(_scheme)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\crc_get_length(_scheme)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -9464,8 +9464,8 @@ audio\dsp\liquid_dsp\cvsd_print(input__q)
 Compare the result of `cvsd_print` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed audio\dsp\liquid_dsp\cvsd_print(_q)
-int: matches observed = expected
+int: observed := audio\dsp\liquid_dsp\cvsd_print(_q)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -9648,8 +9648,8 @@ audio\dsp\liquid_dsp\dds_cccf_get_delay_decim(input__q)
 Measure how far the result of `dds_cccf_get_delay_decim` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\dds_cccf_get_delay_decim(_q)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\dds_cccf_get_delay_decim(_q)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -9724,8 +9724,8 @@ audio\dsp\liquid_dsp\dds_cccf_get_num_stages(input__q)
 Compare the result of `dds_cccf_get_num_stages` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\dds_cccf_get_num_stages(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\dds_cccf_get_num_stages(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -11028,10 +11028,10 @@ include: "../bindings/extensions/acoustic_liquid_dsp.lm2"
 ThreeTapSmoothing:
     return: int
     run:
-        [3]float: weights [0.25, 0.5, 0.25]
-        [3]float: samples [2, 4, 6]
+        [3]float: weights := [0.25, 0.5, 0.25]
+        [3]float: samples := [2, 4, 6]
         float: result
-        audio\dsp\liquid_dsp\dotprod_rrrf: filter audio\dsp\dotprod_rrrf_create(@weights[0] 3)
+        audio\dsp\liquid_dsp\dotprod_rrrf: filter := audio\dsp\dotprod_rrrf_create(@weights[0] 3)
         Standard\assert(filter != 0)
         Standard\assert(audio\dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
         Standard\assert(result = 4)
@@ -13010,8 +13010,8 @@ audio\dsp\liquid_dsp\eqlms_cccf_decim_execute(input__q input__x input__y input__
 Compare the result of `eqlms_cccf_decim_execute` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed audio\dsp\liquid_dsp\eqlms_cccf_decim_execute(_q _x _y _k)
-int: matches observed = expected
+int: observed := audio\dsp\liquid_dsp\eqlms_cccf_decim_execute(_q _x _y _k)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -13219,8 +13219,8 @@ audio\dsp\liquid_dsp\eqlms_cccf_get_length(input__q)
 Compare the result of `eqlms_cccf_get_length` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\eqlms_cccf_get_length(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\eqlms_cccf_get_length(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -15247,9 +15247,9 @@ audio\dsp\liquid_dsp\estimate_req_filter_len(input__df input__as)
 Set a transition width of 0.1 and 60 dB of attenuation.
 
 ```lm2
-float: transition 0.1
-float: attenuation 60.0
-uint: taps audio\dsp\liquid_dsp\estimate_req_filter_len(transition attenuation)
+float: transition := 0.1
+float: attenuation := 60.0
+uint: taps := audio\dsp\liquid_dsp\estimate_req_filter_len(transition attenuation)
 ```
 
 The estimated number of filter coefficients is stored in `taps`.
@@ -15626,8 +15626,8 @@ audio\dsp\liquid_dsp\fdelay_crcf_get_m(input__q)
 Compare the result of `fdelay_crcf_get_m` with a reference value `expected` of the same type.
 
 ```lm2
-uint: observed audio\dsp\liquid_dsp\fdelay_crcf_get_m(_q)
-int: matches observed = expected
+uint: observed := audio\dsp\liquid_dsp\fdelay_crcf_get_m(_q)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -16706,8 +16706,8 @@ audio\dsp\liquid_dsp\fec_get_rate(input__scheme)
 Measure how far the result of `fec_get_rate` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\fec_get_rate(_scheme)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\fec_get_rate(_scheme)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -16938,8 +16938,8 @@ audio\dsp\liquid_dsp\fft_execute(input__p)
 Compare the result of `fft_execute` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed audio\dsp\liquid_dsp\fft_execute(_p)
-int: matches observed = expected
+int: observed := audio\dsp\liquid_dsp\fft_execute(_p)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -17313,8 +17313,8 @@ audio\dsp\liquid_dsp\fftfilt_cccf_get_length(input__q)
 Compare the result of `fftfilt_cccf_get_length` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\fftfilt_cccf_get_length(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\fftfilt_cccf_get_length(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -18387,8 +18387,8 @@ audio\dsp\liquid_dsp\firdecim_cccf_get_decim_rate(input__q)
 Compare the result of `firdecim_cccf_get_decim_rate` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\firdecim_cccf_get_decim_rate(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\firdecim_cccf_get_decim_rate(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -19929,8 +19929,8 @@ audio\dsp\liquid_dsp\firfarrow_crcf_get_length(input__q)
 Compare the result of `firfarrow_crcf_get_length` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\firfarrow_crcf_get_length(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\firfarrow_crcf_get_length(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -21035,8 +21035,8 @@ audio\dsp\liquid_dsp\firfilt_cccf_get_length(input__q)
 Compare the result of `firfilt_cccf_get_length` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\firfilt_cccf_get_length(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\firfilt_cccf_get_length(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -23722,8 +23722,8 @@ audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(input__q)
 Compare the result of `firinterp_cccf_get_sub_len` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -27122,8 +27122,8 @@ audio\dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(input__q input__x input__
 Feed one complex symbol from each channel into the filter bank. Reserve one output sample per channel in `outputSamples`.
 
 ```lm2
-int: status audio\dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(bank channelSymbols outputSamples)
-int: ready status = 0
+int: status := audio\dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(bank channelSymbols outputSamples)
+int: ready := status = 0
 ```
 
 A zero status means `outputSamples` holds the next block of samples for the combined signal.
@@ -27635,8 +27635,8 @@ audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(input__q)
 Compare the result of `firpfbchr_crcf_get_decim_rate` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -27978,8 +27978,8 @@ audio\dsp\liquid_dsp\flexframegen_getframelen(input__q)
 Compare the result of `flexframegen_getframelen` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\flexframegen_getframelen(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\flexframegen_getframelen(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -30072,8 +30072,8 @@ audio\dsp\liquid_dsp\freqdem_print(input__q)
 Compare the result of `freqdem_print` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed audio\dsp\liquid_dsp\freqdem_print(_q)
-int: matches observed = expected
+int: observed := audio\dsp\liquid_dsp\freqdem_print(_q)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -30737,8 +30737,8 @@ audio\dsp\liquid_dsp\fskframegen_getframelen(input__q)
 Compare the result of `fskframegen_getframelen` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\fskframegen_getframelen(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\fskframegen_getframelen(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -32235,8 +32235,8 @@ audio\dsp\liquid_dsp\gmskframegen_getframelen(input__q)
 Compare the result of `gmskframegen_getframelen` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\gmskframegen_getframelen(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\gmskframegen_getframelen(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -34688,8 +34688,8 @@ audio\dsp\liquid_dsp\iirdes_freqprewarp(input__btype input__fc input__f0)
 Measure how far the result of `iirdes_freqprewarp` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\iirdes_freqprewarp(_btype _fc _f0)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\iirdes_freqprewarp(_btype _fc _f0)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -35309,8 +35309,8 @@ audio\dsp\liquid_dsp\iirfilt_cccf_get_length(input__q)
 Compare the result of `iirfilt_cccf_get_length` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\iirfilt_cccf_get_length(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\iirfilt_cccf_get_length(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -39717,8 +39717,8 @@ audio\dsp\liquid_dsp\interleaver_set_depth(input__q input__depth)
 Compare the result of `interleaver_set_depth` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed audio\dsp\liquid_dsp\interleaver_set_depth(_q _depth)
-int: matches observed = expected
+int: observed := audio\dsp\liquid_dsp\interleaver_set_depth(_q _depth)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -39803,8 +39803,8 @@ audio\dsp\liquid_dsp\kaiser_beta_As(input__as)
 Measure how far the result of `kaiser_beta_As` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\kaiser_beta_As(_as)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\kaiser_beta_As(_as)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -40499,8 +40499,8 @@ audio\dsp\liquid_dsp\liquid_compare_float(input__a input__b)
 Compare the result of `liquid_compare_float` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed audio\dsp\liquid_dsp\liquid_compare_float(_a _b)
-int: matches observed = expected
+int: observed := audio\dsp\liquid_dsp\liquid_compare_float(_a _b)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -40638,8 +40638,8 @@ audio\dsp\liquid_dsp\liquid_count_ones(input__x)
 Count the flags set in the byte 0x35.
 
 ```lm2
-uint: mask 0x35
-uint: active audio\dsp\liquid_dsp\liquid_count_ones(mask)
+uint: mask := 0x35
+uint: active := audio\dsp\liquid_dsp\liquid_count_ones(mask)
 ```
 
 The binary spelling 00110101 has four set bits.
@@ -41074,8 +41074,8 @@ audio\dsp\liquid_dsp\liquid_filter_autocorr(input__h input__h_len input__lag)
 Measure how far the result of `liquid_filter_autocorr` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\liquid_filter_autocorr(_h _h_len _lag)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\liquid_filter_autocorr(_h _h_len _lag)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -42635,8 +42635,8 @@ audio\dsp\liquid_dsp\liquid_is_prime(input__n)
 Test 17 for primality.
 
 ```lm2
-uint: candidate 17
-int: prime audio\dsp\liquid_dsp\liquid_is_prime(candidate)
+uint: candidate := 17
+int: prime := audio\dsp\liquid_dsp\liquid_is_prime(candidate)
 ```
 
 Its only positive divisors are 1 and 17.
@@ -43012,8 +43012,8 @@ audio\dsp\liquid_dsp\liquid_libversion()
 Save the address returned by `liquid_libversion` and check it before accessing the data.
 
 ```lm2
-const: @char: address audio\dsp\liquid_dsp\liquid_libversion()
-int: hasAddress address != 0
+const: @char: address := audio\dsp\liquid_dsp\liquid_libversion()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -44287,8 +44287,8 @@ audio\dsp\liquid_dsp\liquid_modem_is_psk(input__ms)
 Record the answer from `liquid_modem_is_psk` and count true results.
 
 ```lm2
-int: matches 0
-int: flag audio\dsp\liquid_dsp\liquid_modem_is_psk(_ms)
+int: matches := 0
+int: flag := audio\dsp\liquid_dsp\liquid_modem_is_psk(_ms)
 if: flag
     matches += 1
 ```
@@ -45443,8 +45443,8 @@ audio\dsp\liquid_dsp\liquid_spiral(input__userdata input__v input__n)
 Measure how far the result of `liquid_spiral` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\liquid_spiral(_userdata _v _n)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\liquid_spiral(_userdata _v _n)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -46930,8 +46930,8 @@ audio\dsp\liquid_dsp\liquid_vlog(input__q input__level input__file input__line i
 Compare the result of `liquid_vlog` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed audio\dsp\liquid_dsp\liquid_vlog(_q _level _file _line _format _ap)
-int: matches observed = expected
+int: observed := audio\dsp\liquid_dsp\liquid_vlog(_q _level _file _line _format _ap)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -47908,9 +47908,9 @@ audio\dsp\liquid_dsp\matrix_swaprows(input__x input__r input__c input__r1 input_
 Each row of a two-row matrix holds three readings. Swap the rows in the original buffer.
 
 ```lm2
-uint: rows 2
-uint: columns 3
-int: status audio\dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
+uint: rows := 2
+uint: columns := 3
+int: status := audio\dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
 ```
 
 On success the status is zero. The first three elements of `readings` now hold the former second row and the next three hold the first.
@@ -49975,9 +49975,9 @@ audio\dsp\liquid_dsp\matrixcf_swaprows(input__x input__r input__c input__r1 inpu
 Swap the first and last rows of a three-by-two complex matrix.
 
 ```lm2
-uint: rows 3
-uint: columns 2
-int: status audio\dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)
+uint: rows := 3
+uint: columns := 2
+int: status := audio\dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)
 ```
 
 Row numbers start at zero. Swapping rows 0 and 2 leaves the middle row intact. Zero in `status` means success.
@@ -51356,8 +51356,8 @@ audio\dsp\liquid_dsp\modem_gen_rand_sym(input__q)
 Compare the result of `modem_gen_rand_sym` with a reference value `expected` of the same type.
 
 ```lm2
-uint: observed audio\dsp\liquid_dsp\modem_gen_rand_sym(_q)
-int: matches observed = expected
+uint: observed := audio\dsp\liquid_dsp\modem_gen_rand_sym(_q)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -53355,8 +53355,8 @@ audio\dsp\liquid_dsp\msourcecf_get_num_samples(input__q)
 Compare the result of `msourcecf_get_num_samples` with a threshold of 16, including the boundary.
 
 ```lm2
-ulonglong: measured audio\dsp\liquid_dsp\msourcecf_get_num_samples(_q)
-int: atLeast16 measured >= 16
+ulonglong: measured := audio\dsp\liquid_dsp\msourcecf_get_num_samples(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -54808,8 +54808,8 @@ audio\dsp\liquid_dsp\msresamp_cccf_get_rate(input__q)
 Measure how far the result of `msresamp_cccf_get_rate` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\msresamp_cccf_get_rate(_q)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\msresamp_cccf_get_rate(_q)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -55966,8 +55966,8 @@ audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(input__q input__bw)
 Compare the result of `nco_crcf_pll_set_bandwidth` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(_q _bw)
-int: matches observed = expected
+int: observed := audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(_q _bw)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -56420,8 +56420,8 @@ audio\dsp\liquid_dsp\ofdmflexframegen_getframelen(input__q)
 Compare the result of `ofdmflexframegen_getframelen` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\ofdmflexframegen_getframelen(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\ofdmflexframegen_getframelen(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -59432,8 +59432,8 @@ audio\dsp\liquid_dsp\poly_expandbinomial(input__n input__p)
 Compare the result of `poly_expandbinomial` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed audio\dsp\liquid_dsp\poly_expandbinomial(_n _p)
-int: matches observed = expected
+int: observed := audio\dsp\liquid_dsp\poly_expandbinomial(_n _p)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -59641,10 +59641,10 @@ audio\dsp\liquid_dsp\poly_findroots_durandkerner(input_coefficients input_count 
 Find both roots of x² − 1. Start with the constant term and keep the zero coefficient of x.
 
 ```lm2
-[]double: coefficients [-1.0, 0.0, 1.0]
+[]double: coefficients := [-1.0, 0.0, 1.0]
 [2]double_complex: roots
-uint: count 3
-int: status audio\dsp\liquid_dsp\poly_findroots_durandkerner(coefficients, count, roots)
+uint: count := 3
+int: status := audio\dsp\liquid_dsp\poly_findroots_durandkerner(coefficients, count, roots)
 ```
 
 Pass both arrays by name to the `@[]...` formals, without copying. On status 0, `roots` contains approximately −1 and 1, in either order.
@@ -59793,8 +59793,8 @@ audio\dsp\liquid_dsp\poly_interp_lagrange(input__x input__y input__n input__x0)
 Measure how far the result of `poly_interp_lagrange` lies from `reference`.
 
 ```lm2
-double: observed audio\dsp\liquid_dsp\poly_interp_lagrange(_x _y _n _x0)
-double: difference observed - reference
+double: observed := audio\dsp\liquid_dsp\poly_interp_lagrange(_x _y _n _x0)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -59875,8 +59875,8 @@ audio\dsp\liquid_dsp\poly_val(input__p input__k input__x)
 Measure how far the result of `poly_val` lies from `reference`.
 
 ```lm2
-double: observed audio\dsp\liquid_dsp\poly_val(_p _k _x)
-double: difference observed - reference
+double: observed := audio\dsp\liquid_dsp\poly_val(_p _k _x)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -60154,9 +60154,9 @@ Let the `[]double_complex` array `coefficients` contain −i and 1. These are th
 
 ```lm2
 [1]double_complex: roots
-uint: count 2
-int: status audio\dsp\liquid_dsp\polyc_findroots_durandkerner(coefficients, count, roots)
-int: solved status = 0
+uint: count := 2
+int: status := audio\dsp\liquid_dsp\polyc_findroots_durandkerner(coefficients, count, roots)
+int: solved := status = 0
 ```
 
 A linear equation has one root. When `solved` is 1, `roots[0]` contains i.
@@ -60642,8 +60642,8 @@ The `[]float_complex` array `coefficients` contains −2 − i, 2 − 2i and i. 
 
 ```lm2
 [2]float_complex: roots
-uint: count 3
-int: status audio\dsp\liquid_dsp\polycf_findroots_durandkerner(coefficients, count, roots)
+uint: count := 3
+int: status := audio\dsp\liquid_dsp\polycf_findroots_durandkerner(coefficients, count, roots)
 ```
 
 On status 0 the roots are close to i and 2 + i. Expand i(x − i)(x − 2 − i) to check the coefficients.
@@ -61128,10 +61128,10 @@ audio\dsp\liquid_dsp\polyf_findroots_durandkerner(input_coefficients input_count
 Solve x² − 5x + 6 = 0 in single precision. The count of 3 includes every coefficient.
 
 ```lm2
-[]float: coefficients [6.0, -5.0, 1.0]
+[]float: coefficients := [6.0, -5.0, 1.0]
 [2]float_complex: roots
-uint: count 3
-int: status audio\dsp\liquid_dsp\polyf_findroots_durandkerner(coefficients, count, roots)
+uint: count := 3
+int: status := audio\dsp\liquid_dsp\polyf_findroots_durandkerner(coefficients, count, roots)
 ```
 
 On status 0 the two roots are close to 2 and 3. Their sum of 5 and product of 6 agree with the coefficients.
@@ -62699,8 +62699,8 @@ audio\dsp\liquid_dsp\qdsync_cccf_get_seq_len(input__q)
 Compare the result of `qdsync_cccf_get_seq_len` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\qdsync_cccf_get_seq_len(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\qdsync_cccf_get_seq_len(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -63305,8 +63305,8 @@ audio\dsp\liquid_dsp\qnsearch_step(input__g)
 Compare the result of `qnsearch_step` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed audio\dsp\liquid_dsp\qnsearch_step(_g)
-int: matches observed = expected
+int: observed := audio\dsp\liquid_dsp\qnsearch_step(_g)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -63904,8 +63904,8 @@ audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(input__q)
 Compare the result of `qpacketmodem_get_frame_len` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -64110,10 +64110,10 @@ audio\dsp\liquid_dsp\qpilot_num_pilots(input__payload_len input__pilot_spacing)
 Add pilots at a spacing of 8 to a 64-symbol payload.
 
 ```lm2
-uint: payload 64
-uint: spacing 8
-uint: pilots audio\dsp\liquid_dsp\qpilot_num_pilots(payload spacing)
-uint: total payload + pilots
+uint: payload := 64
+uint: spacing := 8
+uint: pilots := audio\dsp\liquid_dsp\qpilot_num_pilots(payload spacing)
+uint: total := payload + pilots
 ```
 
 The full frame includes both payload and pilot symbols.
@@ -64303,8 +64303,8 @@ audio\dsp\liquid_dsp\qpilotgen_get_frame_len(input__q)
 Compare the result of `qpilotgen_get_frame_len` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\qpilotgen_get_frame_len(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\qpilotgen_get_frame_len(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -64998,8 +64998,8 @@ audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(input__q)
 Compare the result of `qs1dsearch_get_num_steps` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -65696,8 +65696,8 @@ audio\dsp\liquid_dsp\randexpf(input__lambda)
 Measure how far the result of `randexpf` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\randexpf(_lambda)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\randexpf(_lambda)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -66725,8 +66725,8 @@ audio\dsp\liquid_dsp\resamp2_cccf_filter_execute(input__q input__x input__y0 inp
 Compare the result of `resamp2_cccf_filter_execute` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed audio\dsp\liquid_dsp\resamp2_cccf_filter_execute(_q _x _y0 _y1)
-int: matches observed = expected
+int: observed := audio\dsp\liquid_dsp\resamp2_cccf_filter_execute(_q _x _y0 _y1)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -66769,8 +66769,8 @@ audio\dsp\liquid_dsp\resamp2_cccf_get_delay(input__q)
 Compare the result of `resamp2_cccf_get_delay` with a reference value `expected` of the same type.
 
 ```lm2
-uint: observed audio\dsp\liquid_dsp\resamp2_cccf_get_delay(_q)
-int: matches observed = expected
+uint: observed := audio\dsp\liquid_dsp\resamp2_cccf_get_delay(_q)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -68312,8 +68312,8 @@ audio\dsp\liquid_dsp\resamp_cccf_get_rate(input__q)
 Measure how far the result of `resamp_cccf_get_rate` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\resamp_cccf_get_rate(_q)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\resamp_cccf_get_rate(_q)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -70138,8 +70138,8 @@ audio\dsp\liquid_dsp\rresamp_cccf_get_rate(input__q)
 Measure how far the result of `rresamp_cccf_get_rate` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\rresamp_cccf_get_rate(_q)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\rresamp_cccf_get_rate(_q)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -71734,8 +71734,8 @@ audio\dsp\liquid_dsp\sincf(input__x)
 Measure how far the result of `sincf` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\sincf(_x)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\sincf(_x)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -72202,8 +72202,8 @@ audio\dsp\liquid_dsp\smatrixb_print_expanded(input__q)
 Compare the result of `smatrixb_print_expanded` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed audio\dsp\liquid_dsp\smatrixb_print_expanded(_q)
-int: matches observed = expected
+int: observed := audio\dsp\liquid_dsp\smatrixb_print_expanded(_q)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -72315,10 +72315,10 @@ audio\dsp\liquid_dsp\smatrixb_size(input__q input__m input__n)
 Check whether a sparse matrix is square. Pass two addresses for the row and column counts.
 
 ```lm2
-uint: rows 0
-uint: columns 0
-int: status audio\dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
-int: square status = 0 && rows = columns
+uint: rows := 0
+uint: columns := 0
+int: status := audio\dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
+int: square := status = 0 && rows = columns
 ```
 
 The dimensions are written to `rows` and `columns`. If the call succeeds and the two counts agree, `square` equals 1.
@@ -74838,8 +74838,8 @@ audio\dsp\liquid_dsp\spgramf_get_window_len(input__q)
 Compare the result of `spgramf_get_window_len` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\spgramf_get_window_len(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\spgramf_get_window_len(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -76060,8 +76060,8 @@ audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(input__q)
 Compare the result of `spwaterfallf_get_num_freq` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -76850,8 +76850,8 @@ audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(input__q)
 Compare the result of `symstreamcf_get_num_samples_total` with a threshold of 16, including the boundary.
 
 ```lm2
-ulonglong: measured audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(_q)
-int: atLeast16 measured >= 16
+ulonglong: measured := audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -77846,8 +77846,8 @@ audio\dsp\liquid_dsp\symsync_crcf_get_rate(input__q)
 Measure how far the result of `symsync_crcf_get_rate` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\symsync_crcf_get_rate(_q)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\symsync_crcf_get_rate(_q)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -79037,8 +79037,8 @@ audio\dsp\liquid_dsp\symtrack_cccf_get_bandwidth(input__q)
 Measure how far the result of `symtrack_cccf_get_bandwidth` lies from `reference`.
 
 ```lm2
-float: observed audio\dsp\liquid_dsp\symtrack_cccf_get_bandwidth(_q)
-float: difference observed - reference
+float: observed := audio\dsp\liquid_dsp\symtrack_cccf_get_bandwidth(_q)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -80297,8 +80297,8 @@ audio\dsp\liquid_dsp\synth_crcf_get_length(input__q)
 Compare the result of `synth_crcf_get_length` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured audio\dsp\liquid_dsp\synth_crcf_get_length(_q)
-int: atLeast16 measured >= 16
+uint: measured := audio\dsp\liquid_dsp\synth_crcf_get_length(_q)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

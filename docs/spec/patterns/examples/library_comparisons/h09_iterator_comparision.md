@@ -42,15 +42,15 @@ FxIterateUntilStop:
     @: body
     iterateUntilStop:
         throws: copy(@FxThrows\call)
-        @: heldIteration iteration
-        @: heldBody body
+        @: heldIteration := iteration
+        @: heldBody := body
         while: 1
-            @: step FxKernel\attemptAccepted(heldIteration)
+            @: step := FxKernel\attemptAccepted(heldIteration)
             if: step\ok = 0
                 if: FxEqualFields\equalFields(step\failure "Stop")
                     break
                 throw: FxCallFailure(step)
-            @: result FxKernel\attemptAccepted(heldBody)
+            @: result := FxKernel\attemptAccepted(heldBody)
             if: result\ok = 0
                 throw: FxCallFailure(result)
 ```

@@ -1416,8 +1416,8 @@ TextureRow:
   Record the answer from `GetTextureAlphaMod` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\GetTextureAlphaMod(texture alpha)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\GetTextureAlphaMod(texture alpha)
   if: flag
       matches += 1
   ```
@@ -5071,8 +5071,8 @@ TextureRow:
   Record the answer from `SetRenderTextureAddressMode` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\SetRenderTextureAddressMode(renderer u_mode v_mode)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\SetRenderTextureAddressMode(renderer u_mode v_mode)
   if: flag
       matches += 1
   ```
@@ -5187,8 +5187,8 @@ TextureRow:
   Record the answer from `LockTextureToSurface` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\LockTextureToSurface(texture rect surface)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\LockTextureToSurface(texture rect surface)
   if: flag
       matches += 1
   ```
@@ -5501,8 +5501,8 @@ TextureRow:
   Record the answer from `SetTextureAlphaMod` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\SetTextureAlphaMod(texture alpha)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\SetTextureAlphaMod(texture alpha)
   if: flag
       matches += 1
   ```

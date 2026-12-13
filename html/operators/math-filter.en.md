@@ -636,8 +636,8 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   Save the address returned by `kalman_get_input_vector` and check it before accessing the data.
 
   ```lm2
-  @math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16: address math\filter\fixkalman\kalman_get_input_vector(kf)
-  int: hasAddress address != 0
+  @math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16: address := math\filter\fixkalman\kalman_get_input_vector(kf)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

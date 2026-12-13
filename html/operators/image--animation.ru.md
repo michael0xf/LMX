@@ -283,8 +283,8 @@
   Проверим, совпадает ли числовая версия с сохранённой в `expectedVersion`.
 
   ```lm2
-  int: versionCode image\libwebp\WebPGetDemuxVersion()
-  int: sameVersion versionCode = expectedVersion
+  int: versionCode := image\libwebp\WebPGetDemuxVersion()
+  int: sameVersion := versionCode = expectedVersion
   ```
 
   При несовпадении у нас есть оба номера версии, их можно вывести вместе.
@@ -802,7 +802,7 @@ HasLocalPalette:
     @size_t: entries
     return: native_bool
     run:
-        uint32_t: frame 0
+        uint32_t: frame := 0
         return: image\libnsgif\nsgif_local_palette(gif frame palette entries)
 ```
 
@@ -889,18 +889,18 @@ HasLocalPalette:
       return: int
       run:
           [64]uchar: pixels
-          int: i 0
+          int: i := 0
           while: i < 16
               pixels[4 * i] := 255
               pixels[4 * i + 1] := 0
               pixels[4 * i + 2] := 0
               pixels[4 * i + 3] := 255
               i += 1
-          image\jo_gif\jo_gif_t: writer image\jo_gif\jo_gif_start("palette.gif" 4 4 0 255)
+          image\jo_gif\jo_gif_t: writer := image\jo_gif\jo_gif_start("palette.gif" 4 4 0 255)
           Standard\assert(writer\fp != 0)
           image\jo_gif\jo_gif_frame(@writer @pixels[0] 5 0)
           image\jo_gif\jo_gif_end(@writer)
-          @image\gifdec\gd_GIF: reader image\gifdec\gd_open_gif("palette.gif")
+          @image\gifdec\gd_GIF: reader := image\gifdec\gd_open_gif("palette.gif")
           Standard\assert(reader != 0 && reader\width = 4 && reader\height = 4)
           Standard\assert(image\gifdec\gd_get_frame(reader) = 1 && reader\gce\delay = 5)
           [48]uchar: rgb
@@ -950,19 +950,19 @@ HasLocalPalette:
   MoreSystemsMsfGifMemory:
       return: int
       run:
-          []uchar: pixels [255 0 0 255 255 0 0 255 255 0 0 255 255 0 0 255]
+          []uchar: pixels := [255 0 0 255 255 0 0 255 255 0 0 255 255 0 0 255]
           image\msf_gif\MsfGifState: state
           Standard\memset(@state 0 sizeof(state))
           Standard\assert(image\msf_gif\msf_gif_begin(@state 2 2))
           Standard\assert(image\msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
-          image\msf_gif\MsfGifResult: result image\msf_gif\msf_gif_end(@state)
+          image\msf_gif\MsfGifResult: result := image\msf_gif\msf_gif_end(@state)
           Standard\assert(result\data != 0 && result\dataSize > 0)
-          int: width 0
-          int: height 0
-          int: channels 0
-          @uchar: rgb image\stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
+          int: width := 0
+          int: height := 0
+          int: channels := 0
+          @uchar: rgb := image\stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
           Standard\assert(rgb != 0 && width = 2 && height = 2)
-          int: i 0
+          int: i := 0
           while: i < 4
               Standard\assert(rgb[3 * i] >= 248 && rgb[3 * i + 1] <= 7 && rgb[3 * i + 2] <= 7)
               i += 1
@@ -1115,10 +1115,10 @@ CreateSmallGif:
     const: @char: filename
     return: image\jo_gif\jo_gif_t
     run:
-        short: width 16
-        short: height 16
-        short: repeat 0
-        int: colors 32
+        short: width := 16
+        short: height := 16
+        short: repeat := 0
+        int: colors := 32
         return: image\jo_gif\jo_gif_start(filename width height repeat colors)
 ```
 
@@ -1140,8 +1140,8 @@ StartAnimation:
     @image\msf_gif\MsfGifState: encoder
     return: int
     run:
-        int: width 16
-        int: height 16
+        int: width := 16
+        int: height := 16
         return: image\msf_gif\msf_gif_begin(encoder width height)
 ```
 

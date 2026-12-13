@@ -62,8 +62,8 @@ Change sample rate through interpolation and decimation.
   Measure how far the result of `dds_cccf_get_delay_decim` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\dds_cccf_get_delay_decim(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\dds_cccf_get_delay_decim(_q)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -136,8 +136,8 @@ Change sample rate through interpolation and decimation.
   Compare the result of `eqlms_cccf_decim_execute` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\eqlms_cccf_decim_execute(_q _x _y _k)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\eqlms_cccf_decim_execute(_q _x _y _k)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -843,8 +843,8 @@ Change sample rate through interpolation and decimation.
   Measure how far the result of `msresamp_cccf_get_rate` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\msresamp_cccf_get_rate(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\msresamp_cccf_get_rate(_q)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1241,8 +1241,8 @@ Change sample rate through interpolation and decimation.
   Measure how far the result of `poly_interp_lagrange` lies from `reference`.
 
   ```lm2
-  double: observed audio\dsp\liquid_dsp\poly_interp_lagrange(_x _y _n _x0)
-  double: difference observed - reference
+  double: observed := audio\dsp\liquid_dsp\poly_interp_lagrange(_x _y _n _x0)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1425,8 +1425,8 @@ Change sample rate through interpolation and decimation.
   Compare the result of `resamp2_cccf_get_delay` with a reference value `expected` of the same type.
 
   ```lm2
-  uint: observed audio\dsp\liquid_dsp\resamp2_cccf_get_delay(_q)
-  int: matches observed = expected
+  uint: observed := audio\dsp\liquid_dsp\resamp2_cccf_get_delay(_q)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2242,8 +2242,8 @@ Change sample rate through interpolation and decimation.
   Measure how far the result of `resamp_cccf_get_rate` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\resamp_cccf_get_rate(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\resamp_cccf_get_rate(_q)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -3254,8 +3254,8 @@ Change sample rate through interpolation and decimation.
   Measure how far the result of `rresamp_cccf_get_rate` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\rresamp_cccf_get_rate(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\rresamp_cccf_get_rate(_q)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

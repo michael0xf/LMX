@@ -10,9 +10,7 @@ existing comparison contract. Incompatible types fail by ordinary admission;
 `RangeArity` is the declared exit for any right length other than two.
 
 The complete source is [coreComparisonExamples.lmx](src/coreComparisonExamples.lmx).
-The common operand template comes first. `PRIORITY` is the existing priority of
-`<=`, explicitly replacing the template default. The ordinary one-level operand
-opening rule is unchanged; no special flattening, evaluation or parser is added.
+`FxBetween` starts with the common `lmx` input and separates its two required sides with `operatorPriority: "<="`. The right group remains one argument.
 The foreign usage client uses `Data.Ix.inRange`; the standalone comparison uses
 an `Ord a` implementation and makes that broader domain explicit.
 

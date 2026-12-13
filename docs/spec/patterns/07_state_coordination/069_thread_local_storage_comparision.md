@@ -14,11 +14,11 @@
 
 ```lmx
 CounterMessage:
-    int: count 0
+    int: count := 0
     return: int
     next:
-        node\count += 1
-        return: node\count
+        node\int\count += 1
+        return: node\int\count
 ```
 
 В LMX изменять данные может только их владелец. Он принимает [сообщения](../MESSAGE_HTTP_PROFILE.md) с запросами и обрабатывает их по очереди.

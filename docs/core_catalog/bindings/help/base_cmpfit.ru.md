@@ -17,8 +17,8 @@ MissingResidualFunction:
     @math\fit\cmpfit\mp_result: report
     return: int
     run:
-        int: samples 1
-        int: parameterCount 1
+        int: samples := 1
+        int: parameterCount := 1
         return: math\fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
 ```
 
@@ -206,10 +206,10 @@ include: "../bindings/extensions/base_cmpfit.lm2"
 FitCalibrationLine:
     return: int
     run:
-        [2]double: parameters [0, 0]
+        [2]double: parameters := [0, 0]
         math\fit\cmpfit\mp_result: result
         Standard\memset(@result 0 sizeof(result))
-        int: status math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+        int: status := math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
         Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
         Standard\assert(math\fabs(parameters[0] - 1) < 1e-9 && math\fabs(parameters[1] - 2) < 1e-9)
         Standard\assert(result\bestnorm < 1e-18)

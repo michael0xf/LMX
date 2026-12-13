@@ -3121,7 +3121,7 @@
   HasAudioDriver:
       return: int
       run:
-          int: count audio\sdl\GetNumAudioDrivers()
+          int: count := audio\sdl\GetNumAudioDrivers()
           return: count > 0
   ```
 

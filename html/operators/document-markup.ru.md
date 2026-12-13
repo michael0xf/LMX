@@ -79,7 +79,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   ExpatEvents:
       return: int
       run:
-          document\markup\expat\XML_Parser: parser document\markup\XML_ParserCreate(0)
+          document\markup\expat\XML_Parser: parser := document\markup\XML_ParserCreate(0)
           ExpatNative\Events: events
           Standard\memset(@events, 0, sizeof(events))
           Standard\assert(parser != 0)
@@ -525,13 +525,13 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   GumboHtml:
       return: int
       run:
-          @document\markup\gumbo\GumboOutput: output document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
+          @document\markup\gumbo\GumboOutput: output := document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
           Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
-          @GumboNative\Node: body (cast: (@GumboNative\Node) output\root\v\element\children\data[1])
-          @GumboNative\Node: paragraph (cast: (@GumboNative\Node) body\v\element\children\data[0])
-          @GumboNative\Node: text (cast: (@GumboNative\Node) paragraph\v\element\children\data[0])
+          @GumboNative\Node: body := (cast: (@GumboNative\Node) output\root\v\element\children\data[1])
+          @GumboNative\Node: paragraph := (cast: (@GumboNative\Node) body\v\element\children\data[0])
+          @GumboNative\Node: text := (cast: (@GumboNative\Node) paragraph\v\element\children\data[0])
           Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
-          @document\markup\gumbo\GumboAttribute: id document\markup\gumbo_get_attribute(@paragraph\v\element\attributes, "id")
+          @document\markup\gumbo\GumboAttribute: id := document\markup\gumbo_get_attribute(@paragraph\v\element\attributes, "id")
           Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
           Standard\assert(text\type = GumboNative\GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
           document\markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
@@ -638,17 +638,17 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   YxmlStream:
       return: int
       run:
-          []char: inputBytes "<shelf><book/><book/></shelf>\0"
-          const: @char: input @inputBytes[0]
-          []char: invalidBytes "<a></b>\0"
-          const: @char: invalid @invalidBytes[0]
-          @char: stack Standard\malloc(512)
+          []char: inputBytes := "<shelf><book/><book/></shelf>\0"
+          const: @char: input := @inputBytes[0]
+          []char: invalidBytes := "<a></b>\0"
+          const: @char: invalid := @invalidBytes[0]
+          @char: stack := Standard\malloc(512)
           document\markup\yxml\yxml_t: parser
           document\markup\yxml\yxml_ret_t: event
-          int: starts 0
-          int: ends 0
-          int: rejected 0
-          size_t: i 0
+          int: starts := 0
+          int: ends := 0
+          int: rejected := 0
+          size_t: i := 0
           Standard\assert(stack != 0)
           document\markup\yxml_init(@parser, stack, 512)
           while: input[i] != 0
@@ -691,7 +691,7 @@ ReadHeading:
     @: events
     return: int
     run:
-        document\markup\md4c\MD_SIZE: length 3
+        document\markup\md4c\MD_SIZE: length := 3
         return: document\markup\md4c\md_parse(markdown length parser events)
 ```
 
@@ -775,27 +775,27 @@ ReadHeading:
   EzxmlRoundtrip:
       return: int
       run:
-          []char: rootName "note\0"
-          []char: idKey "id\0"
-          []char: idValue "7\0"
-          []char: titleName "title\0"
-          []char: titleText "A & B\0"
-          []char: expectedBytes "<note id=\"7\"><title>A &amp; B</title></note>\0"
-          const: @char: expected @expectedBytes[0]
-          document\markup\ezxml\ezxml_t: root document\markup\ezxml_new(@rootName[0])
+          []char: rootName := "note\0"
+          []char: idKey := "id\0"
+          []char: idValue := "7\0"
+          []char: titleName := "title\0"
+          []char: titleText := "A & B\0"
+          []char: expectedBytes := "<note id=\"7\"><title>A &amp; B</title></note>\0"
+          const: @char: expected := @expectedBytes[0]
+          document\markup\ezxml\ezxml_t: root := document\markup\ezxml_new(@rootName[0])
           Standard\assert(root != 0)
           Standard\assert(document\markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
-          document\markup\ezxml\ezxml_t: title document\markup\ezxml_add_child(root, @titleName[0], 0)
+          document\markup\ezxml\ezxml_t: title := document\markup\ezxml_add_child(root, @titleName[0], 0)
           Standard\assert(title != 0)
           Standard\assert(document\markup\ezxml_set_txt(title, @titleText[0]) = title)
-          @char: encoded document\markup\ezxml_toxml(root)
+          @char: encoded := document\markup\ezxml_toxml(root)
           Standard\assert(encoded != 0 && Standard\strcmp(encoded, expected) = 0)
-          document\markup\ezxml\ezxml_t: restored document\markup\ezxml_parse_str(encoded, Standard\strlen(encoded))
+          document\markup\ezxml\ezxml_t: restored := document\markup\ezxml_parse_str(encoded, Standard\strlen(encoded))
           Standard\assert(restored != 0)
-          const: @char: error document\markup\ezxml_error(restored)
+          const: @char: error := document\markup\ezxml_error(restored)
           Standard\assert(error[0] = 0)
           Standard\assert(Standard\strcmp(document\markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
-          @char: again document\markup\ezxml_toxml(restored)
+          @char: again := document\markup\ezxml_toxml(restored)
           Standard\assert(again != 0 && Standard\strcmp(again, expected) = 0)
           Standard\puts(again)
           Standard\free(again)
@@ -1705,8 +1705,8 @@ ReadHeading:
   Сравним результат `XML_GetCurrentByteCount64` с порогом 16, включая саму границу.
 
   ```lm2
-  uint64_t: measured document\markup\expat\XML_GetCurrentByteCount64(parser)
-  int: atLeast16 measured >= 16
+  uint64_t: measured := document\markup\expat\XML_GetCurrentByteCount64(parser)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2122,8 +2122,8 @@ XmlLine:
   Сравним результат `XML_GetSpecifiedAttributeCount` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured document\markup\expat\XML_GetSpecifiedAttributeCount(parser)
-  int: atLeast16 measured >= 16
+  int: measured := document\markup\expat\XML_GetSpecifiedAttributeCount(parser)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2531,7 +2531,7 @@ XmlLine:
   Md4CHtml:
       return: int
       run:
-          []char: markdown "Hello **world** & friends.\n\0"
+          []char: markdown := "Hello **world** & friends.\n\0"
           Md4cNative\OutputBuffer: output
           Standard\memset(@output, 0, sizeof(output))
           Standard\assert(document\markup\md_html(@markdown[0], (cast: (document\markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative\outputCallback(), @output, 0, 0) = 0)

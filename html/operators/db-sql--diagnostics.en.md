@@ -357,8 +357,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Save the address returned by `errstr` and check it before accessing the data.
 
   ```lm2
-  const: @char: address db\sql\sqlite3\errstr(inputInt1)
-  int: hasAddress address != 0
+  const: @char: address := db\sql\sqlite3\errstr(inputInt1)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -923,8 +923,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Compare the result of `is_interrupted` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed db\sql\sqlite3\is_interrupted(inputSqlite31)
-  int: matches observed = expected
+  int: observed := db\sql\sqlite3\is_interrupted(inputSqlite31)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1578,8 +1578,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Compare the result of `mutex_try` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed db\sql\sqlite3\mutex_try(inputSqlite3Mutex1)
-  int: matches observed = expected
+  int: observed := db\sql\sqlite3\mutex_try(inputSqlite3Mutex1)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1720,8 +1720,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Compare the result of `PQsendDescribePortal` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed db\sql\postgresql_libpq\PQsendDescribePortal(conn portal)
-  int: matches observed = expected
+  int: observed := db\sql\postgresql_libpq\PQsendDescribePortal(conn portal)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2490,8 +2490,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Compare the result of `str_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured db\sql\sqlite3\str_length(inputSqlite3Str1)
-  int: atLeast16 measured >= 16
+  int: measured := db\sql\sqlite3\str_length(inputSqlite3Str1)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2723,7 +2723,7 @@ FirstCharacter:
     const: @char: text
     return: int
     run:
-        int: encoding 6
+        int: encoding := 6
         return: db\sql\postgresql_libpq\PQmblen(text encoding)
 ```
 
@@ -2820,8 +2820,8 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   Save the address returned by `PQnotifies` and check it before accessing the data.
 
   ```lm2
-  @db\sql\postgresql_libpq\PGnotify: address db\sql\postgresql_libpq\PQnotifies(conn)
-  int: hasAddress address != 0
+  @db\sql\postgresql_libpq\PGnotify: address := db\sql\postgresql_libpq\PQnotifies(conn)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3732,8 +3732,8 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   Compare the version number with a previously recorded `expectedVersion`.
 
   ```lm2
-  int: versionCode db\sql\postgresql_libpq\PQfullProtocolVersion(conn)
-  int: sameVersion versionCode = expectedVersion
+  int: versionCode := db\sql\postgresql_libpq\PQfullProtocolVersion(conn)
+  int: sameVersion := versionCode = expectedVersion
   ```
 
   If they differ, both numbers remain available for display.
@@ -3909,8 +3909,8 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   Save the address returned by `database_file_object` and check it before accessing the data.
 
   ```lm2
-  @db\sql\sqlite3\sqlite3_file: address db\sql\sqlite3\database_file_object(inputCharPtr1)
-  int: hasAddress address != 0
+  @db\sql\sqlite3\sqlite3_file: address := db\sql\sqlite3\database_file_object(inputCharPtr1)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5028,7 +5028,7 @@ The application requires SQLite 3.54.0 or later. Each lower version field occupi
 HasSqlite354:
     return: int
     run:
-        int: version db\sql\sqlite3\libversion_number()
+        int: version := db\sql\sqlite3\libversion_number()
         return: version >= 3054000
 ```
 

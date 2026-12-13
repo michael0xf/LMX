@@ -168,8 +168,8 @@ A session connects commands and transactions. Read concern specifies requirement
   Record the answer from `mongoc_client_session_get_dirty` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_client_session_get_dirty(session)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_client_session_get_dirty(session)
   if: flag
       matches += 1
   ```
@@ -435,8 +435,8 @@ A session connects commands and transactions. Read concern specifies requirement
   Record the answer from `mongoc_session_opts_get_snapshot` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(opts)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(opts)
   if: flag
       matches += 1
   ```
@@ -967,8 +967,8 @@ A session connects commands and transactions. Read concern specifies requirement
   Record the answer from `mongoc_read_concern_is_default` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_read_concern_is_default(read_concern)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_read_concern_is_default(read_concern)
   if: flag
       matches += 1
   ```
@@ -1441,8 +1441,8 @@ A session connects commands and transactions. Read concern specifies requirement
   Record the answer from `mongoc_write_concern_is_valid` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_write_concern_is_valid(write_concern)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_write_concern_is_valid(write_concern)
   if: flag
       matches += 1
   ```
@@ -1851,8 +1851,8 @@ A session connects commands and transactions. Read concern specifies requirement
   Record the answer from `mongoc_read_prefs_is_valid` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_read_prefs_is_valid(read_prefs)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_read_prefs_is_valid(read_prefs)
   if: flag
       matches += 1
   ```

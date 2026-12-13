@@ -11,7 +11,7 @@
 DistanceFromOrigin:
     return: int
     run:
-        int: coordinate -17
+        int: coordinate := -17
         return: math\ea_libc\lmx_ea_abs(coordinate)
 ```
 
@@ -836,9 +836,9 @@ text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
 Проверим, допустима ли цифра «7» в поле, которое принимает только буквы и цифры. Её кодовая точка равна 55.
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_wint_t: point 55
-int: classification text\unicode\ea_libc\lmx_ea_iswalnum(point)
-int: allowed classification != 0
+text\unicode\ea_libc\lmx_ea_wint_t: point := 55
+int: classification := text\unicode\ea_libc\lmx_ea_iswalnum(point)
+int: allowed := classification != 0
 ```
 
 Для «7» результат проверки ненулевой, поэтому `allowed` равно 1. Точное ненулевое значение сравнивать с единицей не требуется.
@@ -1871,10 +1871,10 @@ include: "../bindings/standard.lm2"
 MoreSystemsEaOverlapMove:
     return: int
     run:
-        []char: buffer "prefix:value"
-        size_t: prefix text\ea_libc\lmx_ea_strcspn(@buffer[0] ":")
+        []char: buffer := "prefix:value"
+        size_t: prefix := text\ea_libc\lmx_ea_strcspn(@buffer[0] ":")
         Standard\assert(prefix = 6)
-        size_t: remaining text\ea_libc\lmx_ea_strlen(@buffer[0]) - prefix
+        size_t: remaining := text\ea_libc\lmx_ea_strlen(@buffer[0]) - prefix
         Standard\assert(os\memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
         Standard\assert(text\ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && Standard\strcmp(@buffer[0] "value") = 0)
         Standard\puts("overlapping move: prefix:value -> value")

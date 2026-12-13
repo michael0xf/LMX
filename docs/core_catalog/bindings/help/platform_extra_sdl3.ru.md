@@ -11,8 +11,8 @@
 SquarePerimeter:
     return: double
     run:
-        double: area 81.0
-        double: side math\sdl\sqrt(area)
+        double: area := 81.0
+        double: side := math\sdl\sqrt(area)
         return: side * 4.0
 ```
 
@@ -296,8 +296,8 @@ code\test\sdl\SDLTest_AssertSummaryToTestResult()
 Сверим ответ `SDLTest_AssertSummaryToTestResult` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed code\test\sdl\SDLTest_AssertSummaryToTestResult()
-int: matches observed = expected
+int: observed := code\test\sdl\SDLTest_AssertSummaryToTestResult()
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -983,8 +983,8 @@ code\test\sdl\SDLTest_Crc32Done(input_crcContext)
 Сохраним ответ `SDLTest_Crc32Done` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag code\test\sdl\SDLTest_Crc32Done(crcContext)
+int: matches := 0
+native_bool: flag := code\test\sdl\SDLTest_Crc32Done(crcContext)
 if: flag
     matches += 1
 ```
@@ -1172,8 +1172,8 @@ code\test\sdl\SDLTest_DrawString(input_renderer input_x input_y input_s)
 Сохраним ответ `SDLTest_DrawString` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag code\test\sdl\SDLTest_DrawString(renderer x y s)
+int: matches := 0
+native_bool: flag := code\test\sdl\SDLTest_DrawString(renderer x y s)
 if: flag
     matches += 1
 ```
@@ -1781,8 +1781,8 @@ code\test\sdl\SDLTest_RandomAsciiStringOfSize(input_size)
 Сохраним адрес, возвращённый `SDLTest_RandomAsciiStringOfSize`, и проверим его перед обращением к данным.
 
 ```lm2
-@char: address code\test\sdl\SDLTest_RandomAsciiStringOfSize(size)
-int: hasAddress address != 0
+@char: address := code\test\sdl\SDLTest_RandomAsciiStringOfSize(size)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2894,8 +2894,8 @@ image\capture\sdl\AcquireCameraFrame(input_camera input_timestampNS)
 Сохраним адрес, возвращённый `AcquireCameraFrame`, и проверим его перед обращением к данным.
 
 ```lm2
-@image\capture\sdl\SDL_Surface: address image\capture\sdl\AcquireCameraFrame(camera timestampNS)
-int: hasAddress address != 0
+@image\capture\sdl\SDL_Surface: address := image\capture\sdl\AcquireCameraFrame(camera timestampNS)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -4143,8 +4143,8 @@ image\gpu\sdl\BeginGPUCopyPass(input_command_buffer)
 Сохраним адрес, возвращённый `BeginGPUCopyPass`, и проверим его перед обращением к данным.
 
 ```lm2
-@image\gpu\sdl\SDL_GPUCopyPass: address image\gpu\sdl\BeginGPUCopyPass(command_buffer)
-int: hasAddress address != 0
+@image\gpu\sdl\SDL_GPUCopyPass: address := image\gpu\sdl\BeginGPUCopyPass(command_buffer)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5482,8 +5482,8 @@ image\gpu\sdl\CancelGPUCommandBuffer(input_command_buffer)
 Сохраним ответ `CancelGPUCommandBuffer` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\CancelGPUCommandBuffer(command_buffer)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\CancelGPUCommandBuffer(command_buffer)
 if: flag
     matches += 1
 ```
@@ -5779,8 +5779,8 @@ io\input\sdl\ClearComposition(input_window)
 Сохраним ответ `ClearComposition` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\ClearComposition(window)
+int: matches := 0
+native_bool: flag := io\input\sdl\ClearComposition(window)
 if: flag
     matches += 1
 ```
@@ -6390,8 +6390,8 @@ fs\sdl\CloseStorage(input_storage)
 Сохраним ответ `CloseStorage` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag fs\sdl\CloseStorage(storage)
+int: matches := 0
+native_bool: flag := fs\sdl\CloseStorage(storage)
 if: flag
     matches += 1
 ```
@@ -6450,8 +6450,8 @@ os\thread\sdl\CompareAndSwapAtomicInt(input_a input_oldval input_newval)
 Сохраним ответ `CompareAndSwapAtomicInt` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\thread\sdl\CompareAndSwapAtomicInt(a oldval newval)
+int: matches := 0
+native_bool: flag := os\thread\sdl\CompareAndSwapAtomicInt(a oldval newval)
 if: flag
     matches += 1
 ```
@@ -7053,8 +7053,8 @@ fs\sdl\CopyFile(input_oldpath input_newpath)
 Сохраним ответ `CopyFile` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag fs\sdl\CopyFile(oldpath newpath)
+int: matches := 0
+native_bool: flag := fs\sdl\CopyFile(oldpath newpath)
 if: flag
     matches += 1
 ```
@@ -7355,8 +7355,8 @@ io\sdl\CreateAsyncIOQueue()
 Сохраним адрес, возвращённый `CreateAsyncIOQueue`, и проверим его перед обращением к данным.
 
 ```lm2
-@io\sdl\SDL_AsyncIOQueue: address io\sdl\CreateAsyncIOQueue()
-int: hasAddress address != 0
+@io\sdl\SDL_AsyncIOQueue: address := io\sdl\CreateAsyncIOQueue()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -7636,8 +7636,8 @@ fs\sdl\CreateDirectory(input_path)
 Сохраним ответ `CreateDirectory` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag fs\sdl\CreateDirectory(path)
+int: matches := 0
+native_bool: flag := fs\sdl\CreateDirectory(path)
 if: flag
     matches += 1
 ```
@@ -7743,8 +7743,8 @@ image\gpu\sdl\CreateGPUBuffer(input_device input_createinfo)
 Сохраним адрес, возвращённый `CreateGPUBuffer`, и проверим его перед обращением к данным.
 
 ```lm2
-@image\gpu\sdl\SDL_GPUBuffer: address image\gpu\sdl\CreateGPUBuffer(device createinfo)
-int: hasAddress address != 0
+@image\gpu\sdl\SDL_GPUBuffer: address := image\gpu\sdl\CreateGPUBuffer(device createinfo)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -8223,8 +8223,8 @@ image\gpu\sdl\CreateGPUShader(input_device input_createinfo)
 Сохраним адрес, возвращённый `CreateGPUShader`, и проверим его перед обращением к данным.
 
 ```lm2
-@image\gpu\sdl\SDL_GPUShader: address image\gpu\sdl\CreateGPUShader(device createinfo)
-int: hasAddress address != 0
+@image\gpu\sdl\SDL_GPUShader: address := image\gpu\sdl\CreateGPUShader(device createinfo)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -8971,8 +8971,8 @@ image\gpu\sdl\CreateRendererWithProperties(input_props)
 Сохраним адрес, возвращённый `CreateRendererWithProperties`, и проверим его перед обращением к данным.
 
 ```lm2
-@image\gpu\sdl\SDL_Renderer: address image\gpu\sdl\CreateRendererWithProperties(props)
-int: hasAddress address != 0
+@image\gpu\sdl\SDL_Renderer: address := image\gpu\sdl\CreateRendererWithProperties(props)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -9360,8 +9360,8 @@ io\input\sdl\CreateSystemCursor(input_id)
 Сохраним адрес, возвращённый `CreateSystemCursor`, и проверим его перед обращением к данным.
 
 ```lm2
-@io\input\sdl\SDL_Cursor: address io\input\sdl\CreateSystemCursor(id)
-int: hasAddress address != 0
+@io\input\sdl\SDL_Cursor: address := io\input\sdl\CreateSystemCursor(id)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -9883,8 +9883,8 @@ ui\sdl\CreateTrayMenu(input_tray)
 Сохраним адрес, возвращённый `CreateTrayMenu`, и проверим его перед обращением к данным.
 
 ```lm2
-@ui\sdl\SDL_TrayMenu: address ui\sdl\CreateTrayMenu(tray)
-int: hasAddress address != 0
+@ui\sdl\SDL_TrayMenu: address := ui\sdl\CreateTrayMenu(tray)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -10139,8 +10139,8 @@ ui\window\sdl\CreateWindowWithProperties(input_props)
 Сохраним адрес, возвращённый `CreateWindowWithProperties`, и проверим его перед обращением к данным.
 
 ```lm2
-@ui\window\sdl\SDL_Window: address ui\window\sdl\CreateWindowWithProperties(props)
-int: hasAddress address != 0
+@ui\window\sdl\SDL_Window: address := ui\window\sdl\CreateWindowWithProperties(props)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -11905,8 +11905,8 @@ image\sdl\DuplicateSurface(input_surface)
 Сохраним адрес, возвращённый `DuplicateSurface`, и проверим его перед обращением к данным.
 
 ```lm2
-@image\sdl\SDL_Surface: address image\sdl\DuplicateSurface(surface)
-int: hasAddress address != 0
+@image\sdl\SDL_Surface: address := image\sdl\DuplicateSurface(surface)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -12755,8 +12755,8 @@ image\sdl\FlipSurface(input_surface input_flip)
 Сохраним ответ `FlipSurface` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\FlipSurface(surface flip)
+int: matches := 0
+native_bool: flag := image\sdl\FlipSurface(surface flip)
 if: flag
     matches += 1
 ```
@@ -12952,8 +12952,8 @@ io\sdl\FlushIO(input_context)
 Сохраним ответ `FlushIO` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\sdl\FlushIO(context)
+int: matches := 0
+native_bool: flag := io\sdl\FlushIO(context)
 if: flag
     matches += 1
 ```
@@ -13013,8 +13013,8 @@ image\gpu\sdl\FlushRenderer(input_renderer)
 Сохраним ответ `FlushRenderer` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\FlushRenderer(renderer)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\FlushRenderer(renderer)
 if: flag
     matches += 1
 ```
@@ -13275,8 +13275,8 @@ ui\window\sdl\GL_DestroyContext(input_context)
 Сохраним ответ `GL_DestroyContext` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\GL_DestroyContext(context)
+int: matches := 0
+native_bool: flag := ui\window\sdl\GL_DestroyContext(context)
 if: flag
     matches += 1
 ```
@@ -13560,8 +13560,8 @@ ui\window\sdl\GL_GetSwapInterval(input_interval)
 Сохраним ответ `GL_GetSwapInterval` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\GL_GetSwapInterval(interval)
+int: matches := 0
+native_bool: flag := ui\window\sdl\GL_GetSwapInterval(interval)
 if: flag
     matches += 1
 ```
@@ -13619,8 +13619,8 @@ ui\window\sdl\GL_LoadLibrary(input_path)
 Сохраним ответ `GL_LoadLibrary` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\GL_LoadLibrary(path)
+int: matches := 0
+native_bool: flag := ui\window\sdl\GL_LoadLibrary(path)
 if: flag
     matches += 1
 ```
@@ -13828,8 +13828,8 @@ ui\window\sdl\GL_SetSwapInterval(input_interval)
 Запросим смену кадра при каждом вертикальном обновлении экрана.
 
 ```lm2
-int: interval 1
-native_bool: accepted ui\window\sdl\GL_SetSwapInterval(interval)
+int: interval := 1
+native_bool: accepted := ui\window\sdl\GL_SetSwapInterval(interval)
 ```
 
 Если драйвер отклонит запрос, `accepted` будет ложным.
@@ -14807,8 +14807,8 @@ os\sdl\GetAndroidJNIEnv()
 Сохраним адрес, возвращённый `GetAndroidJNIEnv`, и проверим его перед обращением к данным.
 
 ```lm2
-@: address os\sdl\GetAndroidJNIEnv()
-int: hasAddress address != 0
+@: address := os\sdl\GetAndroidJNIEnv()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -15101,8 +15101,8 @@ io\sdl\GetAsyncIOResult(input_queue input_outcome)
 Сохраним ответ `GetAsyncIOResult` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\sdl\GetAsyncIOResult(queue outcome)
+int: matches := 0
+native_bool: flag := io\sdl\GetAsyncIOResult(queue outcome)
 if: flag
     matches += 1
 ```
@@ -17286,8 +17286,8 @@ os\time\sdl\GetCurrentTime(input_ticks)
 Сохраним ответ `GetCurrentTime` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\time\sdl\GetCurrentTime(ticks)
+int: matches := 0
+native_bool: flag := os\time\sdl\GetCurrentTime(ticks)
 if: flag
     matches += 1
 ```
@@ -17483,8 +17483,8 @@ os\time\sdl\GetDateTimeLocalePreferences(input_dateFormat input_timeFormat)
 Сохраним ответ `GetDateTimeLocalePreferences` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\time\sdl\GetDateTimeLocalePreferences(dateFormat timeFormat)
+int: matches := 0
+native_bool: flag := os\time\sdl\GetDateTimeLocalePreferences(dateFormat timeFormat)
 if: flag
     matches += 1
 ```
@@ -17926,8 +17926,8 @@ ui\window\sdl\GetDisplayBounds(input_displayID input_rect)
 Сохраним ответ `GetDisplayBounds` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\GetDisplayBounds(displayID rect)
+int: matches := 0
+native_bool: flag := ui\window\sdl\GetDisplayBounds(displayID rect)
 if: flag
     matches += 1
 ```
@@ -18606,8 +18606,8 @@ io\input\sdl\GetEventFilter(input_filter input_userdata)
 Сохраним ответ `GetEventFilter` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\GetEventFilter(filter userdata)
+int: matches := 0
+native_bool: flag := io\input\sdl\GetEventFilter(filter userdata)
 if: flag
     matches += 1
 ```
@@ -18808,8 +18808,8 @@ os\sdl\GetGDKTaskQueue(input_outTaskQueue)
 Сохраним ответ `GetGDKTaskQueue` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\GetGDKTaskQueue(outTaskQueue)
+int: matches := 0
+native_bool: flag := os\sdl\GetGDKTaskQueue(outTaskQueue)
 if: flag
     matches += 1
 ```
@@ -21277,8 +21277,8 @@ io\input\sdl\GetGamepads(input_count)
 Сохраним адрес, возвращённый `GetGamepads`, и проверим его перед обращением к данным.
 
 ```lm2
-@io\input\sdl\SDL_JoystickID: address io\input\sdl\GetGamepads(count)
-int: hasAddress address != 0
+@io\input\sdl\SDL_JoystickID: address := io\input\sdl\GetGamepads(count)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -21803,8 +21803,8 @@ os\sdl\GetHintBoolean(input_name input_default_value)
 Сохраним ответ `GetHintBoolean` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\GetHintBoolean(name default_value)
+int: matches := 0
+native_bool: flag := os\sdl\GetHintBoolean(name default_value)
 if: flag
     matches += 1
 ```
@@ -21906,7 +21906,7 @@ HasHeader:
     @io\sdl\SDL_IOStream: stream
     return: int
     run:
-        io\sdl\Sint64: bytes io\sdl\GetIOSize(stream)
+        io\sdl\Sint64: bytes := io\sdl\GetIOSize(stream)
         return: bytes >= 12
 ```
 
@@ -23520,8 +23520,8 @@ io\input\sdl\GetKeyName(input_key)
 Сохраним адрес, возвращённый `GetKeyName`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address io\input\sdl\GetKeyName(key)
-int: hasAddress address != 0
+const: @char: address := io\input\sdl\GetKeyName(key)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -24176,8 +24176,8 @@ io\input\sdl\GetMouseNameForID(input_instance_id)
 Сохраним адрес, возвращённый `GetMouseNameForID`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address io\input\sdl\GetMouseNameForID(instance_id)
-int: hasAddress address != 0
+const: @char: address := io\input\sdl\GetMouseNameForID(instance_id)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -24327,8 +24327,8 @@ os\memory\sdl\GetNumAllocations()
 Сравним результат `GetNumAllocations` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured os\memory\sdl\GetNumAllocations()
-int: atLeast16 measured >= 16
+int: measured := os\memory\sdl\GetNumAllocations()
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -24381,7 +24381,7 @@ audio\sdl\GetNumAudioDrivers()
 HasAudioDriver:
     return: int
     run:
-        int: count audio\sdl\GetNumAudioDrivers()
+        int: count := audio\sdl\GetNumAudioDrivers()
         return: count > 0
 ```
 
@@ -24438,8 +24438,8 @@ image\capture\sdl\GetNumCameraDrivers()
 Сравним результат `GetNumCameraDrivers` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured image\capture\sdl\GetNumCameraDrivers()
-int: atLeast16 measured >= 16
+int: measured := image\capture\sdl\GetNumCameraDrivers()
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -24495,8 +24495,8 @@ image\gpu\sdl\GetNumGPUDrivers()
 Сравним результат `GetNumGPUDrivers` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured image\gpu\sdl\GetNumGPUDrivers()
-int: atLeast16 measured >= 16
+int: measured := image\gpu\sdl\GetNumGPUDrivers()
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -24595,8 +24595,8 @@ io\input\sdl\GetNumGamepadTouchpads(input_gamepad)
 Сравним результат `GetNumGamepadTouchpads` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured io\input\sdl\GetNumGamepadTouchpads(gamepad)
-int: atLeast16 measured >= 16
+int: measured := io\input\sdl\GetNumGamepadTouchpads(gamepad)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -24650,9 +24650,9 @@ io\input\sdl\GetNumHapticAxes(input_haptic)
 Для эффекта с направлением на плоскости нужны хотя бы две оси. Проверим открытое устройство обратной связи.
 
 ```lm2
-int: axes io\input\sdl\GetNumHapticAxes(device)
-int: enoughAxes axes >= 2
-int: failed axes < 0
+int: axes := io\input\sdl\GetNumHapticAxes(device)
+int: enoughAxes := axes >= 2
+int: failed := axes < 0
 ```
 
 Значения 0 и 1 означают, что осей мало. При −1 запрос завершился ошибкой и число осей неизвестно.
@@ -24806,8 +24806,8 @@ io\input\sdl\GetNumJoystickButtons(input_joystick)
 Сравним результат `GetNumJoystickButtons` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured io\input\sdl\GetNumJoystickButtons(joystick)
-int: atLeast16 measured >= 16
+int: measured := io\input\sdl\GetNumJoystickButtons(joystick)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -24866,8 +24866,8 @@ io\input\sdl\GetNumJoystickHats(input_joystick)
 Сравним результат `GetNumJoystickHats` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured io\input\sdl\GetNumJoystickHats(joystick)
-int: atLeast16 measured >= 16
+int: measured := io\input\sdl\GetNumJoystickHats(joystick)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -24924,8 +24924,8 @@ os\sdl\GetNumLogicalCPUCores()
 Сравним результат `GetNumLogicalCPUCores` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured os\sdl\GetNumLogicalCPUCores()
-int: atLeast16 measured >= 16
+int: measured := os\sdl\GetNumLogicalCPUCores()
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -25518,7 +25518,7 @@ image\sdl\GetPixelFormatName(input_format)
 PixelLabel:
     return: const: @char
     run:
-        image\sdl\SDL_PixelFormat: format 0x17101803
+        image\sdl\SDL_PixelFormat: format := 0x17101803
         return: image\sdl\GetPixelFormatName(format)
 ```
 
@@ -26870,8 +26870,8 @@ image\gpu\sdl\GetRenderDrawBlendMode(input_renderer input_blendMode)
 Сохраним ответ `GetRenderDrawBlendMode` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\GetRenderDrawBlendMode(renderer blendMode)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\GetRenderDrawBlendMode(renderer blendMode)
 if: flag
     matches += 1
 ```
@@ -28165,8 +28165,8 @@ sensor\sdl\GetSensorData(input_sensor input_data input_num_values)
 Получим три показания открытого датчика ускорения. В `axes` подготовлен буфер для трёх чисел типа `float`.
 
 ```lm2
-int: dimensions 3
-native_bool: ready sensor\sdl\GetSensorData(accelerometer axes dimensions)
+int: dimensions := 3
+native_bool: ready := sensor\sdl\GetSensorData(accelerometer axes dimensions)
 ```
 
 При успехе в буфере будут значения по осям X, Y и Z. Если `ready` ложно, использовать данные как новое измерение нельзя.
@@ -28631,7 +28631,7 @@ audio\sdl\GetSilenceValueForFormat(input_format)
 QuietByte:
     return: int
     run:
-        audio\sdl\SDL_AudioFormat: format 0x0008
+        audio\sdl\SDL_AudioFormat: format := 0x0008
         return: audio\sdl\GetSilenceValueForFormat(format)
 ```
 
@@ -29510,8 +29510,8 @@ image\gpu\sdl\GetTextureAlphaMod(input_texture input_alpha)
 Сохраним ответ `GetTextureAlphaMod` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\GetTextureAlphaMod(texture alpha)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\GetTextureAlphaMod(texture alpha)
 if: flag
     matches += 1
 ```
@@ -30394,8 +30394,8 @@ ui\sdl\GetTrayEntryChecked(input_entry)
 Сохраним ответ `GetTrayEntryChecked` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\sdl\GetTrayEntryChecked(entry)
+int: matches := 0
+native_bool: flag := ui\sdl\GetTrayEntryChecked(entry)
 if: flag
     matches += 1
 ```
@@ -31475,8 +31475,8 @@ ui\window\sdl\GetWindowMouseGrab(input_window)
 Сохраним ответ `GetWindowMouseGrab` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\GetWindowMouseGrab(window)
+int: matches := 0
+native_bool: flag := ui\window\sdl\GetWindowMouseGrab(window)
 if: flag
     matches += 1
 ```
@@ -31998,8 +31998,8 @@ io\input\sdl\GetWindowRelativeMouseMode(input_window)
 Сохраним ответ `GetWindowRelativeMouseMode` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\GetWindowRelativeMouseMode(window)
+int: matches := 0
+native_bool: flag := io\input\sdl\GetWindowRelativeMouseMode(window)
 if: flag
     matches += 1
 ```
@@ -32250,8 +32250,8 @@ ui\window\sdl\GetWindowSurfaceVSync(input_window input_vsync)
 Сохраним ответ `GetWindowSurfaceVSync` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\GetWindowSurfaceVSync(window vsync)
+int: matches := 0
+native_bool: flag := ui\window\sdl\GetWindowSurfaceVSync(window vsync)
 if: flag
     matches += 1
 ```
@@ -32796,8 +32796,8 @@ ui\sdl\HasClipboardData(input_mime_type)
 Сохраним ответ `HasClipboardData` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\sdl\HasClipboardData(mime_type)
+int: matches := 0
+native_bool: flag := ui\sdl\HasClipboardData(mime_type)
 if: flag
     matches += 1
 ```
@@ -32896,8 +32896,8 @@ io\input\sdl\HasEvent(input_type)
 Сохраним ответ `HasEvent` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\HasEvent(givenType)
+int: matches := 0
+native_bool: flag := io\input\sdl\HasEvent(givenType)
 if: flag
     matches += 1
 ```
@@ -33001,8 +33001,8 @@ math\sdl\HasExactlyOneBitSet32(input_x)
 Сохраним ответ `HasExactlyOneBitSet32` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag math\sdl\HasExactlyOneBitSet32(x)
+int: matches := 0
+native_bool: flag := math\sdl\HasExactlyOneBitSet32(x)
 if: flag
     matches += 1
 ```
@@ -33058,8 +33058,8 @@ io\input\sdl\HasGamepad()
 Сохраним ответ `HasGamepad` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\HasGamepad()
+int: matches := 0
+native_bool: flag := io\input\sdl\HasGamepad()
 if: flag
     matches += 1
 ```
@@ -33154,8 +33154,8 @@ io\input\sdl\HasKeyboard()
 Сохраним ответ `HasKeyboard` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\HasKeyboard()
+int: matches := 0
+native_bool: flag := io\input\sdl\HasKeyboard()
 if: flag
     matches += 1
 ```
@@ -33332,8 +33332,8 @@ io\input\sdl\HasMouse()
 Сохраним ответ `HasMouse` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\HasMouse()
+int: matches := 0
+native_bool: flag := io\input\sdl\HasMouse()
 if: flag
     matches += 1
 ```
@@ -33473,8 +33473,8 @@ seq\sdl\HasProperty(input_props input_name)
 Сохраним ответ `HasProperty` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag seq\sdl\HasProperty(props name)
+int: matches := 0
+native_bool: flag := seq\sdl\HasProperty(props name)
 if: flag
     matches += 1
 ```
@@ -33934,8 +33934,8 @@ ui\window\sdl\HideWindow(input_window)
 Сохраним ответ `HideWindow` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\HideWindow(window)
+int: matches := 0
+native_bool: flag := ui\window\sdl\HideWindow(window)
 if: flag
     matches += 1
 ```
@@ -34350,8 +34350,8 @@ os\sdl\Init(input_flags)
 Сохраним ответ `Init` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\Init(flags)
+int: matches := 0
+native_bool: flag := os\sdl\Init(flags)
 if: flag
     matches += 1
 ```
@@ -34476,8 +34476,8 @@ os\sdl\InitSubSystem(input_flags)
 Сохраним ответ `InitSubSystem` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\InitSubSystem(flags)
+int: matches := 0
+native_bool: flag := os\sdl\InitSubSystem(flags)
 if: flag
     matches += 1
 ```
@@ -34846,8 +34846,8 @@ io\input\sdl\IsJoystickHaptic(input_joystick)
 Сохраним ответ `IsJoystickHaptic` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\IsJoystickHaptic(joystick)
+int: matches := 0
+native_bool: flag := io\input\sdl\IsJoystickHaptic(joystick)
 if: flag
     matches += 1
 ```
@@ -34997,8 +34997,8 @@ io\input\sdl\IsMouseHaptic()
 Сохраним ответ `IsMouseHaptic` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\IsMouseHaptic()
+int: matches := 0
+native_bool: flag := io\input\sdl\IsMouseHaptic()
 if: flag
     matches += 1
 ```
@@ -35050,8 +35050,8 @@ os\sdl\IsTV()
 Сохраним ответ `IsTV` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\IsTV()
+int: matches := 0
+native_bool: flag := os\sdl\IsTV()
 if: flag
     matches += 1
 ```
@@ -35237,8 +35237,8 @@ os\thread\sdl\KillProcess(input_process input_force)
 Сохраним ответ `KillProcess` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\thread\sdl\KillProcess(process force)
+int: matches := 0
+native_bool: flag := os\thread\sdl\KillProcess(process force)
 if: flag
     matches += 1
 ```
@@ -35297,8 +35297,8 @@ image\sdl\LoadBMP(input_file)
 Сохраним адрес, возвращённый `LoadBMP`, и проверим его перед обращением к данным.
 
 ```lm2
-@image\sdl\SDL_Surface: address image\sdl\LoadBMP(file)
-int: hasAddress address != 0
+@image\sdl\SDL_Surface: address := image\sdl\LoadBMP(file)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -35610,8 +35610,8 @@ os\sdl\LoadObject(input_sofile)
 Сохраним адрес, возвращённый `LoadObject`, и проверим его перед обращением к данным.
 
 ```lm2
-@os\sdl\SDL_SharedObject: address os\sdl\LoadObject(sofile)
-int: hasAddress address != 0
+@os\sdl\SDL_SharedObject: address := os\sdl\LoadObject(sofile)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -36359,8 +36359,8 @@ image\sdl\LockSurface(input_surface)
 Сохраним ответ `LockSurface` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\LockSurface(surface)
+int: matches := 0
+native_bool: flag := image\sdl\LockSurface(surface)
 if: flag
     matches += 1
 ```
@@ -36476,8 +36476,8 @@ image\gpu\sdl\LockTextureToSurface(input_texture input_rect input_surface)
 Сохраним ответ `LockTextureToSurface` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\LockTextureToSurface(texture rect surface)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\LockTextureToSurface(texture rect surface)
 if: flag
     matches += 1
 ```
@@ -38273,8 +38273,8 @@ io\input\sdl\OpenGamepad(input_instance_id)
 Сохраним адрес, возвращённый `OpenGamepad`, и проверим его перед обращением к данным.
 
 ```lm2
-@io\input\sdl\SDL_Gamepad: address io\input\sdl\OpenGamepad(instance_id)
-int: hasAddress address != 0
+@io\input\sdl\SDL_Gamepad: address := io\input\sdl\OpenGamepad(instance_id)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -38713,8 +38713,8 @@ ui\sdl\OpenURL(input_url)
 Сохраним ответ `OpenURL` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\sdl\OpenURL(url)
+int: matches := 0
+native_bool: flag := ui\sdl\OpenURL(url)
 if: flag
     matches += 1
 ```
@@ -40507,8 +40507,8 @@ io\sdl\ReadS8(input_src input_value)
 Сохраним ответ `ReadS8` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\sdl\ReadS8(src givenValue)
+int: matches := 0
+native_bool: flag := io\sdl\ReadS8(src givenValue)
 if: flag
     matches += 1
 ```
@@ -41034,8 +41034,8 @@ image\sdl\RectEmpty(input_r)
 Сохраним ответ `RectEmpty` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\RectEmpty(r)
+int: matches := 0
+native_bool: flag := image\sdl\RectEmpty(r)
 if: flag
     matches += 1
 ```
@@ -41955,8 +41955,8 @@ fs\sdl\RemovePath(input_path)
 Сохраним ответ `RemovePath` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag fs\sdl\RemovePath(path)
+int: matches := 0
+native_bool: flag := fs\sdl\RemovePath(path)
 if: flag
     matches += 1
 ```
@@ -42275,8 +42275,8 @@ image\gpu\sdl\RenderClear(input_renderer)
 Сохраним ответ `RenderClear` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\RenderClear(renderer)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\RenderClear(renderer)
 if: flag
     matches += 1
 ```
@@ -42494,8 +42494,8 @@ image\gpu\sdl\RenderDebugText(input_renderer input_x input_y input_str)
 Сохраним ответ `RenderDebugText` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\RenderDebugText(renderer x y str)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\RenderDebugText(renderer x y str)
 if: flag
     matches += 1
 ```
@@ -44455,8 +44455,8 @@ image\sdl\SaveBMP(input_surface input_file)
 Сохраним ответ `SaveBMP` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\SaveBMP(surface file)
+int: matches := 0
+native_bool: flag := image\sdl\SaveBMP(surface file)
 if: flag
     matches += 1
 ```
@@ -44565,8 +44565,8 @@ io\sdl\SaveFile(input_file input_data input_datasize)
 Сохраним ответ `SaveFile` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\sdl\SaveFile(file data datasize)
+int: matches := 0
+native_bool: flag := io\sdl\SaveFile(file data datasize)
 if: flag
     matches += 1
 ```
@@ -45178,8 +45178,8 @@ os\sdl\SetAppMetadata(input_appname input_appversion input_appidentifier)
 Сохраним ответ `SetAppMetadata` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\SetAppMetadata(appname appversion appidentifier)
+int: matches := 0
+native_bool: flag := os\sdl\SetAppMetadata(appname appversion appidentifier)
 if: flag
     matches += 1
 ```
@@ -46129,7 +46129,7 @@ os\thread\sdl\SetCurrentThreadPriority(input_priority)
 NormalPriority:
     return: native_bool
     run:
-        os\thread\sdl\SDL_ThreadPriority: priority 1
+        os\thread\sdl\SDL_ThreadPriority: priority := 1
         return: os\thread\sdl\SetCurrentThreadPriority(priority)
 ```
 
@@ -46184,8 +46184,8 @@ io\input\sdl\SetCursor(input_cursor)
 Сохраним ответ `SetCursor` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\SetCursor(cursor)
+int: matches := 0
+native_bool: flag := io\input\sdl\SetCursor(cursor)
 if: flag
     matches += 1
 ```
@@ -46605,8 +46605,8 @@ image\gpu\sdl\SetGPUAllowedFramesInFlight(input_device input_allowed_frames_in_f
 Сохраним ответ `SetGPUAllowedFramesInFlight` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\SetGPUAllowedFramesInFlight(device allowed_frames_in_flight)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\SetGPUAllowedFramesInFlight(device allowed_frames_in_flight)
 if: flag
     matches += 1
 ```
@@ -46814,8 +46814,8 @@ image\gpu\sdl\SetGPURenderStateFragmentUniforms(input_state input_slot_index inp
 Сохраним ответ `SetGPURenderStateFragmentUniforms` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\SetGPURenderStateFragmentUniforms(state slot_index data length)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\SetGPURenderStateFragmentUniforms(state slot_index data length)
 if: flag
     matches += 1
 ```
@@ -47199,8 +47199,8 @@ io\input\sdl\SetGamepadMapping(input_instance_id input_mapping)
 Сохраним ответ `SetGamepadMapping` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\SetGamepadMapping(instance_id mapping)
+int: matches := 0
+native_bool: flag := io\input\sdl\SetGamepadMapping(instance_id mapping)
 if: flag
     matches += 1
 ```
@@ -47497,8 +47497,8 @@ os\sdl\SetHintWithPriority(input_name input_value input_priority)
 Сохраним ответ `SetHintWithPriority` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\SetHintWithPriority(name givenValue priority)
+int: matches := 0
+native_bool: flag := os\sdl\SetHintWithPriority(name givenValue priority)
 if: flag
     matches += 1
 ```
@@ -48323,8 +48323,8 @@ os\memory\sdl\SetMemoryFunctions(input_malloc_func input_calloc_func input_reall
 Сохраним ответ `SetMemoryFunctions` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\memory\sdl\SetMemoryFunctions(malloc_func calloc_func realloc_func free_func)
+int: matches := 0
+native_bool: flag := os\memory\sdl\SetMemoryFunctions(malloc_func calloc_func realloc_func free_func)
 if: flag
     matches += 1
 ```
@@ -49082,8 +49082,8 @@ image\gpu\sdl\SetRenderTarget(input_renderer input_texture)
 Сохраним ответ `SetRenderTarget` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\SetRenderTarget(renderer texture)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\SetRenderTarget(renderer texture)
 if: flag
     matches += 1
 ```
@@ -49146,8 +49146,8 @@ image\gpu\sdl\SetRenderTextureAddressMode(input_renderer input_u_mode input_v_mo
 Сохраним ответ `SetRenderTextureAddressMode` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\SetRenderTextureAddressMode(renderer u_mode v_mode)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\SetRenderTextureAddressMode(renderer u_mode v_mode)
 if: flag
     matches += 1
 ```
@@ -49687,8 +49687,8 @@ image\sdl\SetSurfacePalette(input_surface input_palette)
 Сохраним ответ `SetSurfacePalette` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\SetSurfacePalette(surface palette)
+int: matches := 0
+native_bool: flag := image\sdl\SetSurfacePalette(surface palette)
 if: flag
     matches += 1
 ```
@@ -49799,8 +49799,8 @@ os\thread\sdl\SetTLS(input_id input_value input_destructor)
 Сохраним ответ `SetTLS` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\thread\sdl\SetTLS(id givenValue destructor)
+int: matches := 0
+native_bool: flag := os\thread\sdl\SetTLS(id givenValue destructor)
 if: flag
     matches += 1
 ```
@@ -49911,8 +49911,8 @@ image\gpu\sdl\SetTextureAlphaMod(input_texture input_alpha)
 Сохраним ответ `SetTextureAlphaMod` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\SetTextureAlphaMod(texture alpha)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\SetTextureAlphaMod(texture alpha)
 if: flag
     matches += 1
 ```
@@ -51156,8 +51156,8 @@ ui\window\sdl\SetWindowModal(input_window input_modal)
 Сохраним ответ `SetWindowModal` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\SetWindowModal(window modal)
+int: matches := 0
+native_bool: flag := ui\window\sdl\SetWindowModal(window modal)
 if: flag
     matches += 1
 ```
@@ -51702,8 +51702,8 @@ ui\window\sdl\SetWindowSize(input_window input_w input_h)
 Сохраним ответ `SetWindowSize` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\SetWindowSize(window w h)
+int: matches := 0
+native_bool: flag := ui\window\sdl\SetWindowSize(window w h)
 if: flag
     matches += 1
 ```
@@ -51818,8 +51818,8 @@ ui\window\sdl\SetWindowTitle(input_window input_title)
 Сохраним ответ `SetWindowTitle` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\SetWindowTitle(window title)
+int: matches := 0
+native_bool: flag := ui\window\sdl\SetWindowTitle(window title)
 if: flag
     matches += 1
 ```
@@ -52073,8 +52073,8 @@ os\thread\sdl\ShouldInit(input_state)
 Сохраним ответ `ShouldInit` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\thread\sdl\ShouldInit(state)
+int: matches := 0
+native_bool: flag := os\thread\sdl\ShouldInit(state)
 if: flag
     matches += 1
 ```
@@ -52345,8 +52345,8 @@ ui\sdl\ShowMessageBox(input_messageboxdata input_buttonid)
 Сохраним ответ `ShowMessageBox` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\sdl\ShowMessageBox(messageboxdata buttonid)
+int: matches := 0
+native_bool: flag := ui\sdl\ShowMessageBox(messageboxdata buttonid)
 if: flag
     matches += 1
 ```
@@ -53289,8 +53289,8 @@ fs\sdl\StorageReady(input_storage)
 Сохраним ответ `StorageReady` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag fs\sdl\StorageReady(storage)
+int: matches := 0
+native_bool: flag := fs\sdl\StorageReady(storage)
 if: flag
     matches += 1
 ```
@@ -53348,8 +53348,8 @@ image\sdl\StretchSurface(input_src input_srcrect input_dst input_dstrect input_s
 Сохраним ответ `StretchSurface` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\StretchSurface(src srcrect dst dstrect scaleMode)
+int: matches := 0
+native_bool: flag := image\sdl\StretchSurface(src srcrect dst dstrect scaleMode)
 if: flag
     matches += 1
 ```
@@ -53598,8 +53598,8 @@ image\sdl\SurfaceHasColorKey(input_surface)
 Сохраним ответ `SurfaceHasColorKey` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\SurfaceHasColorKey(surface)
+int: matches := 0
+native_bool: flag := image\sdl\SurfaceHasColorKey(surface)
 if: flag
     matches += 1
 ```
@@ -53658,8 +53658,8 @@ image\sdl\SurfaceHasRLE(input_surface)
 Сохраним ответ `SurfaceHasRLE` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\SurfaceHasRLE(surface)
+int: matches := 0
+native_bool: flag := image\sdl\SurfaceHasRLE(surface)
 if: flag
     matches += 1
 ```
@@ -53827,8 +53827,8 @@ document\binary\sdl\SwapFloat(input_x)
 Измерим отклонение результата `SwapFloat` от опорного значения `reference`.
 
 ```lm2
-float: observed document\binary\sdl\SwapFloat(x)
-float: difference observed - reference
+float: observed := document\binary\sdl\SwapFloat(x)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -54396,8 +54396,8 @@ os\thread\sdl\TryWaitSemaphore(input_sem)
 Сохраним ответ `TryWaitSemaphore` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\thread\sdl\TryWaitSemaphore(sem)
+int: matches := 0
+native_bool: flag := os\thread\sdl\TryWaitSemaphore(sem)
 if: flag
     matches += 1
 ```
@@ -55091,8 +55091,8 @@ os\sdl\UnsetEnvironmentVariable(input_env input_name)
 Сохраним ответ `UnsetEnvironmentVariable` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\UnsetEnvironmentVariable(env name)
+int: matches := 0
+native_bool: flag := os\sdl\UnsetEnvironmentVariable(env name)
 if: flag
     matches += 1
 ```
@@ -55850,8 +55850,8 @@ image\gpu\sdl\Vulkan_GetPresentationSupport(input_instance input_physicalDevice 
 Сохраним ответ `Vulkan_GetPresentationSupport` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\Vulkan_GetPresentationSupport(instance physicalDevice queueFamilyIndex)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\Vulkan_GetPresentationSupport(instance physicalDevice queueFamilyIndex)
 if: flag
     matches += 1
 ```
@@ -55951,8 +55951,8 @@ image\gpu\sdl\Vulkan_LoadLibrary(input_path)
 Сохраним ответ `Vulkan_LoadLibrary` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\Vulkan_LoadLibrary(path)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\Vulkan_LoadLibrary(path)
 if: flag
     matches += 1
 ```
@@ -56234,8 +56234,8 @@ os\thread\sdl\WaitConditionTimeout(input_cond input_mutex input_timeoutMS)
 Сохраним ответ `WaitConditionTimeout` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag os\thread\sdl\WaitConditionTimeout(cond mutex timeoutMS)
+int: matches := 0
+native_bool: flag := os\thread\sdl\WaitConditionTimeout(cond mutex timeoutMS)
 if: flag
     matches += 1
 ```
@@ -56443,8 +56443,8 @@ image\gpu\sdl\WaitForGPUIdle(input_device)
 Сохраним ответ `WaitForGPUIdle` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\WaitForGPUIdle(device)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\WaitForGPUIdle(device)
 if: flag
     matches += 1
 ```
@@ -56890,8 +56890,8 @@ ui\window\sdl\WindowHasSurface(input_window)
 Сохраним ответ `WindowHasSurface` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\WindowHasSurface(window)
+int: matches := 0
+native_bool: flag := ui\window\sdl\WindowHasSurface(window)
 if: flag
     matches += 1
 ```
@@ -57914,7 +57914,7 @@ math\sdl\abs(input_x)
 FloorDistance:
     return: int
     run:
-        int: difference -7
+        int: difference := -7
         return: math\sdl\abs(difference)
 ```
 
@@ -57970,7 +57970,7 @@ math\sdl\acos(input_x)
 RightAngle:
     return: double
     run:
-        double: cosine 0.0
+        double: cosine := 0.0
         return: math\sdl\acos(cosine)
 ```
 
@@ -58093,8 +58093,8 @@ os\memory\sdl\aligned_alloc(input_alignment input_size)
 Сохраним адрес, возвращённый `aligned_alloc`, и проверим его перед обращением к данным.
 
 ```lm2
-@os\memory\sdl\SDL_MALLOC_void: address os\memory\sdl\aligned_alloc(alignment size)
-int: hasAddress address != 0
+@os\memory\sdl\SDL_MALLOC_void: address := os\memory\sdl\aligned_alloc(alignment size)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -58203,7 +58203,7 @@ math\sdl\asin(input_x)
 ElevationAngle:
     return: double
     run:
-        double: ratio 0.5
+        double: ratio := 0.5
         return: math\sdl\asin(ratio)
 ```
 
@@ -58379,7 +58379,7 @@ math\sdl\atan(input_x)
 Incline:
     return: double
     run:
-        double: gradient 1.0
+        double: gradient := 1.0
         return: math\sdl\atan(gradient)
 ```
 
@@ -58454,8 +58454,8 @@ math\sdl\atan2(input_y input_x)
 DirectionAngle:
     return: double
     run:
-        double: vertical 1.0
-        double: horizontal 1.0
+        double: vertical := 1.0
+        double: horizontal := 1.0
         return: math\sdl\atan2(vertical horizontal)
 ```
 
@@ -58639,8 +58639,8 @@ text\sdl\atof(input_str)
 В строке C weight записано 2.75 килограмма. Переведём массу в граммы.
 
 ```lm2
-double: kilos text\sdl\atof(weight)
-double: grams kilos * 1000.0
+double: kilos := text\sdl\atof(weight)
+double: grams := kilos * 1000.0
 ```
 
 Получим 2750 г. Десятичный разделитель в исходной строке — точка.
@@ -58968,7 +58968,7 @@ math\sdl\ceil(input_x)
 ParcelBoxes:
     return: double
     run:
-        double: boxes 4.2
+        double: boxes := 4.2
         return: math\sdl\ceil(boxes)
 ```
 
@@ -59094,8 +59094,8 @@ math\sdl\copysign(input_x input_y)
 DirectedSpeed:
     return: double
     run:
-        double: speed 4.5
-        double: direction -1.0
+        double: speed := 4.5
+        double: direction := -1.0
         return: math\sdl\copysign(speed direction)
 ```
 
@@ -59212,8 +59212,8 @@ math\sdl\cos(input_x)
 Луч длиной 8 м наклонён на 60°. Найдём его горизонтальную проекцию, передав угол в радианах.
 
 ```lm2
-double: angle 1.0471975512
-double: metres 8.0 * math\sdl\cos(angle)
+double: angle := 1.0471975512
+double: metres := 8.0 * math\sdl\cos(angle)
 ```
 
 Косинус угла равен 0,5. Проекция составит 4 м.
@@ -59427,7 +59427,7 @@ math\sdl\exp(input_x)
 RemainingShare:
     return: double
     run:
-        double: exponent -1.0
+        double: exponent := -1.0
         return: math\sdl\exp(exponent)
 ```
 
@@ -59554,7 +59554,7 @@ math\sdl\fabs(input_x)
 DistanceFromZero:
     return: double
     run:
-        double: coordinate -2.75
+        double: coordinate := -2.75
         return: math\sdl\fabs(coordinate)
 ```
 
@@ -59667,7 +59667,7 @@ math\sdl\floor(input_x)
 FullHours:
     return: double
     run:
-        double: hours 3.75
+        double: hours := 3.75
         return: math\sdl\floor(hours)
 ```
 
@@ -59793,8 +59793,8 @@ math\sdl\fmod(input_x input_y)
 ClockHours:
     return: double
     run:
-        double: elapsed 53.5
-        double: period 24.0
+        double: elapsed := 53.5
+        double: period := 24.0
         return: math\sdl\fmod(elapsed period)
 ```
 
@@ -60193,8 +60193,8 @@ io\device\sdl\hid_enumerate(input_vendor_id input_product_id)
 Сохраним адрес, возвращённый `hid_enumerate`, и проверим его перед обращением к данным.
 
 ```lm2
-@io\device\sdl\SDL_hid_device_info: address io\device\sdl\hid_enumerate(vendor_id product_id)
-int: hasAddress address != 0
+@io\device\sdl\SDL_hid_device_info: address := io\device\sdl\hid_enumerate(vendor_id product_id)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -60457,8 +60457,8 @@ io\device\sdl\hid_get_input_report(input_dev input_data input_length)
 Сверим ответ `hid_get_input_report` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed io\device\sdl\hid_get_input_report(dev data length)
-int: matches observed = expected
+int: observed := io\device\sdl\hid_get_input_report(dev data length)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -61025,8 +61025,8 @@ io\device\sdl\hid_write(input_dev input_data input_length)
 Сверим ответ `hid_write` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed io\device\sdl\hid_write(dev data length)
-int: matches observed = expected
+int: observed := io\device\sdl\hid_write(dev data length)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -61139,8 +61139,8 @@ text\unicode\sdl\iconv_close(input_cd)
 Проверим, успешно ли завершился вызов `iconv_close`.
 
 ```lm2
-int: status text\unicode\sdl\iconv_close(cd)
-int: succeeded status = 0
+int: status := text\unicode\sdl\iconv_close(cd)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -61299,8 +61299,8 @@ text\sdl\isalnum(input_x)
 WordCharacter:
     return: int
     run:
-        int: code 55
-        int: result text\sdl\isalnum(code)
+        int: code := 55
+        int: result := text\sdl\isalnum(code)
         return: result != 0
 ```
 
@@ -61358,7 +61358,7 @@ text\sdl\isalpha(input_x)
 LetterCheck:
     return: int
     run:
-        int: ascii 45
+        int: ascii := 45
         return: text\sdl\isalpha(ascii)
 ```
 
@@ -61502,7 +61502,7 @@ text\sdl\isdigit(input_x)
 DigitCheck:
     return: int
     run:
-        int: ascii 55
+        int: ascii := 55
         return: text\sdl\isdigit(ascii)
 ```
 
@@ -61736,7 +61736,7 @@ math\sdl\isnan(input_x)
 MissingSample:
     return: int
     run:
-        double: sample 0.0
+        double: sample := 0.0
         return: math\sdl\isnan(sample)
 ```
 
@@ -61928,7 +61928,7 @@ text\sdl\isspace(input_x)
 FieldSpace:
     return: int
     run:
-        int: ascii 9
+        int: ascii := 9
         return: text\sdl\isspace(ascii)
 ```
 
@@ -62036,7 +62036,7 @@ text\sdl\isxdigit(input_x)
 HexCheck:
     return: int
     run:
-        int: ascii 70
+        int: ascii := 70
         return: text\sdl\isxdigit(ascii)
 ```
 
@@ -62196,7 +62196,7 @@ math\sdl\log(input_x)
 DoublingInterval:
     return: double
     run:
-        double: ratio 2.0
+        double: ratio := 2.0
         return: math\sdl\log(ratio)
 ```
 
@@ -62634,8 +62634,8 @@ os\memory\sdl\malloc(input_size)
 Сохраним адрес, возвращённый `malloc`, и проверим его перед обращением к данным.
 
 ```lm2
-@os\memory\sdl\SDL_MALLOC_void: address os\memory\sdl\malloc(size)
-int: hasAddress address != 0
+@os\memory\sdl\SDL_MALLOC_void: address := os\memory\sdl\malloc(size)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -63068,8 +63068,8 @@ math\sdl\pow(input_x input_y)
 CompoundGrowth:
     return: double
     run:
-        double: factor 1.5
-        double: periods 2.0
+        double: factor := 1.5
+        double: periods := 2.0
         return: math\sdl\pow(factor periods)
 ```
 
@@ -63548,8 +63548,8 @@ random\sdl\randf()
 Измерим отклонение результата `randf` от опорного значения `reference`.
 
 ```lm2
-float: observed random\sdl\randf()
-float: difference observed - reference
+float: observed := random\sdl\randf()
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -63713,7 +63713,7 @@ math\sdl\round(input_x)
 NearestGrid:
     return: double
     run:
-        double: coordinate 12.7
+        double: coordinate := 12.7
         return: math\sdl\round(coordinate)
 ```
 
@@ -63839,8 +63839,8 @@ math\sdl\scalbn(input_x input_n)
 SmallerImage:
     return: double
     run:
-        double: width 640.0
-        int: exponent -2
+        double: width := 640.0
+        int: exponent := -2
         return: math\sdl\scalbn(width exponent)
 ```
 
@@ -64865,7 +64865,7 @@ TitleStorage:
     const: @char: title
     return: size_t
     run:
-        size_t: length text\sdl\strlen(title)
+        size_t: length := text\sdl\strlen(title)
         return: length + 1
 ```
 
@@ -65939,7 +65939,7 @@ text\sdl\tolower(input_x)
 LowercaseInitial:
     return: int
     run:
-        int: ascii 65
+        int: ascii := 65
         return: text\sdl\tolower(ascii)
 ```
 
@@ -65999,7 +65999,7 @@ text\sdl\toupper(input_x)
 UppercaseInitial:
     return: int
     run:
-        int: ascii 122
+        int: ascii := 122
         return: text\sdl\toupper(ascii)
 ```
 
@@ -66059,7 +66059,7 @@ math\sdl\trunc(input_x)
 WholeDisplacement:
     return: double
     run:
-        double: displacement -3.8
+        double: displacement := -3.8
         return: math\sdl\trunc(displacement)
 ```
 
@@ -66714,8 +66714,8 @@ text\unicode\sdl\wcscasecmp(input_str1 input_str2)
 Сравним две широкие строки с названиями команды, Open и OPEN, без учёта регистра.
 
 ```lm2
-int: order text\unicode\sdl\wcscasecmp(typed command)
-int: recognized order = 0
+int: order := text\unicode\sdl\wcscasecmp(typed command)
+int: recognized := order = 0
 ```
 
 Строки равны по этому правилу. Команда будет распознана.
@@ -66956,8 +66956,8 @@ text\unicode\sdl\wcslen(input_wstr)
 Сравним результат `wcslen` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured text\unicode\sdl\wcslen(wstr)
-int: atLeast16 measured >= 16
+size_t: measured := text\unicode\sdl\wcslen(wstr)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

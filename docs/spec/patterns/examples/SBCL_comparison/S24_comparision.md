@@ -57,7 +57,7 @@ ProducerMessage:
     @: worker
     @: collector
     start:
-        int: i 0
+        int: i := 0
         while: i < length(items)
             post:
                 ask:
@@ -71,27 +71,27 @@ ProducerMessage:
                 collector\accept
 
 WorkerMessage:
-    int: total 0
+    int: total := 0
     Add:
         int: value
         add:
-            @: owner parent(node)
-            owner\total += value
+            @: owner := parent(node)
+            owner\int\total += value
     ---
     Finish:
         return: int
         finish:
-            @: owner parent(node)
+            @: owner := parent(node)
             success := 1
-            return: owner\total
+            return: owner\int\total
 
 CollectorMessage:
     int: value
-    int: result 0
-    int: completed 0
+    int: result := 0
+    int: completed := 0
     accept:
-        node\result := value
-        node\completed := 1
+        node\int\result := value
+        node\int\completed := 1
         success := 1
 ```
 
@@ -126,27 +126,27 @@ ProducerMessage:
                 collector\accept
 
 WorkerMessage:
-    int: total 0
+    int: total := 0
     Add:
         int: value
         add:
-            @: owner parent(node)
-            owner\total += value
+            @: owner := parent(node)
+            owner\int\total += value
     ---
     Finish:
         return: int
         finish:
-            @: owner parent(node)
+            @: owner := parent(node)
             success := 1
-            return: owner\total
+            return: owner\int\total
 
 CollectorMessage:
     int: value
-    int: result 0
-    int: completed 0
+    int: result := 0
+    int: completed := 0
     accept:
-        node\result := value
-        node\completed := 1
+        node\int\result := value
+        node\int\completed := 1
         success := 1
 ```
 

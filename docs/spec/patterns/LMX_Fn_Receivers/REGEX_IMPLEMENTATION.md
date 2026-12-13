@@ -147,11 +147,7 @@ Before search, the public role selects `RxReplacementLiteral\accept` or `RxRepla
 
 ## Operand integration
 
-`then`, `times`, `atLeast` and `atMost` are binary infix operations with
-`left/depth/right`. `optional` is a genuine suffix with `left/depth` only.
-The binary template is checked first; there is no optional-left simulation of
-a prefix operator and no fabricated empty right vector for a suffix.
-`then` uses `sys\priority("+")`; repetitions use `sys\priority("*")`.
+The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`. `then` requires both sides at the priority of `+`. The repetition methods use the priority of `*`. `times`, `atLeast` and `atMost` require both positions and `optional` requires the left position only.
 
 Each right side is ONE argument. A longer sequence uses a binary chain or the
 ordinary receiver `then(patterns := (p q r))`. The receiver owns its explicit

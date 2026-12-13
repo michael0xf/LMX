@@ -517,8 +517,8 @@ net\dyad\dyad_getTime()
 Измерим отклонение результата `dyad_getTime` от опорного значения `reference`.
 
 ```lm2
-double: observed net\dyad\dyad_getTime()
-double: difference observed - reference
+double: observed := net\dyad\dyad_getTime()
+double: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -616,11 +616,11 @@ include: "../bindings/extensions/systems_dyad.lm2"
 MoreSystemsDyadListenerLifetime:
     return: int
     run:
-        int: destroyed 0
+        int: destroyed := 0
         net\dyad\dyad_init()
         net\dyad\dyad_setUpdateTimeout(0)
-        @net\dyad\dyad_Stream: first net\dyad\dyad_newStream()
-        @net\dyad\dyad_Stream: second net\dyad\dyad_newStream()
+        @net\dyad\dyad_Stream: first := net\dyad\dyad_newStream()
+        @net\dyad\dyad_Stream: second := net\dyad\dyad_newStream()
         Standard\assert(first != 0 && second != 0 && net\dyad\dyad_getStreamCount() = 2)
         net\dyad\dyad_addListener(first DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
         net\dyad\dyad_addListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)

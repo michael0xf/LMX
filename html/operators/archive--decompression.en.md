@@ -177,9 +177,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   Size a ring buffer for blocks up to 64 KiB.
 
   ```lm2
-  int: blockBytes 65536
-  int: bufferBytes archive\lz4\decoderRingBufferSize(blockBytes)
-  int: usable bufferBytes > 0
+  int: blockBytes := 65536
+  int: bufferBytes := archive\lz4\decoderRingBufferSize(blockBytes)
+  int: usable := bufferBytes > 0
   ```
 
   Zero signals an error. A positive result gives the minimum buffer size in bytes.
@@ -568,8 +568,8 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   Save the address returned by `createStreamDecode` and check it before accessing the data.
 
   ```lm2
-  @archive\lz4\LZ4_streamDecode_t: address archive\lz4\createStreamDecode()
-  int: hasAddress address != 0
+  @archive\lz4\LZ4_streamDecode_t: address := archive\lz4\createStreamDecode()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1461,8 +1461,8 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   Compare the result of `inflateSetDictionary` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed archive\zlib\inflateSetDictionary(strm dictionary dictLength)
-  int: matches observed = expected
+  int: observed := archive\zlib\inflateSetDictionary(strm dictionary dictLength)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2145,8 +2145,8 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   Compare the result of `mz_inflateEnd` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed archive\miniz\mz_inflateEnd(pStream)
-  int: matches observed = expected
+  int: observed := archive\miniz\mz_inflateEnd(pStream)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3406,8 +3406,8 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
   Compare the result of `inflate` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed archive\zlib\inflate(strm flush)
-  int: matches observed = expected
+  int: observed := archive\zlib\inflate(strm flush)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

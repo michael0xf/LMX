@@ -26,7 +26,7 @@ pipeline:
         value := prepare(value)
         return: finish(value)
     demo:
-        int: first execute(4, @increment, @twice)
+        int: first := execute(4, @increment, @twice)
         return: first + execute(4, @increment, @square)
 ```
 

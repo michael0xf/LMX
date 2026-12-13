@@ -196,7 +196,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
       const: @audio\miniaudio\ma_engine: engine
       return: audio\miniaudio\ma_uint32
       run:
-          audio\miniaudio\ma_uint32: rate audio\miniaudio\ma_engine_get_sample_rate(engine)
+          audio\miniaudio\ma_uint32: rate := audio\miniaudio\ma_engine_get_sample_rate(engine)
           return: rate / 2
   ```
 
@@ -766,8 +766,8 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
       const: @audio\miniaudio\ma_gainer_config: stereo
       return: int
       run:
-          size_t: bytes 0
-          audio\miniaudio\ma_result: status audio\miniaudio\ma_gainer_get_heap_size(stereo, @bytes)
+          size_t: bytes := 0
+          audio\miniaudio\ma_result: status := audio\miniaudio\ma_gainer_get_heap_size(stereo, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 16
@@ -1041,7 +1041,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
       const: @audio\miniaudio\ma_node: mixer
       return: int
       run:
-          audio\miniaudio\ma_uint32: buses audio\miniaudio\ma_node_get_input_bus_count(mixer)
+          audio\miniaudio\ma_uint32: buses := audio\miniaudio\ma_node_get_input_bus_count(mixer)
           return: buses >= 2
   ```
 

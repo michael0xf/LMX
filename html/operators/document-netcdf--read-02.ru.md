@@ -535,8 +535,8 @@ varn задаёт несколько прямоугольных областей
   Проверим, успешно ли завершился вызов `ncmpi_mget_var_int`.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_mget_var_int(ncid num varids bufs)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_mget_var_int(ncid num varids bufs)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1974,8 +1974,8 @@ stride выбирает расстояние между соседними эл�
   Проверим, успешно ли завершился вызов `ncmpi_iget_vars_int`.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_iget_vars_int(ncid varid start count stride ip req)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_iget_vars_int(ncid varid start count stride ip req)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -2137,8 +2137,8 @@ stride выбирает расстояние между соседними эл�
   Проверим, успешно ли завершился вызов `ncrecget`.
 
   ```lm2
-  int: status document\netcdf\netcdf\ncrecget(ncid recnum datap)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\ncrecget(ncid recnum datap)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

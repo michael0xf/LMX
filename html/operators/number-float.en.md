@@ -1272,8 +1272,8 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
   HalfPrecisionStorage:
       return: int
       run:
-          uint16_t: stored number\float\fp16_ieee_from_fp32_value(1.5)
-          float: restored number\float\fp16_ieee_to_fp32_value(stored)
+          uint16_t: stored := number\float\fp16_ieee_from_fp32_value(1.5)
+          float: restored := number\float\fp16_ieee_to_fp32_value(stored)
           Standard\assert(stored = 0x3E00)
           Standard\assert(restored = 1.5)
           Standard\puts("binary16 = 0x3E00; restored = 1.5")
@@ -1325,8 +1325,8 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
   Read a 16-bit IEEE 754 pixel value as a float.
 
   ```lm2
-  uint16_t: bits 0x3800
-  float: intensity number\float\fp16\fp16_ieee_to_fp32_value(bits)
+  uint16_t: bits := 0x3800
+  float: intensity := number\float\fp16\fp16_ieee_to_fp32_value(bits)
   ```
 
   The pattern 0x3800 represents 0.5, half of full intensity.
@@ -1422,7 +1422,7 @@ The file holds an IEEE binary16 value. Decode bit pattern `0x3E00` as a float.
 DecodeHalf:
     return: float
     run:
-        uint16_t: bits 0x3E00
+        uint16_t: bits := 0x3E00
         return: number\float\fp16\lmx_fp16_ieee_to_float(bits)
 ```
 
@@ -2600,8 +2600,8 @@ The value is 1.5. Converting the pattern as an ordinary integer would produce a 
   Record the answer from `extF80_isSignalingNaN` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag number\float\softfloat\extF80_isSignalingNaN(inputExtFloat80T1)
+  int: matches := 0
+  native_bool: flag := number\float\softfloat\extF80_isSignalingNaN(inputExtFloat80T1)
   if: flag
       matches += 1
   ```
@@ -2843,8 +2843,8 @@ The value is 1.5. Converting the pattern as an ordinary integer would produce a 
   Record the answer from `f128_isSignalingNaN` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag number\float\softfloat\f128_isSignalingNaN(inputFloat128T1)
+  int: matches := 0
+  native_bool: flag := number\float\softfloat\f128_isSignalingNaN(inputFloat128T1)
   if: flag
       matches += 1
   ```
@@ -2974,8 +2974,8 @@ The value is 1.5. Converting the pattern as an ordinary integer would produce a 
   Record the answer from `f16_isSignalingNaN` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag number\float\softfloat\f16_isSignalingNaN(inputFloat16T1)
+  int: matches := 0
+  native_bool: flag := number\float\softfloat\f16_isSignalingNaN(inputFloat16T1)
   if: flag
       matches += 1
   ```
@@ -3105,8 +3105,8 @@ The value is 1.5. Converting the pattern as an ordinary integer would produce a 
   Record the answer from `f32_isSignalingNaN` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag number\float\softfloat\f32_isSignalingNaN(inputFloat32T1)
+  int: matches := 0
+  native_bool: flag := number\float\softfloat\f32_isSignalingNaN(inputFloat32T1)
   if: flag
       matches += 1
   ```
@@ -3258,8 +3258,8 @@ The result is true. Their sign bits differ but both values are zero.
   Record the answer from `f64_isSignalingNaN` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag number\float\softfloat\f64_isSignalingNaN(inputFloat64T1)
+  int: matches := 0
+  native_bool: flag := number\float\softfloat\f64_isSignalingNaN(inputFloat64T1)
   if: flag
       matches += 1
   ```
@@ -4036,15 +4036,15 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
   IeeeAdditionFlags:
       return: int
       run:
-          uint_fast8_t: old_mode SoftFloatNative\roundingMode()
-          uint_fast8_t: old_flags SoftFloatNative\exceptionFlags()
+          uint_fast8_t: old_mode := SoftFloatNative\roundingMode()
+          uint_fast8_t: old_flags := SoftFloatNative\exceptionFlags()
           SoftFloatNative\setRoundingMode(SoftFloatNative\roundToNearestEven())
           SoftFloatNative\setExceptionFlags(0)
           number\float\softfloat\float64_t: a
           number\float\softfloat\float64_t: b
           a\v := 0x3ff8000000000000
           b\v := 0x4002000000000000
-          number\float\softfloat\float64_t: sum number\float\f64_add(a b)
+          number\float\softfloat\float64_t: sum := number\float\f64_add(a b)
           Standard\assert(sum\v = 0x400e000000000000 && SoftFloatNative\exceptionFlags() = 0)
           a\v := 0x3ff0000000000000
           b\v := 0x3ca0000000000000

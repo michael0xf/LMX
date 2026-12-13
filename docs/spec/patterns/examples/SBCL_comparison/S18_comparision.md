@@ -62,14 +62,14 @@
 
 ```lmx
 Rectangle:
-    int: width 0
-    int: height 0
+    int: width := 0
+    int: height := 0
     return: int
     area:
         return: width * height
 
 Square:
-    int: side 0
+    int: side := 0
     return: int
     area:
         return: side * side
@@ -80,13 +80,13 @@ Example:
     int: side
     return: @
     run:
-        @: rectangle (merge(@Rectangle, ()))
+        @: rectangle := (merge(@Rectangle, ()))
         rectangle := parent(@rectangle\area)
-        @: square (merge(@Square, ()))
+        @: square := (merge(@Square, ()))
         square := parent(@square\area)
-        rectangle\width := width
-        rectangle\height := height
-        square\side := side
+        rectangle\int\width := width
+        rectangle\int\height := height
+        square\int\side := side
         return: (rectangle\area(); square\area())
 ```
 

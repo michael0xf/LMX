@@ -15,11 +15,11 @@ A separate finder and retrieval of the SQL result are not shown. A concurrent up
 ```lmx
 Row:
     @: db
-    int: id 7
-    int: cents 150
+    int: id := 7
+    int: cents := 150
     return: int
     update:
-        return: node\db\execute("UPDATE account SET cents = ? WHERE id = ?" node\cents node\id)
+        return: node\@\db\execute("UPDATE account SET cents = ? WHERE id = ?" node\int\cents node\int\id)
 ```
 
 node selects the gateway's stored id/cents. External code can change a field through explicit assignment before update.

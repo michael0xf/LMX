@@ -4,5 +4,5 @@ Example:
     return: int
     run:
         throws: copy(@sum\throws)
-        @: delta xs - baseline
+        @: delta := xs - baseline
         return: \sum(delta * delta)

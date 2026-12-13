@@ -140,8 +140,8 @@
   Вектор readings хранит четыре температуры — 18, 20, 21 и 21 градус. Вычислим среднее.
 
   ```lm2
-  float: total math\linear\cglm\vec4_hadd(readings)
-  float: mean total / 4.0
+  float: total := math\linear\cglm\vec4_hadd(readings)
+  float: mean := total / 4.0
   ```
 
   Сумма равна 80, средняя температура равна 20 градусам.
@@ -1600,8 +1600,8 @@
   Сохраним ответ `glmc_ivec2_eq` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glmc_ivec2_eq(v val)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glmc_ivec2_eq(v val)
   if: flag
       matches += 1
   ```
@@ -2247,8 +2247,8 @@
   Сохраним ответ `glmc_ivec3_eq` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glmc_ivec3_eq(v val)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glmc_ivec3_eq(v val)
   if: flag
       matches += 1
   ```
@@ -3527,8 +3527,8 @@
   Сохраним ответ `glmc_vec2_eq` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glmc_vec2_eq(v val)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glmc_vec2_eq(v val)
   if: flag
       matches += 1
   ```
@@ -4706,8 +4706,8 @@
   Сохраним ответ `glmc_vec3_isvalid` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glmc_vec3_isvalid(v)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glmc_vec3_isvalid(v)
   if: flag
       matches += 1
   ```

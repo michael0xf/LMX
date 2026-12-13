@@ -8,7 +8,7 @@ GroupRow:
     @FxGroup: group
     return: @
     row:
-        return: (\group\key; group\items)
+        return: (\group\key; group\@\items)
 
 Example:
     @: items

@@ -11,8 +11,8 @@
 CompressionMargin:
     return: archive\zlib\uLong
     run:
-        archive\zlib\uLong: sourceBytes 100
-        archive\zlib\uLong: capacity archive\zlib\compressBound(sourceBytes)
+        archive\zlib\uLong: sourceBytes := 100
+        archive\zlib\uLong: capacity := archive\zlib\compressBound(sourceBytes)
         return: capacity - sourceBytes
 ```
 
@@ -85,10 +85,10 @@ include: "../bindings/archive.lm2"
 ZlibIncrementalAdler:
     return: int
     run:
-        []uchar: message [87 105 107 105 112 101 100 105 97]
-        archive\zlib\uLong: state archive\zlib\adler32(0 0 0)
+        []uchar: message := [87 105 107 105 112 101 100 105 97]
+        archive\zlib\uLong: state := archive\zlib\adler32(0 0 0)
         state := archive\zlib\adler32(state @message[0] 2)
-        archive\zlib\uLong: prefix state
+        archive\zlib\uLong: prefix := state
         if: archive\zlib\adler32(state @message[2] 0) != prefix
             return: 1
         state := archive\zlib\adler32(state @message[2] 4)
@@ -308,18 +308,18 @@ include: "../bindings/archive.lm2"
 ZlibMessageRoundtrip:
     return: int
     run:
-        []uchar: input [114 101 100 32 103 114 101 101 110 32 98 108 117 101 32 114 101 100 32 103 114 101 101 110 32 98 108 117 101]
-        archive\zlib\uLong: inputSize 29
-        archive\zlib\uLongf: packedSize archive\zlib\compressBound(inputSize)
-        @archive\zlib\Bytef: packed Standard\malloc(packedSize)
+        []uchar: input := [114 101 100 32 103 114 101 101 110 32 98 108 117 101 32 114 101 100 32 103 114 101 101 110 32 98 108 117 101]
+        archive\zlib\uLong: inputSize := 29
+        archive\zlib\uLongf: packedSize := archive\zlib\compressBound(inputSize)
+        @archive\zlib\Bytef: packed := Standard\malloc(packedSize)
         if: packed = 0
             return: 1
-        int: result archive\zlib\compress2(packed @packedSize @input[0] inputSize 9)
+        int: result := archive\zlib\compress2(packed @packedSize @input[0] inputSize 9)
         if: result != 0
             Standard\free(packed)
             return: 1
         [29]uchar: restored
-        archive\zlib\uLongf: restoredSize 29
+        archive\zlib\uLongf: restoredSize := 29
         result := archive\zlib\uncompress(@restored[0] @restoredSize packed packedSize)
         Standard\free(packed)
         if: result != 0 || restoredSize != inputSize
@@ -569,12 +569,12 @@ include: "../bindings/archive.lm2"
 ZlibCombineChecksums:
     return: int
     run:
-        []uchar: first [49 50 51 52]
-        []uchar: second [53 54 55 56 57]
-        []uchar: whole [49 50 51 52 53 54 55 56 57]
-        archive\zlib\uLong: left archive\zlib\crc32(0 @first[0] 4)
-        archive\zlib\uLong: right archive\zlib\crc32(0 @second[0] 5)
-        archive\zlib\uLong: combined archive\crc32_combine(left right 5)
+        []uchar: first := [49 50 51 52]
+        []uchar: second := [53 54 55 56 57]
+        []uchar: whole := [49 50 51 52 53 54 55 56 57]
+        archive\zlib\uLong: left := archive\zlib\crc32(0 @first[0] 4)
+        archive\zlib\uLong: right := archive\zlib\crc32(0 @second[0] 5)
+        archive\zlib\uLong: combined := archive\crc32_combine(left right 5)
         if: combined != archive\zlib\crc32(0 @whole[0] 9) || combined != 0xcbf43926
             return: 1
         if: archive\crc32_combine(left right 4) = combined
@@ -1301,8 +1301,8 @@ archive\zlib\deflateReset(input_strm)
 Сверим ответ `deflateReset` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed archive\zlib\deflateReset(strm)
-int: matches observed = expected
+int: observed := archive\zlib\deflateReset(strm)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1386,8 +1386,8 @@ archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
 Сверим ответ `deflateSetDictionary` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed archive\zlib\deflateSetDictionary(strm dictionary dictLength)
-int: matches observed = expected
+int: observed := archive\zlib\deflateSetDictionary(strm dictionary dictLength)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2992,8 +2992,8 @@ archive\zlib\inflate(input_strm input_flush)
 Сверим ответ `inflate` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed archive\zlib\inflate(strm flush)
-int: matches observed = expected
+int: observed := archive\zlib\inflate(strm flush)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3727,8 +3727,8 @@ archive\zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
 Сверим ответ `inflateSetDictionary` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed archive\zlib\inflateSetDictionary(strm dictionary dictLength)
-int: matches observed = expected
+int: observed := archive\zlib\inflateSetDictionary(strm dictionary dictLength)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

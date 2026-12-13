@@ -3,14 +3,14 @@
   "lmx_runtime_executed": false,
   "combined_file": "LMX_Receivers.lmx",
   "source_parts": 52,
-  "source_lines": 11323,
+  "source_lines": 11315,
   "requested_receivers": 216,
   "canonical_variants": 228,
   "uploaded_export_migrations": 212,
   "catalog_status_counts": {
     "BODY_WITH_BRIDGE": 216
   },
-  "active_root_definitions": 647,
+  "active_root_definitions": 646,
   "disabled_catalog_skeletons": [],
   "intentional_external_providers": [
     "FxKernel"
@@ -47,7 +47,7 @@
     "complete unique callable/operand catalog coverage and canonical word/symbol names",
     "no active obsolete receiver",
     "two current assignment examples",
-    "ordinary copied operand data with explicit ready priorities; no undocumented system template",
+    "one common type, one priority separator and ordinary side requirements; no undocumented system template",
     "exact documented provider dependencies"
   ],
   "limitations": [

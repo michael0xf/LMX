@@ -620,8 +620,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Record the answer from `HasProperty` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag seq\sdl\HasProperty(props name)
+  int: matches := 0
+  native_bool: flag := seq\sdl\HasProperty(props name)
   if: flag
       matches += 1
   ```
@@ -2523,8 +2523,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Compare the result of `queue_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured seq\apr_util\queue_size(queue)
-  int: atLeast16 measured >= 16
+  uint: measured := seq\apr_util\queue_size(queue)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -3528,8 +3528,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
   Save the address returned by `kson_parse` and check it before accessing the data.
 
   ```lm2
-  @seq\klib\kson_t: address seq\klib\kson_parse(json)
-  int: hasAddress address != 0
+  @seq\klib\kson_t: address := seq\klib\kson_parse(json)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3677,8 +3677,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
   Compare the result of `kbi_popcount64` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint64_t: measured seq\klib\kbi_popcount64(y)
-  int: atLeast16 measured >= 16
+  uint64_t: measured := seq\klib\kbi_popcount64(y)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4134,8 +4134,8 @@ Generators retain state between samples, distributions transform random values, 
   Measure how far the result of `crand32_real` lies from `reference`.
 
   ```lm2
-  double: observed seq\stc\crand32_real()
-  double: difference observed - reference
+  double: observed := seq\stc\crand32_real()
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

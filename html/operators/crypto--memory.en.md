@@ -382,9 +382,9 @@ Functions take an input length or define one in their contract; comparisons conc
   Run the MEMORY_BUFFER_ALLOC self-test quietly.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -664,7 +664,7 @@ SameBlock:
     const: @[]uint8_t: second
     return: int
     run:
-        int: status crypto\monocypher\crypto_verify16(first second)
+        int: status := crypto\monocypher\crypto_verify16(first second)
         return: status = 0
 ```
 
@@ -812,8 +812,8 @@ Operations allocate, lock and protect memory; release it after use of the data i
   Compare the result of `mbedtls_platform_set_calloc_free` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
-  int: matches observed = expected
+  int: observed := crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

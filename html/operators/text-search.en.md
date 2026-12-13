@@ -46,8 +46,8 @@ Repeated searches can reuse a precompiled pattern. APR stores the prepared repre
   Save the address returned by `strmatch_precompile` and check it before accessing the data.
 
   ```lm2
-  const: @text\search\apr_util\apr_strmatch_pattern: address text\search\apr_util\strmatch_precompile(p s case_sensitive)
-  int: hasAddress address != 0
+  const: @text\search\apr_util\apr_strmatch_pattern: address := text\search\apr_util\strmatch_precompile(p s case_sensitive)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -88,8 +88,8 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
   Save the address returned by `strmatch` and check it before accessing the data.
 
   ```lm2
-  const: @char: address text\search\apr_util\strmatch(pattern s slen)
-  int: hasAddress address != 0
+  const: @char: address := text\search\apr_util\strmatch(pattern s slen)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -193,9 +193,9 @@ CountOccurrences:
     @text\search\libdivsufsort\saidx_t: firstMatch
     return: text\search\libdivsufsort\saidx_t
     run:
-        text\search\libdivsufsort\saidx_t: textSize 6
-        text\search\libdivsufsort\saidx_t: patternSize 3
-        text\search\libdivsufsort\saidx_t: count 6
+        text\search\libdivsufsort\saidx_t: textSize := 6
+        text\search\libdivsufsort\saidx_t: patternSize := 3
+        text\search\libdivsufsort\saidx_t: count := 6
         return: text\search\libdivsufsort\sa_search(original textSize pattern patternSize suffixes count firstMatch)
 ```
 
@@ -342,10 +342,10 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   DivsufsortSearch:
       return: int
       run:
-          []char: sourceText "banana\0"
-          [6]int32_t: expected [5, 3, 1, 0, 4, 2]
+          []char: sourceText := "banana\0"
+          [6]int32_t: expected := [5, 3, 1, 0, 4, 2]
           [6]int32_t: suffixes
-          int32_t: first -1
+          int32_t: first := -1
           Standard\assert(text\search\divsufsort((cast: (const: @text\search\libdivsufsort\sauchar_t) @sourceText[0]), @suffixes[0], 6) = 0)
           Standard\assert(text\search\sufcheck((cast: (const: @text\search\libdivsufsort\sauchar_t) @sourceText[0]), @suffixes[0], 6, 0) = 0)
           Standard\assert(Standard\memcmp(@suffixes[0], @expected[0], 6 * sizeof(expected[0])) = 0)
@@ -417,8 +417,8 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   Save the address returned by `divsufsort_version` and check it before accessing the data.
 
   ```lm2
-  const: @char: address text\search\libdivsufsort\divsufsort_version()
-  int: hasAddress address != 0
+  const: @char: address := text\search\libdivsufsort\divsufsort_version()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

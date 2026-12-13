@@ -8,7 +8,7 @@
 
 Родительская структура метода называется DATA, его тело — CODE. В DATA находятся общие поля и описание результата `return`. Локальные переменные CODE принадлежат отдельному вызову. Как долго сохраняются общие данные, объясняет [памятка о кадрах](README.md#кадр-data-сохраняется-через-вложенные-data).
 
-Ссылка позволяет выбирать действие во время работы. `@: selected @twice` сохраняет метод, `selected := @thrice` меняет выбор, а `selected(...)` выполняет вызов. [Ссылки и сигнатуры](../LMX_semantics.ru.md#fn-signature).
+Ссылка позволяет выбирать действие во время работы. `@: selected := @twice` сохраняет метод, `selected := @thrice` меняет выбор, а `selected(...)` выполняет вызов. [Ссылки и сигнатуры](../LMX_semantics.ru.md#fn-signature).
 
 Отступы задают вложенность. Пустая строка закрывает открытые обычные блоки до корня; `---` позволяет явно завершить внутреннюю структуру и продолжить внешнюю. Поэтому пустые строки в листинге имеют смысл. [Границы блоков](../LMX_grammar.ru.md#levels).
 
@@ -43,7 +43,7 @@
 
 ```lmx
 Settings:
-    int: value 0
+    int: value := 0
     return: @
     get:
         return: Settings
@@ -51,10 +51,10 @@ Settings:
 Demo:
     return: int
     run:
-        @: first Settings\get()
-        @: second Settings\get()
-        first\value := 7
-        return: second\value
+        @: first := Settings\get()
+        @: second := Settings\get()
+        first\int\value := 7
+        return: second\int\value
 ```
 **Вызов:** `Demo\run()`. **Ожидаемый результат: 7.**
 
@@ -94,21 +94,21 @@ Frame:
         return: value + button\render()
 
 Light:
-    int: theme 1
+    int: theme := 1
     return: @
     button:
-        return: derive(@Button, (int: value theme))
+        return: derive(@Button, (int: value := theme))
     frame:
-        return: derive(@Frame, (int: value theme * 10))
+        return: derive(@Frame, (int: value := theme * 10))
 
-Dark: merge(@Light, (int: theme 2))
+Dark: merge(@Light, (int: theme := 2))
 
 Client:
     @: factory
     return: int
     render:
-        @: button factory\button()
-        @: frame factory\frame()
+        @: button := factory\button()
+        @: frame := factory\frame()
         return: frame\render(button := button)
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
@@ -149,23 +149,23 @@ Frame:
 Light:
     return: @
     button:
-        return: (merge(@Button, (int: value 1)))
+        return: (merge(@Button, (int: value := 1)))
     frame:
-        return: (merge(@Frame, (int: value 10)))
+        return: (merge(@Frame, (int: value := 10)))
 
 Dark:
     return: @
     button:
-        return: (merge(@Button, (int: value 2)))
+        return: (merge(@Button, (int: value := 2)))
     frame:
-        return: (merge(@Frame, (int: value 20)))
+        return: (merge(@Frame, (int: value := 20)))
 
 Client:
     @: factory
     return: int
     render:
-        @: button factory\button()
-        @: frame factory\frame()
+        @: button := factory\button()
+        @: frame := factory\frame()
         return: frame\render()
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
@@ -185,8 +185,8 @@ Client:
 glyphs:
     int: kind
     return: @
-    immutable: thin: int: width 2
-    immutable: thick: int: width 3
+    immutable: thin: int: width := 2
+    immutable: thick: int: width := 3
     get:
         if: kind = 0
             return: thin
@@ -198,9 +198,9 @@ glyphs:
         render:
             return: glyph\width * 10 + position
         demo:
-            @: first get(0)
-            @: second get(0)
-            @: third get(1)
+            @: first := get(0)
+            @: second := get(0)
+            @: third := get(1)
             return: render(first 3) + render(second 7) + render(third 1)
 ```
 **Вызов:** `glyphs\drawing\demo()`. **Ожидаемый результат: 81.**
@@ -224,8 +224,8 @@ glyphs:
 glyphs:
     int: kind
     return: @
-    immutable: thin: int: width 2
-    immutable: thick: int: width 3
+    immutable: thin: int: width := 2
+    immutable: thick: int: width := 3
     get:
         if: kind = 0
             return: thin
@@ -237,9 +237,9 @@ glyphs:
         render:
             return: glyph\width * 10 + position
         demo:
-            @: first get(0)
-            @: second get(0)
-            @: third get(1)
+            @: first := get(0)
+            @: second := get(0)
+            @: third := get(1)
         return: render(first 3) + render(second 7) + render(third 1)
 ```
 ## 22. Mediator — согласование двух компонентов
@@ -255,30 +255,30 @@ glyphs:
 ```lmx
 Room:
     control:
-        int: enabled 0
+        int: enabled := 0
         toggle:
-            node\enabled := 1 - node\enabled
+            node\int\enabled := 1 - node\int\enabled
             notify(event := 1)
     ---
     fan:
-        int: running 0
+        int: running := 0
         stop:
-            node\running := 0
+            node\int\running := 0
             notify(event := 2)
     ---
     int: event
     notify:
         if: event = 1
-            fan\running := control\enabled
+            fan\int\running := control\int\enabled
         if: event = 2
-            control\enabled := 0
+            control\int\enabled := 0
 
 Demo:
     return: int
     run:
-        @: room (merge(@Room, ()))
+        @: room := (merge(@Room, ()))
         room\control\toggle()
-        int: first room\fan\running
+        int: first := room\fan\running
         room\fan\stop()
         return: first * 10 + room\control\enabled
 ```
@@ -323,7 +323,7 @@ operands:
 
 `calculate(2)` вычисляет `(2 + 3) + 2 = 7`, `calculate(5)` — `(5 + 3) + 5 = 13`; `demo` складывает результаты. DATA этих двух методов — вложенная группа `example`. Метод `add` виден из неё лексически, поэтому отдельный `import` не нужен. DATA самого `add` — `operands`.
 
-Шаблон `sys\OPERANDS_TEMPLATE` задаёт аргументы двустороннего оператора: `left`, `depth` и `right`. В `add` востребованы значения `\left` и `\right`; тело складывает их. `PRIORITY` определяет порядок группировки, а `return` описывает результат.
+Первый вход `lmx` получает общий тип операции. `operatorPriority` разделяет левую и правую стороны, по одному аргументу с каждой стороны. Способ применения определяется присутствующими сторонами и `required`. Явный `depth` передают последним по имени.
 
 Группа может быть целым аргументом: в `(a b) op (c d)` оператор получает две группы и сам определяет способ их чтения. Сначала выбираются вхождения в выражении, затем вычисляются востребованные значения. Поэтому группировка сохраняет возможность передать и изменяемое место, и ещё не вычисленную форму. [Правила операторов](../EXPRESSION_GROUPING.md).
 
@@ -333,10 +333,11 @@ operands:
 ```lmx
 sys:
     OPERANDS_TEMPLATE:
+        lmx: T
         @: left
-        int: depth
+        operatorPriority: "+"
         @: right
-        const: int: PRIORITY priority("+")
+        required: left right
 ```
 В шаблоне общие ссылки `@`, а не ограничение аргументов типом `int`. Внутри `sys` метод приоритета доступен как `priority("+")`. Шаблон не задаёт `return`: конкретный результат объявлен один раз в прикладном `operands` как `return: int`. Поэтому не требуется подмена одноимённого DATA-объявления или специальное правило для `copy`.
 

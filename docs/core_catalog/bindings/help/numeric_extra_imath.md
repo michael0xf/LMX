@@ -12,7 +12,7 @@ PositiveInteger:
     number\bigint\imath\mp_int: integerValue
     return: int
     run:
-        int: sign number\bigint\imath\mp_int_compare_zero(integerValue)
+        int: sign := number\bigint\imath\mp_int_compare_zero(integerValue)
         return: sign > 0
 ```
 
@@ -896,8 +896,8 @@ number\bigint\imath\mp_int_divisible_value(input_a input_v)
 Record the answer from `mp_int_divisible_value` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag number\bigint\imath\mp_int_divisible_value(a v)
+int: matches := 0
+native_bool: flag := number\bigint\imath\mp_int_divisible_value(a v)
 if: flag
     matches += 1
 ```
@@ -1552,8 +1552,8 @@ number\bigint\imath\mp_int_is_odd(input_z)
 Record the answer from `mp_int_is_odd` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag number\bigint\imath\mp_int_is_odd(z)
+int: matches := 0
+native_bool: flag := number\bigint\imath\mp_int_is_odd(z)
 if: flag
     matches += 1
 ```
@@ -2739,9 +2739,9 @@ include: "../bindings/extensions/numeric_extra_imath.lm2"
 ExactFractionSum:
     return: int
     run:
-        number\bigint\imath\mp_rat: a number\bigint\mp_rat_alloc()
-        number\bigint\imath\mp_rat: b number\bigint\mp_rat_alloc()
-        number\bigint\imath\mp_rat: sum number\bigint\mp_rat_alloc()
+        number\bigint\imath\mp_rat: a := number\bigint\mp_rat_alloc()
+        number\bigint\imath\mp_rat: b := number\bigint\mp_rat_alloc()
+        number\bigint\imath\mp_rat: sum := number\bigint\mp_rat_alloc()
         Standard\assert(a != 0 && b != 0 && sum != 0)
         [32]char: text
         Standard\assert(number\bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())

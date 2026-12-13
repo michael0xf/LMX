@@ -24,8 +24,8 @@ Both LMX variants and both reference languages have two state arrays. During a g
 
 ```lmx
 Buffers:
-    @: current 0
-    @: next 0
+    @: current := 0
+    @: next := 0
 
 BufferMake:
     []int: cells
@@ -35,15 +35,15 @@ BufferMake:
         throws: InvalidSteps InvalidCell copy(@sys\resize\throws)
         if: steps < 0
             throw: InvalidSteps()
-        int: i 0
+        int: i := 0
         while: i < length(cells)
             if: cells[i] != 0 && cells[i] != 1
                 throw: InvalidCell()
             i += 1
-        []int: current [copy(cells)]
-        []int: next []
+        []int: current := [copy(cells)]
+        []int: next := []
         sys\resize(next, length(cells))
-        @: state (@: current 0; @: next 0)
+        @: state := (@: current := 0; @: next := 0)
         state\current := @current
         state\next := @next
         return: state
@@ -53,9 +53,9 @@ Ring:
     int: index
     return: int
     value:
-        @: source state\current
-        int: left index - 1
-        int: right index + 1
+        @: source := state\current
+        int: left := index - 1
+        int: right := index + 1
         if: left < 0
             left := length(source) - 1
         if: right = length(source)
@@ -81,10 +81,10 @@ Evolve:
     return: @
     run:
         throws: copy(@BufferMake\make\throws)
-        @: state BufferMake\make(cells steps)
-        int: tick 0
+        @: state := BufferMake\make(cells steps)
+        int: tick := 0
         while: tick < steps
-            int: i 0
+            int: i := 0
             while: i < length(cells)
                 state\next[i] := Ring\value(state i)
                 i += 1
@@ -121,8 +121,8 @@ Evolve:
     return: @
     run:
         throws: copy(@BufferMake\make\throws) copy(@foldl\throws) copy(@range\throws)
-        @: initial BufferMake\make(cells steps)
-        @: state foldl(range(0 steps), initial, @Generation\advance)
+        @: initial := BufferMake\make(cells steps)
+        @: state := foldl(range(0 steps), initial, @Generation\advance)
         return: state\current
 ```
 

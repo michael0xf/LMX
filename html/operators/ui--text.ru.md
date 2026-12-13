@@ -1237,8 +1237,8 @@
   Сохраним ответ `nk_check_label` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  ui\nuklear\nk_bool: flag ui\nuklear\nk_check_label(inputStructNkContext1 inputCharPtr2 active)
+  int: matches := 0
+  ui\nuklear\nk_bool: flag := ui\nuklear\nk_check_label(inputStructNkContext1 inputCharPtr2 active)
   if: flag
       matches += 1
   ```
@@ -2381,8 +2381,8 @@
   Сохраним адрес, возвращённый `nk_font_default_glyph_ranges`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @ui\nuklear\nk_rune: address ui\nuklear\nk_font_default_glyph_ranges()
-  int: hasAddress address != 0
+  const: @ui\nuklear\nk_rune: address := ui\nuklear\nk_font_default_glyph_ranges()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2820,8 +2820,8 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   Сравним результат `nk_str_len` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured ui\nuklear\nk_str_len(inputStructNkStr1)
-  int: atLeast16 measured >= 16
+  int: measured := ui\nuklear\nk_str_len(inputStructNkStr1)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3024,7 +3024,7 @@ CaptionStorage:
     const: @char: text
     return: int
     run:
-        int: length ui\nuklear\nk_strlen(text)
+        int: length := ui\nuklear\nk_strlen(text)
         return: length + 1
 ```
 
@@ -3320,8 +3320,8 @@ CaptionStorage:
   Сравним результат `nk_utf_len` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured ui\nuklear\nk_utf_len(inputCharPtr1 byte_len)
-  int: atLeast16 measured >= 16
+  int: measured := ui\nuklear\nk_utf_len(inputCharPtr1 byte_len)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

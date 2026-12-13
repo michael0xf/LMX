@@ -954,8 +954,8 @@ document\binary\cmp\cmp_object_is_long(input_obj)
 Record the answer from `cmp_object_is_long` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag document\binary\cmp\cmp_object_is_long(obj)
+int: matches := 0
+native_bool: flag := document\binary\cmp\cmp_object_is_long(obj)
 if: flag
     matches += 1
 ```
@@ -3322,12 +3322,12 @@ include: "../bindings/extensions/archives_cmp.lm2"
 CmpMessagepack:
     return: int
     run:
-        @Standard\File: file Standard\tmpfile()
+        @Standard\File: file := Standard\tmpfile()
         document\binary\cmp\cmp_ctx_t: writer
         document\binary\cmp\cmp_ctx_t: reader
-        uint32_t: count 0
-        uint32_t: capacity 8
-        int32_t: number 0
+        uint32_t: count := 0
+        uint32_t: capacity := 8
+        int32_t: number := 0
         [8]char: text
         Standard\assert(file != 0)
         document\binary\cmp_init(@writer, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
@@ -3699,8 +3699,8 @@ document\binary\cmp\cmp_write_bool(input_ctx input_b)
 Record the answer from `cmp_write_bool` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag document\binary\cmp\cmp_write_bool(ctx b)
+int: matches := 0
+native_bool: flag := document\binary\cmp\cmp_write_bool(ctx b)
 if: flag
     matches += 1
 ```
@@ -4577,8 +4577,8 @@ document\binary\cmp\cmp_write_integer(input_ctx input_d)
 Record the answer from `cmp_write_integer` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag document\binary\cmp\cmp_write_integer(ctx d)
+int: matches := 0
+native_bool: flag := document\binary\cmp\cmp_write_integer(ctx d)
 if: flag
     matches += 1
 ```
@@ -4624,8 +4624,8 @@ document\binary\cmp\cmp_write_map(input_ctx input_size)
 Record the answer from `cmp_write_map` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag document\binary\cmp\cmp_write_map(ctx size)
+int: matches := 0
+native_bool: flag := document\binary\cmp\cmp_write_map(ctx size)
 if: flag
     matches += 1
 ```
@@ -4763,8 +4763,8 @@ document\binary\cmp\cmp_write_nil(input_ctx)
 Record the answer from `cmp_write_nil` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag document\binary\cmp\cmp_write_nil(ctx)
+int: matches := 0
+native_bool: flag := document\binary\cmp\cmp_write_nil(ctx)
 if: flag
     matches += 1
 ```

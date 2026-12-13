@@ -1852,8 +1852,8 @@
   Сохраним ответ `mpack_expect_array_or_nil` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\mpack\mpack_expect_array_or_nil(reader count)
+  int: matches := 0
+  native_bool: flag := document\binary\mpack\mpack_expect_array_or_nil(reader count)
   if: flag
       matches += 1
   ```
@@ -3196,8 +3196,8 @@
   Сохраним ответ `mpack_expect_bool` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\mpack\mpack_expect_bool(reader)
+  int: matches := 0
+  native_bool: flag := document\binary\mpack\mpack_expect_bool(reader)
   if: flag
       matches += 1
   ```
@@ -4203,8 +4203,8 @@
   Сохраним адрес, возвращённый `UsefulInputBuf_GetBytes`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @: address document\binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf uNum)
-  int: hasAddress address != 0
+  const: @: address := document\binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf uNum)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5245,7 +5245,7 @@ FirstTag:
     const: @document\binary\qcbor\QCBORItem: item
     return: uint64_t
     run:
-        uint32_t: index 0
+        uint32_t: index := 0
         return: document\binary\qcbor\QCBORDecode_GetNthTag(context item index)
 ```
 
@@ -5831,8 +5831,8 @@ FirstTag:
   Сравним результат `UsefulInputBuf_GetBufferLength` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured document\binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

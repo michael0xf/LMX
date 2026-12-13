@@ -70,8 +70,8 @@ def prepareInvocation(use, obtainDepth):
     This is not called by translation or grouping. OperationUse.actuals holds
     the receiver's ordinary user arguments unchanged; the descriptor's depth
     represents its ordinary named `depth` input after name mapping. The
-    operand adapter separately supplies its declared shape: infix left/depth/right,
-    prefix depth/right, or suffix left/depth.
+    operand adapter supplies the common type first, then the present sides.
+    Only explicit depth supplies a final named argument.
     """
     site = normalizeUse(use)
     return replace(site, depth=resolve_depth(site.depth, obtainDepth))

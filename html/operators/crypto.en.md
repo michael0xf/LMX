@@ -678,8 +678,8 @@ The following methods operate on the selected family’s state and data.
   Call `psa_generate_random` once and compare the status with the one expected for this case.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_generate_random(output output_size)
-  int: matched observed = expectedStatus
+  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_generate_random(output output_size)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -904,8 +904,8 @@ Settings control subsequent work; a callback connects an event to an application
   Check whether `mbedtls_ctr_drbg_set_nonce_len` succeeded.
 
   ```lm2
-  int: status crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
-  int: succeeded status = 0
+  int: status := crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1148,8 +1148,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Check whether `mbedtls_psa_get_random` succeeded.
 
   ```lm2
-  int: status crypto\mbedtls\mbedtls_psa_get_random(p_rng output output_size)
-  int: succeeded status = 0
+  int: status := crypto\mbedtls\mbedtls_psa_get_random(p_rng output output_size)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1767,8 +1767,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Record the answer from `psa_key_id_is_builtin` and count true results.
 
   ```lm2
-  int: matches 0
-  int: flag crypto\mbedtls\psa_key_id_is_builtin(key_id)
+  int: matches := 0
+  int: flag := crypto\mbedtls\psa_key_id_is_builtin(key_id)
   if: flag
       matches += 1
   ```
@@ -2299,8 +2299,8 @@ The following methods operate on the selected family’s state and data.
   Call `psa_generate_key` once and compare the status with the one expected for this case.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_generate_key(attributes key)
-  int: matched observed = expectedStatus
+  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_generate_key(attributes key)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3156,8 +3156,8 @@ Completion operations close an exchange or release resources owned by an object.
   Call `psa_close_key` once and compare the status with the one expected for this case.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_close_key(handle)
-  int: matched observed = expectedStatus
+  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_close_key(handle)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3689,8 +3689,8 @@ The following methods operate on the selected family’s state and data.
   How much space does a hexadecimal display of `crypto_kem_seedbytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_kem_seedbytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_kem_seedbytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -3960,9 +3960,9 @@ Key wrapping protects key material for storage or transfer under another key.
   Run the NIST_KW self-test quietly.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_nist_kw_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_nist_kw_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -4184,8 +4184,8 @@ The following methods operate on the selected family’s state and data.
   Compare the result of `mbedtls_mpi_bitlen` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed crypto\mbedtls\mbedtls_mpi_bitlen(X)
-  int: matches observed = expected
+  size_t: observed := crypto\mbedtls\mbedtls_mpi_bitlen(X)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5472,8 +5472,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Compare the result of `mbedtls_mpi_size` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed crypto\mbedtls\mbedtls_mpi_size(X)
-  int: matches observed = expected
+  size_t: observed := crypto\mbedtls\mbedtls_mpi_size(X)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5574,8 +5574,8 @@ Settings control subsequent work; a callback connects an event to an application
   Check whether `mbedtls_mpi_lset` succeeded.
 
   ```lm2
-  int: status crypto\mbedtls\mbedtls_mpi_lset(X z)
-  int: succeeded status = 0
+  int: status := crypto\mbedtls\mbedtls_mpi_lset(X z)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -5649,9 +5649,9 @@ To compare two TLS session IDs, read their lengths first. Pass the address of `s
   How many hexadecimal digits do we need for this session identifier?
 
   ```lm2
-  const: @uchar: data crypto\mbedtls\session_id_bytes(session)
-  size_t: used net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
-  size_t: digits used * 2
+  const: @uchar: data := crypto\mbedtls\session_id_bytes(session)
+  size_t: used := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+  size_t: digits := used * 2
   ```
 
   The buffer holds 32 bytes but may be only partly filled. A 12-byte identifier takes 24 digits. When the length is zero, leave `data` unread.

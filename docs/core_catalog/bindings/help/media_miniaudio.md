@@ -11,8 +11,8 @@ A volume control at 0 decibels preserves the source level. Convert it to an ampl
 UnchangedSample:
     return: float
     run:
-        float: decibels 0.0
-        float: gain audio\miniaudio\ma_volume_db_to_linear(decibels)
+        float: decibels := 0.0
+        float: gain := audio\miniaudio\ma_volume_db_to_linear(decibels)
         return: gain * 0.25
 ```
 
@@ -1001,8 +1001,8 @@ ReadTail:
     @: output
     return: audio\miniaudio\ma_uint64
     run:
-        audio\miniaudio\ma_uint64: requested 256
-        audio\miniaudio\ma_bool32: loop 0
+        audio\miniaudio\ma_uint64: requested := 256
+        audio\miniaudio\ma_bool32: loop := 0
         return: audio\miniaudio\ma_audio_buffer_read_pcm_frames(clip output requested loop)
 ```
 
@@ -1184,12 +1184,12 @@ include: "../bindings/extensions/media_miniaudio.lm2"
 MoreSystemsAudioBufferLoop:
     return: int
     run:
-        []short: samples [10 20 30 40]
+        []short: samples := [10 20 30 40]
         [6]short: output
         audio\miniaudio\ma_audio_buffer_ref: buffer
         Standard\assert(audio\miniaudio\ma_audio_buffer_ref_init(MiniaudioNative\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\MA_SUCCESS())
         Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\MA_TRUE()) = 6)
-        int: i 0
+        int: i := 0
         while: i < 6
             Standard\assert(output[i] = samples[i % 4])
             i += 1
@@ -1615,8 +1615,8 @@ BiquadBudget:
     const: @audio\miniaudio\ma_biquad_config: stereo
     return: int
     run:
-        size_t: bytes 0
-        audio\miniaudio\ma_result: status audio\miniaudio\ma_biquad_get_heap_size(stereo, @bytes)
+        size_t: bytes := 0
+        audio\miniaudio\ma_result: status := audio\miniaudio\ma_biquad_get_heap_size(stereo, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 32
@@ -2301,8 +2301,8 @@ VoiceBand:
     const: @audio\miniaudio\ma_bpf_config: speech
     return: int
     run:
-        size_t: bytes 0
-        audio\miniaudio\ma_result: status audio\miniaudio\ma_bpf_get_heap_size(speech, @bytes)
+        size_t: bytes := 0
+        audio\miniaudio\ma_result: status := audio\miniaudio\ma_bpf_get_heap_size(speech, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 256
@@ -2746,8 +2746,8 @@ At 48,000 frames per second, how many frames fit in a 10 millisecond buffer?
 TenMilliseconds:
     return: audio\miniaudio\ma_uint32
     run:
-        audio\miniaudio\ma_uint32: duration 10
-        audio\miniaudio\ma_uint32: rate 48000
+        audio\miniaudio\ma_uint32: duration := 10
+        audio\miniaudio\ma_uint32: rate := 48000
         return: audio\miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(duration rate)
 ```
 
@@ -2895,8 +2895,8 @@ MixStereo:
     const: @audio\miniaudio\ma_channel_converter_config: stereoToMono
     return: int
     run:
-        size_t: bytes 0
-        audio\miniaudio\ma_result: status audio\miniaudio\ma_channel_converter_get_heap_size(stereoToMono, @bytes)
+        size_t: bytes := 0
+        audio\miniaudio\ma_result: status := audio\miniaudio\ma_channel_converter_get_heap_size(stereoToMono, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 256
@@ -3590,7 +3590,7 @@ Label the front left speaker. The miniaudio channel enumeration assigns it value
 ChannelName:
     return: const: @char
     run:
-        audio\miniaudio\ma_channel: channel 2
+        audio\miniaudio\ma_channel: channel := 2
         return: audio\miniaudio\ma_channel_position_to_string(channel)
 ```
 
@@ -6473,7 +6473,7 @@ ReadChunk:
     @audio\miniaudio\ma_uint64: framesRead
     return: audio\miniaudio\ma_result
     run:
-        audio\miniaudio\ma_uint64: requested 480
+        audio\miniaudio\ma_uint64: requested := 480
         return: audio\miniaudio\ma_data_source_read_pcm_frames(source output requested framesRead)
 ```
 
@@ -7759,7 +7759,7 @@ DirectSignal:
     const: @audio\miniaudio\ma_delay: delay
     return: float
     run:
-        float: dry audio\miniaudio\ma_delay_get_dry(delay)
+        float: dry := audio\miniaudio\ma_delay_get_dry(delay)
         return: dry * 0.8
 ```
 
@@ -10729,7 +10729,7 @@ StereoView:
     const: @audio\miniaudio\ma_engine: engine
     return: int
     run:
-        audio\miniaudio\ma_uint32: listeners audio\miniaudio\ma_engine_get_listener_count(engine)
+        audio\miniaudio\ma_uint32: listeners := audio\miniaudio\ma_engine_get_listener_count(engine)
         return: listeners >= 2
 ```
 
@@ -10865,7 +10865,7 @@ HalfSecond:
     const: @audio\miniaudio\ma_engine: engine
     return: audio\miniaudio\ma_uint32
     run:
-        audio\miniaudio\ma_uint32: rate audio\miniaudio\ma_engine_get_sample_rate(engine)
+        audio\miniaudio\ma_uint32: rate := audio\miniaudio\ma_engine_get_sample_rate(engine)
         return: rate / 2
 ```
 
@@ -12636,8 +12636,8 @@ StereoGain:
     const: @audio\miniaudio\ma_gainer_config: stereo
     return: int
     run:
-        size_t: bytes 0
-        audio\miniaudio\ma_result: status audio\miniaudio\ma_gainer_get_heap_size(stereo, @bytes)
+        size_t: bytes := 0
+        audio\miniaudio\ma_result: status := audio\miniaudio\ma_gainer_get_heap_size(stereo, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 16
@@ -14143,8 +14143,8 @@ RemoveRumble:
     const: @audio\miniaudio\ma_hpf_config: highPass
     return: int
     run:
-        size_t: bytes 0
-        audio\miniaudio\ma_result: status audio\miniaudio\ma_hpf_get_heap_size(highPass, @bytes)
+        size_t: bytes := 0
+        audio\miniaudio\ma_result: status := audio\miniaudio\ma_hpf_get_heap_size(highPass, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 512
@@ -14695,8 +14695,8 @@ PendingJobs:
     const: @audio\miniaudio\ma_job_queue_config: queue
     return: int
     run:
-        size_t: bytes 0
-        audio\miniaudio\ma_result: status audio\miniaudio\ma_job_queue_get_heap_size(queue, @bytes)
+        size_t: bytes := 0
+        audio\miniaudio\ma_result: status := audio\miniaudio\ma_job_queue_get_heap_size(queue, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 8192
@@ -16597,8 +16597,8 @@ SoftenTreble:
     const: @audio\miniaudio\ma_lpf_config: lowPass
     return: int
     run:
-        size_t: bytes 0
-        audio\miniaudio\ma_result: status audio\miniaudio\ma_lpf_get_heap_size(lowPass, @bytes)
+        size_t: bytes := 0
+        audio\miniaudio\ma_result: status := audio\miniaudio\ma_lpf_get_heap_size(lowPass, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 512
@@ -17418,7 +17418,7 @@ CanMixPair:
     const: @audio\miniaudio\ma_node: mixer
     return: int
     run:
-        audio\miniaudio\ma_uint32: buses audio\miniaudio\ma_node_get_input_bus_count(mixer)
+        audio\miniaudio\ma_uint32: buses := audio\miniaudio\ma_node_get_input_bus_count(mixer)
         return: buses >= 2
 ```
 
@@ -18419,8 +18419,8 @@ WhiteNoise:
     const: @audio\miniaudio\ma_noise_config: white
     return: int
     run:
-        size_t: bytes 0
-        audio\miniaudio\ma_result: status audio\miniaudio\ma_noise_get_heap_size(white, @bytes)
+        size_t: bytes := 0
+        audio\miniaudio\ma_result: status := audio\miniaudio\ma_noise_get_heap_size(white, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 0
@@ -18722,8 +18722,8 @@ RejectHum:
     const: @audio\miniaudio\ma_notch2_config: notch
     return: int
     run:
-        size_t: bytes 0
-        audio\miniaudio\ma_result: status audio\miniaudio\ma_notch2_get_heap_size(notch, @bytes)
+        size_t: bytes := 0
+        audio\miniaudio\ma_result: status := audio\miniaudio\ma_notch2_get_heap_size(notch, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 64
@@ -20331,7 +20331,7 @@ SameRate:
     const: @audio\miniaudio\ma_pcm_rb: ring
     return: int
     run:
-        audio\miniaudio\ma_uint32: rate audio\miniaudio\ma_pcm_rb_get_sample_rate(ring)
+        audio\miniaudio\ma_uint32: rate := audio\miniaudio\ma_pcm_rb_get_sample_rate(ring)
         return: rate = 48000
 ```
 
@@ -21294,8 +21294,8 @@ EqualizerBand:
     const: @audio\miniaudio\ma_peak2_config: band
     return: int
     run:
-        size_t: bytes 0
-        audio\miniaudio\ma_result: status audio\miniaudio\ma_peak2_get_heap_size(band, @bytes)
+        size_t: bytes := 0
+        audio\miniaudio\ma_result: status := audio\miniaudio\ma_peak2_get_heap_size(band, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 64
@@ -22188,7 +22188,7 @@ RingCapacity:
     @audio\miniaudio\ma_rb: ring
     return: size_t
     run:
-        size_t: blockBytes audio\miniaudio\ma_rb_get_subbuffer_size(ring)
+        size_t: blockBytes := audio\miniaudio\ma_rb_get_subbuffer_size(ring)
         return: blockBytes * 4
 ```
 
@@ -22916,7 +22916,7 @@ DoubleRate:
     @audio\miniaudio\ma_resampler: resampler
     return: audio\miniaudio\ma_result
     run:
-        float: ratio 0.5
+        float: ratio := 0.5
         return: audio\miniaudio\ma_resampler_set_rate_ratio(resampler ratio)
 ```
 
@@ -23341,7 +23341,7 @@ ReadIntro:
     @audio\miniaudio\ma_uint64: count
     return: audio\miniaudio\ma_result
     run:
-        audio\miniaudio\ma_uint64: request 128
+        audio\miniaudio\ma_uint64: request := 128
         return: audio\miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(clip output request count)
 ```
 
@@ -25298,8 +25298,8 @@ VoiceSlots:
     const: @audio\miniaudio\ma_slot_allocator_config: slots
     return: int
     run:
-        size_t: bytes 0
-        audio\miniaudio\ma_result: status audio\miniaudio\ma_slot_allocator_get_heap_size(slots, @bytes)
+        size_t: bytes := 0
+        audio\miniaudio\ma_result: status := audio\miniaudio\ma_slot_allocator_get_heap_size(slots, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 1024
@@ -29844,8 +29844,8 @@ PlaceSound:
     const: @audio\miniaudio\ma_spatializer_config: monoToStereo
     return: int
     run:
-        size_t: bytes 0
-        audio\miniaudio\ma_result: status audio\miniaudio\ma_spatializer_get_heap_size(monoToStereo, @bytes)
+        size_t: bytes := 0
+        audio\miniaudio\ma_result: status := audio\miniaudio\ma_spatializer_get_heap_size(monoToStereo, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 256
@@ -30441,8 +30441,8 @@ ListenerLayout:
     const: @audio\miniaudio\ma_spatializer_listener_config: listener
     return: int
     run:
-        size_t: bytes 0
-        audio\miniaudio\ma_result: status audio\miniaudio\ma_spatializer_listener_get_heap_size(listener, @bytes)
+        size_t: bytes := 0
+        audio\miniaudio\ma_result: status := audio\miniaudio\ma_spatializer_listener_get_heap_size(listener, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 128
@@ -32094,7 +32094,7 @@ The signal amplitude has halved. Express the change in decibels.
 HalfAmplitude:
     return: float
     run:
-        float: factor 0.5
+        float: factor := 0.5
         return: audio\miniaudio\ma_volume_linear_to_db(factor)
 ```
 

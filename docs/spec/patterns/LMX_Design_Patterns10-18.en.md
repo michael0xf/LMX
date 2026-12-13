@@ -8,7 +8,7 @@ Each example is an independent program. Its external invocation is shown beside 
 
 A method's parent structure is its DATA; the method body is CODE. DATA contains shared fields and the `return` description. CODE locals belong to an individual call. The [binding rules](../LMX_semantics.en.md#retained-data-frame) explain how long shared data remains available.
 
-A reference allows an action to be selected while the program runs. `@: selected @twice` stores the method, `selected := @thrice` changes the choice, and `selected(...)` invokes it. [References and signatures](../LMX_semantics.en.md#fn-signature).
+A reference allows an action to be selected while the program runs. `@: selected := @twice` stores the method, `selected := @thrice` changes the choice, and `selected(...)` invokes it. [References and signatures](../LMX_semantics.en.md#fn-signature).
 
 Indentation establishes nesting. A blank line closes the open ordinary blocks to the root; `---` can explicitly end an inner structure while its enclosing structure continues. Blank lines in the listings therefore have meaning. [Block boundaries](../LMX_grammar.en.md#levels).
 
@@ -46,20 +46,20 @@ The current state chooses the behavior of the next call.
 
 ```lmx
 MachineState:
-    @: current @machine\closed
+    @: current := @machine\closed
 
 machine:
     @: state
     return: int
     closed:
-        state\current := @opened
+        state\@\current := @opened
         return: 0
     opened:
-        state\current := @closed
+        state\@\current := @closed
         return: 1
     demo:
-        @: state (@: current @machine\closed)
-        int: result state\current(state)
+        @: state := (@: current := @machine\closed)
+        int: result := state\current(state)
         result += state\current(state)
         result += state\current(state)
         return: result
@@ -87,8 +87,8 @@ Two replaceable handlers: the second receives a request only if the first declin
 ```lmx
 chain:
     int: value
-    @: first @negative
-    @: second @even
+    @: first := @negative
+    @: second := @even
     return: int
     negative:
         if: value < 0
@@ -99,12 +99,12 @@ chain:
             return: 2
         return: 0
     dispatch:
-        int: result first(value)
+        int: result := first(value)
         if: result
             return: result
         return: second(value)
     demo:
-        int: result dispatch(-2)
+        int: result := dispatch(-2)
         result += dispatch(4)
         result += dispatch(3)
         result += dispatch(-2, @even, @negative)
@@ -144,11 +144,11 @@ Pair:
     total:
         return: left\total() + right\total()
     demo:
-        @: a derive(@Leaf, (int: value 2))
-        @: b derive(@Leaf, (int: value 3))
-        @: c derive(@Leaf, (int: value 5))
-        @: inner derive(@Pair, (@: left b; @: right c))
-        @: tree derive(@Pair, (@: left a; @: right inner))
+        @: a := derive(@Leaf, (int: value := 2))
+        @: b := derive(@Leaf, (int: value := 3))
+        @: c := derive(@Leaf, (int: value := 5))
+        @: inner := derive(@Pair, (@: left := b; @: right := c))
+        @: tree := derive(@Pair, (@: left := a; @: right := inner))
         return: tree\total()
 ```
 Each derive applies the same structural construction as the former collected merge: it takes the model and overlay, producing one object for the corresponding reference variable. The core implementation is disclosed alongside the receiver sources; all original fields and construction values remain present.
@@ -180,11 +180,11 @@ Pair:
     total:
         return: left\total() + right\total()
     demo:
-        @: a (merge(@Leaf, (int: value 2)))
-        @: b (merge(@Leaf, (int: value 3)))
-        @: c (merge(@Leaf, (int: value 5)))
-        @: inner (merge(@Pair, (@: left b; @: right c)))
-        @: tree (merge(@Pair, (@: left a; @: right inner)))
+        @: a := (merge(@Leaf, (int: value := 2)))
+        @: b := (merge(@Leaf, (int: value := 3)))
+        @: c := (merge(@Leaf, (int: value := 5)))
+        @: inner := (merge(@Pair, (@: left := b; @: right := c)))
+        @: tree := (merge(@Pair, (@: left := a; @: right := inner)))
         return: tree\total()
 ```
 ## 13. Proxy
@@ -208,9 +208,9 @@ requests:
             return: 0
         return: real(value)
     demo:
-        @: request @proxy
-        int: denied request(-3)
-        int: allowed request(7)
+        @: request := @proxy
+        int: denied := request(-3)
+        int: allowed := request(7)
         request := @real
         return: denied + allowed + request(-3)
 ```
@@ -272,8 +272,8 @@ Stepwise rectangle construction that returns an independent finished product.
 
 ```lmx
 Rectangle:
-    int: width 0
-    int: height 0
+    int: width := 0
+    int: height := 0
     return: int
     area:
         return: width * height
@@ -281,19 +281,19 @@ Rectangle:
         int: value
         return: Rectangle
         set_width:
-            node\width := value
+            node\int\width := value
         set_height:
-            node\height := value
+            node\int\height := value
         finish:
             return: (merge(@Rectangle, ()))
     ---
     demo:
         builder\set_width(3)
         builder\set_height(4)
-        @: first builder\finish()
+        @: first := builder\finish()
         builder\set_width(5)
         builder\set_height(2)
-        @: second builder\finish()
+        @: second := builder\finish()
         return: first\area() + second\area()
 ```
 **Invocation:** `Rectangle\demo()`. **Expected result: 22.**
@@ -319,15 +319,15 @@ Copy an already configured instance, preserving its behavior and independent fie
 <!-- counted-lmx: primary -->
 ```lmx
 Point:
-    int: x 3
-    int: y 4
+    int: x := 3
+    int: y := 4
     return: int
     score:
         return: x * 10 + y
     demo:
         throws: ReceiverParent
-        @: original bindFields(@Point\score, (int: x 7))
-        @: replica bindFields(original, (int: y 9))
+        @: original := bindFields(@Point\score, (int: x := 7))
+        @: replica := bindFields(original, (int: y := 9))
         return: original() + replica()
 ```
 **Invocation:** `Point\demo()`. **Expected result: 153.**
@@ -345,18 +345,18 @@ One concrete type with two scalar fields is cloned. The example does not compare
 <!-- uncounted-lmx: procedural -->
 ```lmx
 Point:
-    int: x 3
-    int: y 4
+    int: x := 3
+    int: y := 4
     return: int
     score:
         return: x * 10 + y
     demo:
-        @: original (merge(@Point, ()))
+        @: original := (merge(@Point, ()))
         original := parent(original\score)
-        original\x := 7
-        @: replica (merge(original, ()))
+        original\int\x := 7
+        @: replica := (merge(original, ()))
         replica := parent(replica\score)
-        replica\y := 9
+        replica\int\y := 9
         return: original\score() + replica\score()
 ```
 The complete bindFields/composeData implementation and its separate cost appear in the [Prototype comparison](16_prototype_comparison.md). The main client uses 180 characters rather than 226, including required throws; the shared core implementation cost is displayed separately.
@@ -374,28 +374,28 @@ The state owner creates two snapshots and restores them when the caretaker reque
 ```lmx
 Editor:
     int: value
-    int: state 0
+    int: state := 0
     return: int
     set:
-        node\state := value
+        node\int\state := value
     read:
-        return: node\state
+        return: node\int\state
     history:
         @: snapshot
         return: Editor
         save:
             return: (merge(@Editor, ()))
         restore:
-            node\state := snapshot\state
+            node\int\state := snapshot\int\state
     ---
     demo:
         set(5)
-        @: first history\save()
+        @: first := history\save()
         set(9)
-        @: second history\save()
+        @: second := history\save()
         set(13)
         history\restore(snapshot := first)
-        int: low read()
+        int: low := read()
         history\restore(snapshot := second)
         return: low * 10 + read()
 ```
@@ -434,9 +434,9 @@ bridge:
         level += 1
         return: output(level)
     demo:
-        @: control @basic
-        @: output @radio
-        int: total control(4 output)
+        @: control := @basic
+        @: output := @radio
+        int: total := control(4 output)
         output := @speaker
         total += control(4 output)
         control := @boost

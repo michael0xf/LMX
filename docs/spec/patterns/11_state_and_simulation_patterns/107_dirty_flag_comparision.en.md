@@ -24,16 +24,16 @@ Input arrays are independent of internal storage after creation and `reset`. A `
 
 ```lmx
 CachedMaximum:
-    @: values 0
-    int: dirty 1
-    int: cached 0
-    int: rebuilds 0
+    @: values := 0
+    int: dirty := 1
+    int: cached := 0
+    int: rebuilds := 0
 
 CacheMake:
     []int: values
     return: @
     make:
-        @: state (@: values 0; int: dirty 1; int: cached 0; int: rebuilds 0)
+        @: state := (@: values := 0; int: dirty := 1; int: cached := 0; int: rebuilds := 0)
         return: CacheWrite\reset(state values)
 
 CacheWrite:
@@ -43,16 +43,16 @@ CacheWrite:
     int: value
     return: @
     reset:
-        []int: owned [copy(values)]
+        []int: owned := [copy(values)]
         state\values := @owned
-        state\dirty := 1
+        state\int\dirty := 1
         return: state
     set:
         throws: InvalidIndex
         if: index < 0 || index >= length(state\values)
             throw: InvalidIndex()
         state\values[index] := value
-        state\dirty := 1
+        state\int\dirty := 1
         return: state
 
 CacheRead:
@@ -60,11 +60,11 @@ CacheRead:
     return: int
     get:
         throws: copy(@Maximum\calculate\throws)
-        if: state\dirty != 0
-            state\cached := Maximum\calculate(state\values)
-            state\dirty := 0
-            state\rebuilds += 1
-        return: state\cached
+        if: state\int\dirty != 0
+            state\int\cached := Maximum\calculate(state\values)
+            state\int\dirty := 0
+            state\int\rebuilds += 1
+        return: state\int\cached
 ```
 
 [Shared source](examples/lmx/shared/107_dirty_flag.lm3).
@@ -79,8 +79,8 @@ Maximum:
         throws:
         if: length(values) = 0
             return: 0
-        int: result values[0]
-        int: i 1
+        int: result := values[0]
+        int: i := 1
         while: i < length(values)
             if: values[i] > result
                 result := values[i]
@@ -111,7 +111,7 @@ The cache policy is defined once in the shared file. Exactly one definition of `
 
 `CacheRead\get` copies Throws from the selected computation. If the computation fails, assignment to `cached`, flag clearing, and counter increment do not occur; another attempt is still required. A separate catching wrapper for comparing the error is unnecessary.
 
-Operational calls: `@: cache CacheMake\make([3 1 5])`, followed by `CacheRead\get(cache)`. Writing uses named arguments: `CacheWrite\set(state := cache, index := 0, value := 9)`. This matters: `CacheWrite` also declares `values` for `reset`, so three positional arguments for `set` are not shown here. `CacheWrite\reset(cache, [-4 -7])` changes the primary array and defers computation until a read.
+Operational calls: `@: cache := CacheMake\make([3 1 5])`, followed by `CacheRead\get(cache)`. Writing uses named arguments: `CacheWrite\set(state := cache, index := 0, value := 9)`. This matters: `CacheWrite` also declares `values` for `reset`, so three positional arguments for `set` are not shown here. `CacheWrite\reset(cache, [-4 -7])` changes the primary array and defers computation until a read.
 
 ## C++
 

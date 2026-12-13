@@ -12,17 +12,17 @@
 
 ```lmx
 SharedValue:
-    int: value 7
+    int: value := 7
 
 SharedPair:
-    @: left @SharedValue
-    @: right @SharedValue
+    @: left := @SharedValue
+    @: right := @SharedValue
 SharingProbe:
     return: int
     run:
-        @: copied (merge(@SharedPair, ()))
-        copied\left\value := 21
-        return: copied\right\value * 100 + SharedValue\value
+        @: copied := (merge(@SharedPair, ()))
+        copied\@\left\value := 21
+        return: copied\@\right\value * 100 + SharedValue\int\value
 ```
 
 [Общий исходник](source/lmx/R06a.lm3). Обе формы используют этот текст. 196 непробельных символов; 11 непустых строк. Все объявления и Throws включены.

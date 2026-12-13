@@ -62,7 +62,7 @@ Substantial reductions include Observer **48.24%**, State **39.20%**, Builder **
 
 [Interpreter](23_interpreter_comparison.md) retains `(x + 3) + x` and evaluates it at 2 and 5. Python assembles closures; LMX retains the expression in calculate’s graph. Both demonstrations return 20. The short LMX listing shows this repeated evaluation without a separate universal API for constructing arbitrary trees at runtime.
 
-The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../EXPRESSION_GROUPING.md).
+The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument.
 
 The LMX application uses **159** non-whitespace characters against Python’s **185**, **14.05% fewer**. Full formatted size is **266 versus 247**, **7.69% larger**, with **12 versus 13** lines. The template definition is shown for understanding and excluded from the application count; its copy line is included. The external call `operands\example\demo()` is excluded too.
 

@@ -602,8 +602,8 @@ A circular buffer separates stream writes from reads. A sliding window retains r
   Compare the result of `cbufferf_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\cbufferf_size(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\cbufferf_size(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -822,8 +822,8 @@ A circular buffer separates stream writes from reads. A sliding window retains r
   Compare the result of `fdelay_crcf_get_m` with a reference value `expected` of the same type.
 
   ```lm2
-  uint: observed audio\dsp\liquid_dsp\fdelay_crcf_get_m(_q)
-  int: matches observed = expected
+  uint: observed := audio\dsp\liquid_dsp\fdelay_crcf_get_m(_q)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

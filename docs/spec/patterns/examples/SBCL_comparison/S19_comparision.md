@@ -65,8 +65,8 @@
 
 ```lmx
 Rectangle:
-    int: width 0
-    int: height 0
+    int: width := 0
+    int: height := 0
     return: int
     area:
         return: width * height
@@ -77,12 +77,12 @@ Example:
     int: newWidth
     return: @
     run:
-        @: rectangle (merge(@Rectangle, ()))
+        @: rectangle := (merge(@Rectangle, ()))
         rectangle := parent(@rectangle\area)
-        rectangle\width := width
-        rectangle\height := height
-        rectangle\width := newWidth
-        return: (rectangle\width; rectangle\height; rectangle\area())
+        rectangle\int\width := width
+        rectangle\int\height := height
+        rectangle\int\width := newWidth
+        return: (rectangle\int\width; rectangle\int\height; rectangle\area())
 ```
 
 [Общий исходник](source/lmx/S19.lm3). Обе формы используют этот текст. 312 непробельных символов; 18 непустых строк. Все объявления и Throws включены.

@@ -37,12 +37,12 @@ TopoCount, TopoEnqueue и TopoRemove записаны один раз. Проц�
 
 ```lmx
 TopoState:
-    @: graph 0
-    int: n 0
-    @: degree 0
-    @: queue 0
-    int: head 0
-    int: tail 0
+    @: graph := 0
+    int: n := 0
+    @: degree := 0
+    @: queue := 0
+    int: head := 0
+    int: tail := 0
 
 Topological:
     @: graph
@@ -50,15 +50,15 @@ Topological:
     return: @FxMaybe
     run:
         throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws) FxRecordArity
-        @: state (@: graph 0; int: n 0; @: degree 0; @: queue 0; int: head 0; int: tail 0)
-        state\graph := graph
-        state\n := length(graph)
-        state\degree := AlgorithmArray\make([]int, state\n, (0 record))
-        state\queue := FxSeqAllocate\make([]int, state\n)
+        @: state := (@: graph := 0; int: n := 0; @: degree := 0; @: queue := 0; int: head := 0; int: tail := 0)
+        state\@\graph := graph
+        state\int\n := length(graph)
+        state\@\degree := AlgorithmArray\make([]int, state\int\n, (0 record))
+        state\@\queue := FxSeqAllocate\make([]int, state\int\n)
         FxApply\apply(traverse, FxOne\make(state))
-        if: state\tail != state\n
+        if: state\int\tail != state\int\n
             return: none()
-        return: some(state\queue)
+        return: some(state\@\queue)
 
 TopoCount:
     @: state
@@ -67,7 +67,7 @@ TopoCount:
     return: int
     run:
         throws: ReceiverIndex
-        state\degree[vertex] += 1
+        state\@\degree[vertex] += 1
         return: 0
 
 TopoEnqueue:
@@ -76,9 +76,9 @@ TopoEnqueue:
     return: int
     run:
         throws: ReceiverIndex
-        if: state\degree[vertex] = 0
-            state\queue[state\tail] := vertex
-            state\tail += 1
+        if: state\@\degree[vertex] = 0
+            state\@\queue[state\int\tail] := vertex
+            state\int\tail += 1
         return: vertex
 
 TopoRemove:
@@ -88,9 +88,9 @@ TopoRemove:
     return: int
     run:
         throws: ReceiverIndex
-        state\degree[vertex] -= 1
-        if: state\degree[vertex] = 0
-            state\queue[tail] := vertex
+        state\@\degree[vertex] -= 1
+        if: state\@\degree[vertex] = 0
+            state\@\queue[tail] := vertex
             tail += 1
         return: tail
 ```
@@ -105,10 +105,10 @@ TopoProcedural:
     return: int
     run:
         throws: copy(@TopoCount\run\throws) copy(@TopoEnqueue\run\throws) copy(@TopoRemove\run\throws)
-        int: i 0
+        int: i := 0
         while: i < state\n
-            @: row state\graph[i]
-            int: j 0
+            @: row := state\graph[i]
+            int: j := 0
             while: j < length(row)
                 TopoCount\run(state, 0, row[j])
                 j += 1
@@ -118,9 +118,9 @@ TopoProcedural:
             TopoEnqueue\run(state i)
             i += 1
         while: state\head < state\tail
-            @: row state\graph[state\queue[state\head]]
+            @: row := state\graph[state\queue[state\head]]
             state\head += 1
-            int: j 0
+            int: j := 0
             while: j < length(row)
                 state\tail := TopoRemove\run(state, state\tail, row[j])
                 j += 1
@@ -148,7 +148,7 @@ TopoVisit:
         throws: copy(@foldl\throws) copy(@partial\throws) Stop ReceiverIndex
         if: state\head = state\tail
             throw: Stop()
-        int: vertex state\queue[state\head]
+        int: vertex := state\queue[state\head]
         state\head += 1
         state\tail := \foldl(state\graph[vertex], (state\tail record), partial(@TopoRemove\run, (state)))
         return: vertex

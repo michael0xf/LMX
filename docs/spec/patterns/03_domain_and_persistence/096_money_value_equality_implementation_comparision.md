@@ -18,17 +18,17 @@ LMX показывает общий алгоритм с фактическими
 FxEquals:
     @: first
     @: second
-    @: projection 0
-    @: same 0
+    @: projection := 0
+    @: same := 0
     return: int
     equals:
         throws: copy(@FxThrows\predicate)
-        @: heldFirst first
-        @: heldSecond second
-        @: heldProjection projection
-        @: heldSame same
-        @: a FxProjectValue\get(heldFirst heldProjection)
-        @: b FxProjectValue\get(heldSecond heldProjection)
+        @: heldFirst := first
+        @: heldSecond := second
+        @: heldProjection := projection
+        @: heldSame := same
+        @: a := FxProjectValue\get(heldFirst heldProjection)
+        @: b := FxProjectValue\get(heldSecond heldProjection)
         return: FxValueSame\test(a b heldSame)
 ```
 

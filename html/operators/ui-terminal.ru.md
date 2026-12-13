@@ -393,8 +393,8 @@
   Сохраним адрес, возвращённый `ic_readline`, и проверим его перед обращением к данным.
 
   ```lm2
-  @char: address ui\terminal\isocline\ic_readline(prompt_text)
-  int: hasAddress address != 0
+  @char: address := ui\terminal\isocline\ic_readline(prompt_text)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -458,8 +458,8 @@
   Сохраним ответ `ic_enable_history_duplicates` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\terminal\isocline\ic_enable_history_duplicates(enable)
+  int: matches := 0
+  native_bool: flag := ui\terminal\isocline\ic_enable_history_duplicates(enable)
   if: flag
       matches += 1
   ```
@@ -539,8 +539,8 @@
   Сохраним ответ `ic_enable_color` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\terminal\isocline\ic_enable_color(enable)
+  int: matches := 0
+  native_bool: flag := ui\terminal\isocline\ic_enable_color(enable)
   if: flag
       matches += 1
   ```
@@ -885,8 +885,8 @@ Ic_term_get_color_bits без аргументов возвращает подд
   Сохраним ответ `vterm_color_is_equal` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  int: flag ui\terminal\libvterm\vterm_color_is_equal(a b)
+  int: matches := 0
+  int: flag := ui\terminal\libvterm\vterm_color_is_equal(a b)
   if: flag
       matches += 1
   ```
@@ -1171,8 +1171,8 @@ Ic_term_get_color_bits без аргументов возвращает подд
   Сохраним ответ `ic_char_is_white` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\terminal\isocline\ic_char_is_white(s len)
+  int: matches := 0
+  native_bool: flag := ui\terminal\isocline\ic_char_is_white(s len)
   if: flag
       matches += 1
   ```
@@ -1272,7 +1272,7 @@ IsDigit:
     const: @char: text
     return: native_bool
     run:
-        long: length 1
+        long: length := 1
         return: ui\terminal\isocline\ic_char_is_digit(text length)
 ```
 
@@ -1351,7 +1351,7 @@ IsDigit:
   MoreSystemsIsoclineUtf8Positions:
       return: int
       run:
-          []char: text "Aé猫"
+          []char: text := "Aé猫"
           Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 0) = 1)
           Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 1) = 3)
           Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 3) = 6)
@@ -1384,8 +1384,8 @@ IsDigit:
   Сверим ответ `ic_prev_char` с контрольным значением `expected` того же типа.
 
   ```lm2
-  long: observed ui\terminal\isocline\ic_prev_char(s pos)
-  int: matches observed = expected
+  long: observed := ui\terminal\isocline\ic_prev_char(s pos)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1768,7 +1768,7 @@ WriteCaption:
     const: @char: bytes
     return: size_t
     run:
-        size_t: length 3
+        size_t: length := 3
         return: ui\terminal\libvterm\vterm_input_write(terminal bytes length)
 ```
 
@@ -1837,8 +1837,8 @@ WriteCaption:
   Сравним результат `vterm_output_get_buffer_size` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured ui\terminal\libvterm\vterm_output_get_buffer_size(vt)
-  int: atLeast16 measured >= 16
+  size_t: measured := ui\terminal\libvterm\vterm_output_get_buffer_size(vt)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2220,8 +2220,8 @@ WriteCaption:
   Сохраним ответ `ic_stop_completing` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\terminal\isocline\ic_stop_completing(cenv)
+  int: matches := 0
+  native_bool: flag := ui\terminal\isocline\ic_stop_completing(cenv)
   if: flag
       matches += 1
   ```
@@ -2620,8 +2620,8 @@ WriteCaption:
   Сохраним ответ `ic_enable_hint` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\terminal\isocline\ic_enable_hint(enable)
+  int: matches := 0
+  native_bool: flag := ui\terminal\isocline\ic_enable_hint(enable)
   if: flag
       matches += 1
   ```
@@ -3168,8 +3168,8 @@ P — память, выделенная isocline, для ic_free. Vt — тер
   Сохраним ответ `ic_has_completions` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\terminal\isocline\ic_has_completions(cenv)
+  int: matches := 0
+  native_bool: flag := ui\terminal\isocline\ic_has_completions(cenv)
   if: flag
       matches += 1
   ```
@@ -3401,8 +3401,8 @@ Ic_term_init/reset вызываются без аргументов и подг�
   Сохраним адрес, возвращённый `ic_malloc`, и проверим его перед обращением к данным.
 
   ```lm2
-  @: address ui\terminal\isocline\ic_malloc(sz)
-  int: hasAddress address != 0
+  @: address := ui\terminal\isocline\ic_malloc(sz)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3501,9 +3501,9 @@ Ic_term_init/reset вызываются без аргументов и подг�
   MoreSystemsTerminalCursor:
       return: int
       run:
-          @ui\terminal\libvterm\VTerm: terminal ui\terminal\libvterm\vterm_new(2 8)
+          @ui\terminal\libvterm\VTerm: terminal := ui\terminal\libvterm\vterm_new(2 8)
           Standard\assert(terminal != 0)
-          @ui\terminal\libvterm\VTermScreen: screen ui\terminal\libvterm\vterm_obtain_screen(terminal)
+          @ui\terminal\libvterm\VTermScreen: screen := ui\terminal\libvterm\vterm_obtain_screen(terminal)
           ui\terminal\libvterm\vterm_screen_reset(screen 1)
           Standard\assert(ui\terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
           ui\terminal\libvterm\VTermRect: area

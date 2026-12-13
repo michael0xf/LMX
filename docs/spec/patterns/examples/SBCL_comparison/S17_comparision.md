@@ -58,10 +58,10 @@ Example:
     []int: items
     return: int
     run:
-        int: total 0
-        int: i 0
+        int: total := 0
+        int: i := 0
         while: i < length(items)
-            int: value items[i]
+            int: value := items[i]
             if: value % 2 != 0
                 total += value * value
             i += 1
@@ -78,7 +78,7 @@ Example:
     return: int
     run:
         throws: copy(@compress\throws)
-        []int: odd compress(items, items % 2 != 0)
+        []int: odd := compress(items, items % 2 != 0)
         return: (+ 0 copy(odd * odd))
 ```
 

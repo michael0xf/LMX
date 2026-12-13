@@ -88,8 +88,8 @@
   Сверим ответ `mongoc_apm_command_failed_get_duration` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int64_t: observed db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(event)
-  int: matches observed = expected
+  int64_t: observed := db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(event)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1430,8 +1430,8 @@
   Сохраним ответ `mongoc_topology_description_has_writable_server` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(td)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(td)
   if: flag
       matches += 1
   ```
@@ -1853,8 +1853,8 @@
   Сравним результат `mongoc_structured_log_opts_get_max_document_length` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(opts)
-  int: atLeast16 measured >= 16
+  size_t: measured := db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(opts)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2317,8 +2317,8 @@
   Сохраним ответ `mongoc_error_has_label` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_error_has_label(reply label)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_error_has_label(reply label)
   if: flag
       matches += 1
   ```

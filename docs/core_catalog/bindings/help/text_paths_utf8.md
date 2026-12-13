@@ -11,8 +11,8 @@ Size a UTF-8 string containing one euro sign, Unicode code point `U+20AC`.
 EuroSignStorage:
     return: size_t
     run:
-        text\utf8\utf8_int32_t: codePoint 0x20AC
-        size_t: bytes text\utf8\utf8codepointsize(codePoint)
+        text\utf8\utf8_int32_t: codePoint := 0x20AC
+        size_t: bytes := text\utf8\utf8codepointsize(codePoint)
         return: bytes + 1
 ```
 
@@ -281,9 +281,9 @@ include: "../bindings/text.lm2"
 Utf8Walk:
     return: int
     run:
-        []char: cursorBytes "AΩ🙂\0"
-        @text\utf8\utf8_int8_t: cursor @cursorBytes[0]
-        text\utf8\utf8_int32_t: codepoint 0
+        []char: cursorBytes := "AΩ🙂\0"
+        @text\utf8\utf8_int8_t: cursor := @cursorBytes[0]
+        text\utf8\utf8_int32_t: codepoint := 0
         Standard\assert(text\utf8valid(cursor) = 0)
         cursor := text\utf8codepoint(cursor, @codepoint)
         Standard\assert(codepoint = 0x41)
@@ -652,11 +652,11 @@ include: "../bindings/text.lm2"
 Utf8Lengths:
     return: int
     run:
-        []char: inputBytes "Привет, LMX!\0"
-        const: @text\utf8\utf8_int8_t: input @inputBytes[0]
+        []char: inputBytes := "Привет, LMX!\0"
+        const: @text\utf8\utf8_int8_t: input := @inputBytes[0]
         Standard\assert(text\utf8valid(input) = 0)
-        size_t: characters text\utf8len(input)
-        size_t: bytes text\utf8size_lazy(input)
+        size_t: characters := text\utf8len(input)
+        size_t: bytes := text\utf8size_lazy(input)
         Standard\assert(characters = 12 && bytes = 18)
         Standard\assert(characters = 12 && bytes = 18)
         Standard\puts("code points: 12, bytes: 18")
@@ -711,9 +711,9 @@ include: "../bindings/text.lm2"
 Utf8Case:
     return: int
     run:
-        []char: upperWord "ПРИВЕТ\0"
-        []char: lowerWord "привет\0"
-        @text\utf8\utf8_int8_t: lower text\utf8dup(@upperWord[0])
+        []char: upperWord := "ПРИВЕТ\0"
+        []char: lowerWord := "привет\0"
+        @text\utf8\utf8_int8_t: lower := text\utf8dup(@upperWord[0])
         Standard\assert(lower != 0)
         Standard\assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
         text\utf8lwr(lower)

@@ -4,9 +4,9 @@ include: "../bindings/standard.lm2"
 MoreSystemsTerminalCursor:
     return: int
     run:
-        @ui\terminal\libvterm\VTerm: terminal ui\terminal\libvterm\vterm_new(2 8)
+        @ui\terminal\libvterm\VTerm: terminal := ui\terminal\libvterm\vterm_new(2 8)
         Standard\assert(terminal != 0)
-        @ui\terminal\libvterm\VTermScreen: screen ui\terminal\libvterm\vterm_obtain_screen(terminal)
+        @ui\terminal\libvterm\VTermScreen: screen := ui\terminal\libvterm\vterm_obtain_screen(terminal)
         ui\terminal\libvterm\vterm_screen_reset(screen 1)
         Standard\assert(ui\terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
         ui\terminal\libvterm\VTermRect: area

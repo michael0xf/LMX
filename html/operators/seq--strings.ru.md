@@ -528,11 +528,11 @@
   StcStringView:
       return: int
       run:
-          []char: input "  color=blue  \0"
-          seq\stc\csview: text seq\csview_trim(seq\csview_from(@input[0]))
-          seq\stc\isize: split seq\csview_find(text, "=")
+          []char: input := "  color=blue  \0"
+          seq\stc\csview: text := seq\csview_trim(seq\csview_from(@input[0]))
+          seq\stc\isize: split := seq\csview_find(text, "=")
           Standard\assert(split = 5)
-          seq\stc\csview: value seq\csview_subview(text, split + 1, text\size - split - 1)
+          seq\stc\csview: value := seq\csview_subview(text, split + 1, text\size - split - 1)
           Standard\assert(value\size = 4 && seq\csview_equals(value, "blue"))
           Standard\assert(Standard\strcmp(@input[0], "  color=blue  ") = 0)
           Standard\puts("color: blue")
@@ -1290,8 +1290,8 @@
   Сохраним ответ `cregex_is_match` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag seq\stc\cregex_is_match(re input)
+  int: matches := 0
+  native_bool: flag := seq\stc\cregex_is_match(re input)
   if: flag
       matches += 1
   ```
@@ -1504,7 +1504,7 @@ MatchSlots:
     const: @seq\stc\cregex: expression
     return: int
     run:
-        int: captures seq\stc\cregex_captures(expression)
+        int: captures := seq\stc\cregex_captures(expression)
         return: captures + 1
 ```
 
@@ -1694,7 +1694,7 @@ MatchSlots:
           Standard\assert(seq\kputs("sensor-", @text) >= 0)
           Standard\assert(seq\kputw(42, @text) >= 0)
           Standard\assert(seq\ks_len(@text) = 9 && Standard\strcmp(seq\ks_str(@text), "sensor-42") = 0)
-          @char: owned seq\ks_release(@text)
+          @char: owned := seq\ks_release(@text)
           Standard\assert(owned != 0 && text\s = 0 && text\l = 0)
           Standard\puts(owned)
           Standard\free(owned)
@@ -1819,8 +1819,8 @@ MatchSlots:
   Сверим ответ `ks_resize` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed seq\klib\ks_resize(s size)
-  int: matches observed = expected
+  int: observed := seq\klib\ks_resize(s size)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

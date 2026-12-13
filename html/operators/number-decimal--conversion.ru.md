@@ -169,8 +169,8 @@
   Сверим ответ `decContextTestEndian` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int32_t: observed number\decimal\decnumber\decContextTestEndian(inputUint8T1)
-  int: matches observed = expected
+  int32_t: observed := number\decimal\decnumber\decContextTestEndian(inputUint8T1)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -643,8 +643,8 @@
   Сохраним адрес, возвращённый `decimal64ToNumber`, и проверим его перед обращением к данным.
 
   ```lm2
-  @number\decimal\decnumber\decNumber: address number\decimal\decnumber\decimal64ToNumber(inputDecimal641 inputDecNumber2)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decimal64ToNumber(inputDecimal641 inputDecNumber2)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3205,8 +3205,8 @@
   Сохраним адрес, возвращённый `decimal128ToNumber`, и проверим его перед обращением к данным.
 
   ```lm2
-  @number\decimal\decnumber\decNumber: address number\decimal\decnumber\decimal128ToNumber(inputDecimal1281 inputDecNumber2)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decimal128ToNumber(inputDecimal1281 inputDecNumber2)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3551,8 +3551,8 @@
   Сохраним адрес, возвращённый `decimal32ToNumber`, и проверим его перед обращением к данным.
 
   ```lm2
-  @number\decimal\decnumber\decNumber: address number\decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

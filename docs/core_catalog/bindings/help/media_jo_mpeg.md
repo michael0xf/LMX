@@ -12,9 +12,9 @@ BlackVideoFrame:
     @FILE: file
     const: @uchar: pixels
     run:
-        int: width 16
-        int: height 16
-        int: fps 30
+        int: width := 16
+        int: height := 16
+        int: fps := 30
         video\jo_mpeg\jo_write_mpeg(file pixels width height fps)
 ```
 
@@ -86,29 +86,29 @@ MoreSystemsMpegGrayClip:
     run:
         [1024]uchar: pixels
         [768]uchar: rgb
-        int: i 0
+        int: i := 0
         while: i < 256
             pixels[4 * i] := 128
             pixels[4 * i + 1] := 128
             pixels[4 * i + 2] := 128
             pixels[4 * i + 3] := 255
             i += 1
-        @Standard\File: file Standard\tmpfile()
+        @Standard\File: file := Standard\tmpfile()
         Standard\assert(file != 0)
-        int: n 0
+        int: n := 0
         while: n < 4
             video\jo_mpeg\jo_write_mpeg(file @pixels[0] 16 16 25)
             n += 1
         Standard\assert(Standard\fflush(file) = 0)
         Standard\rewind(file)
-        @video\pl_mpeg\plm_buffer_t: buffer video\pl_mpeg\plm_buffer_create_with_file(file 0)
+        @video\pl_mpeg\plm_buffer_t: buffer := video\pl_mpeg\plm_buffer_create_with_file(file 0)
         Standard\assert(buffer != 0)
-        @video\pl_mpeg\plm_video_t: decoder video\pl_mpeg\plm_video_create_with_buffer(buffer 1)
+        @video\pl_mpeg\plm_video_t: decoder := video\pl_mpeg\plm_video_create_with_buffer(buffer 1)
         Standard\assert(decoder != 0)
         video\pl_mpeg\plm_video_set_no_delay(decoder 1)
         n := 0
         while: n < 4
-            @video\pl_mpeg\plm_frame_t: frame video\pl_mpeg\plm_video_decode(decoder)
+            @video\pl_mpeg\plm_frame_t: frame := video\pl_mpeg\plm_video_decode(decoder)
             Standard\assert(frame != 0 && frame\width = 16 && frame\height = 16)
             Standard\assert(video\pl_mpeg\plm_video_get_framerate(decoder) = 25.0)
             video\pl_mpeg\plm_frame_to_rgb(frame @rgb[0] 48)

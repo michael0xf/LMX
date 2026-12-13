@@ -12,7 +12,7 @@ CaptionStorage:
     const: @char: text
     return: int
     run:
-        int: length ui\nuklear\nk_strlen(text)
+        int: length := ui\nuklear\nk_strlen(text)
         return: length + 1
 ```
 
@@ -81,8 +81,8 @@ ui\nuklear\nk__begin(input_arg1)
 Сохраним адрес, возвращённый `nk__begin`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @ui\nuklear\struct_nk_command: address ui\nuklear\nk__begin(inputStructNkContext1)
-int: hasAddress address != 0
+const: @ui\nuklear\struct_nk_command: address := ui\nuklear\nk__begin(inputStructNkContext1)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -917,8 +917,8 @@ ui\nuklear\nk_button_image(input_arg1 input_img)
 Сохраним ответ `nk_button_image` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_button_image(inputStructNkContext1 img)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_button_image(inputStructNkContext1 img)
 if: flag
     matches += 1
 ```
@@ -1212,8 +1212,8 @@ ui\nuklear\nk_button_pop_behavior(input_arg1)
 Сохраним ответ `nk_button_pop_behavior` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_button_pop_behavior(inputStructNkContext1)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_button_pop_behavior(inputStructNkContext1)
 if: flag
     matches += 1
 ```
@@ -2109,8 +2109,8 @@ ui\nuklear\nk_check_label(input_arg1 input_arg2 input_active)
 Сохраним ответ `nk_check_label` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_check_label(inputStructNkContext1 inputCharPtr2 active)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_check_label(inputStructNkContext1 inputCharPtr2 active)
 if: flag
     matches += 1
 ```
@@ -6954,8 +6954,8 @@ ui\nuklear\nk_font_default_glyph_ranges()
 Сохраним адрес, возвращённый `nk_font_default_glyph_ranges`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @ui\nuklear\nk_rune: address ui\nuklear\nk_font_default_glyph_ranges()
-int: hasAddress address != 0
+const: @ui\nuklear\nk_rune: address := ui\nuklear\nk_font_default_glyph_ranges()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -8224,8 +8224,8 @@ ui\nuklear\nk_init_default(input_arg1 input_arg2)
 Сохраним ответ `nk_init_default` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_init_default(inputStructNkContext1 inputStructNkUserFont2)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_init_default(inputStructNkContext1 inputStructNkUserFont2)
 if: flag
     matches += 1
 ```
@@ -8581,8 +8581,8 @@ ui\nuklear\nk_input_has_mouse_click(input_arg1 input_arg2)
 Сохраним ответ `nk_input_has_mouse_click` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_input_has_mouse_click(inputStructNkInput1 inputEnumNkButtons2)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_input_has_mouse_click(inputStructNkInput1 inputEnumNkButtons2)
 if: flag
     matches += 1
 ```
@@ -11815,8 +11815,8 @@ ui\nuklear\nk_link_text_no_underline(input_arg1 input_title input_len input_alig
 Сохраним ответ `nk_link_text_no_underline` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_link_text_no_underline(inputStructNkContext1 title len align)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_link_text_no_underline(inputStructNkContext1 title len align)
 if: flag
     matches += 1
 ```
@@ -12785,8 +12785,8 @@ ui\nuklear\nk_nine_slice_is_sub9slice(input_img)
 Сохраним ответ `nk_nine_slice_is_sub9slice` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-int: flag ui\nuklear\nk_nine_slice_is_sub9slice(img)
+int: matches := 0
+int: flag := ui\nuklear\nk_nine_slice_is_sub9slice(img)
 if: flag
     matches += 1
 ```
@@ -16524,8 +16524,8 @@ ui\nuklear\nk_str_len(input_arg1)
 Сравним результат `nk_str_len` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured ui\nuklear\nk_str_len(inputStructNkStr1)
-int: atLeast16 measured >= 16
+int: measured := ui\nuklear\nk_str_len(inputStructNkStr1)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -17470,8 +17470,8 @@ ui\nuklear\nk_style_get_color_by_name(input_arg1)
 Сохраним адрес, возвращённый `nk_style_get_color_by_name`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
-int: hasAddress address != 0
+const: @char: address := ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -17919,8 +17919,8 @@ ui\nuklear\nk_style_pop_vec2(input_arg1)
 Сохраним ответ `nk_style_pop_vec2` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_style_pop_vec2(inputStructNkContext1)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_style_pop_vec2(inputStructNkContext1)
 if: flag
     matches += 1
 ```
@@ -19884,8 +19884,8 @@ ui\nuklear\nk_utf_len(input_arg1 input_byte_len)
 Сравним результат `nk_utf_len` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured ui\nuklear\nk_utf_len(inputCharPtr1 byte_len)
-int: atLeast16 measured >= 16
+int: measured := ui\nuklear\nk_utf_len(inputCharPtr1 byte_len)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -20658,8 +20658,8 @@ ui\nuklear\nk_widget_width(input_arg1)
 Измерим отклонение результата `nk_widget_width` от опорного значения `reference`.
 
 ```lm2
-float: observed ui\nuklear\nk_widget_width(inputStructNkContext1)
-float: difference observed - reference
+float: observed := ui\nuklear\nk_widget_width(inputStructNkContext1)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -20955,8 +20955,8 @@ ui\nuklear\nk_window_get_canvas(input_ctx)
 Сохраним адрес, возвращённый `nk_window_get_canvas`, и проверим его перед обращением к данным.
 
 ```lm2
-@ui\nuklear\struct_nk_command_buffer: address ui\nuklear\nk_window_get_canvas(ctx)
-int: hasAddress address != 0
+@ui\nuklear\struct_nk_command_buffer: address := ui\nuklear\nk_window_get_canvas(ctx)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -21501,8 +21501,8 @@ ui\nuklear\nk_window_get_width(input_ctx)
 Измерим отклонение результата `nk_window_get_width` от опорного значения `reference`.
 
 ```lm2
-float: observed ui\nuklear\nk_window_get_width(ctx)
-float: difference observed - reference
+float: observed := ui\nuklear\nk_window_get_width(ctx)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -21708,8 +21708,8 @@ ui\nuklear\nk_window_is_closed(input_ctx input_name)
 Сохраним ответ `nk_window_is_closed` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-ui\nuklear\nk_bool: flag ui\nuklear\nk_window_is_closed(ctx name)
+int: matches := 0
+ui\nuklear\nk_bool: flag := ui\nuklear\nk_window_is_closed(ctx name)
 if: flag
     matches += 1
 ```

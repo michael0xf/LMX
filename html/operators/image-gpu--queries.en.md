@@ -1814,8 +1814,8 @@ For example, a visibility query can measure a simple bounding volume first. A re
   Compare the result of `sg_query_buffer_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured image\gpu\sokol\sg_query_buffer_size(buf)
-  int: atLeast16 measured >= 16
+  size_t: measured := image\gpu\sokol\sg_query_buffer_size(buf)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2734,8 +2734,8 @@ No arguments: these methods enable, disable or query frame-statistics collection
   Record the answer from `sg_stats_enabled` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sokol\sg_stats_enabled()
+  int: matches := 0
+  native_bool: flag := image\gpu\sokol\sg_stats_enabled()
   if: flag
       matches += 1
   ```

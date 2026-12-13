@@ -37,11 +37,11 @@ DijkstraPick и DijkstraRelax общие. Процедурная форма со
 
 ```lmx
 DijkstraState:
-    @: graph 0
-    int: n 0
-    @: distance 0
-    @: settled 0
-    int: best -1
+    @: graph := 0
+    int: n := 0
+    @: distance := 0
+    @: settled := 0
+    int: best := -1
 
 Dijkstra:
     @: graph
@@ -50,16 +50,16 @@ Dijkstra:
     return: @
     run:
         throws: copy(@AlgorithmArray\make\throws) copy(@FxApply\apply\throws) ReceiverIndex
-        @: state (@: graph 0; int: n 0; @: distance 0; @: settled 0; int: best -1)
-        state\graph := graph
-        state\n := length(graph)
-        state\distance := AlgorithmArray\make([]bigint, state\n, (-1 record))
-        state\settled := AlgorithmArray\make([]int, state\n, (0 record))
-        if: state\n = 0
-            return: state\distance
-        state\distance[start] := 0
+        @: state := (@: graph := 0; int: n := 0; @: distance := 0; @: settled := 0; int: best := -1)
+        state\@\graph := graph
+        state\int\n := length(graph)
+        state\@\distance := AlgorithmArray\make([]bigint, state\int\n, (-1 record))
+        state\@\settled := AlgorithmArray\make([]int, state\int\n, (0 record))
+        if: state\int\n = 0
+            return: state\@\distance
+        state\@\distance[start] := 0
         FxApply\apply(traverse, FxOne\make(state))
-        return: state\distance
+        return: state\@\distance
 
 DijkstraPick:
     @: state
@@ -68,10 +68,10 @@ DijkstraPick:
     return: int
     run:
         throws: ReceiverIndex
-        if: state\settled[vertex] = 0 && state\distance[vertex] >= 0
+        if: state\@\settled[vertex] = 0 && state\@\distance[vertex] >= 0
             if: chosen = -1
                 return: vertex
-            if: state\distance[vertex] < state\distance[chosen]
+            if: state\@\distance[vertex] < state\@\distance[chosen]
                 return: vertex
         ---
         return: chosen
@@ -83,10 +83,10 @@ DijkstraRelax:
     return: int
     run:
         throws: ReceiverIndex
-        int: vertex edge[0]
-        bigint: candidate state\distance[state\best] + edge[1]
-        if: state\distance[vertex] = -1 || candidate < state\distance[vertex]
-            state\distance[vertex] := candidate
+        int: vertex := edge[0]
+        bigint: candidate := state\@\distance[state\int\best] + edge[1]
+        if: state\@\distance[vertex] = -1 || candidate < state\@\distance[vertex]
+            state\@\distance[vertex] := candidate
         return: 0
 ```
 
@@ -100,18 +100,18 @@ DijkstraProcedural:
     return: int
     run:
         throws: copy(@DijkstraPick\run\throws) copy(@DijkstraRelax\run\throws)
-        int: step 0
+        int: step := 0
         while: step < state\n
             state\best := -1
-            int: vertex 0
+            int: vertex := 0
             while: vertex < state\n
                 state\best := DijkstraPick\run(state state\best vertex)
                 vertex += 1
             if: state\best = -1
                 return: 0
             state\settled[state\best] := 1
-            @: row state\graph[state\best]
-            int: i 0
+            @: row := state\graph[state\best]
+            int: i := 0
             while: i < length(row)
                 DijkstraRelax\run(state, 0, row[i])
                 i += 1

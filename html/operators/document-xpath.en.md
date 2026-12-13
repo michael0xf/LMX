@@ -351,8 +351,8 @@ XPath evaluates against a document context and current node. Execute an expressi
   Measure how far the result of `xmlXPathStringEvalNumber` lies from `reference`.
 
   ```lm2
-  double: observed document\xpath\libxml2\xmlXPathStringEvalNumber(str)
-  double: difference observed - reference
+  double: observed := document\xpath\libxml2\xmlXPathStringEvalNumber(str)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -468,8 +468,8 @@ A node set stores selection results and supports combination, comparison and tra
   Measure how far the result of `xmlXPathCastNodeToNumber` lies from `reference`.
 
   ```lm2
-  double: observed document\xpath\libxml2\xmlXPathCastNodeToNumber(givenNode)
-  double: difference observed - reference
+  double: observed := document\xpath\libxml2\xmlXPathCastNodeToNumber(givenNode)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1410,8 +1410,8 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   Save the address returned by `xmlXPathCastNumberToString` and check it before accessing the data.
 
   ```lm2
-  @document\xpath\libxml2\xmlChar: address document\xpath\libxml2\xmlXPathCastNumberToString(val)
-  int: hasAddress address != 0
+  @document\xpath\libxml2\xmlChar: address := document\xpath\libxml2\xmlXPathCastNumberToString(val)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1899,8 +1899,8 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   Save the address returned by `xmlXPathPopString` and check it before accessing the data.
 
   ```lm2
-  @document\xpath\libxml2\xmlChar: address document\xpath\libxml2\xmlXPathPopString(ctxt)
-  int: hasAddress address != 0
+  @document\xpath\libxml2\xmlChar: address := document\xpath\libxml2\xmlXPathPopString(ctxt)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2452,8 +2452,8 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   Measure how far the result of `xmlXPathPopNumber` lies from `reference`.
 
   ```lm2
-  double: observed document\xpath\libxml2\xmlXPathPopNumber(ctxt)
-  double: difference observed - reference
+  double: observed := document\xpath\libxml2\xmlXPathPopNumber(ctxt)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2985,8 +2985,8 @@ A context holds the current node, namespaces, variables and available functions.
   Record the answer from `xmlXPathIsInf` and count true results.
 
   ```lm2
-  int: matches 0
-  int: flag document\xpath\libxml2\xmlXPathIsInf(val)
+  int: matches := 0
+  int: flag := document\xpath\libxml2\xmlXPathIsInf(val)
   if: flag
       matches += 1
   ```

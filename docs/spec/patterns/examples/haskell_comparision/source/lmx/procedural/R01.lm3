@@ -1,13 +1,13 @@
 RecordModel:
-    int: width 2
-    int: height 3
+    int: width := 2
+    int: height := 3
 
 RecordPatch:
-    int: height 5
-    int: depth 7
+    int: height := 5
+    int: depth := 7
 
 MergeProbe:
     return: int
     run:
-        @: result (merge(@RecordModel, @RecordPatch))
-        return: result\width * 100 + result\height * 10 + result\depth
+        @: result := (merge(@RecordModel, @RecordPatch))
+        return: result\int\width * 100 + result\int\height * 10 + result\int\depth

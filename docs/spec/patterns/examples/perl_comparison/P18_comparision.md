@@ -44,12 +44,12 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []char: out []
-        int: changed 0
-        int: i 0
+        []char: out := []
+        int: changed := 0
+        int: i := 0
         while: 1
-            int: same length(needle) <= length(text) - i
-            int: j 0
+            int: same := length(needle) <= length(text) - i
+            int: j := 0
             while: same != 0 && j < length(needle)
                 if: text[i + j] != needle[j]
                     same := 0
@@ -76,16 +76,16 @@ Example:
 
 ```lmx
 ReplacementState:
-    []char: replacement ""
-    int: changed 0
+    []char: replacement := ""
+    int: changed := 0
 
 CountedReplacement:
     @: state
     @Match: matched
     return: []char
     make:
-        state\changed += 1
-        return: state\replacement
+        state\int\changed += 1
+        return: state\[]char\replacement
 
 Example:
     []char: text
@@ -94,11 +94,11 @@ Example:
     return: @
     run:
         throws: copy(@byteText\throws) copy(@replace\throws) copy(@partial\throws)
-        @: state ([]char: replacement ""; int: changed 0)
-        sys\resize(state\replacement, length(replacement))
-        state\replacement := replacement
-        []char: out replace(byteText(text), needle, partial(@CountedReplacement\make, (state)))
-        return: (out; state\changed)
+        @: state := ([]char: replacement := ""; int: changed := 0)
+        sys\resize(state\[]char\replacement, length(replacement))
+        state\[]char\replacement := replacement
+        []char: out := replace(byteText(text), needle, partial(@CountedReplacement\make, (state)))
+        return: (out; state\int\changed)
 ```
 
 [Полный исходник](source/lmx/P18.lm3). 509 непробельных символов; 22 непустых строк. Все объявления и Throws включены.

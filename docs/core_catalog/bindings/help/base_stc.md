@@ -12,7 +12,7 @@ MatchSlots:
     const: @seq\stc\cregex: expression
     return: int
     run:
-        int: captures seq\stc\cregex_captures(expression)
+        int: captures := seq\stc\cregex_captures(expression)
         return: captures + 1
 ```
 
@@ -251,8 +251,8 @@ seq\stc\c_popcount(input_x)
 Compare the result of `c_popcount` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured seq\stc\c_popcount(x)
-int: atLeast16 measured >= 16
+int: measured := seq\stc\c_popcount(x)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -849,8 +849,8 @@ seq\stc\cco_time()
 Measure how far the result of `cco_time` lies from `reference`.
 
 ```lm2
-double: observed seq\stc\cco_time()
-double: difference observed - reference
+double: observed := seq\stc\cco_time()
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1136,8 +1136,8 @@ seq\stc\crand32_real()
 Measure how far the result of `crand32_real` lies from `reference`.
 
 ```lm2
-double: observed seq\stc\crand32_real()
-double: difference observed - reference
+double: observed := seq\stc\crand32_real()
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1917,8 +1917,8 @@ seq\stc\cregex_is_match(input_re input_input)
 Record the answer from `cregex_is_match` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag seq\stc\cregex_is_match(re input)
+int: matches := 0
+native_bool: flag := seq\stc\cregex_is_match(re input)
 if: flag
     matches += 1
 ```
@@ -3257,11 +3257,11 @@ include: "../bindings/standard.lm2"
 StcStringView:
     return: int
     run:
-        []char: input "  color=blue  \0"
-        seq\stc\csview: text seq\csview_trim(seq\csview_from(@input[0]))
-        seq\stc\isize: split seq\csview_find(text, "=")
+        []char: input := "  color=blue  \0"
+        seq\stc\csview: text := seq\csview_trim(seq\csview_from(@input[0]))
+        seq\stc\isize: split := seq\csview_find(text, "=")
         Standard\assert(split = 5)
-        seq\stc\csview: value seq\csview_subview(text, split + 1, text\size - split - 1)
+        seq\stc\csview: value := seq\csview_subview(text, split + 1, text\size - split - 1)
         Standard\assert(value\size = 4 && seq\csview_equals(value, "blue"))
         Standard\assert(Standard\strcmp(@input[0], "  color=blue  ") = 0)
         Standard\puts("color: blue")

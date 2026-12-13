@@ -391,8 +391,8 @@ The following methods operate on the selected family’s state and data.
   Save the address returned by `ic_readline` and check it before accessing the data.
 
   ```lm2
-  @char: address ui\terminal\isocline\ic_readline(prompt_text)
-  int: hasAddress address != 0
+  @char: address := ui\terminal\isocline\ic_readline(prompt_text)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -456,8 +456,8 @@ Settings control subsequent work; a callback connects an event to an application
   Record the answer from `ic_enable_history_duplicates` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\terminal\isocline\ic_enable_history_duplicates(enable)
+  int: matches := 0
+  native_bool: flag := ui\terminal\isocline\ic_enable_history_duplicates(enable)
   if: flag
       matches += 1
   ```
@@ -537,8 +537,8 @@ Settings control subsequent work; a callback connects an event to an application
   Record the answer from `ic_enable_color` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\terminal\isocline\ic_enable_color(enable)
+  int: matches := 0
+  native_bool: flag := ui\terminal\isocline\ic_enable_color(enable)
   if: flag
       matches += 1
   ```
@@ -883,8 +883,8 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
   Record the answer from `vterm_color_is_equal` and count true results.
 
   ```lm2
-  int: matches 0
-  int: flag ui\terminal\libvterm\vterm_color_is_equal(a b)
+  int: matches := 0
+  int: flag := ui\terminal\libvterm\vterm_color_is_equal(a b)
   if: flag
       matches += 1
   ```
@@ -1169,8 +1169,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Record the answer from `ic_char_is_white` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\terminal\isocline\ic_char_is_white(s len)
+  int: matches := 0
+  native_bool: flag := ui\terminal\isocline\ic_char_is_white(s len)
   if: flag
       matches += 1
   ```
@@ -1270,7 +1270,7 @@ IsDigit:
     const: @char: text
     return: native_bool
     run:
-        long: length 1
+        long: length := 1
         return: ui\terminal\isocline\ic_char_is_digit(text length)
 ```
 
@@ -1349,7 +1349,7 @@ The following methods operate on the selected family’s state and data.
   MoreSystemsIsoclineUtf8Positions:
       return: int
       run:
-          []char: text "Aé猫"
+          []char: text := "Aé猫"
           Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 0) = 1)
           Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 1) = 3)
           Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 3) = 6)
@@ -1382,8 +1382,8 @@ The following methods operate on the selected family’s state and data.
   Compare the result of `ic_prev_char` with a reference value `expected` of the same type.
 
   ```lm2
-  long: observed ui\terminal\isocline\ic_prev_char(s pos)
-  int: matches observed = expected
+  long: observed := ui\terminal\isocline\ic_prev_char(s pos)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1766,7 +1766,7 @@ WriteCaption:
     const: @char: bytes
     return: size_t
     run:
-        size_t: length 3
+        size_t: length := 3
         return: ui\terminal\libvterm\vterm_input_write(terminal bytes length)
 ```
 
@@ -1835,8 +1835,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Compare the result of `vterm_output_get_buffer_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured ui\terminal\libvterm\vterm_output_get_buffer_size(vt)
-  int: atLeast16 measured >= 16
+  size_t: measured := ui\terminal\libvterm\vterm_output_get_buffer_size(vt)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2219,8 +2219,8 @@ The following methods operate on the selected family’s state and data.
   Record the answer from `ic_stop_completing` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\terminal\isocline\ic_stop_completing(cenv)
+  int: matches := 0
+  native_bool: flag := ui\terminal\isocline\ic_stop_completing(cenv)
   if: flag
       matches += 1
   ```
@@ -2619,8 +2619,8 @@ Settings control subsequent work; a callback connects an event to an application
   Record the answer from `ic_enable_hint` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\terminal\isocline\ic_enable_hint(enable)
+  int: matches := 0
+  native_bool: flag := ui\terminal\isocline\ic_enable_hint(enable)
   if: flag
       matches += 1
   ```
@@ -3167,8 +3167,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Record the answer from `ic_has_completions` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\terminal\isocline\ic_has_completions(cenv)
+  int: matches := 0
+  native_bool: flag := ui\terminal\isocline\ic_has_completions(cenv)
   if: flag
       matches += 1
   ```
@@ -3400,8 +3400,8 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   Save the address returned by `ic_malloc` and check it before accessing the data.
 
   ```lm2
-  @: address ui\terminal\isocline\ic_malloc(sz)
-  int: hasAddress address != 0
+  @: address := ui\terminal\isocline\ic_malloc(sz)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3500,9 +3500,9 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   MoreSystemsTerminalCursor:
       return: int
       run:
-          @ui\terminal\libvterm\VTerm: terminal ui\terminal\libvterm\vterm_new(2 8)
+          @ui\terminal\libvterm\VTerm: terminal := ui\terminal\libvterm\vterm_new(2 8)
           Standard\assert(terminal != 0)
-          @ui\terminal\libvterm\VTermScreen: screen ui\terminal\libvterm\vterm_obtain_screen(terminal)
+          @ui\terminal\libvterm\VTermScreen: screen := ui\terminal\libvterm\vterm_obtain_screen(terminal)
           ui\terminal\libvterm\vterm_screen_reset(screen 1)
           Standard\assert(ui\terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
           ui\terminal\libvterm\VTermRect: area

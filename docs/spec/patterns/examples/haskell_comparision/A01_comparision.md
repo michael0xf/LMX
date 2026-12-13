@@ -12,18 +12,18 @@
 
 ```lmx
 Slots:
-    int: x 1
-    int: y 2
+    int: x := 1
+    int: y := 2
 
 Replacement:
-    int: z 9
+    int: z := 9
 
 SlotProbe:
     return: int
     run:
-        @: same @Slots
+        @: same := @Slots
         same[1] := Replacement[0]
-        return: length(@Slots) * 100 + Slots\z
+        return: length(@Slots) * 100 + Slots\int\z
 ```
 
 [Общий исходник](source/lmx/A01.lm3). Обе формы используют этот текст. 128 непробельных символов; 11 непустых строк. Все объявления и Throws включены.

@@ -243,8 +243,8 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   Record the answer from `sockaddr_is_wildcard` and count true results.
 
   ```lm2
-  int: matches 0
-  int: flag net\apr\sockaddr_is_wildcard(addr)
+  int: matches := 0
+  int: flag := net\apr\sockaddr_is_wildcard(addr)
   if: flag
       matches += 1
   ```
@@ -1400,8 +1400,8 @@ Host and service names are mapped to network addresses and ports.
   Save the address returned by `dns_getserver` and check it before accessing the data.
 
   ```lm2
-  const: @net\lwip\ip_addr_t: address net\lwip\dns_getserver(numdns)
-  int: hasAddress address != 0
+  const: @net\lwip\ip_addr_t: address := net\lwip\dns_getserver(numdns)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1583,8 +1583,8 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
   Save the address returned by `ip4addr_ntoa` and check it before accessing the data.
 
   ```lm2
-  @char: address net\lwip\ip4addr_ntoa(addr)
-  int: hasAddress address != 0
+  @char: address := net\lwip\ip4addr_ntoa(addr)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1635,7 +1635,7 @@ Validate IPv4 mask `255.255.255.255`. All 32 bits are set.
 SingleAddressMask:
     return: net\lwip\u8_t
     run:
-        net\lwip\u32_t: mask 0xFFFFFFFF
+        net\lwip\u32_t: mask := 0xFFFFFFFF
         return: net\lwip\ip4_addr_netmask_valid(mask)
 ```
 
@@ -1756,8 +1756,8 @@ This family handles IPv6 addresses, their text form and interface state.
   Save the address returned by `ip6addr_ntoa` and check it before accessing the data.
 
   ```lm2
-  @char: address net\lwip\ip6addr_ntoa(addr)
-  int: hasAddress address != 0
+  @char: address := net\lwip\ip6addr_ntoa(addr)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

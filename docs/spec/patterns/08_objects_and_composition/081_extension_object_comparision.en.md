@@ -14,27 +14,27 @@ One predefined extension point. Query before install returns null, and the calle
 
 ```lmx
 Host:
-    int: value 7
-    @: extension 0
+    int: value := 7
+    @: extension := 0
     @: addon
     return: @
     install:
-        node\extension := addon
+        node\@\extension := addon
         return: addon
     query:
-        return: node\extension
+        return: node\@\extension
 
 Report:
-    @: target @Host
+    @: target := @Host
     return: int
     render:
-        return: target\value * 2
+        return: target\int\value * 2
 
 Demo:
     return: int
     run:
         Host\install(addon := @Report)
-        @: report Host\query()
+        @: report := Host\query()
         return: report\render()
 ```
 

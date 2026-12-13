@@ -1020,8 +1020,8 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   Save the address returned by `xmlNewTextLen` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\xmlNode: address document\xml\libxml2\xmlNewTextLen(content len)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlNode: address := document\xml\libxml2\xmlNewTextLen(content len)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1068,8 +1068,8 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   Save the address returned by `xmlAddChild` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\xmlNode: address document\xml\libxml2\xmlAddChild(parent cur)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlNode: address := document\xml\libxml2\xmlAddChild(parent cur)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1984,8 +1984,8 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   Check whether `xmlNodeAddContentLen` succeeded.
 
   ```lm2
-  int: status document\xml\libxml2\xmlNodeAddContentLen(cur content len)
-  int: succeeded status = 0
+  int: status := document\xml\libxml2\xmlNodeAddContentLen(cur content len)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -2896,8 +2896,8 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   Save the address returned by `xmlBufferCreateSize` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\xmlBuffer: address document\xml\libxml2\xmlBufferCreateSize(size)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlBuffer: address := document\xml\libxml2\xmlBufferCreateSize(size)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

@@ -118,11 +118,11 @@ include: "../bindings/text.lm2"
 RegexExtractPrice:
     return: int
     run:
-        []char: pricePattern "[0-9]+\\.[0-9][0-9]\0"
-        []char: inputBytes "price: 12.50 EUR\0"
-        const: @char: input @inputBytes[0]
-        int: length 0
-        int: offset text\re_match(@pricePattern[0], input, @length)
+        []char: pricePattern := "[0-9]+\\.[0-9][0-9]\0"
+        []char: inputBytes := "price: 12.50 EUR\0"
+        const: @char: input := @inputBytes[0]
+        int: length := 0
+        int: offset := text\re_match(@pricePattern[0], input, @length)
         Standard\assert(offset = 7 && length = 5)
         Standard\assert(Standard\memcmp(@inputBytes[offset], "12.50", length) = 0)
         Standard\assert(Standard\memcmp(@inputBytes[offset] "12.50" length) = 0)
@@ -180,13 +180,13 @@ include: "../bindings/text.lm2"
 RegexReusePattern:
     return: int
     run:
-        []char: codePattern "^[A-Z][A-Z]-[0-9][0-9][0-9]$\0"
-        []char: firstCode "AB-123\0"
-        []char: secondCode "ZX-009\0"
-        []char: lowercaseCode "ab-123\0"
-        []char: extendedCode "AB-123x\0"
-        text\tiny_regex_c\re_t: pattern text\re_compile(@codePattern[0])
-        int: length 0
+        []char: codePattern := "^[A-Z][A-Z]-[0-9][0-9][0-9]$\0"
+        []char: firstCode := "AB-123\0"
+        []char: secondCode := "ZX-009\0"
+        []char: lowercaseCode := "ab-123\0"
+        []char: extendedCode := "AB-123x\0"
+        text\tiny_regex_c\re_t: pattern := text\re_compile(@codePattern[0])
+        int: length := 0
         Standard\assert(pattern != 0)
         Standard\assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
         Standard\assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)

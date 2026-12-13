@@ -416,8 +416,8 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
   Compare the result of `crypto_box_sealbytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured crypto\libsodium\crypto_box_sealbytes()
-  int: atLeast16 measured >= 16
+  size_t: measured := crypto\libsodium\crypto_box_sealbytes()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -887,8 +887,8 @@ A context combines a key, its format and supported encryption and verification o
   Compare the result of `mbedtls_pk_get_len` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed crypto\mbedtls\mbedtls_pk_get_len(ctx)
-  int: matches observed = expected
+  size_t: observed := crypto\mbedtls\mbedtls_pk_get_len(ctx)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2382,8 +2382,8 @@ The context stores key components and selected parameters; operations use that p
   Compare the result of `mbedtls_rsa_get_len` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed crypto\mbedtls\mbedtls_rsa_get_len(ctx)
-  int: matches observed = expected
+  size_t: observed := crypto\mbedtls\mbedtls_rsa_get_len(ctx)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

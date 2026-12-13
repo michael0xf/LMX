@@ -14,10 +14,10 @@ RelayMessage:
     @: db
     @: transport
     relay:
-        @: batch node\db\pending()
-        int: i 0
+        @: batch := node\@\db\pending()
+        int: i := 0
         while: i < length(batch)
-            @: event batch[i]
-            node\transport\publish(event := event)
-            node\db\markSent(event\id)
+            @: event := batch[i]
+            node\@\transport\publish(event := event)
+            node\@\db\markSent(event\id)
             i += 1

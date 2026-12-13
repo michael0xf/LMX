@@ -14,7 +14,7 @@ HasLocalPalette:
     @size_t: entries
     return: native_bool
     run:
-        uint32_t: frame 0
+        uint32_t: frame := 0
         return: image\libnsgif\nsgif_local_palette(gif frame palette entries)
 ```
 
@@ -272,16 +272,16 @@ include: "fixtures/more_data_nsgif_frame.lm3"
 NsgifFrame:
     return: int
     run:
-        NsGifNative\BitmapCallbacks: callbacks NsGifNative\bitmapCallbacks()
+        NsGifNative\BitmapCallbacks: callbacks := NsGifNative\bitmapCallbacks()
         @image\libnsgif\nsgif_t: decoder
         @image\libnsgif\nsgif_bitmap_t: bitmap
         Standard\assert(image\nsgif_create(@callbacks, NsGifNative\NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative\NSGIF_OK())
         Standard\assert(image\nsgif_data_scan(decoder, 35, @GifFrameFixture\bytes[0]) = NsGifNative\NSGIF_OK())
         image\nsgif_data_complete(decoder)
-        const: @image\libnsgif\nsgif_info_t: info image\nsgif_get_info(decoder)
+        const: @image\libnsgif\nsgif_info_t: info := image\nsgif_get_info(decoder)
         Standard\assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
         Standard\assert(image\nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative\NSGIF_OK())
-        @uint8_t: pixel NsGifNative\pixelBuffer(bitmap)
+        @uint8_t: pixel := NsGifNative\pixelBuffer(bitmap)
         Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
         image\nsgif_destroy(decoder)
         Standard\puts("GIF frame 0: RGBA 255, 0, 0, 255")

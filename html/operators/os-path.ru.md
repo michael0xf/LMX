@@ -103,11 +103,11 @@
   PathExtension:
       return: int
       run:
-          []char: sourcePath "archive/report.csv\0"
-          []char: newExtension ".json\0"
-          @char: output Standard\malloc(128)
-          @char: extension 0
-          size_t: length 0
+          []char: sourcePath := "archive/report.csv\0"
+          []char: newExtension := ".json\0"
+          @char: output := Standard\malloc(128)
+          @char: extension := 0
+          size_t: length := 0
           Standard\assert(output != 0)
           os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
           Standard\assert(os\path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
@@ -433,8 +433,8 @@
   Сохраним ответ `cwk_path_has_extension` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\path\cwalk\cwk_path_has_extension(path)
+  int: matches := 0
+  native_bool: flag := os\path\cwalk\cwk_path_has_extension(path)
   if: flag
       matches += 1
   ```
@@ -567,10 +567,10 @@
   PathRelative:
       return: int
       run:
-          []char: basePath "/srv/site/pages\0"
-          []char: imagePath "/srv/site/assets/logo.svg\0"
-          @char: relative Standard\malloc(128)
-          @char: restored Standard\malloc(128)
+          []char: basePath := "/srv/site/pages\0"
+          []char: imagePath := "/srv/site/assets/logo.svg\0"
+          @char: relative := Standard\malloc(128)
+          @char: restored := Standard\malloc(128)
           Standard\assert(relative != 0 && restored != 0)
           os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
           Standard\assert(os\path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
@@ -606,8 +606,8 @@
   Сохраним ответ `cwk_path_is_absolute` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\path\cwalk\cwk_path_is_absolute(path)
+  int: matches := 0
+  native_bool: flag := os\path\cwalk\cwk_path_is_absolute(path)
   if: flag
       matches += 1
   ```
@@ -756,11 +756,11 @@
   PathNormalize:
       return: int
       run:
-          []char: sourcePath "/home/ana/./notes/../report.txt\0"
-          @char: normalized Standard\malloc(128)
+          []char: sourcePath := "/home/ana/./notes/../report.txt\0"
+          @char: normalized := Standard\malloc(128)
           Standard\assert(normalized != 0)
           os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
-          size_t: length os\path\cwk_path_normalize(@sourcePath[0], normalized, 128)
+          size_t: length := os\path\cwk_path_normalize(@sourcePath[0], normalized, 128)
           Standard\assert(length < 128 && length = Standard\strlen(normalized))
           Standard\assert(Standard\strcmp(normalized, "/home/ana/report.txt") = 0)
           Standard\puts(normalized)
@@ -815,7 +815,7 @@ SimplifyPath:
     @char: buffer
     return: size_t
     run:
-        size_t: capacity 8
+        size_t: capacity := 8
         return: os\path\cwalk\cwk_path_normalize(path buffer capacity)
 ```
 
@@ -944,8 +944,8 @@ SimplifyPath:
   Сохраним ответ `cwk_path_is_separator` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\path\cwalk\cwk_path_is_separator(str)
+  int: matches := 0
+  native_bool: flag := os\path\cwalk\cwk_path_is_separator(str)
   if: flag
       matches += 1
   ```
@@ -1106,7 +1106,7 @@ SimplifyPath:
   MoreSystemsTinydirFile:
       return: int
       run:
-          @Standard\File: output Standard\fopen("report.csv" "wb")
+          @Standard\File: output := Standard\fopen("report.csv" "wb")
           Standard\assert(output != 0)
           Standard\assert(Standard\fputs("name,value\n" output) >= 0)
           Standard\assert(Standard\fclose(output) = 0)
@@ -1379,16 +1379,16 @@ SimplifyPath:
   MoreSystemsExecutableDirectory:
       return: int
       run:
-          int: length os\path\whereami\wai_getExecutablePath(0 0 0)
-          int: directoryEnd 0
+          int: length := os\path\whereami\wai_getExecutablePath(0 0 0)
+          int: directoryEnd := 0
           Standard\assert(length > 0)
-          @char: path Standard\malloc(length + 1)
+          @char: path := Standard\malloc(length + 1)
           Standard\assert(path != 0)
           Standard\assert(os\path\whereami\wai_getExecutablePath(path length @directoryEnd) = length)
           path[length] := 0
           Standard\assert(path[0] = 47 && directoryEnd > 0 && directoryEnd < length)
           Standard\assert(path[directoryEnd] = 47)
-          @Standard\File: file Standard\fopen(path "rb")
+          @Standard\File: file := Standard\fopen(path "rb")
           Standard\assert(file != 0)
           Standard\assert(Standard\fclose(file) = 0)
           Standard\free(path)
@@ -1456,8 +1456,8 @@ PathBufferSize:
     @int: directoryLength
     return: int
     run:
-        int: capacity 0
-        int: length os\path\whereami\wai_getExecutablePath(destination capacity directoryLength)
+        int: capacity := 0
+        int: length := os\path\whereami\wai_getExecutablePath(destination capacity directoryLength)
         if: length < 0
             return: length
         return: length + 1

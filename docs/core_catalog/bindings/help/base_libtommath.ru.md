@@ -11,7 +11,7 @@
 PrimalityRounds:
     return: int
     run:
-        int: bitCount 2048
+        int: bitCount := 2048
         return: number\bigint\libtommath\prime_rabin_miller_trials(bitCount)
 ```
 
@@ -4494,8 +4494,8 @@ number\bigint\libtommath\sbin_size(input_a)
 Сравним результат `sbin_size` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured number\bigint\libtommath\sbin_size(a)
-int: atLeast16 measured >= 16
+size_t: measured := number\bigint\libtommath\sbin_size(a)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

@@ -174,8 +174,8 @@ Encode bit sequences and detect or correct errors.
   Count the flags set in the byte 0x35.
 
   ```lm2
-  uint: mask 0x35
-  uint: active audio\dsp\liquid_dsp\liquid_count_ones(mask)
+  uint: mask := 0x35
+  uint: active := audio\dsp\liquid_dsp\liquid_count_ones(mask)
   ```
 
   The binary spelling 00110101 has four set bits.
@@ -921,8 +921,8 @@ Encode bit sequences and detect or correct errors.
   Compare the result of `crc_get_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\crc_get_length(_scheme)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\crc_get_length(_scheme)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1173,8 +1173,8 @@ Encode bit sequences and detect or correct errors.
   Measure how far the result of `fec_get_rate` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\fec_get_rate(_scheme)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\fec_get_rate(_scheme)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1486,8 +1486,8 @@ Encode bit sequences and detect or correct errors.
   Compare the result of `interleaver_set_depth` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\interleaver_set_depth(_q _depth)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\interleaver_set_depth(_q _depth)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

@@ -195,9 +195,9 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Supply the Julian date of J2000.0 in two parts.
 
   ```lm2
-  double: day 2451545.0
-  double: fraction 0.0
-  double: measured astro\erfa\eraEpb(day fraction)
+  double: day := 2451545.0
+  double: fraction := 0.0
+  double: measured := astro\erfa\eraEpb(day fraction)
   ```
 
   To choose another instant in the same day, change only the fractional part.
@@ -243,8 +243,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   JulianEpoch:
       return: double
       run:
-          double: day 2451545.0
-          double: fraction 0.0
+          double: day := 2451545.0
+          double: fraction := 0.0
           return: astro\erfa\eraEpj(day fraction)
   ```
 
@@ -695,8 +695,8 @@ Normalization places an angle in a specified range; conversion to hours, degrees
   Measure how far the result of `eraAnpm` lies from `reference`.
 
   ```lm2
-  double: observed astro\erfa\eraAnpm(a)
-  double: difference observed - reference
+  double: observed := astro\erfa\eraAnpm(a)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -848,7 +848,7 @@ Express an angle of −0.1 radians within one turn starting at zero.
 PositiveAngle:
     return: double
     run:
-        double: radians -0.1
+        double: radians := -0.1
         return: astro\erfa\eraAnp(radians)
 ```
 
@@ -2443,9 +2443,9 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Supply the Julian date of J2000.0 in two parts.
 
   ```lm2
-  double: day 2451545.0
-  double: fraction 0.0
-  double: measured astro\erfa\eraS00a(day fraction)
+  double: day := 2451545.0
+  double: fraction := 0.0
+  double: measured := astro\erfa\eraS00a(day fraction)
   ```
 
   To choose another instant in the same day, change only the fractional part.
@@ -2614,8 +2614,8 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
   Compare the result of `eraEpv00` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed astro\erfa\eraEpv00(date1 date2 pvh pvb)
-  int: matches observed = expected
+  int: observed := astro\erfa\eraEpv00(date1 date2 pvh pvb)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3052,8 +3052,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Measure how far the result of `eraFad03` lies from `reference`.
 
   ```lm2
-  double: observed astro\erfa\eraFad03(t)
-  double: difference observed - reference
+  double: observed := astro\erfa\eraFad03(t)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

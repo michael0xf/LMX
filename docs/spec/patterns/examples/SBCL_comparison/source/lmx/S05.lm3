@@ -1,10 +1,10 @@
 Probe:
-    int: calls 0
+    int: calls := 0
     Test:
         int: value
         return: int
         run:
-            Probe\calls += 1
+            Probe\int\calls += 1
             return: value > 0
 
 Example:
@@ -12,9 +12,9 @@ Example:
     return: @
     run:
         throws: copy(@any\throws) copy(@all\throws)
-        Probe\calls := 0
-        int: a (any items Probe\Test\run)
-        int: ac Probe\calls
-        Probe\calls := 0
-        int: b (all items Probe\Test\run)
-        return: (a; ac; b; Probe\calls)
+        Probe\int\calls := 0
+        int: a := (any items Probe\Test\run)
+        int: ac := Probe\int\calls
+        Probe\int\calls := 0
+        int: b := (all items Probe\Test\run)
+        return: (a; ac; b; Probe\int\calls)

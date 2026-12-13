@@ -11,7 +11,7 @@ Express an angle of −0.1 radians within one turn starting at zero.
 PositiveAngle:
     return: double
     run:
-        double: radians -0.1
+        double: radians := -0.1
         return: astro\erfa\eraAnp(radians)
 ```
 
@@ -268,8 +268,8 @@ astro\erfa\eraAnpm(input_a)
 Measure how far the result of `eraAnpm` lies from `reference`.
 
 ```lm2
-double: observed astro\erfa\eraAnpm(a)
-double: difference observed - reference
+double: observed := astro\erfa\eraAnpm(a)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2536,9 +2536,9 @@ astro\erfa\eraEpb(input_dj1 input_dj2)
 Supply the Julian date of J2000.0 in two parts.
 
 ```lm2
-double: day 2451545.0
-double: fraction 0.0
-double: measured astro\erfa\eraEpb(day fraction)
+double: day := 2451545.0
+double: fraction := 0.0
+double: measured := astro\erfa\eraEpb(day fraction)
 ```
 
 To choose another instant in the same day, change only the fractional part.
@@ -2613,8 +2613,8 @@ Convert Julian date 2451545.0 to a Julian epoch.
 JulianEpoch:
     return: double
     run:
-        double: day 2451545.0
-        double: fraction 0.0
+        double: day := 2451545.0
+        double: fraction := 0.0
         return: astro\erfa\eraEpj(day fraction)
 ```
 
@@ -2691,8 +2691,8 @@ astro\erfa\eraEpv00(input_date1 input_date2 input_pvh input_pvb)
 Compare the result of `eraEpv00` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed astro\erfa\eraEpv00(date1 date2 pvh pvb)
-int: matches observed = expected
+int: observed := astro\erfa\eraEpv00(date1 date2 pvh pvb)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2830,8 +2830,8 @@ astro\erfa\eraFad03(input_t)
 Measure how far the result of `eraFad03` lies from `reference`.
 
 ```lm2
-double: observed astro\erfa\eraFad03(t)
-double: difference observed - reference
+double: observed := astro\erfa\eraFad03(t)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -6698,9 +6698,9 @@ astro\erfa\eraS00a(input_date1 input_date2)
 Supply the Julian date of J2000.0 in two parts.
 
 ```lm2
-double: day 2451545.0
-double: fraction 0.0
-double: measured astro\erfa\eraS00a(day fraction)
+double: day := 2451545.0
+double: fraction := 0.0
+double: measured := astro\erfa\eraS00a(day fraction)
 ```
 
 To choose another instant in the same day, change only the fractional part.

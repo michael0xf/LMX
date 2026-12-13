@@ -14,17 +14,17 @@ Clients: [083. Trampoline](083_trampoline_comparision.en.md). One core body serv
 
 ```lmx
 FxBounce:
-    int: done 0
-    @: value 0
-    @: next 0
+    int: done := 0
+    @: value := 0
+    @: next := 0
 
 FxDone:
     @: value
     return: @FxBounce
     done:
-        @: result (int: done 0; @: value 0; @: next 0)
+        @: result := (int: done := 0; @: value := 0; @: next := 0)
         result\done := 1
-        result\value := value
+        result\@\value := value
         return: result
 
 FxMore:
@@ -32,11 +32,11 @@ FxMore:
     return: @
     more:
         throws: FxArity FxKernelFailure FxTypeToken
-        @: shape FxKernel\signature(subject := thunk)
+        @: shape := FxKernel\signature(subject := thunk)
         if: length(shape\inputTypes) != 0
             throw: FxArity()
-        @: result (int: done 0; @: value 0; @: next 0)
-        result\next := thunk
+        @: result := (int: done := 0; @: value := 0; @: next := 0)
+        result\@\next := thunk
         return: result
 
 FxTrampoline:
@@ -44,11 +44,11 @@ FxTrampoline:
     return: @
     trampoline:
         throws: copy(@FxThrows\call)
-        @: empty (copy(()))
+        @: empty := (copy(()))
         while: current\done = 0
-            @: record FxApply\apply(current\next empty)
+            @: record := FxApply\apply(current\@\next empty)
             current := \record
-        return: current\value
+        return: current\@\value
 ```
 
 [Source](examples/lmx/092_trampoline_container_and_runner_implementation.lm3)

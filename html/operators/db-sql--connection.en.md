@@ -439,8 +439,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Compare the result of `PQsendClosePortal` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed db\sql\postgresql_libpq\PQsendClosePortal(conn portal)
-  int: matches observed = expected
+  int: observed := db\sql\postgresql_libpq\PQsendClosePortal(conn portal)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -913,12 +913,12 @@ Open a connection with database options, then configure encoding, limits and cal
   LibpqConninfo:
       return: int
       run:
-          @char: error 0
-          @db\sql\postgresql_libpq\PQconninfoOption: options db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
-          int: databaseFound 0
-          int: userFound 0
+          @char: error := 0
+          @db\sql\postgresql_libpq\PQconninfoOption: options := db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
+          int: databaseFound := 0
+          int: userFound := 0
           Standard\assert(options != 0 && error = 0)
-          @db\sql\postgresql_libpq\PQconninfoOption: option options
+          @db\sql\postgresql_libpq\PQconninfoOption: option := options
           while: option\keyword != 0
               if: Standard\strcmp(option\keyword, "dbname") = 0
                   databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0
@@ -1160,8 +1160,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Save the address returned by `compileoption_get` and check it before accessing the data.
 
   ```lm2
-  const: @char: address db\sql\sqlite3\compileoption_get(N)
-  int: hasAddress address != 0
+  const: @char: address := db\sql\sqlite3\compileoption_get(N)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2228,8 +2228,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Save the address returned by `filename_wal` and check it before accessing the data.
 
   ```lm2
-  const: @char: address db\sql\sqlite3\filename_wal(inputSqlite3Filename1)
-  int: hasAddress address != 0
+  const: @char: address := db\sql\sqlite3\filename_wal(inputSqlite3Filename1)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

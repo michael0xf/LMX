@@ -40,7 +40,7 @@ Example:
     int: limit
     return: int
     run:
-        int: i 1
+        int: i := 1
         while: i < length(xs)
             if: xs[i - 1] > limit && xs[i] > limit
                 return: 1

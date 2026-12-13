@@ -11,7 +11,7 @@
 WebpMajorVersion:
     return: int
     run:
-        int: version image\libwebp\WebPGetDecoderVersion()
+        int: version := image\libwebp\WebPGetDecoderVersion()
         return: version >> 16
 ```
 
@@ -206,8 +206,8 @@ image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
 Сохраним адрес, возвращённый `SharpYuvGetConversionMatrix`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @image\libwebp\SharpYuvConversionMatrix: address image\libwebp\SharpYuvGetConversionMatrix(matrix_type)
-int: hasAddress address != 0
+const: @image\libwebp\SharpYuvConversionMatrix: address := image\libwebp\SharpYuvGetConversionMatrix(matrix_type)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -889,8 +889,8 @@ image\libwebp\WebPAnimEncoderGetError(input_enc)
 Сохраним адрес, возвращённый `WebPAnimEncoderGetError`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address image\libwebp\WebPAnimEncoderGetError(enc)
-int: hasAddress address != 0
+const: @char: address := image\libwebp\WebPAnimEncoderGetError(enc)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2602,13 +2602,13 @@ include: "../bindings/standard.lm2"
 MoreSystemsWebpLossless:
     return: int
     run:
-        []uchar: pixels [20 40 60 255 90 120 150 128]
-        @uchar: encoded 0
-        size_t: size image\libwebp\WebPEncodeLosslessRGBA(@pixels[0] 2 1 8 @encoded)
+        []uchar: pixels := [20 40 60 255 90 120 150 128]
+        @uchar: encoded := 0
+        size_t: size := image\libwebp\WebPEncodeLosslessRGBA(@pixels[0] 2 1 8 @encoded)
         Standard\assert(size > 0 && encoded != 0)
-        int: width 0
-        int: height 0
-        @uchar: restored image\libwebp\WebPDecodeRGBA(encoded size @width @height)
+        int: width := 0
+        int: height := 0
+        @uchar: restored := image\libwebp\WebPDecodeRGBA(encoded size @width @height)
         Standard\assert(restored != 0 && width = 2 && height = 1)
         Standard\assert(Standard\memcmp(restored @pixels[0] 8) = 0)
         image\libwebp\WebPFree(restored)
@@ -2891,8 +2891,8 @@ image\libwebp\WebPGetDemuxVersion()
 Проверим, совпадает ли числовая версия с сохранённой в `expectedVersion`.
 
 ```lm2
-int: versionCode image\libwebp\WebPGetDemuxVersion()
-int: sameVersion versionCode = expectedVersion
+int: versionCode := image\libwebp\WebPGetDemuxVersion()
+int: sameVersion := versionCode = expectedVersion
 ```
 
 При несовпадении у нас есть оба номера версии, их можно вывести вместе.
@@ -2940,8 +2940,8 @@ image\libwebp\WebPGetEncoderVersion()
 Проверим, совпадает ли числовая версия с сохранённой в `expectedVersion`.
 
 ```lm2
-int: versionCode image\libwebp\WebPGetEncoderVersion()
-int: sameVersion versionCode = expectedVersion
+int: versionCode := image\libwebp\WebPGetEncoderVersion()
+int: sameVersion := versionCode = expectedVersion
 ```
 
 При несовпадении у нас есть оба номера версии, их можно вывести вместе.

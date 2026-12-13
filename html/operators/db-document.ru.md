@@ -507,8 +507,8 @@
   Проверим, совпадает ли числовая версия с сохранённой в `expectedVersion`.
 
   ```lm2
-  int32_t: versionCode db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(params)
-  int: sameVersion versionCode = expectedVersion
+  int32_t: versionCode := db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(params)
+  int: sameVersion := versionCode = expectedVersion
   ```
 
   При несовпадении у нас есть оба номера версии, их можно вывести вместе.
@@ -980,8 +980,8 @@
   Сохраним ответ `mongoc_database_drop` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_database_drop(database givenError)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_database_drop(database givenError)
   if: flag
       matches += 1
   ```
@@ -1488,8 +1488,8 @@ BCON строит BSON из последовательности описани�
   Измерим отклонение результата `bcon_ensure_double` от опорного значения `reference`.
 
   ```lm2
-  double: observed db\document\mongo_c_driver\bcon_ensure_double(_t)
-  double: difference observed - reference
+  double: observed := db\document\mongo_c_driver\bcon_ensure_double(_t)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1876,8 +1876,8 @@ BCON строит BSON из последовательности описани�
   Сравним результат `mcd_rpc_op_kill_cursors_get_number_of_cursor_ids` с порогом 16, включая саму границу.
 
   ```lm2
-  int32_t: measured db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc)
-  int: atLeast16 measured >= 16
+  int32_t: measured := db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2877,8 +2877,8 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
   Сохраним ответ `mongoc_gridfs_file_save` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_gridfs_file_save(file)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_gridfs_file_save(file)
   if: flag
       matches += 1
   ```
@@ -4009,8 +4009,8 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   Сохраним адрес, возвращённый `mongoc_get_version`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address db\document\mongo_c_driver\mongoc_get_version()
-  int: hasAddress address != 0
+  const: @char: address := db\document\mongo_c_driver\mongoc_get_version()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

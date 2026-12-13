@@ -11,7 +11,7 @@ Map 32-bit PCG state 42 to an output word.
 OutputWord:
     return: uint32_t
     run:
-        uint32_t: state 42
+        uint32_t: state := 42
         return: random\pcg_c\pcg_output_rxs_m_xs_32_32(state)
 ```
 
@@ -112,8 +112,8 @@ random\pcg_c\pcg32_boundedrand(input_bound)
 Roll a six-sided die.
 
 ```lm2
-uint32_t: sides 6
-uint32_t: face random\pcg_c\pcg32_boundedrand(sides) + 1
+uint32_t: sides := 6
+uint32_t: face := random\pcg_c\pcg32_boundedrand(sides) + 1
 ```
 
 The call yields 0 through 5. Adding one produces 1 through 6.
@@ -152,8 +152,8 @@ random\pcg_c\pcg32_random()
 Compare the result of `pcg32_random` with a reference value `expected` of the same type.
 
 ```lm2
-uint32_t: observed random\pcg_c\pcg32_random()
-int: matches observed = expected
+uint32_t: observed := random\pcg_c\pcg32_random()
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -915,8 +915,8 @@ random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 Compare the result of `pcg_mcg_16_rxs_m_8_boundedrand_r` with a reference value `expected` of the same type.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng bound)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng bound)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -957,8 +957,8 @@ random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
 Compare the result of `pcg_mcg_16_rxs_m_8_random_r` with a reference value `expected` of the same type.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2358,8 +2358,8 @@ random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 Compare the result of `pcg_oneseq_16_rxs_m_8_boundedrand_r` with a reference value `expected` of the same type.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng bound)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng bound)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2402,8 +2402,8 @@ random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
 Compare the result of `pcg_oneseq_16_rxs_m_8_random_r` with a reference value `expected` of the same type.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3672,8 +3672,8 @@ random\pcg_c\pcg_output_rxs_m_16_8(input_state)
 Compare the result of `pcg_output_rxs_m_16_8` with a reference value `expected` of the same type.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_output_rxs_m_16_8(state)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_output_rxs_m_16_8(state)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4934,8 +4934,8 @@ random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 Compare the result of `pcg_setseq_16_rxs_m_8_boundedrand_r` with a reference value `expected` of the same type.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng bound)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng bound)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4976,8 +4976,8 @@ random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
 Compare the result of `pcg_setseq_16_rxs_m_8_random_r` with a reference value `expected` of the same type.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5813,11 +5813,11 @@ PcgSixSidedDie:
     return: int
     run:
         random\pcg_c\struct_pcg_state_setseq_64: generator
-        [6]uint32_t: expected [4, 4, 3, 2, 2, 5]
+        [6]uint32_t: expected := [4, 4, 3, 2, 2, 5]
         random\pcg_setseq_64_srandom_r(@generator 42 54)
-        int: i 0
+        int: i := 0
         while: i < 6
-            uint32_t: face 1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6)
+            uint32_t: face := 1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6)
             Standard\assert(face >= 1)
             Standard\assert(face <= 6)
             Standard\assert(face = expected[i])
@@ -5877,7 +5877,7 @@ PcgRepeatableSequence:
         [6]uint32_t: sequence
         random\pcg_setseq_64_srandom_r(@first 42 54)
         random\pcg_setseq_64_srandom_r(@second 42 54)
-        int: i 0
+        int: i := 0
         while: i < 6
             sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
             Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
@@ -6748,8 +6748,8 @@ random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 Compare the result of `pcg_unique_16_rxs_m_8_boundedrand_r` with a reference value `expected` of the same type.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6790,8 +6790,8 @@ random\pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
 Compare the result of `pcg_unique_16_rxs_m_8_random_r` with a reference value `expected` of the same type.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_unique_16_rxs_m_8_random_r(rng)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_unique_16_rxs_m_8_random_r(rng)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

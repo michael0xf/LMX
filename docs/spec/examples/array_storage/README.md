@@ -145,7 +145,7 @@ Example:
     return: @
     run:
         throws: copy(@slice\throws)
-        @: selected arr[1:7:2]
+        @: selected := arr[1:7:2]
         return: (length(arr) arr[5] arr[1][0][1] length(selected) selected[2])
 ```
 
@@ -170,35 +170,36 @@ Example:
 Example:
     return: @
     run:
-        []int: arr2 [10 20]
-        @: wrapper [arr2]
-        @: empty []
+        []int: arr2 := [10 20]
+        @: wrapper := [arr2]
+        @: empty := []
         arr2[1] := 21
         return: (length(wrapper) wrapper[0]\[1] length(empty))
 ```
 
 ### 004_ordinary_structure_paths.lm3
 
-Положительная форма: Обычный указатель named адресует исходную вложенную Structure. Указатель @[]@ indexed открывает её raw pointer storage: запись indexed[1] меняет адрес, хранимый в слоте second, на адрес из replacement[0]. Имя привязано к прежнему слоту; записи и их parent не копируются.
+Положительная форма: Полный путь `struct\struct2\field\int` и индексный путь `struct[0]\[0]\[0]` приводят к одной структуре. Запись `indexed[1] := replacement[0]` меняет адрес в слоте `second`. Все три чтения дают 21. Имя остаётся у слота.
 
 ```lmx
 struct:
     struct2:
         field:
-            int: first 10
-            int: second 20
+            int:
+                first := 10
+                second := 20
 
 Replacement:
-    int: second 21
+    int: second := 21
 
 Example:
     return: @
     run:
-        @: named @struct\struct2\field
-        @[]@: indexed @struct[0]\[0]
-        @[]@: replacement @Replacement
+        @: named := @struct\struct2\field\int
+        @[]@: indexed := @struct[0]\[0]\[0]
+        @[]@: replacement := @Replacement\int
         indexed[1] := replacement[0]
-        return: (named\second struct\struct2\field\second indexed\second)
+        return: (named\second struct\struct2\field\int\second indexed\second)
 ```
 
 ### 005_axis_depth.lm3
@@ -211,7 +212,7 @@ Example:
     return: @
     run:
         throws: copy(@`+`\throws)
-        @: shifted arr .(3)+ 10
+        @: shifted := arr .(3)+ 10
         return: (length(arr) arr[5] shifted[5] shifted[1][0][1])
 ```
 
@@ -221,16 +222,16 @@ Example:
 
 ```lmx
 Example:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
+    int: a := 1
+    int: b := 2
+    int: c := 3
+    int: d := 4
     return: @
     run:
-        @: semicolon ([][]int: [a b c; a b d; a b c])
-        @: grouped ([][]int: [[a b c] [a b d] [a b c]])
-        @: numericSemicolon ([][]int: [1 2; 3 4; 5 6])
-        @: numericGrouped ([][]int: [[1 2] [3 4] [5 6]])
+        @: semicolon := ([][]int: [a b c; a b d; a b c])
+        @: grouped := ([][]int: [[a b c] [a b d] [a b c]])
+        @: numericSemicolon := ([][]int: [1 2; 3 4; 5 6])
+        @: numericGrouped := ([][]int: [[1 2] [3 4] [5 6]])
         return: (semicolon grouped numericSemicolon numericGrouped)
 ```
 
@@ -240,10 +241,10 @@ Example:
 
 ```lmx
 Example:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
+    int: a := 1
+    int: b := 2
+    int: c := 3
+    int: d := 4
     Square:
         Struct: [a b c] [a b d] [a b c d]
     Round:
@@ -309,8 +310,8 @@ Example:
     run:
         []int: empty
         [2]int: destination
-        [2]int: source [8 13]
-        @[]int: alias @destination
+        [2]int: source := [8 13]
+        @[]int: alias := @destination
         destination := source
         source[0] := 21
         return: (length(empty) destination[0] alias[1] length(destination))
@@ -324,17 +325,17 @@ Example:
 Example:
     return: @
     run:
-        [2]int: first [1 2]
-        [2]int: second [8 13]
-        @[]int: p @first
+        [2]int: first := [1 2]
+        [2]int: second := [8 13]
+        @[]int: p := @first
         p := second
-        int: copied first[0]
+        int: copied := first[0]
         p := @second
         p[1] := 21
-        int: scalar 7
-        @int: pointer @scalar
+        int: scalar := 7
+        @int: pointer := @scalar
         pointer := 0
-        @: rawAddress 0
+        @: rawAddress := 0
         rawAddress := 16384
         rawAddress := 0
         return: (copied first[1] second[1] scalar)
@@ -356,11 +357,11 @@ Example:
 
 ```lmx
 Example:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
+    int: a := 1
+    int: b := 2
+    int: c := 3
+    int: d := 4
+    int: e := 5
     return: @
     run:
         return: ([][]int: [a b c; a b c d; a b c d e])
@@ -372,11 +373,11 @@ Example:
 
 ```lmx
 Example:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
-    int: e 5
+    int: a := 1
+    int: b := 2
+    int: c := 3
+    int: d := 4
+    int: e := 5
     return: @
     run:
         return: ([][]int: [[a b c] [a b c d] [a b c d e]])
@@ -388,10 +389,10 @@ Example:
 
 ```lmx
 Example:
-    int: a 1
-    int: b 2
-    int: c 3
-    int: d 4
+    int: a := 1
+    int: b := 2
+    int: c := 3
+    int: d := 4
     return: @
     run:
         return: ([][]int: [[a b c] [a b d] [a b c d]])

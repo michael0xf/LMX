@@ -8,7 +8,7 @@ Publisher:
         sendEvent(destination := stock, quantity := quantity)
 
 Consumer:
-    int: total 0
+    int: total := 0
     int: quantity
     receiveEvent:
-        node\total += quantity
+        node\int\total += quantity

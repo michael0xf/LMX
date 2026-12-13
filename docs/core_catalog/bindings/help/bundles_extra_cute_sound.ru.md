@@ -12,7 +12,7 @@ MonoSource:
     const: @audio\cute_sound\cs_audio_source_t: recording
     return: int
     run:
-        int: channels audio\cute_sound\cs_get_channel_count(recording)
+        int: channels := audio\cute_sound\cs_get_channel_count(recording)
         return: channels = 1
 ```
 
@@ -354,8 +354,8 @@ audio\cute_sound\cs_load_ogg(input_path input_err)
 Сохраним адрес, возвращённый `cs_load_ogg`, и проверим его перед обращением к данным.
 
 ```lm2
-@audio\cute_sound\cs_audio_source_t: address audio\cute_sound\cs_load_ogg(path err)
-int: hasAddress address != 0
+@audio\cute_sound\cs_audio_source_t: address := audio\cute_sound\cs_load_ogg(path err)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -952,7 +952,7 @@ MoreSystemsCuteSoundWav:
     return: int
     run:
         audio\cute_sound\cs_error_t: error
-        @audio\cute_sound\cs_audio_source_t: source audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] length(SystemsFixtures\wav) @error)
+        @audio\cute_sound\cs_audio_source_t: source := audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] length(SystemsFixtures\wav) @error)
         Standard\assert(source != 0 && error = CuteSoundNative\CUTE_SOUND_ERROR_NONE())
         Standard\assert(audio\cute_sound\cs_get_sample_rate(source) = 8000 && audio\cute_sound\cs_get_channel_count(source) = 1)
         Standard\assert(audio\cute_sound\cs_get_sample_count(source) = 4)
@@ -1051,8 +1051,8 @@ audio\cute_sound\cs_set_global_pan(input_pan_0_to_1)
 Поместим звук в центр стереополя.
 
 ```lm2
-float: left 0.0
-float: right 1.0
+float: left := 0.0
+float: right := 1.0
 audio\cute_sound\cs_set_global_pan((left + right) / 2.0)
 ```
 
@@ -1288,8 +1288,8 @@ audio\cute_sound\cs_sound_get_pan(input_sound)
 Измерим отклонение результата `cs_sound_get_pan` от опорного значения `reference`.
 
 ```lm2
-float: observed audio\cute_sound\cs_sound_get_pan(sound)
-float: difference observed - reference
+float: observed := audio\cute_sound\cs_sound_get_pan(sound)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1330,8 +1330,8 @@ audio\cute_sound\cs_sound_get_pitch(input_sound)
 Измерим отклонение результата `cs_sound_get_pitch` от опорного значения `reference`.
 
 ```lm2
-float: observed audio\cute_sound\cs_sound_get_pitch(sound)
-float: difference observed - reference
+float: observed := audio\cute_sound\cs_sound_get_pitch(sound)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

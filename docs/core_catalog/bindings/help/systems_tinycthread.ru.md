@@ -697,8 +697,8 @@ os\thread\tinycthread\thrd_sleep(input_time_point input_remaining)
 Сверим ответ `thrd_sleep` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed os\thread\tinycthread\thrd_sleep(time_point remaining)
-int: matches observed = expected
+int: observed := os\thread\tinycthread\thrd_sleep(time_point remaining)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -791,11 +791,11 @@ MoreSystemsThreadLocalSlot:
     return: int
     run:
         os\thread\tinycthread\tss_t: key
-        int: counter 42
+        int: counter := 42
         Standard\assert(os\thread\tinycthread\tss_create(@key 0) = TinycthreadNative\thrd_success())
         Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
         Standard\assert(os\thread\tinycthread\tss_set(key @counter) = TinycthreadNative\thrd_success())
-        @int: saved os\thread\tinycthread\tss_get(key)
+        @int: saved := os\thread\tinycthread\tss_get(key)
         Standard\assert(saved = @counter && saved[0] = 42)
         Standard\assert(os\thread\tinycthread\tss_set(key 0) = TinycthreadNative\thrd_success())
         Standard\assert(os\thread\tinycthread\tss_get(key) = 0)

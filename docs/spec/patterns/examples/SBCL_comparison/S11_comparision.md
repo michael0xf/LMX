@@ -91,8 +91,8 @@ Total:
     []int: items
     return: int
     sum:
-        int: result 0
-        int: i 0
+        int: result := 0
+        int: i := 0
         while: i < length(items)
             result += items[i]
             i += 1
@@ -104,8 +104,8 @@ Example:
     []int: credits
     return: @
     run:
-        int: charged Total\sum(charges)
-        int: credited Total\sum(credits)
+        int: charged := Total\sum(charges)
+        int: credited := Total\sum(credits)
         return: (charged; credited; opening + charged - credited)
 ```
 
@@ -120,8 +120,8 @@ Example:
     []int: credits
     return: @
     run:
-        int: charged (+ 0 copy(charges))
-        int: credited (+ 0 copy(credits))
+        int: charged := (+ 0 copy(charges))
+        int: credited := (+ 0 copy(credits))
         return: (charged; credited; opening + charged - credited)
 ```
 

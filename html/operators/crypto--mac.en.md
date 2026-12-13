@@ -432,9 +432,9 @@ The context retains the algorithm and key between successive message chunks.
   Run the CMAC self-test quietly.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_cmac_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_cmac_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -1507,9 +1507,9 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Run the HMAC_DRBG self-test quietly.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_hmac_drbg_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_hmac_drbg_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -2465,9 +2465,9 @@ Authentication and verification use a key and the exact message byte sequence.
   Run the POLY1305 self-test quietly.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_poly1305_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_poly1305_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.

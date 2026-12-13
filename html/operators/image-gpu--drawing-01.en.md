@@ -462,8 +462,8 @@ DispatchSize:
   Record the answer from `GetRenderDrawBlendMode` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\GetRenderDrawBlendMode(renderer blendMode)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\GetRenderDrawBlendMode(renderer blendMode)
   if: flag
       matches += 1
   ```
@@ -713,8 +713,8 @@ DispatchSize:
   Save the address returned by `BeginGPUCopyPass` and check it before accessing the data.
 
   ```lm2
-  @image\gpu\sdl\SDL_GPUCopyPass: address image\gpu\sdl\BeginGPUCopyPass(command_buffer)
-  int: hasAddress address != 0
+  @image\gpu\sdl\SDL_GPUCopyPass: address := image\gpu\sdl\BeginGPUCopyPass(command_buffer)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1763,8 +1763,8 @@ DispatchSize:
   Record the answer from `RenderClear` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\RenderClear(renderer)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\RenderClear(renderer)
   if: flag
       matches += 1
   ```
@@ -4435,8 +4435,8 @@ DispatchSize:
   Record the answer from `sg_add_commit_listener` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sokol\sg_add_commit_listener(listener)
+  int: matches := 0
+  native_bool: flag := image\gpu\sokol\sg_add_commit_listener(listener)
   if: flag
       matches += 1
   ```

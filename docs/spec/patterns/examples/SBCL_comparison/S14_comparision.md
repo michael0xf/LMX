@@ -61,7 +61,7 @@ Example:
         compute:
             if: k = 0
                 return: 1
-            int: factor k
+            int: factor := k
             return: factor * compute(factor - 1)
     ---
     run:

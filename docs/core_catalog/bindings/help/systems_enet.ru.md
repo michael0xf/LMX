@@ -1068,8 +1068,8 @@ include: "../bindings/extensions/systems_enet.lm2"
 MoreSystemsEnetPacketResize:
     return: int
     run:
-        []uchar: first [1 2 3 4]
-        @net\enet\ENetPacket: packet net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
+        []uchar: first := [1 2 3 4]
+        @net\enet\ENetPacket: packet := net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
         Standard\assert(packet != 0 && packet\dataLength = 4)
         Standard\assert(net\enet\enet_packet_resize(packet 6) = 0)
         Standard\assert(packet\dataLength = 6 && Standard\memcmp(packet\data @first[0] 4) = 0)
@@ -1149,8 +1149,8 @@ net\enet\enet_packet_resize(input_arg1 input_arg2)
 Проверим, успешно ли завершился вызов `enet_packet_resize`.
 
 ```lm2
-int: status net\enet\enet_packet_resize(inputENetPacket1 inputSizeT2)
-int: succeeded status = 0
+int: status := net\enet\enet_packet_resize(inputENetPacket1 inputSizeT2)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1602,8 +1602,8 @@ net\enet\enet_peer_receive(input_arg1 input_channelID)
 Сохраним адрес, возвращённый `enet_peer_receive`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\enet\ENetPacket: address net\enet\enet_peer_receive(inputENetPeer1 channelID)
-int: hasAddress address != 0
+@net\enet\ENetPacket: address := net\enet\enet_peer_receive(inputENetPeer1 channelID)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1891,8 +1891,8 @@ net\enet\enet_protocol_command_size(input_arg1)
 Сравним результат `enet_protocol_command_size` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured net\enet\enet_protocol_command_size(inputEnetUint81)
-int: atLeast16 measured >= 16
+size_t: measured := net\enet\enet_protocol_command_size(inputEnetUint81)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

@@ -11,8 +11,8 @@ SpiffsRemount:
         [512]uint8_t: work
         [6]char: output
         Standard\memset(@output[0], 0, 6)
-        @: descriptors Standard\malloc(4096)
-        @: cache Standard\malloc(4096)
+        @: descriptors := Standard\malloc(4096)
+        @: cache := Standard\malloc(4096)
         Standard\assert(descriptors != 0 && cache != 0)
         Standard\memset(@filesystem, 0, sizeof(filesystem))
         Standard\memset(@options, 0, sizeof(options))

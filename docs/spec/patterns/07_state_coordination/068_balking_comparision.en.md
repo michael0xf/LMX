@@ -14,15 +14,15 @@ The flag is not a durable lock and does not publish arbitrary memory between Mes
 
 ```lmx
 SaveMessage:
-    int: busy 0
+    int: busy := 0
     return: int
     start:
-        if: node\busy = 1
+        if: node\int\busy = 1
             return: 0
-        node\busy := 1
+        node\int\busy := 1
         return: 1
     finish:
-        node\busy := 0
+        node\int\busy := 0
         return: 1
 ```
 

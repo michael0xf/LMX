@@ -53,8 +53,8 @@ Window selects the window whose unfinished IME composition is cleared.
   Record the answer from `ClearComposition` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\ClearComposition(window)
+  int: matches := 0
+  native_bool: flag := io\input\sdl\ClearComposition(window)
   if: flag
       matches += 1
   ```
@@ -139,8 +139,8 @@ Name is the textual key name for GetKeyFromName; key is an SDL_Keycode for the r
   Save the address returned by `GetKeyName` and check it before accessing the data.
 
   ```lm2
-  const: @char: address io\input\sdl\GetKeyName(key)
-  int: hasAddress address != 0
+  const: @char: address := io\input\sdl\GetKeyName(key)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -542,8 +542,8 @@ Key codes and text input have separate representations; use the form matching th
   Record the answer from `HasKeyboard` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\HasKeyboard()
+  int: matches := 0
+  native_bool: flag := io\input\sdl\HasKeyboard()
   if: flag
       matches += 1
   ```
@@ -1150,8 +1150,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   Record the answer from `HasMouse` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\HasMouse()
+  int: matches := 0
+  native_bool: flag := io\input\sdl\HasMouse()
   if: flag
       matches += 1
   ```
@@ -1519,8 +1519,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Save the address returned by `CreateSystemCursor` and check it before accessing the data.
 
   ```lm2
-  @io\input\sdl\SDL_Cursor: address io\input\sdl\CreateSystemCursor(id)
-  int: hasAddress address != 0
+  @io\input\sdl\SDL_Cursor: address := io\input\sdl\CreateSystemCursor(id)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1907,8 +1907,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   Record the answer from `GetWindowRelativeMouseMode` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\GetWindowRelativeMouseMode(window)
+  int: matches := 0
+  native_bool: flag := io\input\sdl\GetWindowRelativeMouseMode(window)
   if: flag
       matches += 1
   ```
@@ -1959,8 +1959,8 @@ Instance_id is the SDL_MouseID of the mouse whose name is requested.
   Save the address returned by `GetMouseNameForID` and check it before accessing the data.
 
   ```lm2
-  const: @char: address io\input\sdl\GetMouseNameForID(instance_id)
-  int: hasAddress address != 0
+  const: @char: address := io\input\sdl\GetMouseNameForID(instance_id)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2010,8 +2010,8 @@ No arguments. IsMouseHaptic checks haptic support; OpenHapticFromMouse opens the
   Record the answer from `IsMouseHaptic` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\IsMouseHaptic()
+  int: matches := 0
+  native_bool: flag := io\input\sdl\IsMouseHaptic()
   if: flag
       matches += 1
   ```
@@ -2095,8 +2095,8 @@ Settings control subsequent work; a callback connects an event to an application
   Record the answer from `SetCursor` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\SetCursor(cursor)
+  int: matches := 0
+  native_bool: flag := io\input\sdl\SetCursor(cursor)
   if: flag
       matches += 1
   ```
@@ -2620,8 +2620,8 @@ Mappings associate controls on a particular device with standard gamepad control
   Record the answer from `SetGamepadMapping` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\SetGamepadMapping(instance_id mapping)
+  int: matches := 0
+  native_bool: flag := io\input\sdl\SetGamepadMapping(instance_id mapping)
   if: flag
       matches += 1
   ```
@@ -2832,8 +2832,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   Record the answer from `HasGamepad` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\HasGamepad()
+  int: matches := 0
+  native_bool: flag := io\input\sdl\HasGamepad()
   if: flag
       matches += 1
   ```
@@ -3641,8 +3641,8 @@ An axis, ball or hat value describes the current position of that input control.
   Compare the result of `GetNumJoystickHats` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured io\input\sdl\GetNumJoystickHats(joystick)
-  int: atLeast16 measured >= 16
+  int: measured := io\input\sdl\GetNumJoystickHats(joystick)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4098,8 +4098,8 @@ Functions read button states and associate identifiers with labels.
   Compare the result of `GetNumJoystickButtons` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured io\input\sdl\GetNumJoystickButtons(joystick)
-  int: atLeast16 measured >= 16
+  int: measured := io\input\sdl\GetNumJoystickButtons(joystick)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4399,8 +4399,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   Compare the result of `GetNumGamepadTouchpads` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured io\input\sdl\GetNumGamepadTouchpads(gamepad)
-  int: atLeast16 measured >= 16
+  int: measured := io\input\sdl\GetNumGamepadTouchpads(gamepad)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4712,8 +4712,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `GetGamepads` and check it before accessing the data.
 
   ```lm2
-  @io\input\sdl\SDL_JoystickID: address io\input\sdl\GetGamepads(count)
-  int: hasAddress address != 0
+  @io\input\sdl\SDL_JoystickID: address := io\input\sdl\GetGamepads(count)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -6653,8 +6653,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Record the answer from `IsJoystickHaptic` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\IsJoystickHaptic(joystick)
+  int: matches := 0
+  native_bool: flag := io\input\sdl\IsJoystickHaptic(joystick)
   if: flag
       matches += 1
   ```
@@ -7030,8 +7030,8 @@ Instance_id is the device SDL_JoystickID; Open returns an open gamepad or joysti
   Save the address returned by `OpenGamepad` and check it before accessing the data.
 
   ```lm2
-  @io\input\sdl\SDL_Gamepad: address io\input\sdl\OpenGamepad(instance_id)
-  int: hasAddress address != 0
+  @io\input\sdl\SDL_Gamepad: address := io\input\sdl\OpenGamepad(instance_id)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7812,9 +7812,9 @@ The device receives vibration, haptic-effect or light-indicator settings.
   A directional effect in a plane requires at least two axes. Check the open haptic device.
 
   ```lm2
-  int: axes io\input\sdl\GetNumHapticAxes(device)
-  int: enoughAxes axes >= 2
-  int: failed axes < 0
+  int: axes := io\input\sdl\GetNumHapticAxes(device)
+  int: enoughAxes := axes >= 2
+  int: failed := axes < 0
   ```
 
   A result of 0 or 1 means too few axes. A result of −1 means the query failed and the axis count is unknown.
@@ -8498,8 +8498,8 @@ The following methods operate on the selected family’s state and data.
   Record the answer from `HasEvent` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\HasEvent(givenType)
+  int: matches := 0
+  native_bool: flag := io\input\sdl\HasEvent(givenType)
   if: flag
       matches += 1
   ```
@@ -8994,8 +8994,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Record the answer from `GetEventFilter` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\GetEventFilter(filter userdata)
+  int: matches := 0
+  native_bool: flag := io\input\sdl\GetEventFilter(filter userdata)
   if: flag
       matches += 1
   ```

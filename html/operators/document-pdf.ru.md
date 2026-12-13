@@ -86,13 +86,13 @@
   PdfgenPage:
       return: int
       run:
-          @document\pdf\pdfgen\struct_pdf_doc: pdfDocument document\pdf\pdf_create(200, 100, 0)
+          @document\pdf\pdfgen\struct_pdf_doc: pdfDocument := document\pdf\pdf_create(200, 100, 0)
           float: width
           [5]char: signature
-          @Standard\File: file Standard\tmpfile()
+          @Standard\File: file := Standard\tmpfile()
           Standard\assert(pdfDocument != 0 && file != 0)
           Standard\assert(document\pdf\pdf_set_font(pdfDocument, "Courier") = 0)
-          @document\pdf\pdfgen\struct_pdf_object: page document\pdf\pdf_append_page(pdfDocument)
+          @document\pdf\pdfgen\struct_pdf_object: page := document\pdf\pdf_append_page(pdfDocument)
           Standard\assert(page != 0)
           Standard\assert(document\pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative\PDF_BLACK()) = 0)
           Standard\assert(document\pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
@@ -907,8 +907,8 @@
   Сравним результат `pdfioObjGetLength` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured document\pdf\pdfio\pdfioObjGetLength(obj)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\pdf\pdfio\pdfioObjGetLength(obj)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1504,8 +1504,8 @@
   Сравним результат `pdfioDictGetNumPairs` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured document\pdf\pdfio\pdfioDictGetNumPairs(dict)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\pdf\pdfio\pdfioDictGetNumPairs(dict)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1747,8 +1747,8 @@
   Сохраним ответ `pdfioStreamClose` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\pdf\pdfio\pdfioStreamClose(st)
+  int: matches := 0
+  native_bool: flag := document\pdf\pdfio\pdfioStreamClose(st)
   if: flag
       matches += 1
   ```
@@ -2071,8 +2071,8 @@
   Сохраним ответ `pdfioContentSave` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\pdf\pdfio\pdfioContentSave(st)
+  int: matches := 0
+  native_bool: flag := document\pdf\pdfio\pdfioContentSave(st)
   if: flag
       matches += 1
   ```
@@ -2367,8 +2367,8 @@
   Сохраним адрес, возвращённый `ttfGetVersion`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address document\pdf\pdfio\ttfGetVersion(font)
-  int: hasAddress address != 0
+  const: @char: address := document\pdf\pdfio\ttfGetVersion(font)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2462,8 +2462,8 @@
   Измерим отклонение результата `pdf_height` от опорного значения `reference`.
 
   ```lm2
-  float: observed document\pdf\pdfgen\pdf_height(pdf)
-  float: difference observed - reference
+  float: observed := document\pdf\pdfgen\pdf_height(pdf)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2583,12 +2583,12 @@
           box\y1 := 0
           box\x2 := 200
           box\y2 := 100
-          @document\pdf\pdfio\pdfio_file_t: file document\pdf\pdfioFileCreate("notes.pdf", "1.7", @box, @box, 0, 0)
+          @document\pdf\pdfio\pdfio_file_t: file := document\pdf\pdfioFileCreate("notes.pdf", "1.7", @box, @box, 0, 0)
           Standard\assert(file != 0)
           document\pdf\pdfioFileSetTitle(file, "Field notes")
-          @document\pdf\pdfio\pdfio_dict_t: page document\pdf\pdfioDictCreate(file)
+          @document\pdf\pdfio\pdfio_dict_t: page := document\pdf\pdfioDictCreate(file)
           Standard\assert(page != 0)
-          @document\pdf\pdfio\pdfio_stream_t: stream document\pdf\pdfioFileCreatePage(file, page)
+          @document\pdf\pdfio\pdfio_stream_t: stream := document\pdf\pdfioFileCreatePage(file, page)
           Standard\assert(stream != 0)
           Standard\assert(document\pdf\pdfioStreamClose(stream))
           Standard\assert(document\pdf\pdfioFileClose(file))
@@ -2743,7 +2743,7 @@ TextWidth:
     const: @document\pdf\pdfgen\struct_pdf_doc: page
     return: float
     run:
-        float: width document\pdf\pdfgen\pdf_width(page)
+        float: width := document\pdf\pdfgen\pdf_width(page)
         return: width - 40.0
 ```
 
@@ -3425,8 +3425,8 @@ PdfArraySize:
   Сравним результат `ttfGetNumFonts` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured document\pdf\pdfio\ttfGetNumFonts(font)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\pdf\pdfio\ttfGetNumFonts(font)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4146,8 +4146,8 @@ PdfArraySize:
   Сохраним ответ `pdfioContentStroke` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\pdf\pdfio\pdfioContentStroke(st)
+  int: matches := 0
+  native_bool: flag := document\pdf\pdfio\pdfioContentStroke(st)
   if: flag
       matches += 1
   ```
@@ -4327,8 +4327,8 @@ PdfArraySize:
   Сравним результат `pdfioImageGetBytesPerLine` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured document\pdf\pdfio\pdfioImageGetBytesPerLine(obj)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\pdf\pdfio\pdfioImageGetBytesPerLine(obj)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4417,8 +4417,8 @@ PdfArraySize:
   Сверим ответ `pdf_add_bookmark` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed document\pdf\pdfgen\pdf_add_bookmark(pdf page parent name)
-  int: matches observed = expected
+  int: observed := document\pdf\pdfgen\pdf_add_bookmark(pdf page parent name)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

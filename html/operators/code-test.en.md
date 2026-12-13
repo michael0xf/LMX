@@ -91,8 +91,8 @@ Assertions distinguish data types, precision and expected relationships; failure
   Compare the result of `SDLTest_AssertSummaryToTestResult` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed code\test\sdl\SDLTest_AssertSummaryToTestResult()
-  int: matches observed = expected
+  int: observed := code\test\sdl\SDLTest_AssertSummaryToTestResult()
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -246,8 +246,8 @@ Supporting methods display results and information in a test application.
   Record the answer from `SDLTest_DrawString` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag code\test\sdl\SDLTest_DrawString(renderer x y s)
+  int: matches := 0
+  native_bool: flag := code\test\sdl\SDLTest_DrawString(renderer x y s)
   if: flag
       matches += 1
   ```
@@ -816,8 +816,8 @@ A runner defines the start, execution and completion of a set of checks.
   Record the answer from `SDLTest_Crc32Done` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag code\test\sdl\SDLTest_Crc32Done(crcContext)
+  int: matches := 0
+  native_bool: flag := code\test\sdl\SDLTest_Crc32Done(crcContext)
   if: flag
       matches += 1
   ```
@@ -1292,8 +1292,8 @@ Generators prepare assertion values and exercise different input cases.
   Save the address returned by `SDLTest_RandomAsciiStringOfSize` and check it before accessing the data.
 
   ```lm2
-  @char: address code\test\sdl\SDLTest_RandomAsciiStringOfSize(size)
-  int: hasAddress address != 0
+  @char: address := code\test\sdl\SDLTest_RandomAsciiStringOfSize(size)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

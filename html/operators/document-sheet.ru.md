@@ -449,7 +449,7 @@
   XlsxioCells:
       return: int
       run:
-          document\sheet\xlsxio\xlsxiowriter: writer document\sheet\xlsxiowrite_open("values.xlsx", "Measures")
+          document\sheet\xlsxio\xlsxiowriter: writer := document\sheet\xlsxiowrite_open("values.xlsx", "Measures")
           int64_t: first
           int64_t: second
           Standard\assert(writer != 0)
@@ -457,9 +457,9 @@
           document\sheet\xlsxiowrite_add_cell_int(writer, 30)
           document\sheet\xlsxiowrite_next_row(writer)
           Standard\assert(document\sheet\xlsxiowrite_close(writer) = 0)
-          document\sheet\xlsxio\xlsxioreader: reader document\sheet\xlsxioread_open("values.xlsx")
+          document\sheet\xlsxio\xlsxioreader: reader := document\sheet\xlsxioread_open("values.xlsx")
           Standard\assert(reader != 0)
-          document\sheet\xlsxio\xlsxioreadersheet: worksheet document\sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative\XLSXIOREAD_SKIP_EMPTY_ROWS())
+          document\sheet\xlsxio\xlsxioreadersheet: worksheet := document\sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative\XLSXIOREAD_SKIP_EMPTY_ROWS())
           Standard\assert(worksheet != 0 && document\sheet\xlsxioread_sheet_next_row(worksheet))
           Standard\assert(document\sheet\xlsxioread_sheet_next_cell_int(worksheet, @first) && first = 12)
           Standard\assert(document\sheet\xlsxioread_sheet_next_cell_int(worksheet, @second) && second = 30)
@@ -634,8 +634,8 @@
 PaletteColour:
     return: document\sheet\libxls\DWORD
     run:
-        const: document\sheet\libxls\WORD: index 8
-        document\sheet\libxls\WORD: fallback 0
+        const: document\sheet\libxls\WORD: index := 8
+        document\sheet\libxls\WORD: fallback := 0
         return: document\sheet\libxls\xls_getColor(index fallback)
 ```
 
@@ -858,8 +858,8 @@ CurrentColumn:
   Сохраним адрес, возвращённый `xlsxioread_sheetlist_next`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\sheet\xlsxio\DLL_EXPORT_XLSXIO_const_XLSXIOCHAR: address document\sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle)
-  int: hasAddress address != 0
+  @document\sheet\xlsxio\DLL_EXPORT_XLSXIO_const_XLSXIOCHAR: address := document\sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1115,8 +1115,8 @@ CurrentColumn:
   Сохраним адрес, возвращённый `xls_getVersion`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address document\sheet\libxls\xls_getVersion()
-  int: hasAddress address != 0
+  const: @char: address := document\sheet\libxls\xls_getVersion()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1177,13 +1177,13 @@ CurrentColumn:
   XlsCells:
       return: int
       run:
-          document\sheet\libxls\xls_error_t: error XlsNative\LIBXLS_OK()
-          @document\sheet\libxls\xlsWorkBook: book document\sheet\xls_open_buffer(@XlsCellsFixture\bytes[0], 35840, "UTF-8", @error)
+          document\sheet\libxls\xls_error_t: error := XlsNative\LIBXLS_OK()
+          @document\sheet\libxls\xlsWorkBook: book := document\sheet\xls_open_buffer(@XlsCellsFixture\bytes[0], 35840, "UTF-8", @error)
           Standard\assert(book != 0 && error = XlsNative\LIBXLS_OK() && book\sheets\count > 0)
-          @document\sheet\libxls\xlsWorkSheet: worksheet document\sheet\xls_getWorkSheet(book, 0)
+          @document\sheet\libxls\xlsWorkSheet: worksheet := document\sheet\xls_getWorkSheet(book, 0)
           Standard\assert(worksheet != 0 && document\sheet\xls_parseWorkSheet(worksheet) = XlsNative\LIBXLS_OK())
-          @document\sheet\libxls\xlsCell: first document\sheet\xls_cell(worksheet, 0, 0)
-          @document\sheet\libxls\xlsCell: eighth document\sheet\xls_cell(worksheet, 0, 7)
+          @document\sheet\libxls\xlsCell: first := document\sheet\xls_cell(worksheet, 0, 0)
+          @document\sheet\libxls\xlsCell: eighth := document\sheet\xls_cell(worksheet, 0, 7)
           Standard\assert(first != 0 && first\str != 0 && Standard\strcmp(first\str, "a") = 0)
           Standard\assert(eighth != 0 && eighth\str != 0 && Standard\strcmp(eighth\str, "h") = 0)
           document\sheet\xls_close_WS(worksheet)

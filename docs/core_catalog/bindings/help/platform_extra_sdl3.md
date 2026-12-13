@@ -11,8 +11,8 @@ A square has area 81. Take the square root to get the side length and then calcu
 SquarePerimeter:
     return: double
     run:
-        double: area 81.0
-        double: side math\sdl\sqrt(area)
+        double: area := 81.0
+        double: side := math\sdl\sqrt(area)
         return: side * 4.0
 ```
 
@@ -296,8 +296,8 @@ code\test\sdl\SDLTest_AssertSummaryToTestResult()
 Compare the result of `SDLTest_AssertSummaryToTestResult` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed code\test\sdl\SDLTest_AssertSummaryToTestResult()
-int: matches observed = expected
+int: observed := code\test\sdl\SDLTest_AssertSummaryToTestResult()
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -987,8 +987,8 @@ code\test\sdl\SDLTest_Crc32Done(input_crcContext)
 Record the answer from `SDLTest_Crc32Done` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag code\test\sdl\SDLTest_Crc32Done(crcContext)
+int: matches := 0
+native_bool: flag := code\test\sdl\SDLTest_Crc32Done(crcContext)
 if: flag
     matches += 1
 ```
@@ -1177,8 +1177,8 @@ code\test\sdl\SDLTest_DrawString(input_renderer input_x input_y input_s)
 Record the answer from `SDLTest_DrawString` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag code\test\sdl\SDLTest_DrawString(renderer x y s)
+int: matches := 0
+native_bool: flag := code\test\sdl\SDLTest_DrawString(renderer x y s)
 if: flag
     matches += 1
 ```
@@ -1791,8 +1791,8 @@ code\test\sdl\SDLTest_RandomAsciiStringOfSize(input_size)
 Save the address returned by `SDLTest_RandomAsciiStringOfSize` and check it before accessing the data.
 
 ```lm2
-@char: address code\test\sdl\SDLTest_RandomAsciiStringOfSize(size)
-int: hasAddress address != 0
+@char: address := code\test\sdl\SDLTest_RandomAsciiStringOfSize(size)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2933,8 +2933,8 @@ image\capture\sdl\AcquireCameraFrame(input_camera input_timestampNS)
 Save the address returned by `AcquireCameraFrame` and check it before accessing the data.
 
 ```lm2
-@image\capture\sdl\SDL_Surface: address image\capture\sdl\AcquireCameraFrame(camera timestampNS)
-int: hasAddress address != 0
+@image\capture\sdl\SDL_Surface: address := image\capture\sdl\AcquireCameraFrame(camera timestampNS)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4378,8 +4378,8 @@ image\gpu\sdl\BeginGPUCopyPass(input_command_buffer)
 Save the address returned by `BeginGPUCopyPass` and check it before accessing the data.
 
 ```lm2
-@image\gpu\sdl\SDL_GPUCopyPass: address image\gpu\sdl\BeginGPUCopyPass(command_buffer)
-int: hasAddress address != 0
+@image\gpu\sdl\SDL_GPUCopyPass: address := image\gpu\sdl\BeginGPUCopyPass(command_buffer)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5799,8 +5799,8 @@ image\gpu\sdl\CancelGPUCommandBuffer(input_command_buffer)
 Record the answer from `CancelGPUCommandBuffer` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\CancelGPUCommandBuffer(command_buffer)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\CancelGPUCommandBuffer(command_buffer)
 if: flag
     matches += 1
 ```
@@ -6134,8 +6134,8 @@ io\input\sdl\ClearComposition(input_window)
 Record the answer from `ClearComposition` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\ClearComposition(window)
+int: matches := 0
+native_bool: flag := io\input\sdl\ClearComposition(window)
 if: flag
     matches += 1
 ```
@@ -6788,8 +6788,8 @@ fs\sdl\CloseStorage(input_storage)
 Record the answer from `CloseStorage` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag fs\sdl\CloseStorage(storage)
+int: matches := 0
+native_bool: flag := fs\sdl\CloseStorage(storage)
 if: flag
     matches += 1
 ```
@@ -6848,8 +6848,8 @@ os\thread\sdl\CompareAndSwapAtomicInt(input_a input_oldval input_newval)
 Record the answer from `CompareAndSwapAtomicInt` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\thread\sdl\CompareAndSwapAtomicInt(a oldval newval)
+int: matches := 0
+native_bool: flag := os\thread\sdl\CompareAndSwapAtomicInt(a oldval newval)
 if: flag
     matches += 1
 ```
@@ -7507,8 +7507,8 @@ fs\sdl\CopyFile(input_oldpath input_newpath)
 Record the answer from `CopyFile` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag fs\sdl\CopyFile(oldpath newpath)
+int: matches := 0
+native_bool: flag := fs\sdl\CopyFile(oldpath newpath)
 if: flag
     matches += 1
 ```
@@ -7856,8 +7856,8 @@ io\sdl\CreateAsyncIOQueue()
 Save the address returned by `CreateAsyncIOQueue` and check it before accessing the data.
 
 ```lm2
-@io\sdl\SDL_AsyncIOQueue: address io\sdl\CreateAsyncIOQueue()
-int: hasAddress address != 0
+@io\sdl\SDL_AsyncIOQueue: address := io\sdl\CreateAsyncIOQueue()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -8162,8 +8162,8 @@ fs\sdl\CreateDirectory(input_path)
 Record the answer from `CreateDirectory` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag fs\sdl\CreateDirectory(path)
+int: matches := 0
+native_bool: flag := fs\sdl\CreateDirectory(path)
 if: flag
     matches += 1
 ```
@@ -8274,8 +8274,8 @@ image\gpu\sdl\CreateGPUBuffer(input_device input_createinfo)
 Save the address returned by `CreateGPUBuffer` and check it before accessing the data.
 
 ```lm2
-@image\gpu\sdl\SDL_GPUBuffer: address image\gpu\sdl\CreateGPUBuffer(device createinfo)
-int: hasAddress address != 0
+@image\gpu\sdl\SDL_GPUBuffer: address := image\gpu\sdl\CreateGPUBuffer(device createinfo)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -8847,8 +8847,8 @@ image\gpu\sdl\CreateGPUShader(input_device input_createinfo)
 Save the address returned by `CreateGPUShader` and check it before accessing the data.
 
 ```lm2
-@image\gpu\sdl\SDL_GPUShader: address image\gpu\sdl\CreateGPUShader(device createinfo)
-int: hasAddress address != 0
+@image\gpu\sdl\SDL_GPUShader: address := image\gpu\sdl\CreateGPUShader(device createinfo)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -9726,8 +9726,8 @@ image\gpu\sdl\CreateRendererWithProperties(input_props)
 Save the address returned by `CreateRendererWithProperties` and check it before accessing the data.
 
 ```lm2
-@image\gpu\sdl\SDL_Renderer: address image\gpu\sdl\CreateRendererWithProperties(props)
-int: hasAddress address != 0
+@image\gpu\sdl\SDL_Renderer: address := image\gpu\sdl\CreateRendererWithProperties(props)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -10162,8 +10162,8 @@ io\input\sdl\CreateSystemCursor(input_id)
 Save the address returned by `CreateSystemCursor` and check it before accessing the data.
 
 ```lm2
-@io\input\sdl\SDL_Cursor: address io\input\sdl\CreateSystemCursor(id)
-int: hasAddress address != 0
+@io\input\sdl\SDL_Cursor: address := io\input\sdl\CreateSystemCursor(id)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -10785,8 +10785,8 @@ ui\sdl\CreateTrayMenu(input_tray)
 Save the address returned by `CreateTrayMenu` and check it before accessing the data.
 
 ```lm2
-@ui\sdl\SDL_TrayMenu: address ui\sdl\CreateTrayMenu(tray)
-int: hasAddress address != 0
+@ui\sdl\SDL_TrayMenu: address := ui\sdl\CreateTrayMenu(tray)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -11072,8 +11072,8 @@ ui\window\sdl\CreateWindowWithProperties(input_props)
 Save the address returned by `CreateWindowWithProperties` and check it before accessing the data.
 
 ```lm2
-@ui\window\sdl\SDL_Window: address ui\window\sdl\CreateWindowWithProperties(props)
-int: hasAddress address != 0
+@ui\window\sdl\SDL_Window: address := ui\window\sdl\CreateWindowWithProperties(props)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -12985,8 +12985,8 @@ image\sdl\DuplicateSurface(input_surface)
 Save the address returned by `DuplicateSurface` and check it before accessing the data.
 
 ```lm2
-@image\sdl\SDL_Surface: address image\sdl\DuplicateSurface(surface)
-int: hasAddress address != 0
+@image\sdl\SDL_Surface: address := image\sdl\DuplicateSurface(surface)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -13887,8 +13887,8 @@ image\sdl\FlipSurface(input_surface input_flip)
 Record the answer from `FlipSurface` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\FlipSurface(surface flip)
+int: matches := 0
+native_bool: flag := image\sdl\FlipSurface(surface flip)
 if: flag
     matches += 1
 ```
@@ -14101,8 +14101,8 @@ io\sdl\FlushIO(input_context)
 Record the answer from `FlushIO` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\sdl\FlushIO(context)
+int: matches := 0
+native_bool: flag := io\sdl\FlushIO(context)
 if: flag
     matches += 1
 ```
@@ -14164,8 +14164,8 @@ image\gpu\sdl\FlushRenderer(input_renderer)
 Record the answer from `FlushRenderer` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\FlushRenderer(renderer)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\FlushRenderer(renderer)
 if: flag
     matches += 1
 ```
@@ -14450,8 +14450,8 @@ ui\window\sdl\GL_DestroyContext(input_context)
 Record the answer from `GL_DestroyContext` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\GL_DestroyContext(context)
+int: matches := 0
+native_bool: flag := ui\window\sdl\GL_DestroyContext(context)
 if: flag
     matches += 1
 ```
@@ -14772,8 +14772,8 @@ ui\window\sdl\GL_GetSwapInterval(input_interval)
 Record the answer from `GL_GetSwapInterval` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\GL_GetSwapInterval(interval)
+int: matches := 0
+native_bool: flag := ui\window\sdl\GL_GetSwapInterval(interval)
 if: flag
     matches += 1
 ```
@@ -14833,8 +14833,8 @@ ui\window\sdl\GL_LoadLibrary(input_path)
 Record the answer from `GL_LoadLibrary` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\GL_LoadLibrary(path)
+int: matches := 0
+native_bool: flag := ui\window\sdl\GL_LoadLibrary(path)
 if: flag
     matches += 1
 ```
@@ -15051,8 +15051,8 @@ ui\window\sdl\GL_SetSwapInterval(input_interval)
 Request one refresh interval per swap.
 
 ```lm2
-int: interval 1
-native_bool: accepted ui\window\sdl\GL_SetSwapInterval(interval)
+int: interval := 1
+native_bool: accepted := ui\window\sdl\GL_SetSwapInterval(interval)
 ```
 
 If the driver rejects the request, `accepted` is false.
@@ -16061,8 +16061,8 @@ os\sdl\GetAndroidJNIEnv()
 Save the address returned by `GetAndroidJNIEnv` and check it before accessing the data.
 
 ```lm2
-@: address os\sdl\GetAndroidJNIEnv()
-int: hasAddress address != 0
+@: address := os\sdl\GetAndroidJNIEnv()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -16377,8 +16377,8 @@ io\sdl\GetAsyncIOResult(input_queue input_outcome)
 Record the answer from `GetAsyncIOResult` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\sdl\GetAsyncIOResult(queue outcome)
+int: matches := 0
+native_bool: flag := io\sdl\GetAsyncIOResult(queue outcome)
 if: flag
     matches += 1
 ```
@@ -18766,8 +18766,8 @@ os\time\sdl\GetCurrentTime(input_ticks)
 Record the answer from `GetCurrentTime` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\time\sdl\GetCurrentTime(ticks)
+int: matches := 0
+native_bool: flag := os\time\sdl\GetCurrentTime(ticks)
 if: flag
     matches += 1
 ```
@@ -18970,8 +18970,8 @@ os\time\sdl\GetDateTimeLocalePreferences(input_dateFormat input_timeFormat)
 Record the answer from `GetDateTimeLocalePreferences` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\time\sdl\GetDateTimeLocalePreferences(dateFormat timeFormat)
+int: matches := 0
+native_bool: flag := os\time\sdl\GetDateTimeLocalePreferences(dateFormat timeFormat)
 if: flag
     matches += 1
 ```
@@ -19434,8 +19434,8 @@ ui\window\sdl\GetDisplayBounds(input_displayID input_rect)
 Record the answer from `GetDisplayBounds` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\GetDisplayBounds(displayID rect)
+int: matches := 0
+native_bool: flag := ui\window\sdl\GetDisplayBounds(displayID rect)
 if: flag
     matches += 1
 ```
@@ -20172,8 +20172,8 @@ io\input\sdl\GetEventFilter(input_filter input_userdata)
 Record the answer from `GetEventFilter` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\GetEventFilter(filter userdata)
+int: matches := 0
+native_bool: flag := io\input\sdl\GetEventFilter(filter userdata)
 if: flag
     matches += 1
 ```
@@ -20383,8 +20383,8 @@ os\sdl\GetGDKTaskQueue(input_outTaskQueue)
 Record the answer from `GetGDKTaskQueue` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\GetGDKTaskQueue(outTaskQueue)
+int: matches := 0
+native_bool: flag := os\sdl\GetGDKTaskQueue(outTaskQueue)
 if: flag
     matches += 1
 ```
@@ -22955,8 +22955,8 @@ io\input\sdl\GetGamepads(input_count)
 Save the address returned by `GetGamepads` and check it before accessing the data.
 
 ```lm2
-@io\input\sdl\SDL_JoystickID: address io\input\sdl\GetGamepads(count)
-int: hasAddress address != 0
+@io\input\sdl\SDL_JoystickID: address := io\input\sdl\GetGamepads(count)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -23502,8 +23502,8 @@ os\sdl\GetHintBoolean(input_name input_default_value)
 Record the answer from `GetHintBoolean` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\GetHintBoolean(name default_value)
+int: matches := 0
+native_bool: flag := os\sdl\GetHintBoolean(name default_value)
 if: flag
     matches += 1
 ```
@@ -23608,7 +23608,7 @@ HasHeader:
     @io\sdl\SDL_IOStream: stream
     return: int
     run:
-        io\sdl\Sint64: bytes io\sdl\GetIOSize(stream)
+        io\sdl\Sint64: bytes := io\sdl\GetIOSize(stream)
         return: bytes >= 12
 ```
 
@@ -25275,8 +25275,8 @@ io\input\sdl\GetKeyName(input_key)
 Save the address returned by `GetKeyName` and check it before accessing the data.
 
 ```lm2
-const: @char: address io\input\sdl\GetKeyName(key)
-int: hasAddress address != 0
+const: @char: address := io\input\sdl\GetKeyName(key)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -25962,8 +25962,8 @@ io\input\sdl\GetMouseNameForID(input_instance_id)
 Save the address returned by `GetMouseNameForID` and check it before accessing the data.
 
 ```lm2
-const: @char: address io\input\sdl\GetMouseNameForID(instance_id)
-int: hasAddress address != 0
+const: @char: address := io\input\sdl\GetMouseNameForID(instance_id)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -26121,8 +26121,8 @@ os\memory\sdl\GetNumAllocations()
 Compare the result of `GetNumAllocations` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured os\memory\sdl\GetNumAllocations()
-int: atLeast16 measured >= 16
+int: measured := os\memory\sdl\GetNumAllocations()
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -26175,7 +26175,7 @@ Check whether SDL includes at least one audio driver.
 HasAudioDriver:
     return: int
     run:
-        int: count audio\sdl\GetNumAudioDrivers()
+        int: count := audio\sdl\GetNumAudioDrivers()
         return: count > 0
 ```
 
@@ -26238,8 +26238,8 @@ image\capture\sdl\GetNumCameraDrivers()
 Compare the result of `GetNumCameraDrivers` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured image\capture\sdl\GetNumCameraDrivers()
-int: atLeast16 measured >= 16
+int: measured := image\capture\sdl\GetNumCameraDrivers()
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -26301,8 +26301,8 @@ image\gpu\sdl\GetNumGPUDrivers()
 Compare the result of `GetNumGPUDrivers` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured image\gpu\sdl\GetNumGPUDrivers()
-int: atLeast16 measured >= 16
+int: measured := image\gpu\sdl\GetNumGPUDrivers()
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -26401,8 +26401,8 @@ io\input\sdl\GetNumGamepadTouchpads(input_gamepad)
 Compare the result of `GetNumGamepadTouchpads` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured io\input\sdl\GetNumGamepadTouchpads(gamepad)
-int: atLeast16 measured >= 16
+int: measured := io\input\sdl\GetNumGamepadTouchpads(gamepad)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -26457,9 +26457,9 @@ io\input\sdl\GetNumHapticAxes(input_haptic)
 A directional effect in a plane requires at least two axes. Check the open haptic device.
 
 ```lm2
-int: axes io\input\sdl\GetNumHapticAxes(device)
-int: enoughAxes axes >= 2
-int: failed axes < 0
+int: axes := io\input\sdl\GetNumHapticAxes(device)
+int: enoughAxes := axes >= 2
+int: failed := axes < 0
 ```
 
 A result of 0 or 1 means too few axes. A result of −1 means the query failed and the axis count is unknown.
@@ -26620,8 +26620,8 @@ io\input\sdl\GetNumJoystickButtons(input_joystick)
 Compare the result of `GetNumJoystickButtons` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured io\input\sdl\GetNumJoystickButtons(joystick)
-int: atLeast16 measured >= 16
+int: measured := io\input\sdl\GetNumJoystickButtons(joystick)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -26681,8 +26681,8 @@ io\input\sdl\GetNumJoystickHats(input_joystick)
 Compare the result of `GetNumJoystickHats` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured io\input\sdl\GetNumJoystickHats(joystick)
-int: atLeast16 measured >= 16
+int: measured := io\input\sdl\GetNumJoystickHats(joystick)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -26741,8 +26741,8 @@ os\sdl\GetNumLogicalCPUCores()
 Compare the result of `GetNumLogicalCPUCores` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured os\sdl\GetNumLogicalCPUCores()
-int: atLeast16 measured >= 16
+int: measured := os\sdl\GetNumLogicalCPUCores()
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -27356,7 +27356,7 @@ An image has three bytes per pixel in red, green, blue order. Look up the SDL fo
 PixelLabel:
     return: const: @char
     run:
-        image\sdl\SDL_PixelFormat: format 0x17101803
+        image\sdl\SDL_PixelFormat: format := 0x17101803
         return: image\sdl\GetPixelFormatName(format)
 ```
 
@@ -28818,8 +28818,8 @@ image\gpu\sdl\GetRenderDrawBlendMode(input_renderer input_blendMode)
 Record the answer from `GetRenderDrawBlendMode` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\GetRenderDrawBlendMode(renderer blendMode)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\GetRenderDrawBlendMode(renderer blendMode)
 if: flag
     matches += 1
 ```
@@ -30210,8 +30210,8 @@ sensor\sdl\GetSensorData(input_sensor input_data input_num_values)
 Read three values from an open accelerometer. The `axes` buffer holds three `float` values.
 
 ```lm2
-int: dimensions 3
-native_bool: ready sensor\sdl\GetSensorData(accelerometer axes dimensions)
+int: dimensions := 3
+native_bool: ready := sensor\sdl\GetSensorData(accelerometer axes dimensions)
 ```
 
 On success the buffer contains X, Y and Z readings. If `ready` is false, the buffer cannot be treated as a new measurement.
@@ -30685,7 +30685,7 @@ Insert silence between clips of unsigned eight-bit audio, SDL_AUDIO_U8. Find the
 QuietByte:
     return: int
     run:
-        audio\sdl\SDL_AudioFormat: format 0x0008
+        audio\sdl\SDL_AudioFormat: format := 0x0008
         return: audio\sdl\GetSilenceValueForFormat(format)
 ```
 
@@ -31620,8 +31620,8 @@ image\gpu\sdl\GetTextureAlphaMod(input_texture input_alpha)
 Record the answer from `GetTextureAlphaMod` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\GetTextureAlphaMod(texture alpha)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\GetTextureAlphaMod(texture alpha)
 if: flag
     matches += 1
 ```
@@ -32562,8 +32562,8 @@ ui\sdl\GetTrayEntryChecked(input_entry)
 Record the answer from `GetTrayEntryChecked` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\sdl\GetTrayEntryChecked(entry)
+int: matches := 0
+native_bool: flag := ui\sdl\GetTrayEntryChecked(entry)
 if: flag
     matches += 1
 ```
@@ -33696,8 +33696,8 @@ ui\window\sdl\GetWindowMouseGrab(input_window)
 Record the answer from `GetWindowMouseGrab` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\GetWindowMouseGrab(window)
+int: matches := 0
+native_bool: flag := ui\window\sdl\GetWindowMouseGrab(window)
 if: flag
     matches += 1
 ```
@@ -34278,8 +34278,8 @@ io\input\sdl\GetWindowRelativeMouseMode(input_window)
 Record the answer from `GetWindowRelativeMouseMode` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\GetWindowRelativeMouseMode(window)
+int: matches := 0
+native_bool: flag := io\input\sdl\GetWindowRelativeMouseMode(window)
 if: flag
     matches += 1
 ```
@@ -34545,8 +34545,8 @@ ui\window\sdl\GetWindowSurfaceVSync(input_window input_vsync)
 Record the answer from `GetWindowSurfaceVSync` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\GetWindowSurfaceVSync(window vsync)
+int: matches := 0
+native_bool: flag := ui\window\sdl\GetWindowSurfaceVSync(window vsync)
 if: flag
     matches += 1
 ```
@@ -35121,8 +35121,8 @@ ui\sdl\HasClipboardData(input_mime_type)
 Record the answer from `HasClipboardData` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\sdl\HasClipboardData(mime_type)
+int: matches := 0
+native_bool: flag := ui\sdl\HasClipboardData(mime_type)
 if: flag
     matches += 1
 ```
@@ -35222,8 +35222,8 @@ io\input\sdl\HasEvent(input_type)
 Record the answer from `HasEvent` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\HasEvent(givenType)
+int: matches := 0
+native_bool: flag := io\input\sdl\HasEvent(givenType)
 if: flag
     matches += 1
 ```
@@ -35329,8 +35329,8 @@ math\sdl\HasExactlyOneBitSet32(input_x)
 Record the answer from `HasExactlyOneBitSet32` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag math\sdl\HasExactlyOneBitSet32(x)
+int: matches := 0
+native_bool: flag := math\sdl\HasExactlyOneBitSet32(x)
 if: flag
     matches += 1
 ```
@@ -35390,8 +35390,8 @@ io\input\sdl\HasGamepad()
 Record the answer from `HasGamepad` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\HasGamepad()
+int: matches := 0
+native_bool: flag := io\input\sdl\HasGamepad()
 if: flag
     matches += 1
 ```
@@ -35486,8 +35486,8 @@ io\input\sdl\HasKeyboard()
 Record the answer from `HasKeyboard` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\HasKeyboard()
+int: matches := 0
+native_bool: flag := io\input\sdl\HasKeyboard()
 if: flag
     matches += 1
 ```
@@ -35666,8 +35666,8 @@ io\input\sdl\HasMouse()
 Record the answer from `HasMouse` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\HasMouse()
+int: matches := 0
+native_bool: flag := io\input\sdl\HasMouse()
 if: flag
     matches += 1
 ```
@@ -35807,8 +35807,8 @@ seq\sdl\HasProperty(input_props input_name)
 Record the answer from `HasProperty` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag seq\sdl\HasProperty(props name)
+int: matches := 0
+native_bool: flag := seq\sdl\HasProperty(props name)
 if: flag
     matches += 1
 ```
@@ -36271,8 +36271,8 @@ ui\window\sdl\HideWindow(input_window)
 Record the answer from `HideWindow` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\HideWindow(window)
+int: matches := 0
+native_bool: flag := ui\window\sdl\HideWindow(window)
 if: flag
     matches += 1
 ```
@@ -36751,8 +36751,8 @@ os\sdl\Init(input_flags)
 Record the answer from `Init` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\Init(flags)
+int: matches := 0
+native_bool: flag := os\sdl\Init(flags)
 if: flag
     matches += 1
 ```
@@ -36897,8 +36897,8 @@ os\sdl\InitSubSystem(input_flags)
 Record the answer from `InitSubSystem` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\InitSubSystem(flags)
+int: matches := 0
+native_bool: flag := os\sdl\InitSubSystem(flags)
 if: flag
     matches += 1
 ```
@@ -37281,8 +37281,8 @@ io\input\sdl\IsJoystickHaptic(input_joystick)
 Record the answer from `IsJoystickHaptic` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\IsJoystickHaptic(joystick)
+int: matches := 0
+native_bool: flag := io\input\sdl\IsJoystickHaptic(joystick)
 if: flag
     matches += 1
 ```
@@ -37437,8 +37437,8 @@ io\input\sdl\IsMouseHaptic()
 Record the answer from `IsMouseHaptic` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\IsMouseHaptic()
+int: matches := 0
+native_bool: flag := io\input\sdl\IsMouseHaptic()
 if: flag
     matches += 1
 ```
@@ -37490,8 +37490,8 @@ os\sdl\IsTV()
 Record the answer from `IsTV` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\IsTV()
+int: matches := 0
+native_bool: flag := os\sdl\IsTV()
 if: flag
     matches += 1
 ```
@@ -37681,8 +37681,8 @@ os\thread\sdl\KillProcess(input_process input_force)
 Record the answer from `KillProcess` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\thread\sdl\KillProcess(process force)
+int: matches := 0
+native_bool: flag := os\thread\sdl\KillProcess(process force)
 if: flag
     matches += 1
 ```
@@ -37742,8 +37742,8 @@ image\sdl\LoadBMP(input_file)
 Save the address returned by `LoadBMP` and check it before accessing the data.
 
 ```lm2
-@image\sdl\SDL_Surface: address image\sdl\LoadBMP(file)
-int: hasAddress address != 0
+@image\sdl\SDL_Surface: address := image\sdl\LoadBMP(file)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -38079,8 +38079,8 @@ os\sdl\LoadObject(input_sofile)
 Save the address returned by `LoadObject` and check it before accessing the data.
 
 ```lm2
-@os\sdl\SDL_SharedObject: address os\sdl\LoadObject(sofile)
-int: hasAddress address != 0
+@os\sdl\SDL_SharedObject: address := os\sdl\LoadObject(sofile)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -38925,8 +38925,8 @@ image\sdl\LockSurface(input_surface)
 Record the answer from `LockSurface` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\LockSurface(surface)
+int: matches := 0
+native_bool: flag := image\sdl\LockSurface(surface)
 if: flag
     matches += 1
 ```
@@ -39057,8 +39057,8 @@ image\gpu\sdl\LockTextureToSurface(input_texture input_rect input_surface)
 Record the answer from `LockTextureToSurface` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\LockTextureToSurface(texture rect surface)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\LockTextureToSurface(texture rect surface)
 if: flag
     matches += 1
 ```
@@ -41062,8 +41062,8 @@ io\input\sdl\OpenGamepad(input_instance_id)
 Save the address returned by `OpenGamepad` and check it before accessing the data.
 
 ```lm2
-@io\input\sdl\SDL_Gamepad: address io\input\sdl\OpenGamepad(instance_id)
-int: hasAddress address != 0
+@io\input\sdl\SDL_Gamepad: address := io\input\sdl\OpenGamepad(instance_id)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -41532,8 +41532,8 @@ ui\sdl\OpenURL(input_url)
 Record the answer from `OpenURL` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\sdl\OpenURL(url)
+int: matches := 0
+native_bool: flag := ui\sdl\OpenURL(url)
 if: flag
     matches += 1
 ```
@@ -43530,8 +43530,8 @@ io\sdl\ReadS8(input_src input_value)
 Record the answer from `ReadS8` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\sdl\ReadS8(src givenValue)
+int: matches := 0
+native_bool: flag := io\sdl\ReadS8(src givenValue)
 if: flag
     matches += 1
 ```
@@ -44104,8 +44104,8 @@ image\sdl\RectEmpty(input_r)
 Record the answer from `RectEmpty` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\RectEmpty(r)
+int: matches := 0
+native_bool: flag := image\sdl\RectEmpty(r)
 if: flag
     matches += 1
 ```
@@ -45067,8 +45067,8 @@ fs\sdl\RemovePath(input_path)
 Record the answer from `RemovePath` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag fs\sdl\RemovePath(path)
+int: matches := 0
+native_bool: flag := fs\sdl\RemovePath(path)
 if: flag
     matches += 1
 ```
@@ -45401,8 +45401,8 @@ image\gpu\sdl\RenderClear(input_renderer)
 Record the answer from `RenderClear` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\RenderClear(renderer)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\RenderClear(renderer)
 if: flag
     matches += 1
 ```
@@ -45628,8 +45628,8 @@ image\gpu\sdl\RenderDebugText(input_renderer input_x input_y input_str)
 Record the answer from `RenderDebugText` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\RenderDebugText(renderer x y str)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\RenderDebugText(renderer x y str)
 if: flag
     matches += 1
 ```
@@ -47730,8 +47730,8 @@ image\sdl\SaveBMP(input_surface input_file)
 Record the answer from `SaveBMP` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\SaveBMP(surface file)
+int: matches := 0
+native_bool: flag := image\sdl\SaveBMP(surface file)
 if: flag
     matches += 1
 ```
@@ -47852,8 +47852,8 @@ io\sdl\SaveFile(input_file input_data input_datasize)
 Record the answer from `SaveFile` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\sdl\SaveFile(file data datasize)
+int: matches := 0
+native_bool: flag := io\sdl\SaveFile(file data datasize)
 if: flag
     matches += 1
 ```
@@ -48481,8 +48481,8 @@ os\sdl\SetAppMetadata(input_appname input_appversion input_appidentifier)
 Record the answer from `SetAppMetadata` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\SetAppMetadata(appname appversion appidentifier)
+int: matches := 0
+native_bool: flag := os\sdl\SetAppMetadata(appname appversion appidentifier)
 if: flag
     matches += 1
 ```
@@ -49590,7 +49590,7 @@ Restore the calling thread to SDL_THREAD_PRIORITY_NORMAL.
 NormalPriority:
     return: native_bool
     run:
-        os\thread\sdl\SDL_ThreadPriority: priority 1
+        os\thread\sdl\SDL_ThreadPriority: priority := 1
         return: os\thread\sdl\SetCurrentThreadPriority(priority)
 ```
 
@@ -49648,8 +49648,8 @@ io\input\sdl\SetCursor(input_cursor)
 Record the answer from `SetCursor` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\SetCursor(cursor)
+int: matches := 0
+native_bool: flag := io\input\sdl\SetCursor(cursor)
 if: flag
     matches += 1
 ```
@@ -50092,8 +50092,8 @@ image\gpu\sdl\SetGPUAllowedFramesInFlight(input_device input_allowed_frames_in_f
 Record the answer from `SetGPUAllowedFramesInFlight` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\SetGPUAllowedFramesInFlight(device allowed_frames_in_flight)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\SetGPUAllowedFramesInFlight(device allowed_frames_in_flight)
 if: flag
     matches += 1
 ```
@@ -50313,8 +50313,8 @@ image\gpu\sdl\SetGPURenderStateFragmentUniforms(input_state input_slot_index inp
 Record the answer from `SetGPURenderStateFragmentUniforms` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\SetGPURenderStateFragmentUniforms(state slot_index data length)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\SetGPURenderStateFragmentUniforms(state slot_index data length)
 if: flag
     matches += 1
 ```
@@ -50712,8 +50712,8 @@ io\input\sdl\SetGamepadMapping(input_instance_id input_mapping)
 Record the answer from `SetGamepadMapping` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag io\input\sdl\SetGamepadMapping(instance_id mapping)
+int: matches := 0
+native_bool: flag := io\input\sdl\SetGamepadMapping(instance_id mapping)
 if: flag
     matches += 1
 ```
@@ -51022,8 +51022,8 @@ os\sdl\SetHintWithPriority(input_name input_value input_priority)
 Record the answer from `SetHintWithPriority` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\SetHintWithPriority(name givenValue priority)
+int: matches := 0
+native_bool: flag := os\sdl\SetHintWithPriority(name givenValue priority)
 if: flag
     matches += 1
 ```
@@ -51888,8 +51888,8 @@ os\memory\sdl\SetMemoryFunctions(input_malloc_func input_calloc_func input_reall
 Record the answer from `SetMemoryFunctions` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\memory\sdl\SetMemoryFunctions(malloc_func calloc_func realloc_func free_func)
+int: matches := 0
+native_bool: flag := os\memory\sdl\SetMemoryFunctions(malloc_func calloc_func realloc_func free_func)
 if: flag
     matches += 1
 ```
@@ -52703,8 +52703,8 @@ image\gpu\sdl\SetRenderTarget(input_renderer input_texture)
 Record the answer from `SetRenderTarget` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\SetRenderTarget(renderer texture)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\SetRenderTarget(renderer texture)
 if: flag
     matches += 1
 ```
@@ -52772,8 +52772,8 @@ image\gpu\sdl\SetRenderTextureAddressMode(input_renderer input_u_mode input_v_mo
 Record the answer from `SetRenderTextureAddressMode` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\SetRenderTextureAddressMode(renderer u_mode v_mode)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\SetRenderTextureAddressMode(renderer u_mode v_mode)
 if: flag
     matches += 1
 ```
@@ -53350,8 +53350,8 @@ image\sdl\SetSurfacePalette(input_surface input_palette)
 Record the answer from `SetSurfacePalette` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\SetSurfacePalette(surface palette)
+int: matches := 0
+native_bool: flag := image\sdl\SetSurfacePalette(surface palette)
 if: flag
     matches += 1
 ```
@@ -53468,8 +53468,8 @@ os\thread\sdl\SetTLS(input_id input_value input_destructor)
 Record the answer from `SetTLS` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\thread\sdl\SetTLS(id givenValue destructor)
+int: matches := 0
+native_bool: flag := os\thread\sdl\SetTLS(id givenValue destructor)
 if: flag
     matches += 1
 ```
@@ -53587,8 +53587,8 @@ image\gpu\sdl\SetTextureAlphaMod(input_texture input_alpha)
 Record the answer from `SetTextureAlphaMod` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\SetTextureAlphaMod(texture alpha)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\SetTextureAlphaMod(texture alpha)
 if: flag
     matches += 1
 ```
@@ -54941,8 +54941,8 @@ ui\window\sdl\SetWindowModal(input_window input_modal)
 Record the answer from `SetWindowModal` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\SetWindowModal(window modal)
+int: matches := 0
+native_bool: flag := ui\window\sdl\SetWindowModal(window modal)
 if: flag
     matches += 1
 ```
@@ -55535,8 +55535,8 @@ ui\window\sdl\SetWindowSize(input_window input_w input_h)
 Record the answer from `SetWindowSize` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\SetWindowSize(window w h)
+int: matches := 0
+native_bool: flag := ui\window\sdl\SetWindowSize(window w h)
 if: flag
     matches += 1
 ```
@@ -55669,8 +55669,8 @@ ui\window\sdl\SetWindowTitle(input_window input_title)
 Record the answer from `SetWindowTitle` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\SetWindowTitle(window title)
+int: matches := 0
+native_bool: flag := ui\window\sdl\SetWindowTitle(window title)
 if: flag
     matches += 1
 ```
@@ -55929,8 +55929,8 @@ os\thread\sdl\ShouldInit(input_state)
 Record the answer from `ShouldInit` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\thread\sdl\ShouldInit(state)
+int: matches := 0
+native_bool: flag := os\thread\sdl\ShouldInit(state)
 if: flag
     matches += 1
 ```
@@ -56221,8 +56221,8 @@ ui\sdl\ShowMessageBox(input_messageboxdata input_buttonid)
 Record the answer from `ShowMessageBox` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\sdl\ShowMessageBox(messageboxdata buttonid)
+int: matches := 0
+native_bool: flag := ui\sdl\ShowMessageBox(messageboxdata buttonid)
 if: flag
     matches += 1
 ```
@@ -57271,8 +57271,8 @@ fs\sdl\StorageReady(input_storage)
 Record the answer from `StorageReady` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag fs\sdl\StorageReady(storage)
+int: matches := 0
+native_bool: flag := fs\sdl\StorageReady(storage)
 if: flag
     matches += 1
 ```
@@ -57334,8 +57334,8 @@ image\sdl\StretchSurface(input_src input_srcrect input_dst input_dstrect input_s
 Record the answer from `StretchSurface` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\StretchSurface(src srcrect dst dstrect scaleMode)
+int: matches := 0
+native_bool: flag := image\sdl\StretchSurface(src srcrect dst dstrect scaleMode)
 if: flag
     matches += 1
 ```
@@ -57592,8 +57592,8 @@ image\sdl\SurfaceHasColorKey(input_surface)
 Record the answer from `SurfaceHasColorKey` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\SurfaceHasColorKey(surface)
+int: matches := 0
+native_bool: flag := image\sdl\SurfaceHasColorKey(surface)
 if: flag
     matches += 1
 ```
@@ -57652,8 +57652,8 @@ image\sdl\SurfaceHasRLE(input_surface)
 Record the answer from `SurfaceHasRLE` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\sdl\SurfaceHasRLE(surface)
+int: matches := 0
+native_bool: flag := image\sdl\SurfaceHasRLE(surface)
 if: flag
     matches += 1
 ```
@@ -57821,8 +57821,8 @@ document\binary\sdl\SwapFloat(input_x)
 Measure how far the result of `SwapFloat` lies from `reference`.
 
 ```lm2
-float: observed document\binary\sdl\SwapFloat(x)
-float: difference observed - reference
+float: observed := document\binary\sdl\SwapFloat(x)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -58418,8 +58418,8 @@ os\thread\sdl\TryWaitSemaphore(input_sem)
 Record the answer from `TryWaitSemaphore` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\thread\sdl\TryWaitSemaphore(sem)
+int: matches := 0
+native_bool: flag := os\thread\sdl\TryWaitSemaphore(sem)
 if: flag
     matches += 1
 ```
@@ -59149,8 +59149,8 @@ os\sdl\UnsetEnvironmentVariable(input_env input_name)
 Record the answer from `UnsetEnvironmentVariable` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\sdl\UnsetEnvironmentVariable(env name)
+int: matches := 0
+native_bool: flag := os\sdl\UnsetEnvironmentVariable(env name)
 if: flag
     matches += 1
 ```
@@ -59952,8 +59952,8 @@ image\gpu\sdl\Vulkan_GetPresentationSupport(input_instance input_physicalDevice 
 Record the answer from `Vulkan_GetPresentationSupport` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\Vulkan_GetPresentationSupport(instance physicalDevice queueFamilyIndex)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\Vulkan_GetPresentationSupport(instance physicalDevice queueFamilyIndex)
 if: flag
     matches += 1
 ```
@@ -60060,8 +60060,8 @@ image\gpu\sdl\Vulkan_LoadLibrary(input_path)
 Record the answer from `Vulkan_LoadLibrary` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\Vulkan_LoadLibrary(path)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\Vulkan_LoadLibrary(path)
 if: flag
     matches += 1
 ```
@@ -60403,8 +60403,8 @@ os\thread\sdl\WaitConditionTimeout(input_cond input_mutex input_timeoutMS)
 Record the answer from `WaitConditionTimeout` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag os\thread\sdl\WaitConditionTimeout(cond mutex timeoutMS)
+int: matches := 0
+native_bool: flag := os\thread\sdl\WaitConditionTimeout(cond mutex timeoutMS)
 if: flag
     matches += 1
 ```
@@ -60627,8 +60627,8 @@ image\gpu\sdl\WaitForGPUIdle(input_device)
 Record the answer from `WaitForGPUIdle` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sdl\WaitForGPUIdle(device)
+int: matches := 0
+native_bool: flag := image\gpu\sdl\WaitForGPUIdle(device)
 if: flag
     matches += 1
 ```
@@ -61102,8 +61102,8 @@ ui\window\sdl\WindowHasSurface(input_window)
 Record the answer from `WindowHasSurface` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag ui\window\sdl\WindowHasSurface(window)
+int: matches := 0
+native_bool: flag := ui\window\sdl\WindowHasSurface(window)
 if: flag
     matches += 1
 ```
@@ -62182,7 +62182,7 @@ A lift descended seven floors. Find the distance in floors regardless of directi
 FloorDistance:
     return: int
     run:
-        int: difference -7
+        int: difference := -7
         return: math\sdl\abs(difference)
 ```
 
@@ -62238,7 +62238,7 @@ The cosine of the angle between two directions is zero. Recover the angle.
 RightAngle:
     return: double
     run:
-        double: cosine 0.0
+        double: cosine := 0.0
         return: math\sdl\acos(cosine)
 ```
 
@@ -62369,8 +62369,8 @@ os\memory\sdl\aligned_alloc(input_alignment input_size)
 Save the address returned by `aligned_alloc` and check it before accessing the data.
 
 ```lm2
-@os\memory\sdl\SDL_MALLOC_void: address os\memory\sdl\aligned_alloc(alignment size)
-int: hasAddress address != 0
+@os\memory\sdl\SDL_MALLOC_void: address := os\memory\sdl\aligned_alloc(alignment size)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -62482,7 +62482,7 @@ The height of a point is half its straight-line distance from the observer. Find
 ElevationAngle:
     return: double
     run:
-        double: ratio 0.5
+        double: ratio := 0.5
         return: math\sdl\asin(ratio)
 ```
 
@@ -62672,7 +62672,7 @@ A road rises one metre per horizontal metre. Find its incline.
 Incline:
     return: double
     run:
-        double: gradient 1.0
+        double: gradient := 1.0
         return: math\sdl\atan(gradient)
 ```
 
@@ -62752,8 +62752,8 @@ A vector points one unit up and one unit right. Pass the vertical component firs
 DirectionAngle:
     return: double
     run:
-        double: vertical 1.0
-        double: horizontal 1.0
+        double: vertical := 1.0
+        double: horizontal := 1.0
         return: math\sdl\atan2(vertical horizontal)
 ```
 
@@ -62952,8 +62952,8 @@ text\sdl\atof(input_str)
 The C string weight holds 2.75 kilograms. Convert it to grams.
 
 ```lm2
-double: kilos text\sdl\atof(weight)
-double: grams kilos * 1000.0
+double: kilos := text\sdl\atof(weight)
+double: grams := kilos * 1000.0
 ```
 
 The result is 2750 grams. The input uses a decimal point.
@@ -63287,7 +63287,7 @@ An order fills 4.2 boxes. How many whole boxes are needed?
 ParcelBoxes:
     return: double
     run:
-        double: boxes 4.2
+        double: boxes := 4.2
         return: math\sdl\ceil(boxes)
 ```
 
@@ -63418,8 +63418,8 @@ The speed is 4.5 m/s and a negative number indicates the direction.
 DirectedSpeed:
     return: double
     run:
-        double: speed 4.5
-        double: direction -1.0
+        double: speed := 4.5
+        double: direction := -1.0
         return: math\sdl\copysign(speed direction)
 ```
 
@@ -63539,8 +63539,8 @@ math\sdl\cos(input_x)
 Project an eight-metre ray inclined at 60° onto the horizontal axis. Supply the angle in radians.
 
 ```lm2
-double: angle 1.0471975512
-double: metres 8.0 * math\sdl\cos(angle)
+double: angle := 1.0471975512
+double: metres := 8.0 * math\sdl\cos(angle)
 ```
 
 The cosine is 0.5, so the projection is four metres.
@@ -63768,7 +63768,7 @@ A quantity decays exponentially. What fraction remains after one time constant?
 RemainingShare:
     return: double
     run:
-        double: exponent -1.0
+        double: exponent := -1.0
         return: math\sdl\exp(exponent)
 ```
 
@@ -63905,7 +63905,7 @@ A point lies 2.75 m to the left of the origin.
 DistanceFromZero:
     return: double
     run:
-        double: coordinate -2.75
+        double: coordinate := -2.75
         return: math\sdl\fabs(coordinate)
 ```
 
@@ -64020,7 +64020,7 @@ A trip took 3.75 hours. Count only complete hours.
 FullHours:
     return: double
     run:
-        double: hours 3.75
+        double: hours := 3.75
         return: math\sdl\floor(hours)
 ```
 
@@ -64150,8 +64150,8 @@ A total of 53.5 hours has elapsed since midnight. Find the time of day.
 ClockHours:
     return: double
     run:
-        double: elapsed 53.5
-        double: period 24.0
+        double: elapsed := 53.5
+        double: period := 24.0
         return: math\sdl\fmod(elapsed period)
 ```
 
@@ -64570,8 +64570,8 @@ io\device\sdl\hid_enumerate(input_vendor_id input_product_id)
 Save the address returned by `hid_enumerate` and check it before accessing the data.
 
 ```lm2
-@io\device\sdl\SDL_hid_device_info: address io\device\sdl\hid_enumerate(vendor_id product_id)
-int: hasAddress address != 0
+@io\device\sdl\SDL_hid_device_info: address := io\device\sdl\hid_enumerate(vendor_id product_id)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -64851,8 +64851,8 @@ io\device\sdl\hid_get_input_report(input_dev input_data input_length)
 Compare the result of `hid_get_input_report` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed io\device\sdl\hid_get_input_report(dev data length)
-int: matches observed = expected
+int: observed := io\device\sdl\hid_get_input_report(dev data length)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -65457,8 +65457,8 @@ io\device\sdl\hid_write(input_dev input_data input_length)
 Compare the result of `hid_write` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed io\device\sdl\hid_write(dev data length)
-int: matches observed = expected
+int: observed := io\device\sdl\hid_write(dev data length)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -65587,8 +65587,8 @@ text\unicode\sdl\iconv_close(input_cd)
 Check whether `iconv_close` succeeded.
 
 ```lm2
-int: status text\unicode\sdl\iconv_close(cd)
-int: succeeded status = 0
+int: status := text\unicode\sdl\iconv_close(cd)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -65751,8 +65751,8 @@ Pass the ASCII code 55 for digit 7. Test whether it is a letter or a digit.
 WordCharacter:
     return: int
     run:
-        int: code 55
-        int: result text\sdl\isalnum(code)
+        int: code := 55
+        int: result := text\sdl\isalnum(code)
         return: result != 0
 ```
 
@@ -65811,7 +65811,7 @@ Only letters are allowed. Check a hyphen, ASCII code 45.
 LetterCheck:
     return: int
     run:
-        int: ascii 45
+        int: ascii := 45
         return: text\sdl\isalpha(ascii)
 ```
 
@@ -65958,7 +65958,7 @@ Check whether byte 55 represents a decimal digit.
 DigitCheck:
     return: int
     run:
-        int: ascii 55
+        int: ascii := 55
         return: text\sdl\isdigit(ascii)
 ```
 
@@ -66197,7 +66197,7 @@ A sample of zero can be a valid reading. Check whether it is NaN.
 MissingSample:
     return: int
     run:
-        double: sample 0.0
+        double: sample := 0.0
         return: math\sdl\isnan(sample)
 ```
 
@@ -66393,7 +66393,7 @@ Identify a tab separating two fields. Its ASCII code is 9.
 FieldSpace:
     return: int
     run:
-        int: ascii 9
+        int: ascii := 9
         return: text\sdl\isspace(ascii)
 ```
 
@@ -66503,7 +66503,7 @@ A hexadecimal number contains the letter `F`, ASCII code 70.
 HexCheck:
     return: int
     run:
-        int: ascii 70
+        int: ascii := 70
         return: text\sdl\isxdigit(ascii)
 ```
 
@@ -66676,7 +66676,7 @@ For continuous growth at unit rate, the natural logarithm of two gives the doubl
 DoublingInterval:
     return: double
     run:
-        double: ratio 2.0
+        double: ratio := 2.0
         return: math\sdl\log(ratio)
 ```
 
@@ -67154,8 +67154,8 @@ os\memory\sdl\malloc(input_size)
 Save the address returned by `malloc` and check it before accessing the data.
 
 ```lm2
-@os\memory\sdl\SDL_MALLOC_void: address os\memory\sdl\malloc(size)
-int: hasAddress address != 0
+@os\memory\sdl\SDL_MALLOC_void: address := os\memory\sdl\malloc(size)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -67608,8 +67608,8 @@ A value grows by a factor of 1.5 twice.
 CompoundGrowth:
     return: double
     run:
-        double: factor 1.5
-        double: periods 2.0
+        double: factor := 1.5
+        double: periods := 2.0
         return: math\sdl\pow(factor periods)
 ```
 
@@ -68125,8 +68125,8 @@ random\sdl\randf()
 Measure how far the result of `randf` lies from `reference`.
 
 ```lm2
-float: observed random\sdl\randf()
-float: difference observed - reference
+float: observed := random\sdl\randf()
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -68311,7 +68311,7 @@ Snap position 12.7 to the nearest integer grid point.
 NearestGrid:
     return: double
     run:
-        double: coordinate 12.7
+        double: coordinate := 12.7
         return: math\sdl\round(coordinate)
 ```
 
@@ -68443,8 +68443,8 @@ Reduce a 640-pixel width by a factor of four using a binary exponent of −2.
 SmallerImage:
     return: double
     run:
-        double: width 640.0
-        int: exponent -2
+        double: width := 640.0
+        int: exponent := -2
         return: math\sdl\scalbn(width exponent)
 ```
 
@@ -69534,7 +69534,7 @@ TitleStorage:
     const: @char: title
     return: size_t
     run:
-        size_t: length text\sdl\strlen(title)
+        size_t: length := text\sdl\strlen(title)
         return: length + 1
 ```
 
@@ -70693,7 +70693,7 @@ Convert the letter `A` to lowercase.
 LowercaseInitial:
     return: int
     run:
-        int: ascii 65
+        int: ascii := 65
         return: text\sdl\tolower(ascii)
 ```
 
@@ -70755,7 +70755,7 @@ Convert the letter `z` to uppercase.
 UppercaseInitial:
     return: int
     run:
-        int: ascii 122
+        int: ascii := 122
         return: text\sdl\toupper(ascii)
 ```
 
@@ -70817,7 +70817,7 @@ An object moved 3.8 units to the left. Keep the whole part of the signed displac
 WholeDisplacement:
     return: double
     run:
-        double: displacement -3.8
+        double: displacement := -3.8
         return: math\sdl\trunc(displacement)
 ```
 
@@ -71519,8 +71519,8 @@ text\unicode\sdl\wcscasecmp(input_str1 input_str2)
 Compare the wide command strings Open and OPEN ignoring case.
 
 ```lm2
-int: order text\unicode\sdl\wcscasecmp(typed command)
-int: recognized order = 0
+int: order := text\unicode\sdl\wcscasecmp(typed command)
+int: recognized := order = 0
 ```
 
 The strings compare equal and the command is recognized.
@@ -71784,8 +71784,8 @@ text\unicode\sdl\wcslen(input_wstr)
 Compare the result of `wcslen` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured text\unicode\sdl\wcslen(wstr)
-int: atLeast16 measured >= 16
+size_t: measured := text\unicode\sdl\wcslen(wstr)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

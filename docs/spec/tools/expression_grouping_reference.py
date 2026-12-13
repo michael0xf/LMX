@@ -1,13 +1,13 @@
 """Small executable host model of the 2026-12-01 Expression contracts.
 
 It receives graph objects, not source text. It is NOT an LMX parser, namespace,
-translator or runtime. The model checks fixed operator sides, pure grouping,
+translator or runtime. The model checks one template per operator, pure grouping,
 group boundaries and a demand-controlled continuation for computed lmx.
 The production target still has one main parser and one common grouper.
 """
 from dataclasses import dataclass, replace
 from typing import Any, Callable
-from operand_depth_reference import ABSENT, admit_modifier_integer, prepare_operand_arguments
+from operand_depth_reference import ABSENT, prepare_operand_arguments
 
 
 @dataclass(frozen=True)
@@ -24,15 +24,18 @@ class Binding:
     right_associative: bool = False
     prefix_priority: int | None = None
     attached: str | None = None
-    form: str = "infix"
+    left_name: str | None = "left"
+    right_name: str | None = "right"
+    required: frozenset[str] = frozenset()
 
     @property
-    def shape(self):
-        if self.attached == "left":
-            return "prefix"
-        if self.attached == "right":
-            return "suffix"
-        return self.form
+    def can_start(self):
+        return (self.right_name is not None and self.left_name not in self.required
+                and self.attached != "right")
+
+    @property
+    def can_continue(self):
+        return self.left_name is not None and self.attached != "left"
 
     def right_limit(self):
         return Limit(self.priority, self.right_associative)
@@ -191,13 +194,11 @@ class GraphView:
 
 
 def choose_binding(view, node, context):
-    """Bilateral template first; a receiving role is not trial-executed."""
+    """Resolve one method independently of the available sides."""
     candidates = tuple(view.bindings(node, context))
-    for shape in ("infix", "prefix", "suffix"):
-        for candidate in candidates:
-            if candidate.shape == shape:
-                return candidate
-    return None
+    if len(candidates) > 1:
+        raise ValueError("operator binding must be resolved before grouping")
+    return candidates[0] if candidates else None
 
 
 class ExpansionSession:
@@ -311,7 +312,7 @@ class Planner:
         if first is None:
             left = self.classify(cursor.take(), context)
         else:
-            if first.shape != "prefix":
+            if not first.can_start:
                 raise ValueError("selected operator requires a left occurrence")
             raw = cursor.take()
             if not cursor.more(): raise ValueError("prefix requires one right occurrence")
@@ -320,16 +321,21 @@ class Planner:
             left = application(first, raw, ABSENT, right)
         while cursor.more():
             operation = self._binding(cursor, context)
-            if operation is None or operation.shape == "prefix": break
-            if only_atom and operation.shape != "suffix": break
+            if operation is None or not operation.can_continue: break
+            if only_atom and operation.right_name is not None: break
             if not self.linear and not limit.accepts(operation): break
             raw = cursor.take()
-            if operation.shape == "suffix":
-                right = ABSENT
-            else:
-                if not cursor.more(): raise ValueError("infix requires one right occurrence")
+            # A side takes one occurrence. A following operation which needs
+            # a left side cannot start the right occurrence here.
+            following = self._binding(cursor, context)
+            if (operation.right_name is not None and cursor.more()
+                    and (following is None or following.can_start)):
                 right = self._unit(cursor, operation.right_limit(), context,
                                    only_atom=self.linear)
+            elif operation.right_name in operation.required:
+                raise ValueError("selected operator requires a right occurrence")
+            else:
+                right = ABSENT
             left = application(operation, raw, left_view(left), right)
         return left
 
@@ -386,9 +392,16 @@ def receive_application(application, method, namespace, evaluate, obtain_depth=N
     """
     def missing_depth(expression, context):
         raise NotImplementedError("dynamic depth requires namespace integration")
-    actuals = prepare_operand_arguments(application.left, application.depth,
-                                       application.right, obtain_depth or missing_depth)
-    outcome = method.invoke(actuals.left, actuals.depth, actuals.right, namespace, evaluate)
+    # The selected profile resolves the common operation type by ordinary
+    # admission. Grouping never guesses it from the first available side.
+    common = method.operation_type(application.left, application.right, namespace)
+    actuals = prepare_operand_arguments(common, application.left, application.right,
+                                       depth_source=application.depth,
+                                       obtain=obtain_depth or missing_depth)
+    binding = application.operation
+    fields = actuals.fields(binding.left_name, binding.right_name)
+    outcome = method.invoke(actuals.operation_type, namespace=namespace,
+                            evaluate=evaluate, **fields)
     if application.left is ABSENT: return outcome.value
     region = application.left.region
     if outcome.consumed_left_region is region: return outcome.value
@@ -400,18 +413,13 @@ def expose_sequence(units, planner):
     return normalize_expression(tuple(units), planner)
 
 
-@dataclass(frozen=True)
-class Actuals:
-    left: Any
-    depth: Any
-    right: Any
-
-
-def prepare_actuals(left, depth, right, make_reference):
-    """Transport exactly the declared sides; never collect a right-hand tail."""
-    return Actuals(ABSENT if left is ABSENT else make_reference(left),
-                   ABSENT if depth is ABSENT else admit_modifier_integer(depth),
-                   ABSENT if right is ABSENT else make_reference(right))
+def prepare_actuals(operation_type, left, right, make_reference, *, depth=ABSENT):
+    """Keep each source in its own position, even for a missing left side."""
+    return prepare_operand_arguments(
+        operation_type,
+        ABSENT if left is ABSENT else make_reference(left),
+        ABSENT if right is ABSENT else make_reference(right),
+        depth_source=depth)
 
 
 def elementwise_assignment(targets, right_items, read_once, validate_all, write):

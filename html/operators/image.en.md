@@ -209,8 +209,8 @@ Pixels:
   Save the address returned by `DuplicateSurface` and check it before accessing the data.
 
   ```lm2
-  @image\sdl\SDL_Surface: address image\sdl\DuplicateSurface(surface)
-  int: hasAddress address != 0
+  @image\sdl\SDL_Surface: address := image\sdl\DuplicateSurface(surface)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -511,8 +511,8 @@ Pixels:
   Record the answer from `FlipSurface` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\sdl\FlipSurface(surface flip)
+  int: matches := 0
+  native_bool: flag := image\sdl\FlipSurface(surface flip)
   if: flag
       matches += 1
   ```
@@ -714,8 +714,8 @@ Pixels:
   Record the answer from `LockSurface` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\sdl\LockSurface(surface)
+  int: matches := 0
+  native_bool: flag := image\sdl\LockSurface(surface)
   if: flag
       matches += 1
   ```
@@ -1136,8 +1136,8 @@ Pixels:
   Record the answer from `SurfaceHasRLE` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\sdl\SurfaceHasRLE(surface)
+  int: matches := 0
+  native_bool: flag := image\sdl\SurfaceHasRLE(surface)
   if: flag
       matches += 1
   ```
@@ -1246,14 +1246,14 @@ Pixels:
       return: int
       run:
           [12]uint: pixels
-          image\olive\Olivec_Canvas: canvas image\olive\olivec_canvas(@pixels[0] 4 3 4)
+          image\olive\Olivec_Canvas: canvas := image\olive\olivec_canvas(@pixels[0] 4 3 4)
           image\olive\olivec_fill(canvas 0xff000000)
           image\olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
-          int: y 0
+          int: y := 0
           while: y < 3
-              int: x 0
+              int: x := 0
               while: x < 4
-                  uint: expected 0xff000000
+                  uint: expected := 0xff000000
                   if: y >= 1 && x < 2
                       expected := 0xff0000ff
                   Standard\assert(pixels[y * 4 + x] = expected)
@@ -1362,8 +1362,8 @@ Pixels:
   Record the answer from `StretchSurface` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\sdl\StretchSurface(src srcrect dst dstrect scaleMode)
+  int: matches := 0
+  native_bool: flag := image\sdl\StretchSurface(src srcrect dst dstrect scaleMode)
   if: flag
       matches += 1
   ```
@@ -1984,8 +1984,8 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   Record the answer from `RectEmpty` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\sdl\RectEmpty(r)
+  int: matches := 0
+  native_bool: flag := image\sdl\RectEmpty(r)
   if: flag
       matches += 1
   ```
@@ -2323,7 +2323,7 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
           image\stb\stbrp_context: context
           [8]image\stb\stbrp_node: nodes
           [4]image\stb\stbrp_rect: items
-          int: i 0
+          int: i := 0
           while: i < 4
               items[i]\id := i
               items[i]\w := 4
@@ -2339,9 +2339,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
           while: i < 4
               if: items[i]\was_packed = 0 || items[i]\x + items[i]\w > 8 || items[i]\y + items[i]\h > 8
                   return: 1
-              int: j 0
+              int: j := 0
               while: j < i
-                  int: separate items[i]\x + items[i]\w <= items[j]\x || items[j]\x + items[j]\w <= items[i]\x || items[i]\y + items[i]\h <= items[j]\y || items[j]\y + items[j]\h <= items[i]\y
+                  int: separate := items[i]\x + items[i]\w <= items[j]\x || items[j]\x + items[j]\w <= items[i]\x || items[i]\y + items[i]\h <= items[j]\y || items[j]\y + items[j]\h <= items[i]\y
                   if: separate = 0
                       return: 1
                   j += 1
@@ -2479,8 +2479,8 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   Compare the result of `olivec_pixel_bilinear` with a reference value `expected` of the same type.
 
   ```lm2
-  uint32_t: observed image\olive\olivec_pixel_bilinear(sprite nx ny w h)
-  int: matches observed = expected
+  uint32_t: observed := image\olive\olivec_pixel_bilinear(sprite nx ny w h)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2698,8 +2698,8 @@ LastPixel:
     image\olive\Olivec_Canvas: canvas
     return: native_bool
     run:
-        int: column 1
-        int: row 2
+        int: column := 1
+        int: row := 2
         return: image\olive\olivec_in_bounds(canvas column row)
 ```
 
@@ -2834,8 +2834,8 @@ Coordinates start at zero. The method confirms this is the last valid position a
   Record the answer from `olivec_barycentric` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\olive\olivec_barycentric(x1 y1 x2 y2 x3 y3 xp yp u1 u2 det)
+  int: matches := 0
+  native_bool: flag := image\olive\olivec_barycentric(x1 y1 x2 y2 x3 y3 xp yp u1 u2 det)
   if: flag
       matches += 1
   ```
@@ -2887,8 +2887,8 @@ Resizing produces an image with different dimensions. The filter determines how 
   Compare the result of `stbir_build_samplers` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed image\stb\stbir_build_samplers(resize)
-  int: matches observed = expected
+  int: observed := image\stb\stbir_build_samplers(resize)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3438,8 +3438,8 @@ Resizing produces an image with different dimensions. The filter determines how 
   Compare the result of `stbir_resize_extended` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed image\stb\stbir_resize_extended(resize)
-  int: matches observed = expected
+  int: observed := image\stb\stbir_resize_extended(resize)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

@@ -46,8 +46,8 @@ varn задаёт несколько прямоугольных областей
   Проверим, успешно ли завершился вызов `ncmpi_get_vard`.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_get_vard(ncid varid filetype ip bufcount buftype)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_get_vard(ncid varid filetype ip bufcount buftype)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -612,8 +612,8 @@ varn задаёт несколько прямоугольных областей
   Проверим, успешно ли завершился вызов `nc_get_var1`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_get_var1(ncid varid indexp ip)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_get_var1(ncid varid indexp ip)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1424,8 +1424,8 @@ start задаёт начало, count — число элементов по к
   Проверим, успешно ли завершился вызов `nc_get_vara`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_get_vara(ncid varid startp countp ip)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_get_vara(ncid varid startp countp ip)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -2236,8 +2236,8 @@ stride выбирает расстояние между соседними эл�
   Проверим, успешно ли завершился вызов `nc_get_vars`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_get_vars(ncid varid startp countp stridep ip)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_get_vars(ncid varid startp countp stridep ip)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -2895,8 +2895,8 @@ imap задаёт расстояния между элементами по ос
   Проверим, успешно ли завершился вызов `nc_get_varm`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_get_varm(ncid varid startp countp stridep imapp ip)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_get_varm(ncid varid startp countp stridep imapp ip)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -3726,8 +3726,8 @@ imap задаёт расстояния между элементами по ос
   Проверим, успешно ли завершился вызов `nc_get_var`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_get_var(ncid varid ip)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_get_var(ncid varid ip)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -4570,8 +4570,8 @@ imap задаёт расстояния между элементами по ос
   Проверим обработку попытки прочитать элемент переменной длины через таблицу операций без поддержки netCDF-4.
 
   ```lm2
-  int: status document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(fileId typeId element lengthAddress buffer)
-  int: unsupported status = -111
+  int: status := document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(fileId typeId element lengthAddress buffer)
+  int: unsupported := status = -111
   ```
 
   Эта функция всегда возвращает `NC_ENOTNC4` со значением −111. Данных для чтения в буфере после такого вызова нет.

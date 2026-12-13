@@ -92,8 +92,8 @@
   Измерим отклонение результата `randexpf` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\randexpf(_lambda)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\randexpf(_lambda)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -592,8 +592,8 @@
   Сверим ответ `channel_cccf_add_awgn` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\channel_cccf_add_awgn(_q _noise_floor _snr)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\channel_cccf_add_awgn(_q _noise_floor _snr)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -686,8 +686,8 @@
   Сравним результат `dds_cccf_get_num_stages` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\dds_cccf_get_num_stages(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\dds_cccf_get_num_stages(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -793,8 +793,8 @@
   Сверим ответ `modem_gen_rand_sym` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint: observed audio\dsp\liquid_dsp\modem_gen_rand_sym(_q)
-  int: matches observed = expected
+  uint: observed := audio\dsp\liquid_dsp\modem_gen_rand_sym(_q)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1123,8 +1123,8 @@
   Сравним результат `msourcecf_get_num_samples` с порогом 16, включая саму границу.
 
   ```lm2
-  ulonglong: measured audio\dsp\liquid_dsp\msourcecf_get_num_samples(_q)
-  int: atLeast16 measured >= 16
+  ulonglong: measured := audio\dsp\liquid_dsp\msourcecf_get_num_samples(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1543,8 +1543,8 @@
   Сверим ответ `nco_crcf_pll_set_bandwidth` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(_q _bw)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(_q _bw)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1742,10 +1742,10 @@
   Найдём оба корня многочлена x² − 1. Коэффициенты запишем от свободного члена до старшего, включая нулевой коэффициент при x.
 
   ```lm2
-  []double: coefficients [-1.0, 0.0, 1.0]
+  []double: coefficients := [-1.0, 0.0, 1.0]
   [2]double_complex: roots
-  uint: count 3
-  int: status audio\dsp\liquid_dsp\poly_findroots_durandkerner(coefficients, count, roots)
+  uint: count := 3
+  int: status := audio\dsp\liquid_dsp\poly_findroots_durandkerner(coefficients, count, roots)
   ```
 
   Оба массива передаются по имени в формалы `@[]...`, без копирования. При коде 0 массив `roots` содержит приближённые значения −1 и 1 в любом порядке.
@@ -1773,9 +1773,9 @@
 
   ```lm2
   [1]double_complex: roots
-  uint: count 2
-  int: status audio\dsp\liquid_dsp\polyc_findroots_durandkerner(coefficients, count, roots)
-  int: solved status = 0
+  uint: count := 2
+  int: status := audio\dsp\liquid_dsp\polyc_findroots_durandkerner(coefficients, count, roots)
+  int: solved := status = 0
   ```
 
   У линейного уравнения один корень. Если `solved` равно 1, элемент `roots[0]` содержит число i.
@@ -1803,8 +1803,8 @@
 
   ```lm2
   [2]float_complex: roots
-  uint: count 3
-  int: status audio\dsp\liquid_dsp\polycf_findroots_durandkerner(coefficients, count, roots)
+  uint: count := 3
+  int: status := audio\dsp\liquid_dsp\polycf_findroots_durandkerner(coefficients, count, roots)
   ```
 
   При коде 0 корни близки к i и 2 + i. Проверить результат можно, раскрыв скобки в i(x − i)(x − 2 − i).
@@ -1831,10 +1831,10 @@
   Решим уравнение x² − 5x + 6 = 0 с одинарной точностью. Число 3 сообщает, сколько в массиве коэффициентов.
 
   ```lm2
-  []float: coefficients [6.0, -5.0, 1.0]
+  []float: coefficients := [6.0, -5.0, 1.0]
   [2]float_complex: roots
-  uint: count 3
-  int: status audio\dsp\liquid_dsp\polyf_findroots_durandkerner(coefficients, count, roots)
+  uint: count := 3
+  int: status := audio\dsp\liquid_dsp\polyf_findroots_durandkerner(coefficients, count, roots)
   ```
 
   При коде 0 получим два корня, близкие к 2 и 3. Их сумму 5 и произведение 6 легко сверить с коэффициентами.
@@ -2053,8 +2053,8 @@
   Сравним результат `symstreamcf_get_num_samples_total` с порогом 16, включая саму границу.
 
   ```lm2
-  ulonglong: measured audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(_q)
-  int: atLeast16 measured >= 16
+  ulonglong: measured := audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2651,8 +2651,8 @@
   Сравним результат `synth_crcf_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\synth_crcf_get_length(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\synth_crcf_get_length(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

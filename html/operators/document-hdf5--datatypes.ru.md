@@ -82,8 +82,8 @@
   Проверим ответ HDF5 после `H5TSmutex_get_attempt_count`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5TSmutex_get_attempt_count(count)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5TSmutex_get_attempt_count(count)
+  int: failed := status < 0
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -3011,8 +3011,8 @@
   Сравним результат `H5Tget_size` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured document\hdf5\hdf5\H5Tget_size(type_id)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\hdf5\hdf5\H5Tget_size(type_id)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

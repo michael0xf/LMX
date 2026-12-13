@@ -13,7 +13,7 @@ PixelStorage:
     @size_t: byteCount
     return: int
     run:
-        int: format 1
+        int: format := 1
         return: image\libspng\spng_decoded_image_size(decoder format byteCount)
 ```
 
@@ -148,13 +148,13 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsSpngDecode:
     return: int
     run:
-        @image\libspng\spng_ctx: context image\libspng\spng_ctx_new(0)
+        @image\libspng\spng_ctx: context := image\libspng\spng_ctx_new(0)
         Standard\assert(context != 0)
         Standard\assert(image\libspng\spng_set_png_buffer(context @SystemsFixtures\png[0] length(SystemsFixtures\png)) = 0)
-        size_t: size 0
+        size_t: size := 0
         Standard\assert(image\libspng\spng_decoded_image_size(context SpngNative\SPNG_FMT_RGBA8() @size) = 0 && size = 8)
         [8]uchar: pixels
-        []uchar: expected [255 0 0 255 0 255 0 128]
+        []uchar: expected := [255 0 0 255 0 255 0 128]
         Standard\assert(image\libspng\spng_decode_image(context @pixels[0] 8 SpngNative\SPNG_FMT_RGBA8() 0) = 0)
         Standard\assert(Standard\memcmp(@pixels[0] @expected[0] 8) = 0)
         image\libspng\spng_ctx_free(context)
@@ -604,8 +604,8 @@ image\libspng\spng_get_bkgd(input_ctx input_bkgd)
 Compare the result of `spng_get_bkgd` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\libspng\spng_get_bkgd(ctx bkgd)
-int: matches observed = expected
+int: observed := image\libspng\spng_get_bkgd(ctx bkgd)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2407,8 +2407,8 @@ image\libspng\spng_strerror(input_err)
 Save the address returned by `spng_strerror` and check it before accessing the data.
 
 ```lm2
-const: @char: address image\libspng\spng_strerror(err)
-int: hasAddress address != 0
+const: @char: address := image\libspng\spng_strerror(err)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

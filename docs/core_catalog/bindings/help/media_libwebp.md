@@ -11,7 +11,7 @@ WebP encodes its decoder version in three bytes. For example, 1.6.0 is `0x010600
 WebpMajorVersion:
     return: int
     run:
-        int: version image\libwebp\WebPGetDecoderVersion()
+        int: version := image\libwebp\WebPGetDecoderVersion()
         return: version >> 16
 ```
 
@@ -202,8 +202,8 @@ image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
 Save the address returned by `SharpYuvGetConversionMatrix` and check it before accessing the data.
 
 ```lm2
-const: @image\libwebp\SharpYuvConversionMatrix: address image\libwebp\SharpYuvGetConversionMatrix(matrix_type)
-int: hasAddress address != 0
+const: @image\libwebp\SharpYuvConversionMatrix: address := image\libwebp\SharpYuvGetConversionMatrix(matrix_type)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -890,8 +890,8 @@ image\libwebp\WebPAnimEncoderGetError(input_enc)
 Save the address returned by `WebPAnimEncoderGetError` and check it before accessing the data.
 
 ```lm2
-const: @char: address image\libwebp\WebPAnimEncoderGetError(enc)
-int: hasAddress address != 0
+const: @char: address := image\libwebp\WebPAnimEncoderGetError(enc)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2613,13 +2613,13 @@ include: "../bindings/standard.lm2"
 MoreSystemsWebpLossless:
     return: int
     run:
-        []uchar: pixels [20 40 60 255 90 120 150 128]
-        @uchar: encoded 0
-        size_t: size image\libwebp\WebPEncodeLosslessRGBA(@pixels[0] 2 1 8 @encoded)
+        []uchar: pixels := [20 40 60 255 90 120 150 128]
+        @uchar: encoded := 0
+        size_t: size := image\libwebp\WebPEncodeLosslessRGBA(@pixels[0] 2 1 8 @encoded)
         Standard\assert(size > 0 && encoded != 0)
-        int: width 0
-        int: height 0
-        @uchar: restored image\libwebp\WebPDecodeRGBA(encoded size @width @height)
+        int: width := 0
+        int: height := 0
+        @uchar: restored := image\libwebp\WebPDecodeRGBA(encoded size @width @height)
         Standard\assert(restored != 0 && width = 2 && height = 1)
         Standard\assert(Standard\memcmp(restored @pixels[0] 8) = 0)
         image\libwebp\WebPFree(restored)
@@ -2906,8 +2906,8 @@ image\libwebp\WebPGetDemuxVersion()
 Compare the version number with a previously recorded `expectedVersion`.
 
 ```lm2
-int: versionCode image\libwebp\WebPGetDemuxVersion()
-int: sameVersion versionCode = expectedVersion
+int: versionCode := image\libwebp\WebPGetDemuxVersion()
+int: sameVersion := versionCode = expectedVersion
 ```
 
 If they differ, both numbers remain available for display.
@@ -2956,8 +2956,8 @@ image\libwebp\WebPGetEncoderVersion()
 Compare the version number with a previously recorded `expectedVersion`.
 
 ```lm2
-int: versionCode image\libwebp\WebPGetEncoderVersion()
-int: sameVersion versionCode = expectedVersion
+int: versionCode := image\libwebp\WebPGetEncoderVersion()
+int: sameVersion := versionCode = expectedVersion
 ```
 
 If they differ, both numbers remain available for display.

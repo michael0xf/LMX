@@ -212,7 +212,7 @@
       const: @char: title
       return: size_t
       run:
-          size_t: length text\sdl\strlen(title)
+          size_t: length := text\sdl\strlen(title)
           return: length + 1
   ```
 
@@ -811,7 +811,7 @@
   MoreSystemsGbStringGrowth:
       return: int
       run:
-          text\gb\gbString: caption text\gb\string_make(os\memory\gb\heap_allocator() "Moon")
+          text\gb\gbString: caption := text\gb\string_make(os\memory\gb\heap_allocator() "Moon")
           Standard\assert(caption != 0)
           caption := text\gb\string_appendc(caption " base")
           Standard\assert(caption != 0 && text\gb\string_length(caption) = 9)
@@ -1049,7 +1049,7 @@
           @text\libwapcaplet\lwc_string: first
           @text\libwapcaplet\lwc_string: again
           @text\libwapcaplet\lwc_string: upper
-          native_bool: equal false
+          native_bool: equal := false
           Standard\assert(text\lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
           Standard\assert(text\lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
           Standard\assert(text\lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())
@@ -1164,7 +1164,7 @@ SharedName:
     @@text\libwapcaplet\lwc_string: result
     return: text\libwapcaplet\lwc_error
     run:
-        size_t: length 3
+        size_t: length := 3
         return: text\libwapcaplet\lwc_intern_string(letters length result)
 ```
 
@@ -1207,8 +1207,8 @@ SharedName:
   WordCharacter:
       return: int
       run:
-          int: code 55
-          int: result text\sdl\isalnum(code)
+          int: code := 55
+          int: result := text\sdl\isalnum(code)
           return: result != 0
   ```
 
@@ -1254,7 +1254,7 @@ SharedName:
   LetterCheck:
       return: int
       run:
-          int: ascii 45
+          int: ascii := 45
           return: text\sdl\isalpha(ascii)
   ```
 
@@ -1362,7 +1362,7 @@ SharedName:
   DigitCheck:
       return: int
       run:
-          int: ascii 55
+          int: ascii := 55
           return: text\sdl\isdigit(ascii)
   ```
 
@@ -1541,7 +1541,7 @@ SharedName:
   FieldSpace:
       return: int
       run:
-          int: ascii 9
+          int: ascii := 9
           return: text\sdl\isspace(ascii)
   ```
 
@@ -1625,7 +1625,7 @@ SharedName:
   HexCheck:
       return: int
       run:
-          int: ascii 70
+          int: ascii := 70
           return: text\sdl\isxdigit(ascii)
   ```
 
@@ -1706,7 +1706,7 @@ SharedName:
   LowercaseInitial:
       return: int
       run:
-          int: ascii 65
+          int: ascii := 65
           return: text\sdl\tolower(ascii)
   ```
 
@@ -1754,7 +1754,7 @@ SharedName:
   UppercaseInitial:
       return: int
       run:
-          int: ascii 122
+          int: ascii := 122
           return: text\sdl\toupper(ascii)
   ```
 
@@ -2580,8 +2580,8 @@ SharedName:
   Сверим ответ `fnmatch_test` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed text\apr\fnmatch_test(pattern)
-  int: matches observed = expected
+  int: observed := text\apr\fnmatch_test(pattern)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2779,10 +2779,10 @@ SharedName:
   MoreSystemsEaOverlapMove:
       return: int
       run:
-          []char: buffer "prefix:value"
-          size_t: prefix text\ea_libc\lmx_ea_strcspn(@buffer[0] ":")
+          []char: buffer := "prefix:value"
+          size_t: prefix := text\ea_libc\lmx_ea_strcspn(@buffer[0] ":")
           Standard\assert(prefix = 6)
-          size_t: remaining text\ea_libc\lmx_ea_strlen(@buffer[0]) - prefix
+          size_t: remaining := text\ea_libc\lmx_ea_strlen(@buffer[0]) - prefix
           Standard\assert(os\memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
           Standard\assert(text\ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && Standard\strcmp(@buffer[0] "value") = 0)
           Standard\puts("overlapping move: prefix:value -> value")
@@ -2932,11 +2932,11 @@ SharedName:
   RegexExtractPrice:
       return: int
       run:
-          []char: pricePattern "[0-9]+\\.[0-9][0-9]\0"
-          []char: inputBytes "price: 12.50 EUR\0"
-          const: @char: input @inputBytes[0]
-          int: length 0
-          int: offset text\re_match(@pricePattern[0], input, @length)
+          []char: pricePattern := "[0-9]+\\.[0-9][0-9]\0"
+          []char: inputBytes := "price: 12.50 EUR\0"
+          const: @char: input := @inputBytes[0]
+          int: length := 0
+          int: offset := text\re_match(@pricePattern[0], input, @length)
           Standard\assert(offset = 7 && length = 5)
           Standard\assert(Standard\memcmp(@inputBytes[offset], "12.50", length) = 0)
           Standard\assert(Standard\memcmp(@inputBytes[offset] "12.50" length) = 0)
@@ -2978,13 +2978,13 @@ SharedName:
   RegexReusePattern:
       return: int
       run:
-          []char: codePattern "^[A-Z][A-Z]-[0-9][0-9][0-9]$\0"
-          []char: firstCode "AB-123\0"
-          []char: secondCode "ZX-009\0"
-          []char: lowercaseCode "ab-123\0"
-          []char: extendedCode "AB-123x\0"
-          text\tiny_regex_c\re_t: pattern text\re_compile(@codePattern[0])
-          int: length 0
+          []char: codePattern := "^[A-Z][A-Z]-[0-9][0-9][0-9]$\0"
+          []char: firstCode := "AB-123\0"
+          []char: secondCode := "ZX-009\0"
+          []char: lowercaseCode := "ab-123\0"
+          []char: extendedCode := "AB-123x\0"
+          text\tiny_regex_c\re_t: pattern := text\re_compile(@codePattern[0])
+          int: length := 0
           Standard\assert(pattern != 0)
           Standard\assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
           Standard\assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
@@ -4127,8 +4127,8 @@ FindRun:
   Сохраним адрес, возвращённый `pescape_urlencoded`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address text\apr\pescape_urlencoded(p str)
-  int: hasAddress address != 0
+  const: @char: address := text\apr\pescape_urlencoded(p str)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -4310,8 +4310,8 @@ FindRun:
   В строке C weight записано 2.75 килограмма. Переведём массу в граммы.
 
   ```lm2
-  double: kilos text\sdl\atof(weight)
-  double: grams kilos * 1000.0
+  double: kilos := text\sdl\atof(weight)
+  double: grams := kilos * 1000.0
   ```
 
   Получим 2750 г. Десятичный разделитель в исходной строке — точка.
@@ -5086,8 +5086,8 @@ FindRun:
       run:
           [32]char: price
           [32]char: small
-          int: priceLength text\d2fixed_buffered_n(12.5, 2, @price[0])
-          int: smallLength text\d2s_buffered_n(0.000000125, @small[0])
+          int: priceLength := text\d2fixed_buffered_n(12.5, 2, @price[0])
+          int: smallLength := text\d2s_buffered_n(0.000000125, @small[0])
           Standard\assert(priceLength > 0 && priceLength < 32)
           Standard\assert(smallLength > 0 && smallLength < 32)
           price[priceLength] := 0
@@ -5116,8 +5116,8 @@ FindRun:
   Сохраним адрес, возвращённый `d2s`, и проверим его перед обращением к данным.
 
   ```lm2
-  @char: address text\ryu\d2s(f)
-  int: hasAddress address != 0
+  @char: address := text\ryu\d2s(f)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5220,7 +5220,7 @@ ScientificText:
     @char: buffer
     return: int
     run:
-        double: value 1.0
+        double: value := 1.0
         return: text\ryu\d2s_buffered_n(value buffer)
 ```
 
@@ -5672,8 +5672,8 @@ ScientificText:
   Сохраним адрес, возвращённый `itoa`, и проверим его перед обращением к данным.
 
   ```lm2
-  @char: address text\apr\itoa(p n)
-  int: hasAddress address != 0
+  @char: address := text\apr\itoa(p n)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -6231,9 +6231,9 @@ UTF-8 представляет кодовую точку одним или не�
   Utf8Walk:
       return: int
       run:
-          []char: cursorBytes "AΩ🙂\0"
-          @text\utf8\utf8_int8_t: cursor @cursorBytes[0]
-          text\utf8\utf8_int32_t: codepoint 0
+          []char: cursorBytes := "AΩ🙂\0"
+          @text\utf8\utf8_int8_t: cursor := @cursorBytes[0]
+          text\utf8\utf8_int32_t: codepoint := 0
           Standard\assert(text\utf8valid(cursor) = 0)
           cursor := text\utf8codepoint(cursor, @codepoint)
           Standard\assert(codepoint = 0x41)
@@ -6443,11 +6443,11 @@ UTF-8 представляет кодовую точку одним или не�
   Utf8Lengths:
       return: int
       run:
-          []char: inputBytes "Привет, LMX!\0"
-          const: @text\utf8\utf8_int8_t: input @inputBytes[0]
+          []char: inputBytes := "Привет, LMX!\0"
+          const: @text\utf8\utf8_int8_t: input := @inputBytes[0]
           Standard\assert(text\utf8valid(input) = 0)
-          size_t: characters text\utf8len(input)
-          size_t: bytes text\utf8size_lazy(input)
+          size_t: characters := text\utf8len(input)
+          size_t: bytes := text\utf8size_lazy(input)
           Standard\assert(characters = 12 && bytes = 18)
           Standard\assert(characters = 12 && bytes = 18)
           Standard\puts("code points: 12, bytes: 18")
@@ -6488,9 +6488,9 @@ UTF-8 представляет кодовую точку одним или не�
   Utf8Case:
       return: int
       run:
-          []char: upperWord "ПРИВЕТ\0"
-          []char: lowerWord "привет\0"
-          @text\utf8\utf8_int8_t: lower text\utf8dup(@upperWord[0])
+          []char: upperWord := "ПРИВЕТ\0"
+          []char: lowerWord := "привет\0"
+          @text\utf8\utf8_int8_t: lower := text\utf8dup(@upperWord[0])
           Standard\assert(lower != 0)
           Standard\assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
           text\utf8lwr(lower)
@@ -6920,8 +6920,8 @@ UTF-8 представляет кодовую точку одним или не�
 EuroSignStorage:
     return: size_t
     run:
-        text\utf8\utf8_int32_t: codePoint 0x20AC
-        size_t: bytes text\utf8\utf8codepointsize(codePoint)
+        text\utf8\utf8_int32_t: codePoint := 0x20AC
+        size_t: bytes := text\utf8\utf8codepointsize(codePoint)
         return: bytes + 1
 ```
 

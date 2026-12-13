@@ -20,7 +20,7 @@ Marked:
     auditable:
 
 Unmarked:
-    int: value 7
+    int: value := 7
 
 Check:
     @: item

@@ -38,8 +38,8 @@ Spatial processing relates a source's position and direction to the listener. At
   Place the sound at the centre of the stereo field.
 
   ```lm2
-  float: left 0.0
-  float: right 1.0
+  float: left := 0.0
+  float: right := 1.0
   audio\cute_sound\cs_set_global_pan((left + right) / 2.0)
   ```
 
@@ -77,8 +77,8 @@ Spatial processing relates a source's position and direction to the listener. At
   Measure how far the result of `cs_sound_get_pan` lies from `reference`.
 
   ```lm2
-  float: observed audio\cute_sound\cs_sound_get_pan(sound)
-  float: difference observed - reference
+  float: observed := audio\cute_sound\cs_sound_get_pan(sound)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -890,7 +890,7 @@ Spatial processing relates a source's position and direction to the listener. At
   ChannelName:
       return: const: @char
       run:
-          audio\miniaudio\ma_channel: channel 2
+          audio\miniaudio\ma_channel: channel := 2
           return: audio\miniaudio\ma_channel_position_to_string(channel)
   ```
 
@@ -1059,7 +1059,7 @@ Spatial processing relates a source's position and direction to the listener. At
       const: @audio\miniaudio\ma_engine: engine
       return: int
       run:
-          audio\miniaudio\ma_uint32: listeners audio\miniaudio\ma_engine_get_listener_count(engine)
+          audio\miniaudio\ma_uint32: listeners := audio\miniaudio\ma_engine_get_listener_count(engine)
           return: listeners >= 2
   ```
 
@@ -1486,8 +1486,8 @@ Spatial processing relates a source's position and direction to the listener. At
       const: @audio\miniaudio\ma_spatializer_listener_config: listener
       return: int
       run:
-          size_t: bytes 0
-          audio\miniaudio\ma_result: status audio\miniaudio\ma_spatializer_listener_get_heap_size(listener, @bytes)
+          size_t: bytes := 0
+          audio\miniaudio\ma_result: status := audio\miniaudio\ma_spatializer_listener_get_heap_size(listener, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 128
@@ -1869,8 +1869,8 @@ Spatial processing relates a source's position and direction to the listener. At
       const: @audio\miniaudio\ma_spatializer_config: monoToStereo
       return: int
       run:
-          size_t: bytes 0
-          audio\miniaudio\ma_result: status audio\miniaudio\ma_spatializer_get_heap_size(monoToStereo, @bytes)
+          size_t: bytes := 0
+          audio\miniaudio\ma_result: status := audio\miniaudio\ma_spatializer_get_heap_size(monoToStereo, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 256

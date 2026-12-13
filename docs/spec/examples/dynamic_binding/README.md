@@ -23,25 +23,18 @@
 | [003_computed_local.lm3](003_computed_local.lm3) | dynamic без явного типа в CODE объявляет собственный локал | 95 |
 | [004_external_place.lm3](004_external_place.lm3) | Дальнее видимое dynamic-объявление допускает место caller | 9 |
 | [005_lexical_and_default.lm3](005_lexical_and_default.lm3) | Непомеченный получатель лексический; свой default имеет приоритет | 10, 7, 20 |
-| [006_unmarked_missing.lm3](006_unmarked_missing.lm3) | Обычный пустой вход не заполняется от caller | Отказ допуска uninit:int к int |
+| [006_unmarked_missing.lm3](006_unmarked_missing.lm3) | Нет ни лексической связи, ни разрешения на динамический поиск | Отказ допуска uninit:int к int |
 | [007_source_write_permission.lm3](007_source_write_permission.lm3) | Обычный источник разрешает чтение, но не прямую динамическую запись | 5, Отказ прямой динамической записи |
-| [008_frame_value_binding.lm3](008_frame_value_binding.lm3) | Значение кадра без публикации: связывание, явный actual, общий DATA и LMX-проверка | 77, 7, 1 |
+| [008_frame_value_binding.lm3](008_frame_value_binding.lm3) | Значение кадра без публикации: связывание, явная подача, лексическое заполнение и проверка | 77, 7, 1 |
 | [009_uninit_graph_write_rejected.lm3](009_uninit_graph_write_rejected.lm3) | Запись в отсутствующий payload исходного графа | Обычный отказ графовой записи |
 
 [Полная семантика](../../LMX_semantics.ru.md#dynamic-binding); [договор записи](../../LMX_semantics.ru.md#dynamic-write-permission); [формы объявлений](../../TYPE_DECLARATION_FORMS.md#dynamic-computed-type).
 
-## Связь с сохранением общего DATA
+## Лексическое и динамическое заполнение
 
-В отдельных примерах autofill ниже DATA-owner вызывающего и вызываемого различаются:
-заполнение собственного формала не делает его алиасом локального места
-CODE вызывающего. Это не означает создание нового DATA при каждом вызове.
-Если нужный DATA-owner уже активен в сохранённом контексте, его места
-переиспользуются на любой глубине, а весь обычный механизм аргументов
-выполняется снова поверх них. Готовое пропущенное место не сбрасывается к
-исходному default; явный actual проходит обычный приём в общее место.
-Собственные CODE-локалы каждого вызова остаются отдельными. Конкретные
-соседние, глубокие, рекурсивные и именованные вызовы — в
-[DATA-frame примерах](../data_frames/README.md).
+В `LexicalFrameValue` у `run` и `read` общая шапка. Вызов `read()` получает в свой `value` число `7` из активного вызова `run`. Это лексическое автозаполнение. Во внешнем вызове `FrameValueReader\read()` ту же передачу разрешает `dynamic` у получателя. В обоих случаях собственный аргумент остаётся локальным для вызова.
+
+[Примеры кадров](../data_frames/README.md) показывают также, что изменится, если у вложенного метода нет собственного объявления и имя лексически связано с внешним местом.
 
 ## Связывание вместо явного actual
 
@@ -50,7 +43,7 @@ CODE вызывающего. Это не означает создание но�
 а CODE устанавливает `value := 7`. `FrameValueReader\read()` получает это
 значение через принимающий `dynamic`, а `read(value := value)` показывает
 явный эквивалент. Caller для чтения не нужен модификатор. Контрольный
-`LexicalFrameValue\read()` использует общий активный DATA без `dynamic`.
+`LexicalFrameValue\read()` получает значение по лексической связи без `dynamic`.
 
 Ни кадровое присваивание, ни передача не создают значения в исходной записи
 графа. Отрицательный 009 специально пытается записать в неё значение и должен
@@ -78,8 +71,8 @@ TypedInput:
 RunTypedOwn:
     return: int
     run:
-        int: x 5
-        int: received TypedInput\write()
+        int: x := 5
+        int: received := TypedInput\write()
         return: received * 10 + x
 ```
 
@@ -99,13 +92,13 @@ ComputedInput:
 RunComputedActual:
     return: int
     run:
-        int: x 100
+        int: x := 100
         return: ComputedInput\read(7)
 
 RunComputedSource:
     return: int
     run:
-        int: x 12
+        int: x := 12
         return: ComputedInput\read()
 ```
 
@@ -124,8 +117,8 @@ LocalReader:
 RunComputedLocal:
     return: int
     run:
-        int: x 5
-        int: received LocalReader\read()
+        int: x := 5
+        int: received := LocalReader\read()
         return: received * 10 + x
 ```
 
@@ -143,7 +136,7 @@ ExternalContext:
 RunExternalPlace:
     return: int
     run:
-        dynamic: int: x 5
+        dynamic: int: x := 5
         ExternalContext\Worker\write()
         return: x
 ```
@@ -158,14 +151,14 @@ RunExternalPlace:
 
 ```lmx
 LexicalSource:
-    int: x 10
+    int: x := 10
     Reader:
         return: int
         read:
             return: x
 
 WithDefault:
-    dynamic: int: x 7
+    dynamic: int: x := 7
     return: int
     read:
         return: x
@@ -173,19 +166,19 @@ WithDefault:
 RunLexical:
     return: int
     run:
-        int: x 21
+        int: x := 21
         return: LexicalSource\Reader\read()
 
 RunDefault:
     return: int
     run:
-        int: x 21
+        int: x := 21
         return: WithDefault\read()
 
 RunDefaultActual:
     return: int
     run:
-        int: x 21
+        int: x := 21
         return: WithDefault\read(20)
 ```
 
@@ -203,13 +196,13 @@ PlainInput:
 RunUnmarkedMissing:
     return: int
     run:
-        int: x 21
+        int: x := 21
         return: PlainInput\read()
 ```
 
 ## 007_source_write_permission: Обычный источник разрешает чтение, но не прямую динамическую запись
 
-Вызов `RunUnmarkedRead\run()`: ожидается 5. Чтение выбранного caller-place не требует dynamic у source. Принимающее внешнее x разрешает lookup; caller обычный int:x5.
+Вызов `RunUnmarkedRead\run()`: ожидается 5. У вызывающего объявлено int: x := 5. Для получения значения достаточно разрешения dynamic у получателя.
 
 Вызов `RunUnmarkedWrite\run()`: ожидается "ordinary refusal of direct dynamic write: selected caller source has no dynamic modifier". Выбрано то же caller-place, но его объявление не dynamic. Прямая динамическая запись отказывает; не разрешается искать дальний источник, создавать копию или делать copy-back. Имя диагностического исключения здесь не выдумывается.
 
@@ -227,13 +220,13 @@ ExternalReadWrite:
 RunUnmarkedRead:
     return: int
     run:
-        int: x 5
+        int: x := 5
         return: ExternalReadWrite\Worker\read()
 
 RunUnmarkedWrite:
     return: int
     run:
-        int: x 5
+        int: x := 5
         return: ExternalReadWrite\Worker\write()
 ```
 
@@ -241,7 +234,7 @@ RunUnmarkedWrite:
 
 Вызов `FrameValueCaller\run()`: ожидается 77. Обычное int:value без инициализатора получает 7 только в кадре. Reader с принимающим dynamic получает 7 без actual, затем явная передача даёт 7. Исходные записи обоих value остаются uninit; ordinary type admission достигается внутри CODE читателя.
 
-Вызов `LexicalFrameValue\run()`: ожидается 7. read и run используют активный DATA LexicalFrameValue. После value:=7 read() читает готовое кадровое значение без actual и без dynamic; исходный граф по-прежнему uninit.
+Вызов `LexicalFrameValue\run()`: ожидается 7. У read и run собственные входы value. Вызов read() получает от run текущее число 7. В графе исходное объявление остаётся без значения.
 
 Вызов `BindingChecks\check()`: ожидается 1. Тело check действительно вызывает оба примера и сравнивает 77 и 7, возвращая 0 при несовпадении и 1 после обеих проверок.
 
@@ -257,8 +250,8 @@ FrameValueCaller:
     return: int
     run:
         value := 7
-        int: bound FrameValueReader\read()
-        int: direct FrameValueReader\read(value := value)
+        int: bound := FrameValueReader\read()
+        int: direct := FrameValueReader\read(value := value)
         return: bound * 10 + direct
 
 LexicalFrameValue:
@@ -291,6 +284,6 @@ UninitializedGraphTarget:
     return: int
     refused:
         value := 7
-        UninitializedGraphTarget\value := value
+        UninitializedGraphTarget\int\value := value
         return: value
 ```

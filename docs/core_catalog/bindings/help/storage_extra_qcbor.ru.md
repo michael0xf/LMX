@@ -13,7 +13,7 @@ FirstTag:
     const: @document\binary\qcbor\QCBORItem: item
     return: uint64_t
     run:
-        uint32_t: index 0
+        uint32_t: index := 0
         return: document\binary\qcbor\QCBORDecode_GetNthTag(context item index)
 ```
 
@@ -11392,8 +11392,8 @@ QcborArray:
         document\binary\qcbor\UsefulBufC: encoded
         document\binary\qcbor\QCBOREncodeContext: encoder
         document\binary\qcbor\QCBORDecodeContext: decoder
-        int64_t: first 0
-        int64_t: second 0
+        int64_t: first := 0
+        int64_t: second := 0
         document\binary\QCBOREncode_Init(@encoder, storage)
         document\binary\QCBOREncode_OpenArray(@encoder)
         document\binary\QCBOREncode_AddInt64(@encoder, 7)
@@ -13100,8 +13100,8 @@ document\binary\qcbor\UsefulBuf_FindBytes(input_BytesToSearch input_BytesToFind)
 Сверим ответ `UsefulBuf_FindBytes` с контрольным значением `expected` того же типа.
 
 ```lm2
-size_t: observed document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
-int: matches observed = expected
+size_t: observed := document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -13681,8 +13681,8 @@ document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(input_pUInBuf)
 Сравним результат `UsefulInputBuf_BytesUnconsumed` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf)
-int: atLeast16 measured >= 16
+size_t: measured := document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -13734,8 +13734,8 @@ document\binary\qcbor\UsefulInputBuf_GetBufferLength(input_pUInBuf)
 Сравним результат `UsefulInputBuf_GetBufferLength` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured document\binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf)
-int: atLeast16 measured >= 16
+size_t: measured := document\binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -13821,8 +13821,8 @@ document\binary\qcbor\UsefulInputBuf_GetBytes(input_pUInBuf input_uNum)
 Сохраним адрес, возвращённый `UsefulInputBuf_GetBytes`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @: address document\binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf uNum)
-int: hasAddress address != 0
+const: @: address := document\binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf uNum)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

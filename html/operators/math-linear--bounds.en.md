@@ -675,8 +675,8 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
   A box measures 3 by 4 by 12. Find the radius of the sphere through its corners.
 
   ```lm2
-  float: diagonal math\linear\cglm\aabb_size(box)
-  float: radius diagonal / 2.0
+  float: diagonal := math\linear\cglm\aabb_size(box)
+  float: radius := diagonal / 2.0
   ```
 
   The diagonal is 13 and the radius is 6.5.
@@ -1595,8 +1595,8 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
   Record the answer from `glms_ray_` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glms_ray_(inputTriangle1)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glms_ray_(inputTriangle1)
   if: flag
       matches += 1
   ```
@@ -1833,8 +1833,8 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
   Record the answer from `glmc_sphere_point` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glmc_sphere_point(s point)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glmc_sphere_point(s point)
   if: flag
       matches += 1
   ```

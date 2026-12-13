@@ -1546,8 +1546,8 @@
   Проверим ответ HDF5 после `H5Freset_mdc_hit_rate_stats`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
+  int: failed := status < 0
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -2480,8 +2480,8 @@
   Проверим ответ HDF5 после `H5FDonion_get_revision_count`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
+  int: failed := status < 0
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -3305,8 +3305,8 @@
   Проверим ответ HDF5 после `H5VLblob_optional`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
+  int: failed := status < 0
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -4090,8 +4090,8 @@
   Сохраним адрес, возвращённый `H5VLobject`, и проверим его перед обращением к данным.
 
   ```lm2
-  @: address document\hdf5\hdf5\H5VLobject(obj_id)
-  int: hasAddress address != 0
+  @: address := document\hdf5\hdf5\H5VLobject(obj_id)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

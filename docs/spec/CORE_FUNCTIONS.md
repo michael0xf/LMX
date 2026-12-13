@@ -44,15 +44,12 @@ Canonical families and complete implementation designs are specified in
 
 ### Reflection and structure composition
 
-`type(x)` / `x type` captures one whole actual value and returns the existing
-`sys\typeof` TypeRef to its canonical system type description. It is distinct from the field-vector query
-`types(source)`, signature reflection and a type declaration. Reference values,
-including null, and whole Arrays are captured through their true records.
+`type(x)` returns the declared type from the record of `x` as a `lmx` value. Ordinary expansion and argument rules apply. Primitives, pointers and arrays use shared descriptions. A user structure is its own type. `type@(p)` follows the entire pointer chain to the final object and yields `nil` on any null link. `type(@double)` yields `@double` and `type@(@double)` yields `double`. The library suffix projection uses the operation type of its single operand.
 
 | Function / operand | Contract | LMX source |
 | --- | --- | --- |
-| `type(value)` / `value type` | Capture one whole value through its true typed record and return its canonical `sys\typeof` TypeRef; distinct from field-vector types and TYPE-token signature composition | [operation_forms.lmx](patterns/LMX_Fn_Receivers/src/operation_forms.lmx) |
-| `types(source)` | canonical field TypeRef references; []@ by the current language contract | [reflection.lmx](patterns/LMX_Fn_Receivers/src/reflection.lmx) |
+| `type(value)` / `value type` | Declared type of the received record, as `lmx` | [operation_forms.lmx](patterns/LMX_Fn_Receivers/src/operation_forms.lmx) |
+| `types(source)` | Field types in physical order as `[]lmx` | [reflection.lmx](patterns/LMX_Fn_Receivers/src/reflection.lmx) |
 | `names(source)` | physical canonical-name pointers (@[]char); anonymous entries retain uninit:@[]char, not an absent Array | [reflection_bridges.lmx](patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx) |
 | `signature(operation)` | ordinary positional signature description | [reflection_bridges.lmx](patterns/LMX_Fn_Receivers/src/reflection_bridges.lmx) |
 | `select(source indices)` | actual-type selection preserving dense/reference profile | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) |
@@ -71,9 +68,9 @@ including null, and whole Arrays are captured through their true records.
 
 `f :: (int -> (int int))` describes two int inputs and an int result. The infix arrow has one left TYPE and one right group consumed by its TYPE contract; the public order is inputs first, result last. `int -> (int -> int)` has one callable result, and `` `->`(tokens := (int)) `` is nullary. A present empty group is not an omitted result.
 
-:: consumes DATA and extracts frame-variable requirements and the result. Variable names and initializers do not affect signature identity; an ordinary structure definition adds no input. `int: x f()` still contributes int without executing f. No method is selected by alternative readings of actuals; same-named structures require explicit indexed selection.
+:: consumes DATA and extracts frame-variable requirements and the result. Variable names and initializers do not affect signature identity; an ordinary structure definition adds no input. `int: x := f()` still contributes int without executing f. No method is selected by alternative readings of actuals; same-named structures require explicit indexed selection.
 
-The common grouper chooses occurrences without execution and checks the bilateral operator template first. A binary operation receives one left and one right argument; separate unary operations have their own one-sided templates. An lmx value retains the boundary of its target Array, including after computation. Every anonymous group is itself an LMX Array/Structure. Adjacent expressions stay separate and produce separate elements of their containing group. @Struct explicitly passes a whole structural pointer. Static analysis and runtime continuation preserve parent and already completed effects.
+The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`. Grouping selects occurrences without execution.
 
 
 
@@ -106,7 +103,7 @@ The common grouper chooses occurrences without execution and checks the bilatera
 | `guard(operation accepts)` | same exact signature with precondition over all actuals | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
 | `trace(operation sink)` | arbitrary signature, events retain typed args/result/void distinction | [generic_wrappers.lmx](patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx) |
 | `contract(operation pre post)` | same signature, pre(args), post(args,result) or post(args) for void | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
-| `record(left)` | suffix left/depth capture, no right field; pointer to typed record, no value dereference | [generic_functions.lmx](patterns/LMX_Fn_Receivers/src/generic_functions.lmx) |
+| `record(left)` | Requires only the left operand and returns its typed record pointer | [generic_functions.lmx](patterns/LMX_Fn_Receivers/src/generic_functions.lmx) |
 
 ### Universal sequences
 
@@ -202,7 +199,7 @@ materialized as `matchedValue` / `captureValue` / `captureValues`.
 | `times(left right)` | ordinary Pattern operand with common left/right ABI | [operands.lmx](patterns/LMX_Fn_Receivers/src/regex/operands.lmx) |
 | `atLeast(left right)` | ordinary Pattern operand with common left/right ABI | [operands.lmx](patterns/LMX_Fn_Receivers/src/regex/operands.lmx) |
 | `atMost(left right)` | ordinary Pattern operand with common left/right ABI | [operands.lmx](patterns/LMX_Fn_Receivers/src/regex/operands.lmx) |
-| `optional(left)` | suffix Pattern operand with left/depth and no right | [operands.lmx](patterns/LMX_Fn_Receivers/src/regex/operands.lmx) |
+| `optional(left)` | Pattern operation requiring only a left operand | [operands.lmx](patterns/LMX_Fn_Receivers/src/regex/operands.lmx) |
 
 ### Selection, predicates, equality and Message retry
 
@@ -297,7 +294,7 @@ materialized as `matchedValue` / `captureValue` / `captureValues`.
 | `setProperty(properties, key, value, same=0)` | Update first matching value, otherwise append a key/value pair; return same target Array. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `removeProperty(properties, key, same=0)` | Remove first matching key/value pair; return int 1 if found, otherwise 0. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `getProperties(properties, indicators, same=0)` | First property whose key matches any indicator; Maybe of key/value/index; Array index is explicit, not a Lisp cons tail. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
-| `asOperand(operation priority)` | Construct the declared binary infix or separate unary prefix/suffix template with one argument per side, exact source R/void and named failures. No new syntax mode. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
+| `asOperand(operation priority)` | Generate one template with the selected priority, source result and failures. Require the right position and also the left for two or more logical inputs. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `mismatch(first, second, same=0)` | Maybe of first differing index, or shared-prefix length when only lengths differ; no difference yields none. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `searchSequence(items, pattern, same=0, start=0)` | Maybe of first full subsequence start at or after start; empty pattern matches start; shared default or explicit equality. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `substitute(items, oldValue, newValue, same=0)` | Fresh same-profile Array, replacing every equivalent element; source unchanged and referenced targets shared. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
@@ -376,7 +373,7 @@ use common Map, indexed reduction and snapshot/write mechanisms.
 
 The common depth transport accepts a signed integer and preserves absence. A custom method may interpret it as another setting and need no Map. Zero-as-maximum, nonnegative depth and the d<=Array-rank check belong to the selected standard Array traversal profile; they are not universal syntax or transport restrictions.
 
-The binary infix header is left/depth/right; separate unary prefix and suffix templates have depth/right and left/depth. Each side is one argument, and depth is a separate parameter. The bilateral template is checked first and PRIORITY remains explicit. A binary operation does not acquire a prefix form or an arbitrary right tail. Operations with C counterparts preserve exactly their relative precedence and associativity; additional operations extend that ordering. Omitted depth remains absent; explicit zero means maximum only under the standard Array contract. Whole [op] keeps its default without a modifier. RAW/PLACE/TYPE/DATA roles retain their declared consumption; []@ is a raw void-pointer Array and lmx is the distinct lmx-link type referencing an existing graph Structure. @link produces an ordinary pointer with the same target Structure address, not a pointer to the link record.
+The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`. An omitted declared side receives `nil` for this application and stays unsupplied. An explicit depth is the final named input. The adapter passes only logical arguments to its source.
 
 The [bracket contract](BRACKET_SUBPARSER.en.md) describes how semantic analysis at compilation or interpretation resolves a square structure that the one main parser has read; TYPE prefixes are analysed by the builder pass `sys\fromLmx`.
 

@@ -14,15 +14,15 @@
 
 ```lmx
 Account:
-    int: balance 100
+    int: balance := 100
     int: amount
     return: int
     debit:
         throws: Funds
-        if: amount < 0 || amount > node\balance
+        if: amount < 0 || amount > node\int\balance
             throw: Funds()
-        node\balance -= amount
-        return: node\balance
+        node\int\balance -= amount
+        return: node\int\balance
 ```
 
 node\balance — явное доменное состояние выбранного экземпляра. Обычное balance := ... изменяло бы локальное место вызова.

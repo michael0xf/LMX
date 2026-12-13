@@ -92,8 +92,8 @@ HDF5 хранит изображение как dataset с соглашения�
   Проверим ответ HDF5 после `H5IMis_image`.
 
   ```lm2
-  image\hdf5\hdf5\H5HL_DLL_herr_t: status image\hdf5\hdf5\H5IMis_image(loc_id dset_name)
-  int: failed status < 0
+  image\hdf5\hdf5\H5HL_DLL_herr_t: status := image\hdf5\hdf5\H5IMis_image(loc_id dset_name)
+  int: failed := status < 0
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -504,8 +504,8 @@ IndexedImage:
   Проверим ответ HDF5 после `H5IMunlink_palette`.
 
   ```lm2
-  image\hdf5\hdf5\H5HL_DLL_herr_t: status image\hdf5\hdf5\H5IMunlink_palette(loc_id image_name pal_name)
-  int: failed status < 0
+  image\hdf5\hdf5\H5HL_DLL_herr_t: status := image\hdf5\hdf5\H5IMunlink_palette(loc_id image_name pal_name)
+  int: failed := status < 0
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.

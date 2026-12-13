@@ -102,8 +102,8 @@ A document creates its elements, text and attributes. Import copies a node from 
   Call `dom_document_create_document_fragment` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_document_create_document_fragment(doc givenResult)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_document_create_document_fragment(doc givenResult)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -298,8 +298,8 @@ A document creates its elements, text and attributes. Import copies a node from 
   Call `dom_document_normalize` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_document_normalize(doc)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_document_normalize(doc)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -494,8 +494,8 @@ A document creates its elements, text and attributes. Import copies a node from 
   Call `dom_document_get_xml_version` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_document_get_xml_version(doc givenResult)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_document_get_xml_version(doc givenResult)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1410,8 +1410,8 @@ A document creates its elements, text and attributes. Import copies a node from 
   Call `dom_html_html_element_get_version` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_html_element_get_version(element version)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_html_element_get_version(element version)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.

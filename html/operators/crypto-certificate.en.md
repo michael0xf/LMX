@@ -121,8 +121,8 @@ The following methods operate on the selected family’s state and data.
   Check whether `mbedtls_x509_crl_parse_file` succeeded.
 
   ```lm2
-  int: status crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
-  int: succeeded status = 0
+  int: status := crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -673,8 +673,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Check whether `mbedtls_x509_parse_subject_alt_name` succeeded.
 
   ```lm2
-  int: status crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
-  int: succeeded status = 0
+  int: status := crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -873,8 +873,8 @@ Verification checks signatures, certificate constraints and selected trust ancho
   Record the answer from `mbedtls_x509_crt_is_revoked` and count true results.
 
   ```lm2
-  int: matches 0
-  int: flag crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
+  int: matches := 0
+  int: flag := crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
   if: flag
       matches += 1
   ```
@@ -1199,8 +1199,8 @@ The following methods operate on the selected family’s state and data.
   Compare the result of `mbedtls_x509_csr_info` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed crypto\certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
-  int: matches observed = expected
+  int: observed := crypto\certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1573,8 +1573,8 @@ Settings control subsequent work; a callback connects an event to an application
   Check whether `mbedtls_x509write_crt_set_subject_key_identifier` succeeded.
 
   ```lm2
-  int: status crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
-  int: succeeded status = 0
+  int: status := crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -2268,8 +2268,8 @@ Queries read certificate fields; initialization and release manage the context l
   Record the answer from `mbedtls_x509_time_is_past` and count true results.
 
   ```lm2
-  int: matches 0
-  int: flag crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to)
+  int: matches := 0
+  int: flag := crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to)
   if: flag
       matches += 1
   ```

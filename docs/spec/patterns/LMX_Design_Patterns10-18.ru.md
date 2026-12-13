@@ -8,7 +8,7 @@
 
 Родительская структура метода называется DATA, его тело — CODE. В DATA находятся общие поля и описание результата `return`. Локальные переменные CODE принадлежат отдельному вызову. Как долго сохраняются общие данные, объясняет [памятка о кадрах](README.md#кадр-data-сохраняется-через-вложенные-data).
 
-Ссылка позволяет выбирать действие во время работы. `@: selected @twice` сохраняет метод, `selected := @thrice` меняет выбор, а `selected(...)` выполняет вызов. [Ссылки и сигнатуры](../LMX_semantics.ru.md#fn-signature).
+Ссылка позволяет выбирать действие во время работы. `@: selected := @twice` сохраняет метод, `selected := @thrice` меняет выбор, а `selected(...)` выполняет вызов. [Ссылки и сигнатуры](../LMX_semantics.ru.md#fn-signature).
 
 Отступы задают вложенность. Пустая строка закрывает открытые обычные блоки до корня; `---` позволяет явно завершить внутреннюю структуру и продолжить внешнюю. Поэтому пустые строки в листинге имеют смысл. [Границы блоков](../LMX_grammar.ru.md#levels).
 
@@ -46,20 +46,20 @@
 
 ```lmx
 MachineState:
-    @: current @machine\closed
+    @: current := @machine\closed
 
 machine:
     @: state
     return: int
     closed:
-        state\current := @opened
+        state\@\current := @opened
         return: 0
     opened:
-        state\current := @closed
+        state\@\current := @closed
         return: 1
     demo:
-        @: state (@: current @machine\closed)
-        int: result state\current(state)
+        @: state := (@: current := @machine\closed)
+        int: result := state\current(state)
         result += state\current(state)
         result += state\current(state)
         return: result
@@ -87,8 +87,8 @@ demo создаёт MachineState с current = closed. Первый вызов в
 ```lmx
 chain:
     int: value
-    @: first @negative
-    @: second @even
+    @: first := @negative
+    @: second := @even
     return: int
     negative:
         if: value < 0
@@ -99,12 +99,12 @@ chain:
             return: 2
         return: 0
     dispatch:
-        int: result first(value)
+        int: result := first(value)
         if: result
             return: result
         return: second(value)
     demo:
-        int: result dispatch(-2)
+        int: result := dispatch(-2)
         result += dispatch(4)
         result += dispatch(3)
         result += dispatch(-2, @even, @negative)
@@ -144,11 +144,11 @@ Pair:
     total:
         return: left\total() + right\total()
     demo:
-        @: a derive(@Leaf, (int: value 2))
-        @: b derive(@Leaf, (int: value 3))
-        @: c derive(@Leaf, (int: value 5))
-        @: inner derive(@Pair, (@: left b; @: right c))
-        @: tree derive(@Pair, (@: left a; @: right inner))
+        @: a := derive(@Leaf, (int: value := 2))
+        @: b := derive(@Leaf, (int: value := 3))
+        @: c := derive(@Leaf, (int: value := 5))
+        @: inner := derive(@Pair, (@: left := b; @: right := c))
+        @: tree := derive(@Pair, (@: left := a; @: right := inner))
         return: tree\total()
 ```
 `derive(base extension)` является операцией текущего ядра и возвращает тот же собранный результат merge. Основной вариант содержит 296 символов; [процедурный эквивалент в 301 символ](12_composite_comparison.md) сохранён рядом.
@@ -180,11 +180,11 @@ Pair:
     total:
         return: left\total() + right\total()
     demo:
-        @: a (merge(@Leaf, (int: value 2)))
-        @: b (merge(@Leaf, (int: value 3)))
-        @: c (merge(@Leaf, (int: value 5)))
-        @: inner (merge(@Pair, (@: left b; @: right c)))
-        @: tree (merge(@Pair, (@: left a; @: right inner)))
+        @: a := (merge(@Leaf, (int: value := 2)))
+        @: b := (merge(@Leaf, (int: value := 3)))
+        @: c := (merge(@Leaf, (int: value := 5)))
+        @: inner := (merge(@Pair, (@: left := b; @: right := c)))
+        @: tree := (merge(@Pair, (@: left := a; @: right := inner)))
         return: tree\total()
 ```
 ## 13. Proxy — контроль перед обращением к службе
@@ -208,9 +208,9 @@ requests:
             return: 0
         return: real(value)
     demo:
-        @: request @proxy
-        int: denied request(-3)
-        int: allowed request(7)
+        @: request := @proxy
+        int: denied := request(-3)
+        int: allowed := request(7)
         request := @real
         return: denied + allowed + request(-3)
 ```
@@ -272,8 +272,8 @@ quote(3 10 2 1) получает subtotal = 30 и fee = 9, затем возвр
 
 ```lmx
 Rectangle:
-    int: width 0
-    int: height 0
+    int: width := 0
+    int: height := 0
     return: int
     area:
         return: width * height
@@ -281,19 +281,19 @@ Rectangle:
         int: value
         return: Rectangle
         set_width:
-            node\width := value
+            node\int\width := value
         set_height:
-            node\height := value
+            node\int\height := value
         finish:
             return: (merge(@Rectangle, ()))
     ---
     demo:
         builder\set_width(3)
         builder\set_height(4)
-        @: first builder\finish()
+        @: first := builder\finish()
         builder\set_width(5)
         builder\set_height(2)
-        @: second builder\finish()
+        @: second := builder\finish()
         return: first\area() + second\area()
 ```
 **Вызов:** `Rectangle\demo()`. **Ожидаемый результат: 22.**
@@ -319,15 +319,15 @@ Rectangle:
 <!-- counted-lmx: primary -->
 ```lmx
 Point:
-    int: x 3
-    int: y 4
+    int: x := 3
+    int: y := 4
     return: int
     score:
         return: x * 10 + y
     demo:
         throws: ReceiverParent
-        @: original bindFields(@Point\score, (int: x 7))
-        @: replica bindFields(original, (int: y 9))
+        @: original := bindFields(@Point\score, (int: x := 7))
+        @: replica := bindFields(original, (int: y := 9))
         return: original() + replica()
 ```
 **Вызов:** `Point\demo()`. **Ожидаемый результат: 153.**
@@ -347,18 +347,18 @@ DATA `original` содержит (7,4), DATA `replica` — (7,9). `original()` �
 <!-- uncounted-lmx: procedural -->
 ```lmx
 Point:
-    int: x 3
-    int: y 4
+    int: x := 3
+    int: y := 4
     return: int
     score:
         return: x * 10 + y
     demo:
-        @: original (merge(@Point, ()))
+        @: original := (merge(@Point, ()))
         original := parent(original\score)
-        original\x := 7
-        @: replica (merge(original, ()))
+        original\int\x := 7
+        @: replica := (merge(original, ()))
         replica := parent(replica\score)
-        replica\y := 9
+        replica\int\y := 9
         return: original\score() + replica\score()
 ```
 Общая реализация `bindFields` и `composeData` приведена полностью и посчитана отдельно в [сравнении Prototype](16_prototype_comparison.md). Основной клиент — 180 символов вместо 226, с необходимыми throws; стоимость общей реализации ядра показана отдельно.
@@ -376,28 +376,28 @@ Point:
 ```lmx
 Editor:
     int: value
-    int: state 0
+    int: state := 0
     return: int
     set:
-        node\state := value
+        node\int\state := value
     read:
-        return: node\state
+        return: node\int\state
     history:
         @: snapshot
         return: Editor
         save:
             return: (merge(@Editor, ()))
         restore:
-            node\state := snapshot\state
+            node\int\state := snapshot\int\state
     ---
     demo:
         set(5)
-        @: first history\save()
+        @: first := history\save()
         set(9)
-        @: second history\save()
+        @: second := history\save()
         set(13)
         history\restore(snapshot := first)
-        int: low read()
+        int: low := read()
         history\restore(snapshot := second)
         return: low * 10 + read()
 ```
@@ -436,9 +436,9 @@ bridge:
         level += 1
         return: output(level)
     demo:
-        @: control @basic
-        @: output @radio
-        int: total control(4 output)
+        @: control := @basic
+        @: output := @radio
+        int: total := control(4 output)
         output := @speaker
         total += control(4 output)
         control := @boost

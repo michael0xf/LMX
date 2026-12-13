@@ -94,8 +94,8 @@ H5TB представляет таблицу HDF5 как записи с име�
   Проверим ответ HDF5 после `H5TBAget_title`.
 
   ```lm2
-  document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBAget_title(loc_id table_title)
-  int: failed status < 0
+  document\table\hdf5\H5HL_DLL_herr_t: status := document\table\hdf5\H5TBAget_title(loc_id table_title)
+  int: failed := status < 0
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -458,8 +458,8 @@ H5TB представляет таблицу HDF5 как записи с име�
   Проверим ответ HDF5 после `H5TBwrite_records`.
 
   ```lm2
-  document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBwrite_records(loc_id dset_name start nrecords type_size field_offset dst_sizes buf)
-  int: failed status < 0
+  document\table\hdf5\H5HL_DLL_herr_t: status := document\table\hdf5\H5TBwrite_records(loc_id dset_name start nrecords type_size field_offset dst_sizes buf)
+  int: failed := status < 0
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -704,8 +704,8 @@ H5TB представляет таблицу HDF5 как записи с име�
   Проверим ответ HDF5 после `H5TBdelete_record`.
 
   ```lm2
-  document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBdelete_record(loc_id dset_name start nrecords)
-  int: failed status < 0
+  document\table\hdf5\H5HL_DLL_herr_t: status := document\table\hdf5\H5TBdelete_record(loc_id dset_name start nrecords)
+  int: failed := status < 0
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.

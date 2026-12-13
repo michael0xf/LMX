@@ -13,7 +13,7 @@ RxOctet:
     int: index
     return: int
     read:
-        int: value source[index]
+        int: value := source[index]
         if: value < 0
             value += 256
         return: value
@@ -24,27 +24,27 @@ RxTextBuild:
     return: @
     make:
         throws: copy(@FxThrows\pattern)
-        @: info FxSeqInfo\get(source := source)
+        @: info := FxSeqInfo\get(source := source)
         if: info\elementBits != 8
             throw: PatternEncoding()
         if: profile != 0 && profile != 1
             throw: PatternArgument()
-        []int: units []
-        []int: offsets []
+        []int: units := []
+        []int: offsets := []
         # Exact upper bounds: an octet cannot create more than one scalar.
-        @: unitInfo FxSeqInfo\get(source := units)
-        int: unitCapacity FxSeqSize\sum(0, length(source), unitInfo\maxLength)
-        int: offsetCapacity FxSeqSize\sum(length(source), 1, unitInfo\maxLength)
+        @: unitInfo := FxSeqInfo\get(source := units)
+        int: unitCapacity := FxSeqSize\sum(0, length(source), unitInfo\maxLength)
+        int: offsetCapacity := FxSeqSize\sum(length(source), 1, unitInfo\maxLength)
         sys\resize(units unitCapacity)
         sys\resize(offsets offsetCapacity)
-        int: byteAt 0
-        int: used 0
+        int: byteAt := 0
+        int: used := 0
         while: byteAt < length(source)
             offsets[used] := byteAt
-            int: first RxOctet\read(source byteAt)
-            int: code first
-            int: width 1
-            int: lower 0
+            int: first := RxOctet\read(source byteAt)
+            int: code := first
+            int: width := 1
+            int: lower := 0
             if: profile = 0
                 if: first < 128
                     width := 1
@@ -68,9 +68,9 @@ RxTextBuild:
                 ---
                 if: width > length(source) - byteAt
                     throw: PatternEncoding()
-                int: tail 1
+                int: tail := 1
                 while: tail < width
-                    int: nextByte RxOctet\read(source, byteAt + tail)
+                    int: nextByte := RxOctet\read(source, byteAt + tail)
                     if: nextByte < 128 || nextByte > 191
                         throw: PatternEncoding()
                     code := code * 64 + nextByte - 128
@@ -86,13 +86,13 @@ RxTextBuild:
         offsets[used] := byteAt
         sys\resize(units used)
         sys\resize(offsets, used + 1)
-        @: out (@TextView: view 0; int: profile 0; @[]char: source 0; []int: units []; []int: byteOffsets [])
-        out\profile := profile
-        out\source := source
-        sys\resize(out\units, length(units))
-        out\units := units
-        sys\resize(out\byteOffsets, length(offsets))
-        out\byteOffsets := offsets
+        @: out := (@TextView: view := 0; int: profile := 0; @[]char: source := 0; []int: units := []; []int: byteOffsets := [])
+        out\int\profile := profile
+        out\@[]char\source := source
+        sys\resize(out\[]int\units, length(units))
+        out\[]int\units := units
+        sys\resize(out\[]int\byteOffsets, length(offsets))
+        out\[]int\byteOffsets := offsets
         return: out
 
 # The public profile constructor validates now, but stores no stale index.
@@ -102,17 +102,17 @@ RxTextViewMake:
     int: profile
     return: @
     make:
-        @: validated RxTextBuild\make(source := source, profile := profile)
-        @: out (@: prepare @RxTextPrepareSource\make; int: profile 0; @[]char: source 0)
-        out\source := source
-        out\profile := profile
+        @: validated := RxTextBuild\make(source := source, profile := profile)
+        @: out := (@: prepare := @RxTextPrepareSource\make; int: profile := 0; @[]char: source := 0)
+        out\@[]char\source := source
+        out\int\profile := profile
         return: out
 
 RxPrepare:
     @TextView: source
     return: @
     make:
-        @: prepared RxTextBuild\make(source := source\source, profile := source\profile)
+        @: prepared := RxTextBuild\make(source := source\@[]char\source, profile := source\int\profile)
         prepared\view := source
         return: prepared
 
@@ -135,6 +135,6 @@ RxTextSlice:
     return: []char
     copyText:
         throws: copy(@FxThrows\pattern)
-        if: begin < 0 || end < begin || end > length(source\units)
+        if: begin < 0 || end < begin || end > length(source\[]int\units)
             throw: PatternPosition()
-        return: \FxSeqSlice\slice(source\source, source\byteOffsets[begin], source\byteOffsets[end])
+        return: \FxSeqSlice\slice(source\@[]char\source, source\[]int\byteOffsets[begin], source\[]int\byteOffsets[end])

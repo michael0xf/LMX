@@ -85,7 +85,7 @@ Query:
     int: wanted
     return: @
     run:
-        int: i 0
+        int: i := 0
         while: i < length(items)
             if: (items[i] > 0) = wanted
                 return: (wanted; i + 1)
@@ -105,12 +105,12 @@ Example:
 
 ```lmx
 Probe:
-    int: calls 0
+    int: calls := 0
     Test:
         int: value
         return: int
         run:
-            Probe\calls += 1
+            Probe\int\calls += 1
             return: value > 0
 
 Example:
@@ -118,12 +118,12 @@ Example:
     return: @
     run:
         throws: copy(@any\throws) copy(@all\throws)
-        Probe\calls := 0
-        int: a (any items Probe\Test\run)
-        int: ac Probe\calls
-        Probe\calls := 0
-        int: b (all items Probe\Test\run)
-        return: (a; ac; b; Probe\calls)
+        Probe\int\calls := 0
+        int: a := (any items Probe\Test\run)
+        int: ac := Probe\int\calls
+        Probe\int\calls := 0
+        int: b := (all items Probe\Test\run)
+        return: (a; ac; b; Probe\int\calls)
 ```
 
 [Полный исходник](source/lmx/S05.lm3). 274 непробельных символов; 19 непустых строк. Все объявления и Throws включены.

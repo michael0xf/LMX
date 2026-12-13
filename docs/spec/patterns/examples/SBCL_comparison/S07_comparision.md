@@ -149,21 +149,21 @@ Example:
     return: @
     run:
         throws: copy(@sys\resize\throws)
-        []@: result []
+        []@: result := []
         sys\resize(result, length(items))
-        int: i 0
+        int: i := 0
         while: i < length(items)
-            @: current items[i]
-            int: j i
+            @: current := items[i]
+            int: j := i
             while: j > 0
-                @: previous result[j - 1]
+                @: previous := result[j - 1]
                 if: \previous[0] <= \current[0]
                     break
                 result[j] := previous
                 j -= 1
             result[j] := current
             i += 1
-        int: count length(result)
+        int: count := length(result)
         if: limit < count
             count := limit
         sys\resize(result count)
@@ -180,8 +180,8 @@ Order:
     @: second
     return: int
     compare:
-        int: a \first[0]
-        int: b \second[0]
+        int: a := \first[0]
+        int: b := \second[0]
         return: (a > b) - (a < b)
 
 Example:
@@ -190,7 +190,7 @@ Example:
     return: @
     run:
         throws: copy(@sort\throws) copy(@take\throws)
-        @: selected (take (sort items Order\compare) limit)
+        @: selected := (take (sort items Order\compare) limit)
         return: (selected; length(items) - length(selected))
 ```
 

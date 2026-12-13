@@ -534,8 +534,8 @@ ml\kann\kad_concat_array(input_axis input_n input_p)
 Save the address returned by `kad_concat_array` and check it before accessing the data.
 
 ```lm2
-@ml\kann\kad_node_t: address ml\kann\kad_concat_array(axis n p)
-int: hasAddress address != 0
+@ml\kann\kad_node_t: address := ml\kann\kad_concat_array(axis n p)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -961,16 +961,16 @@ include: "../bindings/extensions/kann_kann.lm2"
 SquareGradient:
     return: int
     run:
-        @ml\kann\kad_node_t: x ml\kann_new_scalar(KannNative\variableFlag() 3)
+        @ml\kann\kad_node_t: x := ml\kann_new_scalar(KannNative\variableFlag() 3)
         Standard\assert(x != 0)
-        float: gradient 0
+        float: gradient := 0
         x\g := @gradient
-        @ml\kann\kad_node_t: y ml\kad_mul(x x)
-        [1]@ml\kann\kad_node_t: roots [y]
+        @ml\kann\kad_node_t: y := ml\kad_mul(x x)
+        [1]@ml\kann\kad_node_t: roots := [y]
         int: count
-        @@ml\kann\kad_node_t: graph ml\kad_compile_array(@count 1 @roots[0])
+        @@ml\kann\kad_node_t: graph := ml\kad_compile_array(@count 1 @roots[0])
         Standard\assert(graph != 0)
-        const: @float: value ml\kad_eval_at(count graph count - 1)
+        const: @float: value := ml\kad_eval_at(count graph count - 1)
         Standard\assert(value[0] = 9)
         ml\kad_grad(count graph count - 1)
         Standard\assert(x\g[0] = 6)
@@ -1110,8 +1110,8 @@ ml\kann\kad_matmul(input_x input_y)
 Save the address returned by `kad_matmul` and check it before accessing the data.
 
 ```lm2
-@ml\kann\kad_node_t: address ml\kann\kad_matmul(x y)
-int: hasAddress address != 0
+@ml\kann\kad_node_t: address := ml\kann\kad_matmul(x y)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1155,8 +1155,8 @@ ml\kann\kad_max(input_n input_x)
 Save the address returned by `kad_max` and check it before accessing the data.
 
 ```lm2
-@ml\kann\kad_node_t: address ml\kann\kad_max(n x)
-int: hasAddress address != 0
+@ml\kann\kad_node_t: address := ml\kann\kad_max(n x)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1851,8 +1851,8 @@ ml\kann\kad_size_var(input_n input_v)
 Compare the result of `kad_size_var` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured ml\kann\kad_size_var(n v)
-int: atLeast16 measured >= 16
+int: measured := ml\kann\kad_size_var(n v)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -1937,8 +1937,8 @@ ml\kann\kad_softmax(input_x)
 Save the address returned by `kad_softmax` and check it before accessing the data.
 
 ```lm2
-@ml\kann\kad_node_t: address ml\kann\kad_softmax(x)
-int: hasAddress address != 0
+@ml\kann\kad_node_t: address := ml\kann\kad_softmax(x)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2555,8 +2555,8 @@ ml\kann\kann_cost(input_a input_cost_label input_cal_grad)
 Measure how far the result of `kann_cost` lies from `reference`.
 
 ```lm2
-float: observed ml\kann\kann_cost(a cost_label cal_grad)
-float: difference observed - reference
+float: observed := ml\kann\kann_cost(a cost_label cal_grad)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -3018,8 +3018,8 @@ ml\kann\kann_layer_cost(input_t input_n_out input_cost_type)
 Save the address returned by `kann_layer_cost` and check it before accessing the data.
 
 ```lm2
-@ml\kann\kad_node_t: address ml\kann\kann_layer_cost(t n_out cost_type)
-int: hasAddress address != 0
+@ml\kann\kad_node_t: address := ml\kann\kann_layer_cost(t n_out cost_type)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

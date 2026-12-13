@@ -336,8 +336,8 @@ Creation, address binding and connect or listen prepare a connection for communi
   Save the address returned by `tcp_new` and check it before accessing the data.
 
   ```lm2
-  @net\lwip\struct_tcp_pcb: address net\lwip\tcp_new()
-  int: hasAddress address != 0
+  @net\lwip\struct_tcp_pcb: address := net\lwip\tcp_new()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -994,8 +994,8 @@ Operations transfer the next chunk or report received data; interpret the result
   Call `tcp_output` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\lwip\err_t: observed net\lwip\tcp_output(pcb)
-  int: matched observed = expectedStatus
+  net\lwip\err_t: observed := net\lwip\tcp_output(pcb)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1155,8 +1155,8 @@ Queues retain pending work and event servicing advances communication.
   Call `tcpip_callbackmsg_trycallback` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\lwip\err_t: observed net\lwip\tcpip_callbackmsg_trycallback(msg)
-  int: matched observed = expectedStatus
+  net\lwip\err_t: observed := net\lwip\tcpip_callbackmsg_trycallback(msg)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.

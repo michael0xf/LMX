@@ -26,21 +26,21 @@ Frame:
         return: value + button\render()
 
 Light:
-    int: theme 1
+    int: theme := 1
     return: @
     button:
-        return: derive(@Button, (int: value theme))
+        return: derive(@Button, (int: value := theme))
     frame:
-        return: derive(@Frame, (int: value theme * 10))
+        return: derive(@Frame, (int: value := theme * 10))
 
-Dark: merge(@Light, (int: theme 2))
+Dark: merge(@Light, (int: theme := 2))
 
 Client:
     @: factory
     return: int
     render:
-        @: button factory\button()
-        @: frame factory\frame()
+        @: button := factory\button()
+        @: frame := factory\frame()
         return: frame\render(button := button)
     demo:
         return: render(factory := @Light) + render(factory := @Dark)

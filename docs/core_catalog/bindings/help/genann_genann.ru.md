@@ -12,7 +12,7 @@ LinearOutput:
     const: @ml\genann\genann: network
     return: double
     run:
-        double: signal 3.25
+        double: signal := 3.25
         return: ml\genann\genann_act_linear(network signal)
 ```
 
@@ -267,20 +267,20 @@ include: "../bindings/extensions/genann.lm2"
 GenannIndependentCopy:
     return: int
     run:
-        @ml\genann\genann: original ml\genann_init(1 0 0 1)
+        @ml\genann\genann: original := ml\genann_init(1 0 0 1)
         Standard\assert(original != 0)
         GenannNative\useLinearOutput(original)
         original\weight[0] := -1.0
         original\weight[1] := 2.0
-        @ml\genann\genann: copied ml\genann_copy(original)
+        @ml\genann\genann: copied := ml\genann_copy(original)
         Standard\assert(copied != 0)
         Standard\assert(copied\weight != original\weight)
         copied\weight[1] := 3.0
-        [1]double: input [3.0]
-        const: @double: originalResult ml\genann_run(original @input[0])
-        double: first originalResult[0]
-        const: @double: copiedResult ml\genann_run(copied @input[0])
-        double: second copiedResult[0]
+        [1]double: input := [3.0]
+        const: @double: originalResult := ml\genann_run(original @input[0])
+        double: first := originalResult[0]
+        const: @double: copiedResult := ml\genann_run(copied @input[0])
+        double: second := copiedResult[0]
         Standard\assert(first = 7.0)
         Standard\assert(second = 10.0)
         Standard\assert(original\weight[1] = 2.0)
@@ -462,8 +462,8 @@ ml\genann\genann_read(input_in)
 Сохраним адрес, возвращённый `genann_read`, и проверим его перед обращением к данным.
 
 ```lm2
-@ml\genann\genann: address ml\genann\genann_read(in)
-int: hasAddress address != 0
+@ml\genann\genann: address := ml\genann\genann_read(in)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -554,18 +554,18 @@ include: "../bindings/extensions/genann.lm2"
 GenannOneLearningStep:
     return: int
     run:
-        @ml\genann\genann: network ml\genann_init(1 0 0 1)
+        @ml\genann\genann: network := ml\genann_init(1 0 0 1)
         Standard\assert(network != 0)
         GenannNative\useLinearOutput(network)
         network\weight[0] := 0.0
         network\weight[1] := 0.0
-        [1]double: input [2.0]
-        [1]double: desired [4.0]
-        @double: prediction ml\genann_run(network @input[0])
-        double: before prediction[0]
+        [1]double: input := [2.0]
+        [1]double: desired := [4.0]
+        @double: prediction := ml\genann_run(network @input[0])
+        double: before := prediction[0]
         ml\genann_train(network @input[0] @desired[0] 0.1)
         prediction := ml\genann_run(network @input[0])
-        double: after prediction[0]
+        double: after := prediction[0]
         Standard\assert(before = 0.0)
         Standard\assert(math\fabs(after - 2.0) < 1e-12)
         Standard\assert(math\fabs(desired[0] - after) < math\fabs(desired[0] - before))

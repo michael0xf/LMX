@@ -12,7 +12,7 @@ ScientificText:
     @char: buffer
     return: int
     run:
-        double: value 1.0
+        double: value := 1.0
         return: text\ryu\d2s_buffered_n(value buffer)
 ```
 
@@ -235,8 +235,8 @@ RyuDecimal:
     run:
         [32]char: price
         [32]char: small
-        int: priceLength text\d2fixed_buffered_n(12.5, 2, @price[0])
-        int: smallLength text\d2s_buffered_n(0.000000125, @small[0])
+        int: priceLength := text\d2fixed_buffered_n(12.5, 2, @price[0])
+        int: smallLength := text\d2s_buffered_n(0.000000125, @small[0])
         Standard\assert(priceLength > 0 && priceLength < 32)
         Standard\assert(smallLength > 0 && smallLength < 32)
         price[priceLength] := 0
@@ -281,8 +281,8 @@ text\ryu\d2s(input_f)
 Save the address returned by `d2s` and check it before accessing the data.
 
 ```lm2
-@char: address text\ryu\d2s(f)
-int: hasAddress address != 0
+@char: address := text\ryu\d2s(f)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

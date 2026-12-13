@@ -58,8 +58,8 @@ Family parameters select the output size; keyed forms also accept a key.
   MonocypherBlake2bStream:
       return: int
       run:
-          []uint8_t: message [97 98 99]
-          []uint8_t: expected [0xbd 0xdd 0x81 0x3c 0x63 0x42 0x39 0x72 0x31 0x71 0xef 0x3f 0xee 0x98 0x57 0x9b 0x94 0x96 0x4e 0x3b 0xb1 0xcb 0x3e 0x42 0x72 0x62 0xc8 0xc0 0x68 0xd5 0x23 0x19]
+          []uint8_t: message := [97 98 99]
+          []uint8_t: expected := [0xbd 0xdd 0x81 0x3c 0x63 0x42 0x39 0x72 0x31 0x71 0xef 0x3f 0xee 0x98 0x57 0x9b 0x94 0x96 0x4e 0x3b 0xb1 0xcb 0x3e 0x42 0x72 0x62 0xc8 0xc0 0x68 0xd5 0x23 0x19]
           [32]uint8_t: direct
           [32]uint8_t: streamed
           crypto\monocypher\crypto_blake2b_ctx: state
@@ -446,8 +446,8 @@ Family parameters select the output size; keyed forms also accept a key.
   How much space does a hexadecimal display of `crypto_generichash_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_generichash_bytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_generichash_bytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -987,8 +987,8 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   Compare the result of `mbedtls_md_get_size_from_type` with a reference value `expected` of the same type.
 
   ```lm2
-  uchar: observed crypto\mbedtls\mbedtls_md_get_size_from_type(md_type)
-  int: matches observed = expected
+  uchar: observed := crypto\mbedtls\mbedtls_md_get_size_from_type(md_type)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2002,8 +2002,8 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   How much space does a hexadecimal display of `crypto_hash_sha256_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_hash_sha256_bytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_hash_sha256_bytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -2724,8 +2724,8 @@ This family includes operations on Keccak state and result-producing functions b
   How much space does a hexadecimal display of `crypto_hash_sha3256_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_hash_sha3256_bytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_hash_sha3256_bytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -3205,8 +3205,8 @@ These functions compute a short result using a supplied key.
   How much space does a hexadecimal display of `crypto_shorthash_siphash24_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_shorthash_siphash24_bytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_shorthash_siphash24_bytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -3325,8 +3325,8 @@ The caller specifies the output length for functions supporting extendable outpu
   Compare the result of `crypto_xof_shake128_blockbytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured crypto\libsodium\crypto_xof_shake128_blockbytes()
-  int: atLeast16 measured >= 16
+  size_t: measured := crypto\libsodium\crypto_xof_shake128_blockbytes()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4039,9 +4039,9 @@ Each algorithm has its own state, chunk processing and final result.
   Run the MD5 self-test quietly.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_md5_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_md5_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -4335,9 +4335,9 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   Run the SHA1 self-test quietly.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_sha1_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_sha1_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -4512,8 +4512,8 @@ Operations initialize state, apply the permutation, and read or change its bytes
   How much space does a hexadecimal display of `crypto_core_keccak1600_statebytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_core_keccak1600_statebytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_core_keccak1600_statebytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.

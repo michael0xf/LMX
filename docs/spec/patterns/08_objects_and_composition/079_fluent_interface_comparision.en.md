@@ -15,24 +15,24 @@ Exactly two binary setters and one sequential owner are compared. This is shared
 ```lmx
 Options:
     copy: sys\OPERANDS_TEMPLATE
-    int: count 0
-    int: price 0
+    int: count := 0
+    int: price := 0
     return: @
     withCount:
-        @: target \left
-        target\count := \right
+        @: target := \left
+        target\int\count := \right
         return: target
     withPrice:
-        @: target \left
-        target\price := \right
+        @: target := \left
+        target\int\price := \right
         return: target
 
 Demo:
     return: int
     run:
         import: Options
-        @: options (@Options withCount 3) withPrice 7
-        return: options\count * options\price
+        @: options := (@Options withCount 3) withPrice 7
+        return: options\int\count * options\int\price
 ```
 
 Call `Demo\run()`. sys\OPERANDS_TEMPLATE is a supplied DATA fragment from the Interpreter example; the copy line is counted. Mode 0 passes the prepared target and number. Each setter uses exactly one right-hand argument and returns the same reference; parentheses explicitly specify left grouping.

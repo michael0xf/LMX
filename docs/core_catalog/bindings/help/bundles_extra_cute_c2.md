@@ -594,8 +594,8 @@ geo\collision\cute_c2\c2CircletoCapsule(input_A input_B)
 Compare the result of `c2CircletoCapsule` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed geo\collision\cute_c2\c2CircletoCapsule(A B)
-int: matches observed = expected
+int: observed := geo\collision\cute_c2\c2CircletoCapsule(A B)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1026,8 +1026,8 @@ geo\collision\cute_c2\c2Dot(input_a input_b)
 Measure how far the result of `c2Dot` lies from `reference`.
 
 ```lm2
-float: observed geo\collision\cute_c2\c2Dot(a b)
-float: difference observed - reference
+float: observed := geo\collision\cute_c2\c2Dot(a b)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.

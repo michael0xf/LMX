@@ -874,8 +874,8 @@ Named parameters store environment values, settings and application properties.
   Record the answer from `UnsetEnvironmentVariable` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\UnsetEnvironmentVariable(env name)
+  int: matches := 0
+  native_bool: flag := os\sdl\UnsetEnvironmentVariable(env name)
   if: flag
       matches += 1
   ```
@@ -1203,8 +1203,8 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
   Save the address returned by `GetAndroidJNIEnv` and check it before accessing the data.
 
   ```lm2
-  @: address os\sdl\GetAndroidJNIEnv()
-  int: hasAddress address != 0
+  @: address := os\sdl\GetAndroidJNIEnv()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1265,8 +1265,8 @@ Start a process with arguments and an environment; separate methods access its s
   Call `os_proc_mutex_get` once and compare the status with the one expected for this case.
 
   ```lm2
-  os\apr\apr_status_t: observed os\apr\os_proc_mutex_get(ospmutex pmutex)
-  int: matched observed = expectedStatus
+  os\apr\apr_status_t: observed := os\apr\os_proc_mutex_get(ospmutex pmutex)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1494,8 +1494,8 @@ Load a module, locate a named symbol and keep the module loaded while using the 
   Save the address returned by `LoadObject` and check it before accessing the data.
 
   ```lm2
-  @os\sdl\SDL_SharedObject: address os\sdl\LoadObject(sofile)
-  int: hasAddress address != 0
+  @os\sdl\SDL_SharedObject: address := os\sdl\LoadObject(sofile)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2149,8 +2149,8 @@ Queries return properties of the current platform, devices and available instruc
   Record the answer from `GetGDKTaskQueue` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\GetGDKTaskQueue(outTaskQueue)
+  int: matches := 0
+  native_bool: flag := os\sdl\GetGDKTaskQueue(outTaskQueue)
   if: flag
       matches += 1
   ```
@@ -3455,8 +3455,8 @@ Methods transform values, addresses and memory ranges used by system services.
   Record the answer from `IsTV` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\IsTV()
+  int: matches := 0
+  native_bool: flag := os\sdl\IsTV()
   if: flag
       matches += 1
   ```
@@ -3813,8 +3813,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Record the answer from `InitSubSystem` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\InitSubSystem(flags)
+  int: matches := 0
+  native_bool: flag := os\sdl\InitSubSystem(flags)
   if: flag
       matches += 1
   ```
@@ -4158,8 +4158,8 @@ There are no arguments; the result is the APR or APR-util version string.
   Save the address returned by `version_string` and check it before accessing the data.
 
   ```lm2
-  const: @char: address os\apr\version_string()
-  int: hasAddress address != 0
+  const: @char: address := os\apr\version_string()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4220,8 +4220,8 @@ These functions handle time and waiting; units and clock kinds are defined by ea
   Record the answer from `SetHintWithPriority` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\SetHintWithPriority(name givenValue priority)
+  int: matches := 0
+  native_bool: flag := os\sdl\SetHintWithPriority(name givenValue priority)
   if: flag
       matches += 1
   ```
@@ -4488,8 +4488,8 @@ Register a handler for an event or parameter change and remove the registration 
   Record the answer from `GetHintBoolean` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\GetHintBoolean(name default_value)
+  int: matches := 0
+  native_bool: flag := os\sdl\GetHintBoolean(name default_value)
   if: flag
       matches += 1
   ```
@@ -4934,8 +4934,8 @@ Named parameters store environment values, settings and application properties.
   Record the answer from `SetAppMetadata` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\SetAppMetadata(appname appversion appidentifier)
+  int: matches := 0
+  native_bool: flag := os\sdl\SetAppMetadata(appname appversion appidentifier)
   if: flag
       matches += 1
   ```
@@ -5025,8 +5025,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Record the answer from `Init` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\Init(flags)
+  int: matches := 0
+  native_bool: flag := os\sdl\Init(flags)
   if: flag
       matches += 1
   ```
@@ -5216,14 +5216,14 @@ Creation and initialization prepare working state; reset returns it to the start
       return: int
       run:
           Standard\assert(os\apr\initialize() = AprNative\APR_SUCCESS())
-          @os\memory\apr\apr_pool_t: pool 0
+          @os\memory\apr\apr_pool_t: pool := 0
           Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
-          @seq\apr\apr_hash_t: settings seq\apr\hash_make(pool)
+          @seq\apr\apr_hash_t: settings := seq\apr\hash_make(pool)
           Standard\assert(settings != 0)
           seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
           seq\apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
           Standard\assert(seq\apr\hash_count(settings) = 2)
-          @char: port seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
+          @char: port := seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
           Standard\assert(port != 0 && Standard\strcmp(port "8080") = 0)
           seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
           Standard\assert(seq\apr\hash_count(settings) = 1 && seq\apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)
@@ -5352,10 +5352,10 @@ You can now read or change connection options. The `option` number determines th
   Read the protocol version of an active OpenLDAP session. Option code 0x0011 denotes LDAP_OPT_PROTOCOL_VERSION.
 
   ```lm2
-  int: version 0
+  int: version := 0
   @os\apr_util\apr_ldap_err_t: detail
-  int: status os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
-  int: usesV3 status = 0 && version = 3
+  int: status := os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
+  int: usesV3 := status = 0 && version = 3
   ```
 
   A successful read on an LDAP version 3 session gives 1. On error inspect detail for diagnostics.
@@ -5383,8 +5383,8 @@ You can now read or change connection options. The `option` number determines th
 
   ```lm2
   @os\apr_util\apr_ldap_err_t: info
-  int: status os\apr_util\ldap_info(pool, @info)
-  int: ready status = 0 && info != 0
+  int: status := os\apr_util\ldap_info(pool, @info)
+  int: ready := status = 0 && info != 0
   ```
 
   On success the reason field names the toolkit. Read it before clearing the pool.
@@ -5413,7 +5413,7 @@ You can now read or change connection options. The `option` number determines th
   ```lm2
   @os\apr_util\LDAP: connection
   @os\apr_util\apr_ldap_err_t: detail
-  int: status os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
+  int: status := os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
   ```
 
   Status 0 means the handle is ready. Authentication with the directory is a separate step.
@@ -5440,8 +5440,8 @@ You can now read or change connection options. The `option` number determines th
   A directory may refer a client to a different server. Prepare the reauthentication table before starting worker threads.
 
   ```lm2
-  os\apr_util\apr_status_t: status os\apr_util\ldap_rebind_init(servicePool)
-  int: ready status = 0
+  os\apr_util\apr_status_t: status := os\apr_util\ldap_rebind_init(servicePool)
+  int: ready := status = 0
   ```
 
   Zero means success. Keep servicePool alive for as long as workers use the table.
@@ -5468,9 +5468,9 @@ You can now read or change connection options. The `option` number determines th
   Select protocol version 3 for an existing OpenLDAP session. Pass the address of 3 for option LDAP_OPT_PROTOCOL_VERSION.
 
   ```lm2
-  int: version 3
+  int: version := 3
   @os\apr_util\apr_ldap_err_t: detail
-  int: status os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
+  int: status := os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
   ```
 
   Status 0 means the session accepted the selected version. On failure check the reason reported through detail.
@@ -5497,8 +5497,8 @@ You can now read or change connection options. The `option` number determines th
   Close all LDAP connections before restarting the service, then finish using its TLS subsystem.
 
   ```lm2
-  int: status os\apr_util\ldap_ssl_deinit()
-  int: finished status = 0
+  int: status := os\apr_util\ldap_ssl_deinit()
+  int: finished := status = 0
   ```
 
   On success finished is 1. Platforms that need no separate cleanup also return status 0.
@@ -5526,8 +5526,8 @@ You can now read or change connection options. The `option` number determines th
 
   ```lm2
   @os\apr_util\apr_ldap_err_t: detail
-  int: status os\apr_util\ldap_ssl_init(pool 0 0, @detail)
-  int: initialized status = 0
+  int: status := os\apr_util\ldap_ssl_init(pool 0 0, @detail)
+  int: initialized := status = 0
   ```
 
   Status 0 confirms initialization. Server certificate verification also requires trusted certificate authorities.
@@ -6158,8 +6158,8 @@ A category and priority characterize a log entry; an error message describes the
   Compare the result of `GetNumLogicalCPUCores` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured os\sdl\GetNumLogicalCPUCores()
-  int: atLeast16 measured >= 16
+  int: measured := os\sdl\GetNumLogicalCPUCores()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -6654,8 +6654,8 @@ Methods transform values, addresses and memory ranges used by system services.
   Call `generate_random_bytes` once and compare the status with the one expected for this case.
 
   ```lm2
-  os\apr\apr_status_t: observed os\apr\generate_random_bytes(buf length)
-  int: matched observed = expectedStatus
+  os\apr\apr_status_t: observed := os\apr\generate_random_bytes(buf length)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -7117,8 +7117,8 @@ User or group identifiers and names are converted using operating-system informa
   Call `gid_compare` once and compare the status with the one expected for this case.
 
   ```lm2
-  os\apr\apr_status_t: observed os\apr\gid_compare(left right)
-  int: matched observed = expectedStatus
+  os\apr\apr_status_t: observed := os\apr\gid_compare(left right)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -7286,8 +7286,8 @@ LDAP context and options prepare a connection and parse directory-service addres
   Record the answer from `ldap_is_ldap_url` and count true results.
 
   ```lm2
-  int: matches 0
-  int: flag os\apr_util\ldap_is_ldap_url(url)
+  int: matches := 0
+  int: flag := os\apr_util\ldap_is_ldap_url(url)
   if: flag
       matches += 1
   ```
@@ -7735,8 +7735,8 @@ Conversions associate a portable resource representation with its platform handl
   Compare the result of `os_thread_equal` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed os\apr\os_thread_equal(tid1 tid2)
-  int: matches observed = expected
+  int: observed := os\apr\os_thread_equal(tid1 tid2)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -8381,8 +8381,8 @@ A skip list retains elements under a comparison order and supports lookup, inser
   Compare the result of `skiplist_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured os\apr\skiplist_size(sl)
-  int: atLeast16 measured >= 16
+  size_t: measured := os\apr\skiplist_size(sl)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -8719,7 +8719,7 @@ In ASCII the capital letter A has code 65. Convert it to lower case.
 LowercaseLetter:
     return: char
     run:
-        char: code 65
+        char: code := 65
         return: os\gb\char_to_lower(code)
 ```
 

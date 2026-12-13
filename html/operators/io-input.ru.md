@@ -52,8 +52,8 @@ Window — окно, в котором очищается ещё не завер
   Сохраним ответ `ClearComposition` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\ClearComposition(window)
+  int: matches := 0
+  native_bool: flag := io\input\sdl\ClearComposition(window)
   if: flag
       matches += 1
   ```
@@ -137,8 +137,8 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   Сохраним адрес, возвращённый `GetKeyName`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address io\input\sdl\GetKeyName(key)
-  int: hasAddress address != 0
+  const: @char: address := io\input\sdl\GetKeyName(key)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -507,8 +507,8 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   Сохраним ответ `HasKeyboard` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\HasKeyboard()
+  int: matches := 0
+  native_bool: flag := io\input\sdl\HasKeyboard()
   if: flag
       matches += 1
   ```
@@ -1059,8 +1059,8 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   Сохраним ответ `HasMouse` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\HasMouse()
+  int: matches := 0
+  native_bool: flag := io\input\sdl\HasMouse()
   if: flag
       matches += 1
   ```
@@ -1387,8 +1387,8 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   Сохраним адрес, возвращённый `CreateSystemCursor`, и проверим его перед обращением к данным.
 
   ```lm2
-  @io\input\sdl\SDL_Cursor: address io\input\sdl\CreateSystemCursor(id)
-  int: hasAddress address != 0
+  @io\input\sdl\SDL_Cursor: address := io\input\sdl\CreateSystemCursor(id)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1745,8 +1745,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   Сохраним ответ `GetWindowRelativeMouseMode` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\GetWindowRelativeMouseMode(window)
+  int: matches := 0
+  native_bool: flag := io\input\sdl\GetWindowRelativeMouseMode(window)
   if: flag
       matches += 1
   ```
@@ -1796,8 +1796,8 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   Сохраним адрес, возвращённый `GetMouseNameForID`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address io\input\sdl\GetMouseNameForID(instance_id)
-  int: hasAddress address != 0
+  const: @char: address := io\input\sdl\GetMouseNameForID(instance_id)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1847,8 +1847,8 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   Сохраним ответ `IsMouseHaptic` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\IsMouseHaptic()
+  int: matches := 0
+  native_bool: flag := io\input\sdl\IsMouseHaptic()
   if: flag
       matches += 1
   ```
@@ -1930,8 +1930,8 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   Сохраним ответ `SetCursor` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\SetCursor(cursor)
+  int: matches := 0
+  native_bool: flag := io\input\sdl\SetCursor(cursor)
   if: flag
       matches += 1
   ```
@@ -2409,8 +2409,8 @@ Joystick предоставляет оси и кнопки устройства;
   Сохраним ответ `SetGamepadMapping` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\SetGamepadMapping(instance_id mapping)
+  int: matches := 0
+  native_bool: flag := io\input\sdl\SetGamepadMapping(instance_id mapping)
   if: flag
       matches += 1
   ```
@@ -2611,8 +2611,8 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   Сохраним ответ `HasGamepad` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\HasGamepad()
+  int: matches := 0
+  native_bool: flag := io\input\sdl\HasGamepad()
   if: flag
       matches += 1
   ```
@@ -3386,8 +3386,8 @@ Gamepad или joystick — открытое устройство, которо�
   Сравним результат `GetNumJoystickHats` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured io\input\sdl\GetNumJoystickHats(joystick)
-  int: atLeast16 measured >= 16
+  int: measured := io\input\sdl\GetNumJoystickHats(joystick)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3822,8 +3822,8 @@ Gamepad или joystick — открытое устройство, которо�
   Сравним результат `GetNumJoystickButtons` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured io\input\sdl\GetNumJoystickButtons(joystick)
-  int: atLeast16 measured >= 16
+  int: measured := io\input\sdl\GetNumJoystickButtons(joystick)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4117,8 +4117,8 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   Сравним результат `GetNumGamepadTouchpads` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured io\input\sdl\GetNumGamepadTouchpads(gamepad)
-  int: atLeast16 measured >= 16
+  int: measured := io\input\sdl\GetNumGamepadTouchpads(gamepad)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4406,8 +4406,8 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   Сохраним адрес, возвращённый `GetGamepads`, и проверим его перед обращением к данным.
 
   ```lm2
-  @io\input\sdl\SDL_JoystickID: address io\input\sdl\GetGamepads(count)
-  int: hasAddress address != 0
+  @io\input\sdl\SDL_JoystickID: address := io\input\sdl\GetGamepads(count)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -6280,8 +6280,8 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   Сохраним ответ `IsJoystickHaptic` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\IsJoystickHaptic(joystick)
+  int: matches := 0
+  native_bool: flag := io\input\sdl\IsJoystickHaptic(joystick)
   if: flag
       matches += 1
   ```
@@ -6627,8 +6627,8 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
   Сохраним адрес, возвращённый `OpenGamepad`, и проверим его перед обращением к данным.
 
   ```lm2
-  @io\input\sdl\SDL_Gamepad: address io\input\sdl\OpenGamepad(instance_id)
-  int: hasAddress address != 0
+  @io\input\sdl\SDL_Gamepad: address := io\input\sdl\OpenGamepad(instance_id)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -7373,9 +7373,9 @@ Enabled включает или выключает события gamepad либ
   Для эффекта с направлением на плоскости нужны хотя бы две оси. Проверим открытое устройство обратной связи.
 
   ```lm2
-  int: axes io\input\sdl\GetNumHapticAxes(device)
-  int: enoughAxes axes >= 2
-  int: failed axes < 0
+  int: axes := io\input\sdl\GetNumHapticAxes(device)
+  int: enoughAxes := axes >= 2
+  int: failed := axes < 0
   ```
 
   Значения 0 и 1 означают, что осей мало. При −1 запрос завершился ошибкой и число осей неизвестно.
@@ -8012,8 +8012,8 @@ Enabled включает или выключает события gamepad либ
   Сохраним ответ `HasEvent` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\HasEvent(givenType)
+  int: matches := 0
+  native_bool: flag := io\input\sdl\HasEvent(givenType)
   if: flag
       matches += 1
   ```
@@ -8456,8 +8456,8 @@ Enabled включает или выключает события gamepad либ
   Сохраним ответ `GetEventFilter` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\input\sdl\GetEventFilter(filter userdata)
+  int: matches := 0
+  native_bool: flag := io\input\sdl\GetEventFilter(filter userdata)
   if: flag
       matches += 1
   ```

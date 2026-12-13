@@ -6,7 +6,11 @@
 The author's clarification of 2026-12-05 makes `required` demand the corresponding input's explicit actual **on every call**. A default or other declaration data, an initialized retained DATA place, lexical or dynamic sourcing, and assignment do not replace supply in the current call. DATA checks this before CODE; reached CODE `required: x` checks the same current call's input-supply fact. An own CODE local receives no input actual: its initializer cannot satisfy `required`. This is not a value-readiness check. Ordinary unmarked inputs keep their optional/default/binding contract; ordinary type admission detects invalid consumption of `uninit:T`. An uninitialized source-graph field and an initialized lexical place in an active frame are distinct. [Full rule and observations](LMX_semantics.en.md#required-receiver).
 
 
-**Current DATA-frame contract, 2026-11-30.** Method Structures are described in DATA; executing CODE does not declare lexically nested functions or capture non-dynamic CODE locals. Each call has separate CODE state and reuses applicable active DATA places at arbitrary depth, including recursion, while repeating existing argument binding and admission. Signatures and optional inputs are unchanged. A graph parent pointer does not merge independent contexts, and a CODE reference does not keep an ended frame alive. The [current norm](LMX_semantics.en.md#retained-data-frame) supersedes historical descriptions of nested method capture below. Legacy `fn` source, old compiler terminology and recorded receipts remain historical evidence, not current syntax or new execution results.
+**Call rules of 13 December 2026.** The actual `parent(C)`, including `0`, determines the DATA declarations and argument order. Each invocation owns its formals, CODE locals, control and result, including recursion and calls through references. An explicit actual fills the new formal. For an omitted input the active lexical instance of the same declaration supplies its current value or description, even if the source declaration had no initializer. Otherwise apply the declaration's own data or default, permitted dynamic filling and normal uninitialized-state rules. A free lexical name with no declaration in the callee's DATA or CODE denotes its active outer owner's place. A write there is visible immediately. Ordinary frame writes leave the graph unchanged.
+
+LMX provides storage for returned locals automatically. `return: @x` preserves the selected local place. `return: @(\right / 2)` evaluates the expression once and returns the address of a typed result record. References in a returned value that reach the same local target must keep that identity after the call. This guarantee covers neither unrelated frame state nor foreign machine addresses.
+
+Historical test records below refer to the versions identified there.
 
 **Shared implementation requirement, 2026-11-27.** The target has one main LMX parser, which reads the square brackets as ordinary structure together with every expression and `{...}` region. Semantic analysis at compilation or interpretation resolves each square Structure from the graph, by its position and content, operation first ([bracket contract](BRACKET_SUBPARSER.en.md)). After parsing, every Expression consumer calls one shared implementation of semantic grouping. Duplicate parsers, independent binding algorithms and their tables are removed; independent scale adapters do not satisfy this requirement. Backend emission and actual preparation consume the common grouping result. [Architecture contract](EXPRESSION_ALGORITHM.md#single-parser-and-grouper).
 
@@ -25,7 +29,7 @@ Thread without DATA or user actuals. Named cases are ordinary later calls; the
 current [root control case](#root-role-control) and
 [implementation sketch](kernel-implementation.en.md#root-activation) govern.
 
-**Current receiving-binding contract, 2026-11-29.** Dynamic binding has one meaning: for a visible receiving `dynamic` declaration, ordinary fields of the caller namespace override same-named lexical sources. The caller requires no modifier for reading or own-place filling; a direct dynamic write requires source `dynamic` and the ordinary lexical write conditions. Unmarked receivers remain lexical. The former `private` receiver is removed. Own filled places, external caller places and retained fallback keep their ordinary ownership; actuals/defaults/required checks retain their order. `dynamic: x` is a full computed-type declaration and dynamic permission in one form, with no separate non-dynamic computed-type counterpart. In actual DATA/parent it is a formal position, in CODE an own local; signature/reflection/partial preserve the position and source type computation. `dynamic: int: x` fixes int and permits the same lookup. This changes the current receiving rule; historical runtime receipts below are provenance, not a rerun or proof of the new behavior. Historical build labels using the word private identify those builds, not a current LMX modifier. [Common rule](LMX_semantics.en.md#dynamic-binding).
+**Current receiving-binding contract, 2026-11-29.** Dynamic binding has one meaning: for a visible receiving `dynamic` declaration, ordinary fields of the caller namespace override same-named lexical sources. The caller requires no modifier for reading or own-place filling; a direct dynamic write requires source `dynamic` and the ordinary lexical write conditions. Unmarked receivers remain lexical. The former `private` receiver is removed. Own filled places, external caller places and retained fallback keep their ordinary ownership; actuals/defaults/required checks retain their order. `dynamic: x` is a full computed-type declaration and dynamic permission in one form. `T: x` after `lmx: T` and `type(sample): x` compute a type without enabling dynamic lookup. In actual DATA/parent it is a formal position, in CODE an own local; signature/reflection/partial preserve the position and source type computation. `dynamic: int: x` fixes int and permits the same lookup. This changes the current receiving rule; historical runtime receipts below are provenance, not a rerun or proof of the new behavior. Historical build labels using the word private identify those builds, not a current LMX modifier. [Common rule](LMX_semantics.en.md#dynamic-binding).
 
 <a id="binding-callables-20261119"></a>
 ## Accepted model through 2026-12-02
@@ -61,7 +65,7 @@ called a namespace image, descriptor cache, or execution metadata.
 | Receiving dynamic and scope | Only visible receiver dynamic permits caller lookup; caller needs no modifier for reading/filling; plain receivers remain lexical; computed-type DATA entries remain formals; normal scope ownership applies | Source export filters, blanket dynamic generation, omitting computed formals, global name barriers, whole-body future-local masking |
 | Declaration arguments | Preserve the complete DATA declaration without initializer execution; ordinary positional mapping or explicit outer named supply only; never match the internal declaration name; repeated execution updates the receiving execution's place | Passing only initializer values, treating an absent inner name as an unknown named actual, fresh item per body invocation |
 | Import/copy/merge | Ordinary CODE arguments everywhere; one sequence; import 1+, copy 1, merge 2+ admitted sources; output fields consumed by namespace | DATA-argument mode, const-filtered copy, one-source merge, implicit destination as model, automatic outer result container |
-| User operands | Infix left/depth/right, prefix depth/right, suffix left/depth; one right; consumer-defined demand and ordinary PRIORITY | sys\operand registration, one args Array, universal reference result, implicit mode/priority |
+| User operators | First `lmx` input, `operatorPriority`, at most one operand per side, explicit depth last | `sys\operand` registration, three templates, universal reference result |
 | Parser closure | Blank physical line invokes common complete close at local document root; protected content/pairs/Mix retain their rules | Ignoring a physical blank inside an intended continuing block or inventing a separate grammar subsystem |
 | Storage/native | Typed records, common variable-sized Arrays, ordinary machine locals, direct native calls where known, existing bridge/arena/GC | Typing by address ranges, hidden native compilation, local publication/flush, universal wrapper/registry additions |
 | Complete program | One complete graph plus compiled methods; R0 is a C method with a local graph pointer even for interpreter execution | Static DATA replicas, persistent working/expanded/callable graphs, global hidden program instances |
@@ -93,7 +97,7 @@ Structure storage holds addresses of the value parts of typed arena records.
 Its name table maps names to **slot addresses**, not the addresses held there.
 
 The directed `lmx`-to-`[]@` admission exposes the target storage. An
-`lmx: entries myArray` field points to that same Array, while `[]@: entries`
+`lmx: entries := myArray` field points to that same Array, while `[]@: entries`
 copies its elements into separate destination storage. Raw `[]@` elements keep
 their pointer type; reading one as an `lmx` link requires the ordinary
 arena-address and target-type checks. A typed pointer to Array supplies its
@@ -357,21 +361,11 @@ shallow field-copy operation. [Full composition rules](LMX_semantics.en.md#compo
 ### 4.3. Expressions and operands
 
 
-The resolved method's actual DATA is checked against the operator templates.
-Check the bilateral template first, then the unilateral templates:
+An operator method has a first input of type `lmx` and an `operatorPriority` entry in DATA. At most one operand may be declared between them and at most one after the entry. The positions denote left and right. Names, operand types and result type follow ordinary declarations. A group or Array can fill one side. Prefix, suffix and infix describe uses of the method.
 
-| Form | Supplied inputs |
-| --- | --- |
-| Infix | left, depth, right |
-| Prefix | depth, right |
-| Suffix | left, depth |
+Group without executing the occurrences. Determine the common operation type from the supplied operands including contextual literal types. Supply its descriptor `someLmx` first (internal left count 1, external 0), then supply each present side in its own position. Reset an absent side to `nil` and mark it unsupplied on every use. Numeric zero is supplied. Pass `depth := val` last only for an explicit modifier, evaluating it once in its source context. Ordinary conversion, admission and consumption apply. DATA `required` checks explicit supply before entry. CODE `required` checks the same invocation only when reached.
 
-`right` is one argument, possibly an Array or a group. After single-element
-wrappers are simplified, an empty or multi-field group goes to the operator
-as one argument; the operator determines how to consume its contents. There is no variadic right tail
-or `PASS_ARGS_AS_IS` field. `PRIORITY` remains the ordinary ready metadata for
-priority grouping. The `linear` receiver processes from left to right without
-priorities; the former `prefix` and `infix` notation switches have been removed.
+After single-element wrappers are simplified an empty or multi-field group still fills one position. `linear` proceeds left to right without comparing priorities.
 
 Grouping selects source occurrences without executing them. Each operation
 consumes values, places or unevaluated expressions under its contract. A data
@@ -406,7 +400,7 @@ role used by its fixture and test the shared algorithm. The author answered P01 
 §5.3 records that binding decision and retains the old anchor for existing references.
 
 <a id="inline-declaration-control"></a>
-In the [control example](LMX_semantics.en.md#inline-declaration-control), the new local `missing` has no actual, initializer, or available lexical/dynamic source. `int: seen missing` rejects the distinct `uninit:int` type; initializer 9 permits consumption while outer x stays 5. This is a negative control for absent sources. An empty source-graph record does not itself cancel binding to an initialized active lexical DATA place; the [frame-value example](examples/dynamic_binding/008_frame_value_binding.lm3) provides the positive omitted-actual control.
+In the [control example](LMX_semantics.en.md#inline-declaration-control), the new local `missing` has no actual, initializer, or available lexical/dynamic source. `int: seen := missing` rejects the distinct `uninit:int` type; initializer 9 permits consumption while outer x stays 5. This is a negative control for absent sources. An empty source-graph record does not itself cancel binding to an initialized active lexical DATA place; the [frame-value example](examples/dynamic_binding/008_frame_value_binding.lm3) provides the positive omitted-actual control.
 
 <a id="root-role-control"></a>
 ### 5.2. Source records at a unit root
@@ -450,7 +444,7 @@ can replace any of them. Required executable recompilation uses the existing
 compile/endturn restart boundary. A write into the clean graph stores the value into the `{type value}` record of
 the selected field. `struct\novalue := 5` is impossible: the uninit leaf has no value place, and the translator and
 the interpreter reject the write (the author's clarification of 2026-11-30); it would break the printing of the
-graph by `sys\toLmx`. With `int: i -1` the write `struct\i := 0` is possible.
+graph by `sys\toLmx`. With `int: i := -1` the write `struct\int\i := 0` is possible.
 
 Absence, nil checks and the distinction from numeric zero remain. `required` separately checks explicit actual supply in the current call, not initialization. Stable descriptor
 addresses, Array-element descriptor/index references, and execution-place binding keep their
@@ -688,7 +682,7 @@ Native L2 adds no automatic bounds check; interpreted L2 and L3 keep the existin
 reached final-element rule. For ordinary Array/Structure, sys\descriptor returns
 three actual header addresses. For the canonical system TYPE object, the more
 specific contract returns that same type description, so
-`sys\descriptor(typeof(obj))` performs no integer-code lookup. sys\capacity
+`sys\descriptor(type(obj))` performs no integer-code lookup. sys\capacity
 checks a dynamic Array's optional association, otherwise returns its length,
 allocating nothing. It does not manufacture capacity for a fixed Array.
 The [TypeRef revision](TYPE_REFERENCES.md#type-reference) is the current normative

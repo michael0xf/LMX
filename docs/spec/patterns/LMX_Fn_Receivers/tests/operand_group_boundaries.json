@@ -1,10 +1,10 @@
 {
-  "revision": "2026-12-01",
+  "revision": "2026-12-13",
   "scope": "pending normative acceptance targets; no LMX execution",
   "runtime_executed": false,
   "architecture": {
-    "grouper": "Select one occurrence on each declared side without execution; preserve groups and original context.",
-    "application_adapter": "Infix left/depth/right; prefix depth/right; suffix left/depth; exactly one right actual when present.",
+    "grouper": "Select one occurrence on each supplied side without execution; preserve groups and original context.",
+    "application_adapter": "The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument.",
     "consumer": "The selected operation consumes value/place/unevaluated source and may inspect one whole group under its own contract.",
     "lmx": "Any obtained nonoperator lmx expands at the current position, including computed results; resume first inserted element, with no replay. Anonymous groups are not lmx.",
     "target": "Choose same-named structures explicitly by index; never choose a target by alternative actual readings.",
@@ -31,14 +31,14 @@
     },
     {
       "source": "prefixOp (a b)",
-      "left": "no formal",
+      "left": "nil when declared, unsupplied",
       "right": "whole group (a b)",
       "right_actual_count": 1
     },
     {
       "source": "(a b) suffixOp",
       "left": "whole group (a b)",
-      "right": "no formal",
+      "right": "nil when declared, unsupplied",
       "right_actual_count": 0
     },
     {
@@ -76,6 +76,23 @@
       "right": "one value group",
       "right_actual_count": 1,
       "consumer": "snapshot selected values before writes"
+    },
+    {
+      "sequence": [
+        "acceleration 8",
+        "8 acceleration",
+        "8 acceleration 3",
+        "0 acceleration 8",
+        "acceleration 8"
+      ],
+      "expected": [
+        4,
+        16,
+        16,
+        0,
+        4
+      ],
+      "expectation": "One two-sided method. Each omitted side receives fresh nil and stays unsupplied. Zero remains present."
     }
   ],
   "required_controls": [

@@ -11,7 +11,7 @@
 Base64Capacity:
     return: int
     run:
-        int: sourceBytes 3
+        int: sourceBytes := 3
         return: document\binary\apr_util\base64_encode_len(sourceBytes)
 ```
 
@@ -482,8 +482,8 @@ seq\apr_util\brigade_length(input_bb input_read_all input_length)
 Вызовем `brigade_length` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-seq\apr_util\apr_status_t: observed seq\apr_util\brigade_length(bb read_all length)
-int: matched observed = expectedStatus
+seq\apr_util\apr_status_t: observed := seq\apr_util\brigade_length(bb read_all length)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1305,8 +1305,8 @@ seq\apr_util\bucket_eos_make(input_b)
 Сохраним адрес, возвращённый `bucket_eos_make`, и проверим его перед обращением к данным.
 
 ```lm2
-@seq\apr_util\apr_bucket: address seq\apr_util\bucket_eos_make(b)
-int: hasAddress address != 0
+@seq\apr_util\apr_bucket: address := seq\apr_util\bucket_eos_make(b)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2658,8 +2658,8 @@ crypto\apr_util\crypto_cleanup(input_f)
 Вызовем `crypto_cleanup` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-crypto\apr_util\apr_status_t: observed crypto\apr_util\crypto_cleanup(f)
-int: matched observed = expectedStatus
+crypto\apr_util\apr_status_t: observed := crypto\apr_util\crypto_cleanup(f)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2952,8 +2952,8 @@ crypto\apr_util\crypto_init(input_pool)
 Вызовем `crypto_init` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-crypto\apr_util\apr_status_t: observed crypto\apr_util\crypto_init(pool)
-int: matched observed = expectedStatus
+crypto\apr_util\apr_status_t: observed := crypto\apr_util\crypto_init(pool)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -4403,8 +4403,8 @@ db\sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
 Сверим ответ `dbd_transaction_mode_get` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed db\sql\apr_util\dbd_transaction_mode_get(driver trans)
-int: matches observed = expected
+int: observed := db\sql\apr_util\dbd_transaction_mode_get(driver trans)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4554,8 +4554,8 @@ db\apr_util\dbm_delete(input_dbm input_key)
 Вызовем `dbm_delete` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-db\apr_util\apr_status_t: observed db\apr_util\dbm_delete(dbm key)
-int: matched observed = expectedStatus
+db\apr_util\apr_status_t: observed := db\apr_util\dbm_delete(dbm key)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -5153,8 +5153,8 @@ os\apr_util\ldap_is_ldap_url(input_url)
 Сохраним ответ `ldap_is_ldap_url` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-int: flag os\apr_util\ldap_is_ldap_url(url)
+int: matches := 0
+int: flag := os\apr_util\ldap_is_ldap_url(url)
 if: flag
     matches += 1
 ```
@@ -5475,8 +5475,8 @@ hash\apr_util\md4_init(input_context)
 Вызовем `md4_init` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-hash\apr_util\apr_status_t: observed hash\apr_util\md4_init(context)
-int: matched observed = expectedStatus
+hash\apr_util\apr_status_t: observed := hash\apr_util\md4_init(context)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -6101,8 +6101,8 @@ db\apr_util\memcache_find_server_hash(input_mc input_hash)
 Сохраним адрес, возвращённый `memcache_find_server_hash`, и проверим его перед обращением к данным.
 
 ```lm2
-@db\apr_util\apr_memcache_server_t: address db\apr_util\memcache_find_server_hash(mc hash)
-int: hasAddress address != 0
+@db\apr_util\apr_memcache_server_t: address := db\apr_util\memcache_find_server_hash(mc hash)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -6836,8 +6836,8 @@ seq\apr_util\queue_size(input_queue)
 Сравним результат `queue_size` с порогом 16, включая саму границу.
 
 ```lm2
-uint: measured seq\apr_util\queue_size(queue)
-int: atLeast16 measured >= 16
+uint: measured := seq\apr_util\queue_size(queue)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -7230,8 +7230,8 @@ db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
 Сохраним адрес, возвращённый `redis_find_server_hash`, и проверим его перед обращением к данным.
 
 ```lm2
-@db\redis\apr_util\apr_redis_server_t: address db\redis\apr_util\redis_find_server_hash(rc hash)
-int: hasAddress address != 0
+@db\redis\apr_util\apr_redis_server_t: address := db\redis\apr_util\redis_find_server_hash(rc hash)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -8076,8 +8076,8 @@ os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
 Сохраним адрес, возвращённый `rmm_addr_get`, и проверим его перед обращением к данным.
 
 ```lm2
-@: address os\memory\apr_util\rmm_addr_get(rmm entity)
-int: hasAddress address != 0
+@: address := os\memory\apr_util\rmm_addr_get(rmm entity)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -8188,8 +8188,8 @@ os\memory\apr_util\rmm_destroy(input_rmm)
 Вызовем `rmm_destroy` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-os\memory\apr_util\apr_status_t: observed os\memory\apr_util\rmm_destroy(rmm)
-int: matched observed = expectedStatus
+os\memory\apr_util\apr_status_t: observed := os\memory\apr_util\rmm_destroy(rmm)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -9169,8 +9169,8 @@ text\search\apr_util\strmatch(input_pattern input_s input_slen)
 Сохраним адрес, возвращённый `strmatch`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address text\search\apr_util\strmatch(pattern s slen)
-int: hasAddress address != 0
+const: @char: address := text\search\apr_util\strmatch(pattern s slen)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -9213,8 +9213,8 @@ text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
 Сохраним адрес, возвращённый `strmatch_precompile`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @text\search\apr_util\apr_strmatch_pattern: address text\search\apr_util\strmatch_precompile(p s case_sensitive)
-int: hasAddress address != 0
+const: @text\search\apr_util\apr_strmatch_pattern: address := text\search\apr_util\strmatch_precompile(p s case_sensitive)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -10105,13 +10105,13 @@ MoreSystemsApuUriComponents:
     return: int
     run:
         Standard\assert(os\apr\initialize() = AprUtilNative\APR_SUCCESS())
-        @os\memory\apr\apr_pool_t: pool 0
+        @os\memory\apr\apr_pool_t: pool := 0
         Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative\APR_SUCCESS())
         net\apr_util\apr_uri_t: parts
         Standard\assert(net\apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative\APR_SUCCESS())
         Standard\assert(Standard\strcmp(parts\hostname "example.test") = 0 && parts\port = 8443)
         Standard\assert(Standard\strcmp(parts\path "/a") = 0 && Standard\strcmp(parts\query "x=1") = 0)
-        @char: publicUrl net\apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
+        @char: publicUrl := net\apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
         Standard\assert(publicUrl != 0 && Standard\strcmp(publicUrl "https://example.test:8443/a") = 0)
         os\memory\apr\pool_destroy(pool)
         os\apr\terminate()
@@ -11048,10 +11048,10 @@ os\apr_util\ldap_get_option(input_pool input_ldap input_option input_outvalue in
 Прочитаем версию протокола действующего сеанса OpenLDAP. Коду 0x0011 соответствует параметр LDAP_OPT_PROTOCOL_VERSION.
 
 ```lm2
-int: version 0
+int: version := 0
 @os\apr_util\apr_ldap_err_t: detail
-int: status os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
-int: usesV3 status = 0 && version = 3
+int: status := os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
+int: usesV3 := status = 0 && version = 3
 ```
 
 Для сеанса LDAP версии 3 при успешном чтении получим единицу. При ошибке подробности доступны через detail.
@@ -11092,8 +11092,8 @@ os\apr_util\ldap_info(input_pool input_result_err)
 
 ```lm2
 @os\apr_util\apr_ldap_err_t: info
-int: status os\apr_util\ldap_info(pool, @info)
-int: ready status = 0 && info != 0
+int: status := os\apr_util\ldap_info(pool, @info)
+int: ready := status = 0 && info != 0
 ```
 
 При успехе поле reason содержит название реализации. Прочитайте его до очистки пула.
@@ -11139,7 +11139,7 @@ os\apr_util\ldap_init(input_pool input_ldap input_hostname input_portno input_se
 ```lm2
 @os\apr_util\LDAP: connection
 @os\apr_util\apr_ldap_err_t: detail
-int: status os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
+int: status := os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
 ```
 
 Код 0 означает, что дескриптор подготовлен. Аутентификация в каталоге остаётся отдельным шагом.
@@ -11178,8 +11178,8 @@ os\apr_util\ldap_rebind_init(input_pool)
 Сервер каталога может перенаправить клиента на другой сервер. До запуска рабочих потоков подготовим таблицу для повторной аутентификации.
 
 ```lm2
-os\apr_util\apr_status_t: status os\apr_util\ldap_rebind_init(servicePool)
-int: ready status = 0
+os\apr_util\apr_status_t: status := os\apr_util\ldap_rebind_init(servicePool)
+int: ready := status = 0
 ```
 
 Нулевой код означает успех. Пул servicePool должен оставаться действительным, пока потоки пользуются таблицей.
@@ -11222,9 +11222,9 @@ os\apr_util\ldap_set_option(input_pool input_ldap input_option input_invalue inp
 Выберем версию 3 протокола в созданном сеансе OpenLDAP. Передадим адрес числа 3 для параметра LDAP_OPT_PROTOCOL_VERSION.
 
 ```lm2
-int: version 3
+int: version := 3
 @os\apr_util\apr_ldap_err_t: detail
-int: status os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
+int: status := os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
 ```
 
 При коде 0 сеанс использует выбранную версию. При ошибке проверьте описание причины через detail.
@@ -11261,8 +11261,8 @@ os\apr_util\ldap_ssl_deinit()
 Перед перезапуском службы закроем все соединения LDAP и завершим работу подсистемы TLS.
 
 ```lm2
-int: status os\apr_util\ldap_ssl_deinit()
-int: finished status = 0
+int: status := os\apr_util\ldap_ssl_deinit()
+int: finished := status = 0
 ```
 
 При успехе получим 1. На платформах, где отдельная очистка не нужна, функция тоже возвращает код 0.
@@ -11305,8 +11305,8 @@ os\apr_util\ldap_ssl_init(input_pool input_cert_auth_file input_cert_file_type i
 
 ```lm2
 @os\apr_util\apr_ldap_err_t: detail
-int: status os\apr_util\ldap_ssl_init(pool 0 0, @detail)
-int: initialized status = 0
+int: status := os\apr_util\ldap_ssl_init(pool 0 0, @detail)
+int: initialized := status = 0
 ```
 
 Код 0 подтверждает завершение инициализации. Для проверки сертификата сервера потребуются настройки доверенных центров сертификации.

@@ -54,17 +54,17 @@ Example:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) ReceiverIndex
         if: count < 0
             throw: ReceiverIndex()
-        @: info FxSeqInfo\get(values)
-        int: n count
+        @: info := FxSeqInfo\get(values)
+        int: n := count
         if: n > length(values)
             n := length(values)
-        @: out FxSeqAllocate\make(info\arrayType n)
-        int: at length(values) - n
-        int: step 1
+        @: out := FxSeqAllocate\make(info\arrayType n)
+        int: at := length(values) - n
+        int: step := 1
         if: newestFirst
             at := length(values) - 1
             step := -1
-        int: i 0
+        int: i := 0
         while: i < n
             out[i] := values[at]
             at += step
@@ -86,7 +86,7 @@ Example:
         throws: copy(@slice\throws) ReceiverIndex
         if: count < 0
             throw: ReceiverIndex()
-        @: window count = 0 ? values[:0] : values[-count:]
+        @: window := count = 0 ? values[:0] : values[-count:]
         return: newestFirst ? window[::-1] : window
 ```
 

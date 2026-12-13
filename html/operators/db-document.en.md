@@ -511,8 +511,8 @@ An authentication callback receives request parameters and supplies credentials.
   Compare the version number with a previously recorded `expectedVersion`.
 
   ```lm2
-  int32_t: versionCode db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(params)
-  int: sameVersion versionCode = expectedVersion
+  int32_t: versionCode := db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(params)
+  int: sameVersion := versionCode = expectedVersion
   ```
 
   If they differ, both numbers remain available for display.
@@ -984,8 +984,8 @@ Obtain a database object from a client by name. Use it for commands, collection 
   Record the answer from `mongoc_database_drop` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_database_drop(database givenError)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_database_drop(database givenError)
   if: flag
       matches += 1
   ```
@@ -1499,8 +1499,8 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   Measure how far the result of `bcon_ensure_double` lies from `reference`.
 
   ```lm2
-  double: observed db\document\mongo_c_driver\bcon_ensure_double(_t)
-  double: difference observed - reference
+  double: observed := db\document\mongo_c_driver\bcon_ensure_double(_t)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1895,8 +1895,8 @@ A cursor yields result documents one at a time. A change stream yields change ev
   Compare the result of `mcd_rpc_op_kill_cursors_get_number_of_cursor_ids` with a threshold of 16, including the boundary.
 
   ```lm2
-  int32_t: measured db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc)
-  int: atLeast16 measured >= 16
+  int32_t: measured := db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2897,8 +2897,8 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   Record the answer from `mongoc_gridfs_file_save` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_gridfs_file_save(file)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_gridfs_file_save(file)
   if: flag
       matches += 1
   ```
@@ -4073,8 +4073,8 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   Save the address returned by `mongoc_get_version` and check it before accessing the data.
 
   ```lm2
-  const: @char: address db\document\mongo_c_driver\mongoc_get_version()
-  int: hasAddress address != 0
+  const: @char: address := db\document\mongo_c_driver\mongoc_get_version()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

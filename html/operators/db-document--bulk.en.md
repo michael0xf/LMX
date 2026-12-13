@@ -122,8 +122,8 @@ Populate a batch with insert, update or delete models before executing it. Batch
   Compare the result of `mongoc_bulkwriteresult_insertedcount` with a reference value `expected` of the same type.
 
   ```lm2
-  int64_t: observed db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(self)
-  int: matches observed = expected
+  int64_t: observed := db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(self)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -771,8 +771,8 @@ Populate a batch with insert, update or delete models before executing it. Batch
   Record the answer from `mongoc_find_and_modify_opts_get_bypass_document_validation` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(opts)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(opts)
   if: flag
       matches += 1
   ```
@@ -1258,8 +1258,8 @@ Populate a batch with insert, update or delete models before executing it. Batch
   Compare the result of `mongoc_bulkwriteresult_deletedcount` with a reference value `expected` of the same type.
 
   ```lm2
-  int64_t: observed db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(self)
-  int: matches observed = expected
+  int64_t: observed := db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(self)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1391,8 +1391,8 @@ Populate a batch with insert, update or delete models before executing it. Batch
   Compare the result of `mongoc_bulkwriteresult_matchedcount` with a reference value `expected` of the same type.
 
   ```lm2
-  int64_t: observed db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(self)
-  int: matches observed = expected
+  int64_t: observed := db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(self)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1493,8 +1493,8 @@ Populate a batch with insert, update or delete models before executing it. Batch
   Record the answer from `mongoc_bulk_operation_get_bypass_document_validation` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(bulk)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(bulk)
   if: flag
       matches += 1
   ```

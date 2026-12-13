@@ -2407,8 +2407,8 @@ Affine transformations and their translation, rotation and scale components.
   Record the answer from `glmc_uniscaled` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glmc_uniscaled(m)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glmc_uniscaled(m)
   if: flag
       matches += 1
   ```

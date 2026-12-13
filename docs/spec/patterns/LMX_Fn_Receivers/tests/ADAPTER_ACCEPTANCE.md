@@ -81,7 +81,7 @@ there is no invented test runner, root-entry convention or diagnostic assertion.
 RB01 uses the ordinary model-first `merge` to derive an `around` DATA description
 with a computed `release` default. The original observation journal is supplied
 explicitly through the fixture's `probe` input. The call omits `release`, so the
-failure occurs when the library's `@: closeResource release` first demands it
+failure occurs when the library's `@: closeResource := release` first demands it
 inside CODE. An explicit actual such as `release := FailingProducer()` would
 exercise earlier actual evaluation and would not test this boundary. The four
 control reads before acquisition are an explicit library choice described in
@@ -89,11 +89,11 @@ control reads before acquisition are an explicit library choice described in
 call's demand rules.
 
 RB06 starts the inner `around` from the **outer acquire callback**. This makes
-incorrect reuse of shared DATA's `release`, `action` or `arguments` observable:
+incorrect aliasing of the two frames' `release`, `action` or `arguments` observable:
 the outer call must still use its previously selected controls and bias `3`,
 while the inner call uses its controls and bias `2`. Each invocation retains its
 ready references and resource list in its own CODE locals; referent graphs are
-not deep-copied. Ordinary shared DATA updates are not rolled back on return.
+not deep-copied. Each call has its own input places. Changes through shared pointers remain visible.
 
 `FxAround` returns a typed-record reference, so successful numeric case results
 use ordinary dereference. Its declared callback failures are exposed through

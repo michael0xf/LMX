@@ -11,7 +11,7 @@
 HundredsPlace:
     return: long
     run:
-        long: base number\decimal\mpdecimal\radix()
+        long: base := number\decimal\mpdecimal\radix()
         return: base * base
 ```
 
@@ -1711,8 +1711,8 @@ number\decimal\mpdecimal\exp_digits(input_exp)
 Сверим ответ `exp_digits` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed number\decimal\mpdecimal\exp_digits(exp)
-int: matches observed = expected
+int: observed := number\decimal\mpdecimal\exp_digits(exp)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -6824,8 +6824,8 @@ number\decimal\mpdecimal\qnew_size(input_nwords)
 Сохраним адрес, возвращённый `qnew_size`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\mpdecimal\mpd_t: address number\decimal\mpdecimal\qnew_size(nwords)
-int: hasAddress address != 0
+@number\decimal\mpdecimal\mpd_t: address := number\decimal\mpdecimal\qnew_size(nwords)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -7117,21 +7117,21 @@ RoundMoneyToCents:
     return: int
     run:
         number\decimal\mpdecimal\mpd_context_t: context
-        uint32_t: status 0
+        uint32_t: status := 0
         number\decimal\defaultcontext(@context)
         context\prec := 28
         context\round := MpDecimalNative\roundHalfEven()
         context\traps := 0
-        @number\decimal\mpdecimal\mpd_t: amount number\decimal\qnew()
-        @number\decimal\mpdecimal\mpd_t: quantum number\decimal\qnew()
-        @number\decimal\mpdecimal\mpd_t: rounded number\decimal\qnew()
+        @number\decimal\mpdecimal\mpd_t: amount := number\decimal\qnew()
+        @number\decimal\mpdecimal\mpd_t: quantum := number\decimal\qnew()
+        @number\decimal\mpdecimal\mpd_t: rounded := number\decimal\qnew()
         Standard\assert(amount != 0 && quantum != 0 && rounded != 0)
         number\decimal\qset_string(amount "1.005" @context @status)
         number\decimal\qset_string(quantum "0.01" @context @status)
         Standard\assert(status = 0)
         number\decimal\qquantize(rounded amount quantum @context @status)
         Standard\assert(status = (MpDecimalNative\roundedFlag() | MpDecimalNative\inexactFlag()))
-        @char: text number\decimal\to_sci(rounded 1)
+        @char: text := number\decimal\to_sci(rounded 1)
         Standard\assert(text != 0)
         Standard\assert(Standard\strcmp(text "1.00") = 0)
         MpDecimalNative\freeText(text)

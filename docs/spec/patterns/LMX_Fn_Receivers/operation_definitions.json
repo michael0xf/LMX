@@ -4,7 +4,7 @@
     {
       "name": "types",
       "signature": "types(source)",
-      "scope": "canonical field TypeRef references in an ordinary []@, preserving field order and descriptor identity",
+      "scope": "canonical field TypeRef references in an ordinary []lmx, preserving field order and descriptor identity",
       "variants": [
         {
           "family": "default",
@@ -24,7 +24,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\types",
+            "target": "StandardOperands\\const\\@\\types",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -42,7 +42,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\types",
+          "target": "StandardOperands\\const\\@\\types",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -74,7 +74,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\names",
+            "target": "StandardOperands\\const\\@\\names",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -92,7 +92,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\names",
+          "target": "StandardOperands\\const\\@\\names",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -124,7 +124,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\signature",
+            "target": "StandardOperands\\const\\@\\signature",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -142,7 +142,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\signature",
+          "target": "StandardOperands\\const\\@\\signature",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -224,7 +224,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\curry",
+            "target": "StandardOperands\\const\\@\\curry",
             "route": "asOperand",
             "argument_roles": [
               "CALLABLE"
@@ -242,7 +242,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\curry",
+          "target": "StandardOperands\\const\\@\\curry",
           "route": "asOperand",
           "argument_roles": [
             "CALLABLE"
@@ -274,7 +274,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\apply",
+            "target": "StandardOperands\\const\\@\\apply",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -292,7 +292,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\apply",
+          "target": "StandardOperands\\const\\@\\apply",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -326,7 +326,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\partial",
+            "target": "StandardOperands\\const\\@\\partial",
             "route": "asOperand",
             "argument_roles": [
               "CALLABLE",
@@ -346,7 +346,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\partial",
+          "target": "StandardOperands\\const\\@\\partial",
           "route": "asOperand",
           "argument_roles": [
             "CALLABLE",
@@ -439,7 +439,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\flip",
+            "target": "StandardOperands\\const\\@\\flip",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -457,7 +457,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\flip",
+          "target": "StandardOperands\\const\\@\\flip",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -489,7 +489,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\compose",
+            "target": "StandardOperands\\const\\@\\compose",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -507,7 +507,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\compose",
+          "target": "StandardOperands\\const\\@\\compose",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -589,7 +589,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\map",
+            "target": "StandardOperands\\const\\@\\map",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -607,7 +607,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\map",
+          "target": "StandardOperands\\const\\@\\map",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -639,7 +639,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\filter",
+            "target": "StandardOperands\\const\\@\\filter",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -657,7 +657,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\filter",
+          "target": "StandardOperands\\const\\@\\filter",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -689,7 +689,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\foldl",
+            "target": "StandardOperands\\const\\@\\foldl",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -707,7 +707,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\foldl",
+          "target": "StandardOperands\\const\\@\\foldl",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -739,7 +739,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\zip",
+            "target": "StandardOperands\\const\\@\\zip",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -757,7 +757,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\zip",
+          "target": "StandardOperands\\const\\@\\zip",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -789,7 +789,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\zipWith",
+            "target": "StandardOperands\\const\\@\\zipWith",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -807,7 +807,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\zipWith",
+          "target": "StandardOperands\\const\\@\\zipWith",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -839,7 +839,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\scanl",
+            "target": "StandardOperands\\const\\@\\scanl",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -857,7 +857,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\scanl",
+          "target": "StandardOperands\\const\\@\\scanl",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1002,7 +1002,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\traverse",
+            "target": "StandardOperands\\const\\@\\traverse",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1020,7 +1020,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\traverse",
+          "target": "StandardOperands\\const\\@\\traverse",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1052,7 +1052,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\memoize",
+            "target": "StandardOperands\\const\\@\\memoize",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1070,7 +1070,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\memoize",
+          "target": "StandardOperands\\const\\@\\memoize",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1102,7 +1102,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\fix",
+            "target": "StandardOperands\\const\\@\\fix",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1120,7 +1120,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\fix",
+          "target": "StandardOperands\\const\\@\\fix",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1152,7 +1152,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\select",
+            "target": "StandardOperands\\const\\@\\select",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1170,7 +1170,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\select",
+          "target": "StandardOperands\\const\\@\\select",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1202,7 +1202,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\omit",
+            "target": "StandardOperands\\const\\@\\omit",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1220,7 +1220,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\omit",
+          "target": "StandardOperands\\const\\@\\omit",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1252,7 +1252,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\rename",
+            "target": "StandardOperands\\const\\@\\rename",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1270,7 +1270,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\rename",
+          "target": "StandardOperands\\const\\@\\rename",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1302,7 +1302,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\reorder",
+            "target": "StandardOperands\\const\\@\\reorder",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1320,7 +1320,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\reorder",
+          "target": "StandardOperands\\const\\@\\reorder",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1352,7 +1352,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\project",
+            "target": "StandardOperands\\const\\@\\project",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1370,7 +1370,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\project",
+          "target": "StandardOperands\\const\\@\\project",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1402,7 +1402,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\defaults",
+            "target": "StandardOperands\\const\\@\\defaults",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1420,7 +1420,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\defaults",
+          "target": "StandardOperands\\const\\@\\defaults",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1452,7 +1452,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\diff",
+            "target": "StandardOperands\\const\\@\\diff",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1470,7 +1470,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\diff",
+          "target": "StandardOperands\\const\\@\\diff",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1502,7 +1502,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\patch",
+            "target": "StandardOperands\\const\\@\\patch",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1520,7 +1520,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\patch",
+          "target": "StandardOperands\\const\\@\\patch",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1552,7 +1552,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\bindFields",
+            "target": "StandardOperands\\const\\@\\bindFields",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1570,7 +1570,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\bindFields",
+          "target": "StandardOperands\\const\\@\\bindFields",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1602,7 +1602,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\derive",
+            "target": "StandardOperands\\const\\@\\derive",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1620,7 +1620,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\derive",
+          "target": "StandardOperands\\const\\@\\derive",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1652,7 +1652,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\transpose",
+            "target": "StandardOperands\\const\\@\\transpose",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1670,7 +1670,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\transpose",
+          "target": "StandardOperands\\const\\@\\transpose",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1702,7 +1702,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\groupBy",
+            "target": "StandardOperands\\const\\@\\groupBy",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1720,7 +1720,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\groupBy",
+          "target": "StandardOperands\\const\\@\\groupBy",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1752,7 +1752,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\lazy",
+            "target": "StandardOperands\\const\\@\\lazy",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1770,7 +1770,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\lazy",
+          "target": "StandardOperands\\const\\@\\lazy",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1802,7 +1802,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\force",
+            "target": "StandardOperands\\const\\@\\force",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1820,7 +1820,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\force",
+          "target": "StandardOperands\\const\\@\\force",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1852,7 +1852,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\once",
+            "target": "StandardOperands\\const\\@\\once",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1870,7 +1870,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\once",
+          "target": "StandardOperands\\const\\@\\once",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1902,7 +1902,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\repeat",
+            "target": "StandardOperands\\const\\@\\repeat",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1920,7 +1920,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\repeat",
+          "target": "StandardOperands\\const\\@\\repeat",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1952,7 +1952,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\runUntil",
+            "target": "StandardOperands\\const\\@\\runUntil",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -1970,7 +1970,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\runUntil",
+          "target": "StandardOperands\\const\\@\\runUntil",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2002,7 +2002,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\retryCall",
+            "target": "StandardOperands\\const\\@\\retryCall",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -2020,7 +2020,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\retryCall",
+          "target": "StandardOperands\\const\\@\\retryCall",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2058,7 +2058,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\bracket",
+            "target": "StandardOperands\\const\\@\\bracket",
             "route": "asOperand",
             "argument_roles": [
               "CALLABLE",
@@ -2082,7 +2082,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\bracket",
+          "target": "StandardOperands\\const\\@\\bracket",
           "route": "asOperand",
           "argument_roles": [
             "CALLABLE",
@@ -2117,7 +2117,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\recover",
+            "target": "StandardOperands\\const\\@\\recover",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -2135,7 +2135,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\recover",
+          "target": "StandardOperands\\const\\@\\recover",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2167,7 +2167,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\adapter",
+            "target": "StandardOperands\\const\\@\\adapter",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -2185,7 +2185,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\adapter",
+          "target": "StandardOperands\\const\\@\\adapter",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2217,7 +2217,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\permute",
+            "target": "StandardOperands\\const\\@\\permute",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -2235,7 +2235,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\permute",
+          "target": "StandardOperands\\const\\@\\permute",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2267,7 +2267,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\overload",
+            "target": "StandardOperands\\const\\@\\overload",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -2285,7 +2285,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\overload",
+          "target": "StandardOperands\\const\\@\\overload",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2317,7 +2317,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\predicate",
+            "target": "StandardOperands\\const\\@\\predicate",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -2335,7 +2335,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\predicate",
+          "target": "StandardOperands\\const\\@\\predicate",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2367,7 +2367,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\guard",
+            "target": "StandardOperands\\const\\@\\guard",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -2385,7 +2385,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\guard",
+          "target": "StandardOperands\\const\\@\\guard",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2417,7 +2417,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\trace",
+            "target": "StandardOperands\\const\\@\\trace",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -2435,7 +2435,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\trace",
+          "target": "StandardOperands\\const\\@\\trace",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2467,7 +2467,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\contract",
+            "target": "StandardOperands\\const\\@\\contract",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -2485,7 +2485,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\contract",
+          "target": "StandardOperands\\const\\@\\contract",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2517,7 +2517,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\composeData",
+            "target": "StandardOperands\\const\\@\\composeData",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -2535,7 +2535,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\composeData",
+          "target": "StandardOperands\\const\\@\\composeData",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2617,7 +2617,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\some",
+            "target": "StandardOperands\\const\\@\\some",
             "route": "asOperand",
             "argument_roles": [
               "VALUE_WHOLE"
@@ -2635,7 +2635,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\some",
+          "target": "StandardOperands\\const\\@\\some",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE"
@@ -2667,7 +2667,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\none",
+            "target": "StandardOperands\\const\\@\\none",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -2685,7 +2685,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\none",
+          "target": "StandardOperands\\const\\@\\none",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2717,7 +2717,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\ok",
+            "target": "StandardOperands\\const\\@\\ok",
             "route": "asOperand",
             "argument_roles": [
               "VALUE_WHOLE"
@@ -2735,7 +2735,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\ok",
+          "target": "StandardOperands\\const\\@\\ok",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE"
@@ -2767,7 +2767,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\err",
+            "target": "StandardOperands\\const\\@\\err",
             "route": "asOperand",
             "argument_roles": [
               "VALUE_WHOLE"
@@ -2785,7 +2785,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\err",
+          "target": "StandardOperands\\const\\@\\err",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE"
@@ -2817,7 +2817,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\list",
+            "target": "StandardOperands\\const\\@\\list",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -2835,7 +2835,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\list",
+          "target": "StandardOperands\\const\\@\\list",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2867,7 +2867,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\done",
+            "target": "StandardOperands\\const\\@\\done",
             "route": "asOperand",
             "argument_roles": [
               "VALUE_WHOLE"
@@ -2885,7 +2885,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\done",
+          "target": "StandardOperands\\const\\@\\done",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE"
@@ -2917,7 +2917,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\more",
+            "target": "StandardOperands\\const\\@\\more",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -2935,7 +2935,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\more",
+          "target": "StandardOperands\\const\\@\\more",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2967,7 +2967,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\trampoline",
+            "target": "StandardOperands\\const\\@\\trampoline",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -2985,7 +2985,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\trampoline",
+          "target": "StandardOperands\\const\\@\\trampoline",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3017,7 +3017,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\range_default",
+            "target": "StandardOperands\\const\\@\\range_default",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3043,7 +3043,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\range_profile",
+            "target": "StandardOperands\\const\\@\\range_profile",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3061,7 +3061,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\range_default",
+          "target": "StandardOperands\\const\\@\\range_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3093,7 +3093,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\slice",
+            "target": "StandardOperands\\const\\@\\slice",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3111,7 +3111,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\slice",
+          "target": "StandardOperands\\const\\@\\slice",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3143,7 +3143,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\reverse",
+            "target": "StandardOperands\\const\\@\\reverse",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3161,7 +3161,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\reverse",
+          "target": "StandardOperands\\const\\@\\reverse",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3193,7 +3193,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\concat",
+            "target": "StandardOperands\\const\\@\\concat",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3211,7 +3211,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\concat",
+          "target": "StandardOperands\\const\\@\\concat",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3243,7 +3243,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\compress",
+            "target": "StandardOperands\\const\\@\\compress",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3261,7 +3261,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\compress",
+          "target": "StandardOperands\\const\\@\\compress",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3293,7 +3293,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\any",
+            "target": "StandardOperands\\const\\@\\any",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3311,7 +3311,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\any",
+          "target": "StandardOperands\\const\\@\\any",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3343,7 +3343,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\all",
+            "target": "StandardOperands\\const\\@\\all",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3361,7 +3361,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\all",
+          "target": "StandardOperands\\const\\@\\all",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3393,7 +3393,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\index",
+            "target": "StandardOperands\\const\\@\\index",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3411,7 +3411,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\index",
+          "target": "StandardOperands\\const\\@\\index",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3443,7 +3443,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\count",
+            "target": "StandardOperands\\const\\@\\count",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3461,7 +3461,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\count",
+          "target": "StandardOperands\\const\\@\\count",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3493,7 +3493,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\replaceRange",
+            "target": "StandardOperands\\const\\@\\replaceRange",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3511,7 +3511,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\replaceRange",
+          "target": "StandardOperands\\const\\@\\replaceRange",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3543,7 +3543,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\splice",
+            "target": "StandardOperands\\const\\@\\splice",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3561,7 +3561,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\splice",
+          "target": "StandardOperands\\const\\@\\splice",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3593,7 +3593,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\append",
+            "target": "StandardOperands\\const\\@\\append",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3611,7 +3611,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\append",
+          "target": "StandardOperands\\const\\@\\append",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3643,7 +3643,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\insert",
+            "target": "StandardOperands\\const\\@\\insert",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3661,7 +3661,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\insert",
+          "target": "StandardOperands\\const\\@\\insert",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3693,7 +3693,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\deleteAt",
+            "target": "StandardOperands\\const\\@\\deleteAt",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3711,7 +3711,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\deleteAt",
+          "target": "StandardOperands\\const\\@\\deleteAt",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3743,7 +3743,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\literal",
+            "target": "StandardOperands\\const\\@\\literal",
             "route": "asOperand",
             "argument_roles": [
               "VALUE_WHOLE_SEQUENCE"
@@ -3761,7 +3761,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\literal",
+          "target": "StandardOperands\\const\\@\\literal",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE_SEQUENCE"
@@ -3793,7 +3793,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\oneOf",
+            "target": "StandardOperands\\const\\@\\oneOf",
             "route": "asOperand",
             "argument_roles": [
               "VALUE_WHOLE_SEQUENCE"
@@ -3811,7 +3811,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\oneOf",
+          "target": "StandardOperands\\const\\@\\oneOf",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE_SEQUENCE"
@@ -3843,7 +3843,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\noneOf",
+            "target": "StandardOperands\\const\\@\\noneOf",
             "route": "asOperand",
             "argument_roles": [
               "VALUE_WHOLE_SEQUENCE"
@@ -3861,7 +3861,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\noneOf",
+          "target": "StandardOperands\\const\\@\\noneOf",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE_SEQUENCE"
@@ -3897,7 +3897,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\within",
+            "target": "StandardOperands\\const\\@\\within",
             "route": "asOperand",
             "argument_roles": [
               "VALUE_WHOLE",
@@ -3919,7 +3919,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\within",
+          "target": "StandardOperands\\const\\@\\within",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE",
@@ -3953,7 +3953,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\satisfy",
+            "target": "StandardOperands\\const\\@\\satisfy",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3971,7 +3971,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\satisfy",
+          "target": "StandardOperands\\const\\@\\satisfy",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4003,7 +4003,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\boundaryOf",
+            "target": "StandardOperands\\const\\@\\boundaryOf",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4021,7 +4021,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\boundaryOf",
+          "target": "StandardOperands\\const\\@\\boundaryOf",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4053,7 +4053,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\sameAs",
+            "target": "StandardOperands\\const\\@\\sameAs",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4071,7 +4071,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\sameAs",
+          "target": "StandardOperands\\const\\@\\sameAs",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4153,7 +4153,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\choice",
+            "target": "StandardOperands\\const\\@\\choice",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4171,7 +4171,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\choice",
+          "target": "StandardOperands\\const\\@\\choice",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4203,7 +4203,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\repeated",
+            "target": "StandardOperands\\const\\@\\repeated",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4221,7 +4221,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\repeated",
+          "target": "StandardOperands\\const\\@\\repeated",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4253,7 +4253,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\atomic",
+            "target": "StandardOperands\\const\\@\\atomic",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4271,7 +4271,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\atomic",
+          "target": "StandardOperands\\const\\@\\atomic",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4303,7 +4303,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\capture",
+            "target": "StandardOperands\\const\\@\\capture",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4321,7 +4321,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\capture",
+          "target": "StandardOperands\\const\\@\\capture",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4353,7 +4353,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\ahead",
+            "target": "StandardOperands\\const\\@\\ahead",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4371,7 +4371,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\ahead",
+          "target": "StandardOperands\\const\\@\\ahead",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4403,7 +4403,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\notAhead",
+            "target": "StandardOperands\\const\\@\\notAhead",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4421,7 +4421,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\notAhead",
+          "target": "StandardOperands\\const\\@\\notAhead",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4453,7 +4453,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\behind",
+            "target": "StandardOperands\\const\\@\\behind",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4471,7 +4471,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\behind",
+          "target": "StandardOperands\\const\\@\\behind",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4503,7 +4503,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\notBehind",
+            "target": "StandardOperands\\const\\@\\notBehind",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4521,7 +4521,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\notBehind",
+          "target": "StandardOperands\\const\\@\\notBehind",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4553,7 +4553,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\utf8Text",
+            "target": "StandardOperands\\const\\@\\utf8Text",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4571,7 +4571,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\utf8Text",
+          "target": "StandardOperands\\const\\@\\utf8Text",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4603,7 +4603,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\byteText",
+            "target": "StandardOperands\\const\\@\\byteText",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4621,7 +4621,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\byteText",
+          "target": "StandardOperands\\const\\@\\byteText",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4653,7 +4653,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\matchAt",
+            "target": "StandardOperands\\const\\@\\matchAt",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4671,7 +4671,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\matchAt",
+          "target": "StandardOperands\\const\\@\\matchAt",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4703,7 +4703,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\wholeMatch",
+            "target": "StandardOperands\\const\\@\\wholeMatch",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4721,7 +4721,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\wholeMatch",
+          "target": "StandardOperands\\const\\@\\wholeMatch",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4753,7 +4753,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\find",
+            "target": "StandardOperands\\const\\@\\find",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4771,7 +4771,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\find",
+          "target": "StandardOperands\\const\\@\\find",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4803,7 +4803,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\eachMatch",
+            "target": "StandardOperands\\const\\@\\eachMatch",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4821,7 +4821,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\eachMatch",
+          "target": "StandardOperands\\const\\@\\eachMatch",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4853,7 +4853,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\contains",
+            "target": "StandardOperands\\const\\@\\contains",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4871,7 +4871,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\contains",
+          "target": "StandardOperands\\const\\@\\contains",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4903,7 +4903,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\hasPrefix",
+            "target": "StandardOperands\\const\\@\\hasPrefix",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4921,7 +4921,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\hasPrefix",
+          "target": "StandardOperands\\const\\@\\hasPrefix",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4953,7 +4953,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\hasSuffix",
+            "target": "StandardOperands\\const\\@\\hasSuffix",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -4971,7 +4971,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\hasSuffix",
+          "target": "StandardOperands\\const\\@\\hasSuffix",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5003,7 +5003,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\matches",
+            "target": "StandardOperands\\const\\@\\matches",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -5021,7 +5021,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\matches",
+          "target": "StandardOperands\\const\\@\\matches",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5053,7 +5053,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\matchedSpan",
+            "target": "StandardOperands\\const\\@\\matchedSpan",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -5071,7 +5071,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\matchedSpan",
+          "target": "StandardOperands\\const\\@\\matchedSpan",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5103,7 +5103,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\matchedValue",
+            "target": "StandardOperands\\const\\@\\matchedValue",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -5121,7 +5121,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\matchedValue",
+          "target": "StandardOperands\\const\\@\\matchedValue",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5153,7 +5153,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\captureSpans",
+            "target": "StandardOperands\\const\\@\\captureSpans",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -5171,7 +5171,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\captureSpans",
+          "target": "StandardOperands\\const\\@\\captureSpans",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5203,7 +5203,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\lastCapture",
+            "target": "StandardOperands\\const\\@\\lastCapture",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -5221,7 +5221,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\lastCapture",
+          "target": "StandardOperands\\const\\@\\lastCapture",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5253,7 +5253,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\captureValue",
+            "target": "StandardOperands\\const\\@\\captureValue",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -5271,7 +5271,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\captureValue",
+          "target": "StandardOperands\\const\\@\\captureValue",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5303,7 +5303,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\captureValues",
+            "target": "StandardOperands\\const\\@\\captureValues",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -5321,7 +5321,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\captureValues",
+          "target": "StandardOperands\\const\\@\\captureValues",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5473,7 +5473,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\split",
+            "target": "StandardOperands\\const\\@\\split",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -5491,7 +5491,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\split",
+          "target": "StandardOperands\\const\\@\\split",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5723,7 +5723,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\findFirst",
+            "target": "StandardOperands\\const\\@\\findFirst",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -5741,7 +5741,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\findFirst",
+          "target": "StandardOperands\\const\\@\\findFirst",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5773,7 +5773,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\allOf",
+            "target": "StandardOperands\\const\\@\\allOf",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -5791,7 +5791,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\allOf",
+          "target": "StandardOperands\\const\\@\\allOf",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5823,7 +5823,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\equalFields",
+            "target": "StandardOperands\\const\\@\\equalFields",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -5841,7 +5841,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\equalFields",
+          "target": "StandardOperands\\const\\@\\equalFields",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5873,7 +5873,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\retryPost",
+            "target": "StandardOperands\\const\\@\\retryPost",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -5891,7 +5891,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\retryPost",
+          "target": "StandardOperands\\const\\@\\retryPost",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6028,7 +6028,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\sort",
+            "target": "StandardOperands\\const\\@\\sort",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6046,7 +6046,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\sort",
+          "target": "StandardOperands\\const\\@\\sort",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6078,7 +6078,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\unique",
+            "target": "StandardOperands\\const\\@\\unique",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6096,7 +6096,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\unique",
+          "target": "StandardOperands\\const\\@\\unique",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6128,7 +6128,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\take",
+            "target": "StandardOperands\\const\\@\\take",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6146,7 +6146,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\take",
+          "target": "StandardOperands\\const\\@\\take",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6178,7 +6178,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\drop",
+            "target": "StandardOperands\\const\\@\\drop",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6196,7 +6196,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\drop",
+          "target": "StandardOperands\\const\\@\\drop",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6228,7 +6228,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\splitAt",
+            "target": "StandardOperands\\const\\@\\splitAt",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6246,7 +6246,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\splitAt",
+          "target": "StandardOperands\\const\\@\\splitAt",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6278,7 +6278,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\takeWhile",
+            "target": "StandardOperands\\const\\@\\takeWhile",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6296,7 +6296,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\takeWhile",
+          "target": "StandardOperands\\const\\@\\takeWhile",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6328,7 +6328,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\dropWhile",
+            "target": "StandardOperands\\const\\@\\dropWhile",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6346,7 +6346,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\dropWhile",
+          "target": "StandardOperands\\const\\@\\dropWhile",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6378,7 +6378,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\span",
+            "target": "StandardOperands\\const\\@\\span",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6396,7 +6396,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\span",
+          "target": "StandardOperands\\const\\@\\span",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6428,7 +6428,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\partition",
+            "target": "StandardOperands\\const\\@\\partition",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6446,7 +6446,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\partition",
+          "target": "StandardOperands\\const\\@\\partition",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6478,7 +6478,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\enumerate",
+            "target": "StandardOperands\\const\\@\\enumerate",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6496,7 +6496,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\enumerate",
+          "target": "StandardOperands\\const\\@\\enumerate",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6528,7 +6528,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\windows",
+            "target": "StandardOperands\\const\\@\\windows",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6546,7 +6546,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\windows",
+          "target": "StandardOperands\\const\\@\\windows",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6578,7 +6578,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\chunks",
+            "target": "StandardOperands\\const\\@\\chunks",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6596,7 +6596,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\chunks",
+          "target": "StandardOperands\\const\\@\\chunks",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6628,7 +6628,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\intersperse",
+            "target": "StandardOperands\\const\\@\\intersperse",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6646,7 +6646,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\intersperse",
+          "target": "StandardOperands\\const\\@\\intersperse",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6678,7 +6678,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\join_Array",
+            "target": "StandardOperands\\const\\@\\join_Array",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6704,7 +6704,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\join_text",
+            "target": "StandardOperands\\const\\@\\join_text",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6722,7 +6722,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\join_Array",
+          "target": "StandardOperands\\const\\@\\join_Array",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6754,7 +6754,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\unzip",
+            "target": "StandardOperands\\const\\@\\unzip",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6772,7 +6772,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\unzip",
+          "target": "StandardOperands\\const\\@\\unzip",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6804,7 +6804,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\foldr",
+            "target": "StandardOperands\\const\\@\\foldr",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6822,7 +6822,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\foldr",
+          "target": "StandardOperands\\const\\@\\foldr",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6854,7 +6854,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\scanr",
+            "target": "StandardOperands\\const\\@\\scanr",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6872,7 +6872,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\scanr",
+          "target": "StandardOperands\\const\\@\\scanr",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6904,7 +6904,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\filterMap",
+            "target": "StandardOperands\\const\\@\\filterMap",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6922,7 +6922,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\filterMap",
+          "target": "StandardOperands\\const\\@\\filterMap",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6954,7 +6954,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\mapWhile",
+            "target": "StandardOperands\\const\\@\\mapWhile",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -6972,7 +6972,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mapWhile",
+          "target": "StandardOperands\\const\\@\\mapWhile",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7004,7 +7004,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\findMap",
+            "target": "StandardOperands\\const\\@\\findMap",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7022,7 +7022,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\findMap",
+          "target": "StandardOperands\\const\\@\\findMap",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7054,7 +7054,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\mapAccumL",
+            "target": "StandardOperands\\const\\@\\mapAccumL",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7072,7 +7072,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mapAccumL",
+          "target": "StandardOperands\\const\\@\\mapAccumL",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7104,7 +7104,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\mapAccumR",
+            "target": "StandardOperands\\const\\@\\mapAccumR",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7122,7 +7122,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mapAccumR",
+          "target": "StandardOperands\\const\\@\\mapAccumR",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7154,7 +7154,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\groupAdjacent",
+            "target": "StandardOperands\\const\\@\\groupAdjacent",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7172,7 +7172,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\groupAdjacent",
+          "target": "StandardOperands\\const\\@\\groupAdjacent",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7204,7 +7204,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\replicate",
+            "target": "StandardOperands\\const\\@\\replicate",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7222,7 +7222,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\replicate",
+          "target": "StandardOperands\\const\\@\\replicate",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7254,7 +7254,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\cycle_default",
+            "target": "StandardOperands\\const\\@\\cycle_default",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7280,7 +7280,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\cycle_text",
+            "target": "StandardOperands\\const\\@\\cycle_text",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7298,7 +7298,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\cycle_default",
+          "target": "StandardOperands\\const\\@\\cycle_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7330,7 +7330,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\starmap",
+            "target": "StandardOperands\\const\\@\\starmap",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7348,7 +7348,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\starmap",
+          "target": "StandardOperands\\const\\@\\starmap",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7380,7 +7380,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\zipLongest",
+            "target": "StandardOperands\\const\\@\\zipLongest",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7398,7 +7398,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\zipLongest",
+          "target": "StandardOperands\\const\\@\\zipLongest",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7430,7 +7430,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\collect",
+            "target": "StandardOperands\\const\\@\\collect",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7448,7 +7448,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\collect",
+          "target": "StandardOperands\\const\\@\\collect",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7480,7 +7480,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\includes",
+            "target": "StandardOperands\\const\\@\\includes",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7498,7 +7498,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\includes",
+          "target": "StandardOperands\\const\\@\\includes",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7530,7 +7530,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\adjoin",
+            "target": "StandardOperands\\const\\@\\adjoin",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7548,7 +7548,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\adjoin",
+          "target": "StandardOperands\\const\\@\\adjoin",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7580,7 +7580,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\union",
+            "target": "StandardOperands\\const\\@\\union",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7598,7 +7598,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\union",
+          "target": "StandardOperands\\const\\@\\union",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7630,7 +7630,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\intersection",
+            "target": "StandardOperands\\const\\@\\intersection",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7648,7 +7648,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\intersection",
+          "target": "StandardOperands\\const\\@\\intersection",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7680,7 +7680,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\difference",
+            "target": "StandardOperands\\const\\@\\difference",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7698,7 +7698,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\difference",
+          "target": "StandardOperands\\const\\@\\difference",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7730,7 +7730,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\symmetricDifference",
+            "target": "StandardOperands\\const\\@\\symmetricDifference",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7748,7 +7748,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\symmetricDifference",
+          "target": "StandardOperands\\const\\@\\symmetricDifference",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7780,7 +7780,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\isSubset",
+            "target": "StandardOperands\\const\\@\\isSubset",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7798,7 +7798,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\isSubset",
+          "target": "StandardOperands\\const\\@\\isSubset",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7830,7 +7830,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\mapOption",
+            "target": "StandardOperands\\const\\@\\mapOption",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7848,7 +7848,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mapOption",
+          "target": "StandardOperands\\const\\@\\mapOption",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7880,7 +7880,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\filterOption",
+            "target": "StandardOperands\\const\\@\\filterOption",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7898,7 +7898,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\filterOption",
+          "target": "StandardOperands\\const\\@\\filterOption",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7930,7 +7930,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\orElse",
+            "target": "StandardOperands\\const\\@\\orElse",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7948,7 +7948,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\orElse",
+          "target": "StandardOperands\\const\\@\\orElse",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7980,7 +7980,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\orElseGet",
+            "target": "StandardOperands\\const\\@\\orElseGet",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -7998,7 +7998,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\orElseGet",
+          "target": "StandardOperands\\const\\@\\orElseGet",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8030,7 +8030,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\orElseOption",
+            "target": "StandardOperands\\const\\@\\orElseOption",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8048,7 +8048,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\orElseOption",
+          "target": "StandardOperands\\const\\@\\orElseOption",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8080,7 +8080,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\foldOption",
+            "target": "StandardOperands\\const\\@\\foldOption",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8098,7 +8098,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\foldOption",
+          "target": "StandardOperands\\const\\@\\foldOption",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8130,7 +8130,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\flattenOption",
+            "target": "StandardOperands\\const\\@\\flattenOption",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8148,7 +8148,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\flattenOption",
+          "target": "StandardOperands\\const\\@\\flattenOption",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8180,7 +8180,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\mapResult",
+            "target": "StandardOperands\\const\\@\\mapResult",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8198,7 +8198,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mapResult",
+          "target": "StandardOperands\\const\\@\\mapResult",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8230,7 +8230,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\mapErr",
+            "target": "StandardOperands\\const\\@\\mapErr",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8248,7 +8248,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mapErr",
+          "target": "StandardOperands\\const\\@\\mapErr",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8280,7 +8280,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\orElseResult",
+            "target": "StandardOperands\\const\\@\\orElseResult",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8298,7 +8298,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\orElseResult",
+          "target": "StandardOperands\\const\\@\\orElseResult",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8330,7 +8330,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\foldResult",
+            "target": "StandardOperands\\const\\@\\foldResult",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8348,7 +8348,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\foldResult",
+          "target": "StandardOperands\\const\\@\\foldResult",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8380,7 +8380,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\attempt",
+            "target": "StandardOperands\\const\\@\\attempt",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8398,7 +8398,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\attempt",
+          "target": "StandardOperands\\const\\@\\attempt",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8430,7 +8430,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\tap",
+            "target": "StandardOperands\\const\\@\\tap",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8448,7 +8448,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\tap",
+          "target": "StandardOperands\\const\\@\\tap",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8480,7 +8480,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\findField",
+            "target": "StandardOperands\\const\\@\\findField",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8498,7 +8498,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\findField",
+          "target": "StandardOperands\\const\\@\\findField",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8530,7 +8530,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\hasField",
+            "target": "StandardOperands\\const\\@\\hasField",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8548,7 +8548,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\hasField",
+          "target": "StandardOperands\\const\\@\\hasField",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8580,7 +8580,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\getField",
+            "target": "StandardOperands\\const\\@\\getField",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8598,7 +8598,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\getField",
+          "target": "StandardOperands\\const\\@\\getField",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8630,7 +8630,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\assoc",
+            "target": "StandardOperands\\const\\@\\assoc",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8648,7 +8648,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\assoc",
+          "target": "StandardOperands\\const\\@\\assoc",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8680,7 +8680,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\pairlis",
+            "target": "StandardOperands\\const\\@\\pairlis",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8698,7 +8698,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\pairlis",
+          "target": "StandardOperands\\const\\@\\pairlis",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8730,7 +8730,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\getProperty",
+            "target": "StandardOperands\\const\\@\\getProperty",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8748,7 +8748,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\getProperty",
+          "target": "StandardOperands\\const\\@\\getProperty",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8780,7 +8780,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\setProperty",
+            "target": "StandardOperands\\const\\@\\setProperty",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8798,7 +8798,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\setProperty",
+          "target": "StandardOperands\\const\\@\\setProperty",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8830,7 +8830,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\removeProperty",
+            "target": "StandardOperands\\const\\@\\removeProperty",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8848,7 +8848,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\removeProperty",
+          "target": "StandardOperands\\const\\@\\removeProperty",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8880,7 +8880,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\getProperties",
+            "target": "StandardOperands\\const\\@\\getProperties",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8898,7 +8898,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\getProperties",
+          "target": "StandardOperands\\const\\@\\getProperties",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8930,7 +8930,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\asOperand",
+            "target": "StandardOperands\\const\\@\\asOperand",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8948,7 +8948,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\asOperand",
+          "target": "StandardOperands\\const\\@\\asOperand",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8980,7 +8980,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\mismatch",
+            "target": "StandardOperands\\const\\@\\mismatch",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -8998,7 +8998,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mismatch",
+          "target": "StandardOperands\\const\\@\\mismatch",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9030,7 +9030,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\searchSequence",
+            "target": "StandardOperands\\const\\@\\searchSequence",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9048,7 +9048,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\searchSequence",
+          "target": "StandardOperands\\const\\@\\searchSequence",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9080,7 +9080,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\substitute",
+            "target": "StandardOperands\\const\\@\\substitute",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9098,7 +9098,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\substitute",
+          "target": "StandardOperands\\const\\@\\substitute",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9130,7 +9130,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\indexOf",
+            "target": "StandardOperands\\const\\@\\indexOf",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9148,7 +9148,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\indexOf",
+          "target": "StandardOperands\\const\\@\\indexOf",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9180,7 +9180,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\lastIndexOf",
+            "target": "StandardOperands\\const\\@\\lastIndexOf",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9198,7 +9198,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\lastIndexOf",
+          "target": "StandardOperands\\const\\@\\lastIndexOf",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9230,7 +9230,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\compare",
+            "target": "StandardOperands\\const\\@\\compare",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9248,7 +9248,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\compare",
+          "target": "StandardOperands\\const\\@\\compare",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9280,7 +9280,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\trim_default",
+            "target": "StandardOperands\\const\\@\\trim_default",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9306,7 +9306,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\trim_text",
+            "target": "StandardOperands\\const\\@\\trim_text",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9324,7 +9324,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\trim_default",
+          "target": "StandardOperands\\const\\@\\trim_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9356,7 +9356,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\trimStart_default",
+            "target": "StandardOperands\\const\\@\\trimStart_default",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9382,7 +9382,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\trimStart_text",
+            "target": "StandardOperands\\const\\@\\trimStart_text",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9400,7 +9400,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\trimStart_default",
+          "target": "StandardOperands\\const\\@\\trimStart_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9432,7 +9432,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\trimEnd_default",
+            "target": "StandardOperands\\const\\@\\trimEnd_default",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9458,7 +9458,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\trimEnd_text",
+            "target": "StandardOperands\\const\\@\\trimEnd_text",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9476,7 +9476,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\trimEnd_default",
+          "target": "StandardOperands\\const\\@\\trimEnd_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9508,7 +9508,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\padLeft_default",
+            "target": "StandardOperands\\const\\@\\padLeft_default",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9534,7 +9534,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\padLeft_text",
+            "target": "StandardOperands\\const\\@\\padLeft_text",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9552,7 +9552,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\padLeft_default",
+          "target": "StandardOperands\\const\\@\\padLeft_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9584,7 +9584,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\padRight_default",
+            "target": "StandardOperands\\const\\@\\padRight_default",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9610,7 +9610,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\padRight_text",
+            "target": "StandardOperands\\const\\@\\padRight_text",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9628,7 +9628,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\padRight_default",
+          "target": "StandardOperands\\const\\@\\padRight_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9660,7 +9660,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\translate",
+            "target": "StandardOperands\\const\\@\\translate",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9678,7 +9678,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\translate",
+          "target": "StandardOperands\\const\\@\\translate",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9710,7 +9710,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\format_default",
+            "target": "StandardOperands\\const\\@\\format_default",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9736,7 +9736,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\format_profile",
+            "target": "StandardOperands\\const\\@\\format_profile",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9754,7 +9754,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\format_default",
+          "target": "StandardOperands\\const\\@\\format_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9786,7 +9786,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\parse_default",
+            "target": "StandardOperands\\const\\@\\parse_default",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9812,7 +9812,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\parse_profile",
+            "target": "StandardOperands\\const\\@\\parse_profile",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9830,7 +9830,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\parse_default",
+          "target": "StandardOperands\\const\\@\\parse_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9862,7 +9862,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\removePrefix",
+            "target": "StandardOperands\\const\\@\\removePrefix",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9880,7 +9880,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\removePrefix",
+          "target": "StandardOperands\\const\\@\\removePrefix",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9912,7 +9912,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\removeSuffix",
+            "target": "StandardOperands\\const\\@\\removeSuffix",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9930,7 +9930,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\removeSuffix",
+          "target": "StandardOperands\\const\\@\\removeSuffix",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9962,7 +9962,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\sum",
+            "target": "StandardOperands\\const\\@\\sum",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -9980,7 +9980,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\sum",
+          "target": "StandardOperands\\const\\@\\sum",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10012,7 +10012,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\product",
+            "target": "StandardOperands\\const\\@\\product",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10030,7 +10030,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\product",
+          "target": "StandardOperands\\const\\@\\product",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10062,7 +10062,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\minimum",
+            "target": "StandardOperands\\const\\@\\minimum",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10080,7 +10080,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\minimum",
+          "target": "StandardOperands\\const\\@\\minimum",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10112,7 +10112,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\maximum",
+            "target": "StandardOperands\\const\\@\\maximum",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10130,7 +10130,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\maximum",
+          "target": "StandardOperands\\const\\@\\maximum",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10162,7 +10162,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\argMin",
+            "target": "StandardOperands\\const\\@\\argMin",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10180,7 +10180,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\argMin",
+          "target": "StandardOperands\\const\\@\\argMin",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10212,7 +10212,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\argMax",
+            "target": "StandardOperands\\const\\@\\argMax",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10230,7 +10230,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\argMax",
+          "target": "StandardOperands\\const\\@\\argMax",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10262,7 +10262,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\extrema",
+            "target": "StandardOperands\\const\\@\\extrema",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10280,7 +10280,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\extrema",
+          "target": "StandardOperands\\const\\@\\extrema",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10312,7 +10312,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\min",
+            "target": "StandardOperands\\const\\@\\min",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10330,7 +10330,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\min",
+          "target": "StandardOperands\\const\\@\\min",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10362,7 +10362,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\max",
+            "target": "StandardOperands\\const\\@\\max",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10380,7 +10380,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\max",
+          "target": "StandardOperands\\const\\@\\max",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10412,7 +10412,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\minMax",
+            "target": "StandardOperands\\const\\@\\minMax",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10430,7 +10430,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\minMax",
+          "target": "StandardOperands\\const\\@\\minMax",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10462,7 +10462,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\clamp",
+            "target": "StandardOperands\\const\\@\\clamp",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10480,7 +10480,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\clamp",
+          "target": "StandardOperands\\const\\@\\clamp",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10512,7 +10512,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\sign",
+            "target": "StandardOperands\\const\\@\\sign",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10530,7 +10530,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\sign",
+          "target": "StandardOperands\\const\\@\\sign",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10562,7 +10562,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\gcd",
+            "target": "StandardOperands\\const\\@\\gcd",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10580,7 +10580,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\gcd",
+          "target": "StandardOperands\\const\\@\\gcd",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10612,7 +10612,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\lcm",
+            "target": "StandardOperands\\const\\@\\lcm",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10630,7 +10630,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\lcm",
+          "target": "StandardOperands\\const\\@\\lcm",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10662,7 +10662,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\divMod",
+            "target": "StandardOperands\\const\\@\\divMod",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10680,7 +10680,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\divMod",
+          "target": "StandardOperands\\const\\@\\divMod",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10692,30 +10692,30 @@
     {
       "name": "type",
       "signature": "type(value)",
-      "scope": "canonical direct TypeRef of one captured whole value, without reading an uninitialized payload",
+      "scope": "declared type of the received record, returned as lmx by ordinary type(value)",
       "variants": [
         {
           "family": "default",
           "api": "FxValueType\\type",
           "source": "src/operation_forms.lmx",
           "roles": [
-            "VALUE_WHOLE"
+            "VALUE"
           ],
-          "result": "exact selected signature; record-result adapters retain the actual profile",
+          "result": "lmx",
           "throws": "finite declared source contract plus actually reached adaptive preparation",
           "publication_status": "source_and_contract_integrated; runtime_NOT_RUN",
           "call": {
             "target": "FxValueType\\type",
             "route": "adaptive-value",
             "argument_roles": [
-              "VALUE_WHOLE"
+              "VALUE"
             ]
           },
           "operand": {
             "target": "FxTypeOperand\\type",
             "route": "existing-operand",
             "argument_roles": [
-              "VALUE_WHOLE"
+              "VALUE"
             ],
             "depth_policy": "declared-role-contract"
           }
@@ -10726,14 +10726,14 @@
           "target": "FxValueType\\type",
           "route": "adaptive-value",
           "argument_roles": [
-            "VALUE_WHOLE"
+            "VALUE"
           ]
         },
         "operand": {
           "target": "FxTypeOperand\\type",
           "route": "existing-operand",
           "argument_roles": [
-            "VALUE_WHOLE"
+            "VALUE"
           ],
           "depth_policy": "declared-role-contract"
         }
@@ -10762,7 +10762,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\arrayView",
+            "target": "StandardOperands\\const\\@\\arrayView",
             "route": "asOperand",
             "argument_roles": [
               "VALUE_WHOLE_ARRAY"
@@ -10780,7 +10780,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\arrayView",
+          "target": "StandardOperands\\const\\@\\arrayView",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE_ARRAY"
@@ -10812,7 +10812,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\element",
+            "target": "StandardOperands\\const\\@\\element",
             "route": "asOperand",
             "argument_roles": [
               "VALUE_WHOLE"
@@ -10830,7 +10830,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\element",
+          "target": "StandardOperands\\const\\@\\element",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE"
@@ -10862,7 +10862,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\equals",
+            "target": "StandardOperands\\const\\@\\equals",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -10880,7 +10880,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\equals",
+          "target": "StandardOperands\\const\\@\\equals",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11021,7 +11021,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\fill",
+            "target": "StandardOperands\\const\\@\\fill",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -11039,7 +11039,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\fill",
+          "target": "StandardOperands\\const\\@\\fill",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11071,7 +11071,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\lowerBound",
+            "target": "StandardOperands\\const\\@\\lowerBound",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -11089,7 +11089,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\lowerBound",
+          "target": "StandardOperands\\const\\@\\lowerBound",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11121,7 +11121,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\last",
+            "target": "StandardOperands\\const\\@\\last",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -11139,7 +11139,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\last",
+          "target": "StandardOperands\\const\\@\\last",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11171,7 +11171,7 @@
             ]
           },
           "operand": {
-            "target": "StandardOperands\\mapMany",
+            "target": "StandardOperands\\const\\@\\mapMany",
             "route": "asOperand",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -11189,7 +11189,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mapMany",
+          "target": "StandardOperands\\const\\@\\mapMany",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11202,12 +11202,13 @@
   "runtime_status": "NOT_RUN",
   "operand_contract": {
     "input_order": [
+      "T",
       "left",
-      "depth",
-      "right"
+      "right",
+      "depth"
     ],
     "depth_type": "int",
-    "depth_presence": "optional actual of this prepared occurrence; absent differs from explicit zero and never autofills from a distant dynamic field",
+    "depth_presence": "Only an explicit modifier supplies the final named depth argument. Absent differs from explicit zero.",
     "depth_modifier_start": ".(",
     "depth_modifier_role": "outside protected lexical modes, always starts an operator/function depth modifier; never a decimal point",
     "depth_evaluation": "integer once at reached demand in original context; never an extra logical user argument; transport does not reject a negative integer before a custom method",
@@ -11216,7 +11217,7 @@
       ".(expression)op": "explicit integer depth actual; standard Map interprets zero as maximum logical-axis traversal and positive d as d outer axes; custom methods define their own meaning"
     },
     "ready_properties": [
-      "PRIORITY"
+      "operatorPriority"
     ],
     "receiver_spelling": "quoted canonical base name and ordinary named depth actual on the selected outer profile",
     "value_lifting": "FxOperandValueEngine and FxArrayDepth share selected outer traversal, exact dependent result and prepared output layout PD01",
@@ -11241,23 +11242,10 @@
     "whole_profile": "absent modifier keeps selected whole/role contract; explicit depth requires a declared compatible profile; standard Map zero means maximum, while custom handlers retain their own meaning",
     "diagnostics": "invalid axes/shape/profile/fuse and standard Map depth are translator/interpreter diagnostics; integer transport itself allows negative custom actuals; no fabricated FxDepth or synthetic throws",
     "custom_depth_contract": "Direct custom operands receive int depth without being routed through asOperand/PD01; Array traversal, nonnegative limits and depth-versus-rank admission apply only when common Map or an explicitly compatible standard profile is selected",
-    "forms": {
-      "infix": [
-        "left",
-        "depth",
-        "right"
-      ],
-      "prefix": [
-        "depth",
-        "right"
-      ],
-      "suffix": [
-        "left",
-        "depth"
-      ]
-    },
-    "matching_order": "bilateral template before unilateral templates",
     "right": "one selected occurrence, which may be a whole group or Array; no variadic right transport",
-    "consumption": "grouping selects without execution; operation consumes value, place or unevaluated source; demanded computed lmx continues common expansion"
+    "consumption": "grouping selects without execution; operation consumes value, place or unevaluated source; demanded computed lmx continues common expansion",
+    "template": "First lmx input receives the common operation type. operatorPriority separates at most one position per side. Input names T, left and right are illustrative.",
+    "uses": "prefix, suffix or infix per occurrence, constrained by declared positions and required",
+    "missing": "Every declared but absent side receives nil afresh and remains unsupplied. Numeric zero is supplied."
   }
 }

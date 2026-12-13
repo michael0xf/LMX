@@ -536,8 +536,8 @@
   Сравним результат `bsequence_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\bsequence_get_length(_bs)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\bsequence_get_length(_bs)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1200,8 +1200,8 @@
   Измерим отклонение результата `kaiser_beta_As` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\kaiser_beta_As(_as)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\kaiser_beta_As(_as)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2064,8 +2064,8 @@
   Сверим ответ `cvsd_print` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\cvsd_print(_q)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\cvsd_print(_q)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2565,8 +2565,8 @@
   Сохраним адрес, возвращённый `liquid_libversion`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address audio\dsp\liquid_dsp\liquid_libversion()
-  int: hasAddress address != 0
+  const: @char: address := audio\dsp\liquid_dsp\liquid_libversion()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2891,7 +2891,7 @@
 LiquidMajorVersion:
     return: int
     run:
-        int: version audio\dsp\liquid_dsp\liquid_libversion_number()
+        int: version := audio\dsp\liquid_dsp\liquid_libversion_number()
         return: version >> 16
 ```
 

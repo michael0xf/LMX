@@ -28,16 +28,17 @@ operands:
 
 ### Inputs to an operation
 
-The shared template defines the two operands, traversal depth and precedence. The operation declares its own result type. [Expression grouping](../EXPRESSION_GROUPING.md).
+The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument. The operation declares its own result type. [Expression grouping](../EXPRESSION_GROUPING.md).
 
 <!-- uncounted-code: kernel-reference -->
 ```lmx
 sys:
     OPERANDS_TEMPLATE:
+        lmx: T
         @: left
-        int: depth
+        operatorPriority: "+"
         @: right
-        const: int: PRIORITY priority("+")
+        required: left right
 ```
 
 ## 2. Python

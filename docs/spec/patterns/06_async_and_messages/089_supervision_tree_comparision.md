@@ -15,18 +15,18 @@
 ```lmx
 SupervisorMessage:
     int: failed
-    int: restarts 0
+    int: restarts := 0
     @: template
     @: lifecycle
-    @: child 0
+    @: child := 0
     stopped:
         if: failed = 0
             return
-        if: node\restarts >= 1
+        if: node\int\restarts >= 1
             lifecycle\reportExhausted()
             return
-        node\restarts += 1
-        node\child := lifecycle\startChild(template)
+        node\int\restarts += 1
+        node\@\child := lifecycle\startChild(template)
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.

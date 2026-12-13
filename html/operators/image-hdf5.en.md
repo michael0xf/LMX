@@ -93,8 +93,8 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
   Check the HDF5 status after `H5IMis_image`.
 
   ```lm2
-  image\hdf5\hdf5\H5HL_DLL_herr_t: status image\hdf5\hdf5\H5IMis_image(loc_id dset_name)
-  int: failed status < 0
+  image\hdf5\hdf5\H5HL_DLL_herr_t: status := image\hdf5\hdf5\H5IMis_image(loc_id dset_name)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -520,8 +520,8 @@ IndexedImage:
   Check the HDF5 status after `H5IMunlink_palette`.
 
   ```lm2
-  image\hdf5\hdf5\H5HL_DLL_herr_t: status image\hdf5\hdf5\H5IMunlink_palette(loc_id image_name pal_name)
-  int: failed status < 0
+  image\hdf5\hdf5\H5HL_DLL_herr_t: status := image\hdf5\hdf5\H5IMunlink_palette(loc_id image_name pal_name)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.

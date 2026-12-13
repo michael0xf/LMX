@@ -14,25 +14,25 @@ It demonstrates separation of roles and reading on demand. Observer subscription
 
 ```lmx
 Model:
-    int: count 5
+    int: count := 5
     increment:
-        node\count += 1
+        node\int\count += 1
 
 View:
-    @: model @Model
+    @: model := @Model
     return: int
     render:
-        return: model\count
+        return: model\int\count
 
 Controller:
-    @: model @Model
+    @: model := @Model
     click:
         model\increment()
 
 Demo:
     return: int
     run:
-        Model\count := 5
+        Model\int\count := 5
         Controller\click()
         return: View\render()
 ```

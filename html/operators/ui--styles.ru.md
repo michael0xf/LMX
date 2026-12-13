@@ -945,8 +945,8 @@
   Сохраним адрес, возвращённый `nk_style_get_color_by_name`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
-  int: hasAddress address != 0
+  const: @char: address := ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1194,8 +1194,8 @@
   Сохраним ответ `nk_style_pop_vec2` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  ui\nuklear\nk_bool: flag ui\nuklear\nk_style_pop_vec2(inputStructNkContext1)
+  int: matches := 0
+  ui\nuklear\nk_bool: flag := ui\nuklear\nk_style_pop_vec2(inputStructNkContext1)
   if: flag
       matches += 1
   ```

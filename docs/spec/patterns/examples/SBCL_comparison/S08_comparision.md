@@ -108,16 +108,16 @@ Example:
     return: @
     run:
         throws: copy(@sys\resize\throws)
-        []int: seen []
-        []int: pending []
+        []int: seen := []
+        []int: pending := []
         sys\resize(seen, length(items))
         sys\resize(pending, length(items))
-        int: distinct 0
-        int: used 0
-        int: i 0
+        int: distinct := 0
+        int: used := 0
+        int: i := 0
         while: i < length(items)
-            int: value items[i]
-            int: j 0
+            int: value := items[i]
+            int: j := 0
             while: j < distinct && seen[j] != value
                 j += 1
             if: j = distinct
@@ -146,8 +146,8 @@ Example:
     return: @
     run:
         throws: copy(@unique\throws) copy(@difference\throws)
-        @: distinct (unique items)
-        @: pending (difference distinct completed)
+        @: distinct := (unique items)
+        @: pending := (difference distinct completed)
         return: (pending; length(items) - length(distinct); length(distinct) - length(pending))
 ```
 

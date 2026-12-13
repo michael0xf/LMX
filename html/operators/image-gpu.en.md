@@ -169,8 +169,8 @@ Resource loading separates submitting a request from handling arriving data. Ini
   Record the answer from `sfetch_handle_valid` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sokol\sfetch_handle_valid(h)
+  int: matches := 0
+  native_bool: flag := image\gpu\sokol\sfetch_handle_valid(h)
   if: flag
       matches += 1
   ```
@@ -753,8 +753,8 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
   Compare the result of `sshape_vertex_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured image\gpu\sokol\sshape_vertex_size(components)
-  int: atLeast16 measured >= 16
+  size_t: measured := image\gpu\sokol\sshape_vertex_size(components)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -3591,8 +3591,8 @@ Time counters measure intervals, while frame information relates them to the app
   Compare the result of `stm_round_to_common_refresh_rate` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint64_t: measured image\gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks)
-  int: atLeast16 measured >= 16
+  uint64_t: measured := image\gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -3769,8 +3769,8 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
   Record the answer from `sargs_isvalid` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sokol\sargs_isvalid()
+  int: matches := 0
+  native_bool: flag := image\gpu\sokol\sargs_isvalid()
   if: flag
       matches += 1
   ```
@@ -3852,10 +3852,10 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
   MoreSystemsSokolArguments:
       return: int
       run:
-          []char: program "viewer"
-          []char: width "width=640"
-          []char: sync "vsync=true"
-          []@char: args [@program[0] @width[0] @sync[0]]
+          []char: program := "viewer"
+          []char: width := "width=640"
+          []char: sync := "vsync=true"
+          []@char: args := [@program[0] @width[0] @sync[0]]
           SokolNative\Arguments: config
           Standard\memset(@config 0 sizeof(config))
           config\argc := 3

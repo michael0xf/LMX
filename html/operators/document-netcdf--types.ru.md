@@ -443,8 +443,8 @@
   Проверим, успешно ли завершился вызов `nc_inq_compound_size`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_inq_compound_size(ncid xtype sizep)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_inq_compound_size(ncid xtype sizep)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -783,8 +783,8 @@
   Проверим, успешно ли завершился вызов `nc_insert_enum`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_insert_enum(ncid xtype name givenValue)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_insert_enum(ncid xtype name givenValue)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -922,8 +922,8 @@
   Проверим, успешно ли завершился вызов `nc_free_vlen`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_free_vlen(vl)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_free_vlen(vl)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1085,8 +1085,8 @@
   Проверим, успешно ли завершился вызов `nc_free_string`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_free_string(nelems data)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_free_string(nelems data)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1489,8 +1489,8 @@
   Сверим ответ `nctypelen` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed document\netcdf\netcdf\nctypelen(datatype)
-  int: matches observed = expected
+  int: observed := document\netcdf\netcdf\nctypelen(datatype)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

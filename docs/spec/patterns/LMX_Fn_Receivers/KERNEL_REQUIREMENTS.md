@@ -38,9 +38,9 @@ An array, including a computed result, retains its group boundary inside an expr
 
 Ordinary actual binding fills already established DATA places. Neither alternative actual readings nor a trial execution select another target. These are required production integration behaviours; the documentation host model is not a production runtime.
 
-The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../../EXPRESSION_GROUPING.md).
+The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`. Grouping selects occurrences without execution. Consumer roles determine whether to obtain a value, a place or an unevaluated source. [Grouping](../../EXPRESSION_GROUPING.md).
 
-All public receivers are part of the one current kernel namespace. `fun\const` is a physical source export group, not an optional package version or second registry. Service inputs are ordinary lexical declarations and are passed explicitly; source user inputs retain their receiving dynamic policy.
+All public receivers are part of the one current kernel namespace. `fun\const\@` is a physical source export group, not an optional package version or second registry. Service inputs are ordinary lexical declarations and are passed explicitly; source user inputs retain their receiving dynamic policy.
 
 The current package has **20 integration bridges**: the eight original interfaces in §2 plus the read-only compatibility observation AR01, five ordinary call-phase hooks in §3, four common Array boundaries in §6, the accepted-form gate AE01, and the dependent operand-context gate PD01 below. These are internal boundaries, separate from the public callable/operand names and other exported symbols listed in the [catalog](CATALOG.md) and [value-symbol inventory](value_symbols.json). A declaration of a required provider does not claim its production implementation exists in this documentation archive.
 
@@ -75,22 +75,13 @@ heterogeneous payloads, live `item`/`total`, step failure and body `Stop`, all f
 interpreter/native combinations, and failure before an initializer is run for an
 unaccepted or ambiguous form.
 
-### Ordinary DATA-frame retention
+### Call frames and lexical ancestors
 
-Use the [common DATA-frame contract](../../LMX_semantics.en.md#retained-data-frame)
-for direct calls, generated adapters and both executors. `D = parent(C)` is the
-actual DATA, possibly zero. Reuse the exact DATA owner's active frame when
-one exists; otherwise create a DATA frame. Sibling methods with the same DATA
-and recursive calls share its formal places. CODE locals, control, cleanup and
-result remain separate for every entry.
+The graph identifies a DATA declaration. Each entry creates its own frame places for those formals, even for recursive calls or siblings using the same header. An explicit actual populates the callee's place. An omitted input can obtain a visible previous value under the ordinary autofill rules. Either way, assigning the callee's own input changes its local place. A free lexical name resolves to the live place of the declaring outer frame.
 
-Every entry performs the full actual-evaluation/grouping/binding/admission/required
-mechanism. Explicit actuals update shared DATA places in the namespace/frame,
-not the raw source graph; omissions preserve ready
-retained values without replaying defaults. Uninitialized or not-yet-received
-positions follow ordinary demand/default/dynamic rules. There is no restoration
-or copy-back on return. A caller needing an earlier formal value after a nested
-call must save it in a CODE local before the call.
+A caller with `x = 5` keeps that value after a sibling assigns `x := 10` to its own formal, with or without an explicit actual. A nested method without an `x` declaration writes the enclosing `x` and the caller observes 10. An explicit pointer can still designate a shared target. The initializer in the graph remains unchanged unless code writes to a graph place.
+
+`required` checks explicit supply to this invocation during DATA admission or when the statement is reached in CODE. Autofill cannot satisfy that check. A declared but omitted operator side receives fresh `nil`.
 
 A call into deeper DATA retains the active frames of its strict lexical DATA
 ancestors through any number of nested DATA levels. An external lexical read or
@@ -108,12 +99,7 @@ Borrowed call-phase views cannot be used to extend those lifetimes. Releasing a
 child service frame releases its own resources, not a still-active ancestor's
 DATA places; return and declared-failure paths obey the same ownership rule.
 
-Acceptance must distinguish a changed live outer value from its graph default,
-read and write it through several deeper DATA levels, observe shared DATA in
-same-parent siblings and recursion, apply explicit actuals on every entry while
-preserving omitted ready places, keep CODE-local snapshots independent, leave an inactive
-intermediate initializer unexecuted, and reject hidden capture of a non-dynamic
-CODE local. A separate raw-graph path must still observe/edit the source graph.
+Exercise omitted and explicit actuals, free lexical writes, sibling calls and recursion. Check both caller values and the original graph after each return.
 Run these observations through the same I→I, I→N, N→I and N→N call paths as the
 adapter matrix. This is a provider requirement, not a runtime execution receipt.
 
@@ -322,7 +308,7 @@ The `place` provider must preserve demanded source reads, ordinary receiving adm
 
 No public new lazy collection is involved. The entry is temporary call transport; ordinary receiving places, admission and initializer machinery do the work. No second execution pass or repeated Structure expansion occurs. Additional omitted formals of the called function retain its own policy. Dynamic lookup uses the reached ordinary call chain, never a caller context supplied by the factory.
 
-Return one owned prepared call view selecting the reused active DATA owner, or a new DATA frame when that owner is inactive, plus its retained active lexical DATA ancestors. Preparation executes no target body. Eagerly prepared explicit values keep their written order; preserved declaration descriptions remain deferred.
+Return a prepared view of the new invocation and its active lexical ancestors. Preparation executes no target body. Eager explicit values preserve their written order and deferred descriptions stay deferred.
 
 **Pending integration gate PA01:** support and validate the distinct `place` path without implementing it as a user declaration actual. The gate must demonstrate selective demand of primitive source inputs and ordinary admission of actual declaration Structures, including an internal name that coincides with another input. The records and LMX algorithms in this archive do not implement or prove that provider. See [the required distinction and evidence](tests/ADAPTER_ACCEPTANCE.md#place-actual-integration).
 
@@ -370,20 +356,18 @@ The same existing dispatcher serves both forms of every operation. P0 already pr
 <a id="pd01"></a>
 ## PD01 — operandDepthContext(frame; arguments)
 
-The common ABI is **left / optional depth / right**. The required provider is
+An operator accepting depth receives the common type first, then its supplied sides and finally an explicit named `depth` if present. The required provider is
 `FxKernel\operandDepthContext`; its declaration is
 `FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)`.
 The kernel supplies this interface when a calculation needs to know its traversal depth.
 
-`policy\operandDepthSource` points to the real ordinary callable. Slots 0/1/2
-hold left/depth/right. The engine first tests slot 1 with demand disabled; absent
-depth does not read uninitialized storage or search a distant dynamic depth field.
+`policy\@\operandDepthSource` points to the ordinary callable. Slot zero holds the common type. A right-only adapter uses slots 1 and 2 for right and depth. A binary adapter uses 1, 2 and 3 for left, right and depth. Inspect the depth slot without demand so an absent modifier neither reads storage nor triggers autofill.
 Absence preserves the original method contract. Explicit depth, including zero,
 enters this provider. An ordinary source input also called depth remains a
 separate logical argument owned by that callable.
 
 These Array traversal rules belong to the selected common Map profile, not to
-generic operand transport. The common middle formal remains int; transport
+generic operand transport. The final named formal remains int; transport
 admits that type and passes the optional named depth actual. A custom method
 may interpret it according to its own contract, including a negative integer.
 Unless it selects common Map, transport imposes no Array traversal, maximum

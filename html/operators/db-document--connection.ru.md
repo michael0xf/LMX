@@ -189,8 +189,8 @@ URI задаёт адреса и параметры подключения. На
   Сохраним ответ `mongoc_uri_get_option_as_bool` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(uri option fallback)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(uri option fallback)
   if: flag
       matches += 1
   ```
@@ -1259,8 +1259,8 @@ URI задаёт адреса и параметры подключения. На
   Сохраним адрес, возвращённый `mongoc_client_get_uri`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @db\document\mongo_c_driver\mongoc_uri_t: address db\document\mongo_c_driver\mongoc_client_get_uri(client)
-  int: hasAddress address != 0
+  const: @db\document\mongo_c_driver\mongoc_uri_t: address := db\document\mongo_c_driver\mongoc_client_get_uri(client)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

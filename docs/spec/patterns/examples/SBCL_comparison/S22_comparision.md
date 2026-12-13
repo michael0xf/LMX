@@ -72,16 +72,16 @@
 
 ```lmx
 Resource:
-    int: value 42
-    int: width 8
+    int: value := 42
+    int: width := 8
 
 Event:
     int: phase
     int: failed
-    int: events 0
+    int: events := 0
     run:
         throws: ResourceFailure
-        node\events := node\events * 10 + phase
+        node\int\events := node\int\events * 10 + phase
         if: failed
             throw: ResourceFailure(phase)
 
@@ -91,23 +91,23 @@ Work:
     use:
         throws: ResourceFailure
         Event\run(1, mode = 2)
-        @: resource @Resource
+        @: resource := @Resource
         finally:
             Event\run(3, mode = 3 || mode = 4)
         Event\run(2, mode = 1 || mode = 4)
-        return: resource\value + resource\width
+        return: resource\int\value + resource\int\width
 
 Example:
     int: mode
     return: @
     run:
-        Event\events := 0
-        int: result Work\use(mode)
-        return: (result; Event\events)
+        Event\int\events := 0
+        int: result := Work\use(mode)
+        return: (result; Event\int\events)
         catch:
             int: phase
             ResourceFailure:
-                return: (-phase; Event\events)
+                return: (-phase; Event\int\events)
 ```
 
 [Полный исходник](source/lmx/procedural/S22.lm3). 501 непробельных символов; 34 непустых строк. Все объявления и Throws включены.
@@ -116,19 +116,19 @@ Example:
 
 ```lmx
 Resource:
-    int: value 42
-    int: width 8
+    int: value := 42
+    int: width := 8
 
 Event:
     int: phase
     int: failed
-    int: events 0
-    int: failure 0
+    int: events := 0
+    int: failure := 0
     run:
         throws: ResourceFailure
-        node\events := node\events * 10 + phase
+        node\int\events := node\int\events * 10 + phase
         if: failed
-            node\failure := phase
+            node\int\failure := phase
             throw: ResourceFailure(phase)
 
 Acquire:
@@ -146,7 +146,7 @@ Action:
     use:
         throws: copy(@Event\run\throws)
         Event\run(2, mode = 1 || mode = 4)
-        return: resource\value + resource\width
+        return: resource\int\value + resource\int\width
 
 Release:
     int: mode
@@ -160,13 +160,13 @@ Example:
     return: @
     run:
         throws: copy(@bracket\throws) copy(@partial\throws)
-        Event\events := 0
-        int: result \bracket(partial(@Acquire\open, (mode)), partial(@Release\close, (mode)), partial(@Action\use, (mode)))
-        return: (result; Event\events)
+        Event\int\events := 0
+        int: result := \bracket(partial(@Acquire\open, (mode)), partial(@Release\close, (mode)), partial(@Action\use, (mode)))
+        return: (result; Event\int\events)
         catch:
             @: outcome
             FxCallFailure:
-                return: (-Event\failure; Event\events)
+                return: (-Event\int\failure; Event\int\events)
 ```
 
 [Полный исходник](source/lmx/S22.lm3). 800 непробельных символов; 47 непустых строк. Все объявления и Throws включены.

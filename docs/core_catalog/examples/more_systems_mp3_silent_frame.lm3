@@ -13,10 +13,10 @@ MoreSystemsMp3SilentFrame:
         audio\minimp3\mp3dec_frame_info_t: info
         [2304]short: pcm
         audio\minimp3\mp3dec_init(@decoder)
-        int: samples audio\minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
+        int: samples := audio\minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
         Standard\assert(samples = 1152 && info\channels = 2 && info\hz = 44100)
         Standard\assert(info\frame_bytes = 417)
-        int: i 0
+        int: i := 0
         while: i < samples * info\channels
             Standard\assert(pcm[i] = 0)
             i += 1

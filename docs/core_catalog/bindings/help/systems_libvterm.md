@@ -13,7 +13,7 @@ WriteCaption:
     const: @char: bytes
     return: size_t
     run:
-        size_t: length 3
+        size_t: length := 3
         return: ui\terminal\libvterm\vterm_input_write(terminal bytes length)
 ```
 
@@ -163,8 +163,8 @@ ui\terminal\libvterm\vterm_color_is_equal(input_a input_b)
 Record the answer from `vterm_color_is_equal` and count true results.
 
 ```lm2
-int: matches 0
-int: flag ui\terminal\libvterm\vterm_color_is_equal(a b)
+int: matches := 0
+int: flag := ui\terminal\libvterm\vterm_color_is_equal(a b)
 if: flag
     matches += 1
 ```
@@ -713,9 +713,9 @@ include: "../bindings/standard.lm2"
 MoreSystemsTerminalCursor:
     return: int
     run:
-        @ui\terminal\libvterm\VTerm: terminal ui\terminal\libvterm\vterm_new(2 8)
+        @ui\terminal\libvterm\VTerm: terminal := ui\terminal\libvterm\vterm_new(2 8)
         Standard\assert(terminal != 0)
-        @ui\terminal\libvterm\VTermScreen: screen ui\terminal\libvterm\vterm_obtain_screen(terminal)
+        @ui\terminal\libvterm\VTermScreen: screen := ui\terminal\libvterm\vterm_obtain_screen(terminal)
         ui\terminal\libvterm\vterm_screen_reset(screen 1)
         Standard\assert(ui\terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
         ui\terminal\libvterm\VTermRect: area
@@ -926,8 +926,8 @@ ui\terminal\libvterm\vterm_output_get_buffer_size(input_vt)
 Compare the result of `vterm_output_get_buffer_size` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured ui\terminal\libvterm\vterm_output_get_buffer_size(vt)
-int: atLeast16 measured >= 16
+size_t: measured := ui\terminal\libvterm\vterm_output_get_buffer_size(vt)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

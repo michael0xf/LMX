@@ -4,7 +4,7 @@ include: "../bindings/standard.lm2"
 MoreSystemsCuteSemaphore:
     return: int
     run:
-        os\thread\cute_sync\cute_semaphore_t: slots os\thread\cute_sync\cute_semaphore_create(2)
+        os\thread\cute_sync\cute_semaphore_t: slots := os\thread\cute_sync\cute_semaphore_create(2)
         Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
         Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
         Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)

@@ -1863,7 +1863,7 @@ SkipRectangle:
     ui\microui\mu_Rect: rectangle
     return: int
     run:
-        int: clipping ui\microui\mu_check_clip(context rectangle)
+        int: clipping := ui\microui\mu_check_clip(context rectangle)
         return: clipping = 2
 ```
 

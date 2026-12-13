@@ -463,8 +463,8 @@ image\lodepng\lodepng_chunk_length(input_chunk)
 Compare the result of `lodepng_chunk_length` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured image\lodepng\lodepng_chunk_length(chunk)
-int: atLeast16 measured >= 16
+uint: measured := image\lodepng\lodepng_chunk_length(chunk)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -1743,13 +1743,13 @@ include: "../bindings/image.lm2"
 PngRgbaRoundtrip:
     return: int
     run:
-        []uchar: pixels [255 0 0 255 0 255 0 255 0 0 255 128 255 255 255 255]
-        @uchar: png 0
-        @uchar: restored 0
-        size_t: size 0
-        uint: width 0
-        uint: height 0
-        uint: error image\lodepng_encode32(@png @size @pixels[0] 2 2)
+        []uchar: pixels := [255 0 0 255 0 255 0 255 0 0 255 128 255 255 255 255]
+        @uchar: png := 0
+        @uchar: restored := 0
+        size_t: size := 0
+        uint: width := 0
+        uint: height := 0
+        uint: error := image\lodepng_encode32(@png @size @pixels[0] 2 2)
         if: error != 0
             Standard\free(png)
             return: 1
@@ -1758,7 +1758,7 @@ PngRgbaRoundtrip:
         if: error != 0
             Standard\free(restored)
             return: 1
-        int: ok width = 2 && height = 2 && Standard\memcmp(restored @pixels[0] 16) = 0
+        int: ok := width = 2 && height = 2 && Standard\memcmp(restored @pixels[0] 16) = 0
         Standard\free(restored)
         if: ok = 0
             return: 1
@@ -1940,13 +1940,13 @@ include: "../bindings/extensions/lodepng.lm2"
 PngGrayToRgba:
     return: int
     run:
-        []uchar: gray [0 85 170 255]
-        @uchar: png 0
-        @uchar: rgba 0
-        size_t: size 0
-        uint: width 0
-        uint: height 0
-        uint: error image\lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative\LCT_GREY() 8)
+        []uchar: gray := [0 85 170 255]
+        @uchar: png := 0
+        @uchar: rgba := 0
+        size_t: size := 0
+        uint: width := 0
+        uint: height := 0
+        uint: error := image\lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative\LCT_GREY() 8)
         if: error != 0
             Standard\free(png)
             return: 1
@@ -1962,8 +1962,8 @@ PngGrayToRgba:
         if: error != 0
             Standard\free(rgba)
             return: 1
-        int: ok width = 4 && height = 1
-        uint: i 0
+        int: ok := width = 4 && height = 1
+        uint: i := 0
         while: i < 4
             if: rgba[4 * i] != gray[i] || rgba[4 * i + 1] != gray[i] || rgba[4 * i + 2] != gray[i] || rgba[4 * i + 3] != 255
                 ok := 0
@@ -2059,8 +2059,8 @@ image\lodepng\lodepng_error_text(input_code)
 Save the address returned by `lodepng_error_text` and check it before accessing the data.
 
 ```lm2
-const: @char: address image\lodepng\lodepng_error_text(code)
-int: hasAddress address != 0
+const: @char: address := image\lodepng\lodepng_error_text(code)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2236,10 +2236,10 @@ image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input
 Find Huffman codes of at most three bits for four symbols with known frequencies. Reserve four entries in `lengths`.
 
 ```lm2
-size_t: symbols 4
-uint: bitLimit 3
-uint: status image\lodepng\lodepng_huffman_code_lengths(lengths frequencies symbols bitLimit)
-int: ready status = 0
+size_t: symbols := 4
+uint: bitLimit := 3
+uint: status := image\lodepng\lodepng_huffman_code_lengths(lengths frequencies symbols bitLimit)
+int: ready := status = 0
 ```
 
 When `ready` is 1, each entry of `lengths` gives the code length for the corresponding symbol. Use these lengths to build the code.
@@ -2523,8 +2523,8 @@ image\lodepng\lodepng_is_greyscale_type(input_info)
 Record the answer from `lodepng_is_greyscale_type` and count true results.
 
 ```lm2
-int: matches 0
-uint: flag image\lodepng\lodepng_is_greyscale_type(info)
+int: matches := 0
+uint: flag := image\lodepng\lodepng_is_greyscale_type(info)
 if: flag
     matches += 1
 ```

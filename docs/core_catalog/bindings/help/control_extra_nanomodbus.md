@@ -13,7 +13,7 @@ ModbusChecksum:
     @: context
     return: uint16_t
     run:
-        uint32_t: length 9
+        uint32_t: length := 9
         return: net\modbus\nanomodbus\nmbs_crc_calc(digits length context)
 ```
 
@@ -143,8 +143,8 @@ include: "../bindings/standard.lm2"
 MoreSystemsModbusCrc:
     return: int
     run:
-        []uchar: request [1 3 0 0 0 10]
-        ushort: crc net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0)
+        []uchar: request := [1 3 0 0 0 10]
+        ushort: crc := net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0)
         Standard\assert(crc = 0xc5cd)
         request[5] := 11
         Standard\assert(net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
@@ -887,8 +887,8 @@ net\modbus\nanomodbus\nmbs_strerror(input_error)
 Save the address returned by `nmbs_strerror` and check it before accessing the data.
 
 ```lm2
-const: @char: address net\modbus\nanomodbus\nmbs_strerror(givenError)
-int: hasAddress address != 0
+const: @char: address := net\modbus\nanomodbus\nmbs_strerror(givenError)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

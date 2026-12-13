@@ -315,7 +315,7 @@
         },
         {
           "id": "T04",
-          "case": "sys\\typeof(numbers) для созданного []int-массива; sys\\typeof(@numbersType) для int-места с кодом []int",
+          "case": "type(numbers) для созданного []int-массива; type(@numbersType) для int-места с кодом []int",
           "expected": "В первом случае код Array-типа, во втором код int.",
           "modes": {
             "interpreter_interpreter": "NOT_RUN",
@@ -514,7 +514,7 @@
         {
           "id": "A11",
           "case": "Одна Structure S получена через []-место и @-место",
-          "expected": "Цель, её identity и parent сохранены; общие операции и typeof/descriptor не различают два искусственных вида объекта.",
+          "expected": "Цель, её identity и parent сохранены; общие операции и type/descriptor не различают два искусственных вида объекта.",
           "modes": {
             "interpreter_interpreter": "NOT_RUN",
             "interpreter_native": "NOT_RUN",

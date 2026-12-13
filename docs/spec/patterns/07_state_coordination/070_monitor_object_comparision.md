@@ -15,15 +15,15 @@
 ```lmx
 AccountMessage:
     int: amount
-    int: balance 10
+    int: balance := 10
     return: int
     withdraw:
         if: amount < 0 || read() < amount
             return: 0
-        node\balance -= amount
+        node\int\balance -= amount
         return: 1
     read:
-        return: node\balance
+        return: node\int\balance
 ```
 
 В LMX изменять данные может только их владелец. Он принимает [сообщения](../MESSAGE_HTTP_PROFILE.md) с запросами и обрабатывает их по очереди.

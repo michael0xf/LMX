@@ -14,7 +14,7 @@ PingLength:
     const: @size_t: lengths
     return: longlong
     run:
-        int: count 1
+        int: count := 1
         return: db\redis\hiredis\redisFormatSdsCommandArgv(command count words lengths)
 ```
 
@@ -304,8 +304,8 @@ db\redis\hiredis\dictGenHashFunction(input_buf input_len)
 Сверим ответ `dictGenHashFunction` с контрольным значением `expected` того же типа.
 
 ```lm2
-uint: observed db\redis\hiredis\dictGenHashFunction(buf len)
-int: matches observed = expected
+uint: observed := db\redis\hiredis\dictGenHashFunction(buf len)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2041,8 +2041,8 @@ db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
 Сохраним адрес, возвращённый `redisAsyncConnectWithOptions`, и проверим его перед обращением к данным.
 
 ```lm2
-@db\redis\hiredis\redisAsyncContext: address db\redis\hiredis\redisAsyncConnectWithOptions(options)
-int: hasAddress address != 0
+@db\redis\hiredis\redisAsyncContext: address := db\redis\hiredis\redisAsyncConnectWithOptions(options)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2544,8 +2544,8 @@ db\redis\hiredis\redisBufferRead(input_c)
 Сверим ответ `redisBufferRead` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed db\redis\hiredis\redisBufferRead(c)
-int: matches observed = expected
+int: observed := db\redis\hiredis\redisBufferRead(c)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2596,8 +2596,8 @@ db\redis\hiredis\redisBufferWrite(input_c input_done)
 Сверим ответ `redisBufferWrite` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed db\redis\hiredis\redisBufferWrite(c done)
-int: matches observed = expected
+int: observed := db\redis\hiredis\redisBufferWrite(c done)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4270,8 +4270,8 @@ db\redis\hiredis\redisLibevAttach(input_ac)
 Сверим ответ `redisLibevAttach` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed db\redis\hiredis\redisLibevAttach(ac)
-int: matches observed = expected
+int: observed := db\redis\hiredis\redisLibevAttach(ac)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -6464,8 +6464,8 @@ db\redis\hiredis\redisPollGetNow()
 Измерим отклонение результата `redisPollGetNow` от опорного значения `reference`.
 
 ```lm2
-double: observed db\redis\hiredis\redisPollGetNow()
-double: difference observed - reference
+double: observed := db\redis\hiredis\redisPollGetNow()
+double: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -6644,8 +6644,8 @@ db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
 Сохраним адрес, возвращённый `redisReaderCreateWithFunctions`, и проверим его перед обращением к данным.
 
 ```lm2
-@db\redis\hiredis\redisReader: address db\redis\hiredis\redisReaderCreateWithFunctions(fn)
-int: hasAddress address != 0
+@db\redis\hiredis\redisReader: address := db\redis\hiredis\redisReaderCreateWithFunctions(fn)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -6701,14 +6701,14 @@ include: "../bindings/extensions/databases_hiredis.lm2"
 HiredisResp:
     return: int
     run:
-        @db\redis\hiredis\redisReader: reader db\redis\redisReaderCreate()
-        @: decoded 0
+        @db\redis\hiredis\redisReader: reader := db\redis\redisReaderCreate()
+        @: decoded := 0
         Standard\assert(reader != 0)
         Standard\assert(db\redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative\REDIS_OK())
         Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded = 0)
         Standard\assert(db\redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative\REDIS_OK())
         Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded != 0)
-        @HiredisNative\Reply: reply (cast: (@HiredisNative\Reply) decoded)
+        @HiredisNative\Reply: reply := (cast: (@HiredisNative\Reply) decoded)
         Standard\assert(reply\type = HiredisNative\REDIS_REPLY_ARRAY() && reply\elements = 2)
         Standard\assert(reply\element[0]\type = HiredisNative\REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
         Standard\assert(reply\element[1]\type = HiredisNative\REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
@@ -6813,8 +6813,8 @@ db\redis\hiredis\redisReconnect(input_c)
 Сверим ответ `redisReconnect` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed db\redis\hiredis\redisReconnect(c)
-int: matches observed = expected
+int: observed := db\redis\hiredis\redisReconnect(c)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -6867,8 +6867,8 @@ db\redis\hiredis\redisSSLContextGetError(input_error)
 Сохраним адрес, возвращённый `redisSSLContextGetError`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address db\redis\hiredis\redisSSLContextGetError(givenError)
-int: hasAddress address != 0
+const: @char: address := db\redis\hiredis\redisSSLContextGetError(givenError)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -7508,8 +7508,8 @@ db\redis\hiredis\sdsAllocSize(input_s)
 Сравним результат `sdsAllocSize` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured db\redis\hiredis\sdsAllocSize(s)
-int: atLeast16 measured >= 16
+size_t: measured := db\redis\hiredis\sdsAllocSize(s)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

@@ -115,8 +115,8 @@ A value has a type and the corresponding payload. Inspect the type before readin
   Measure how far the result of `SwapFloat` lies from `reference`.
 
   ```lm2
-  float: observed document\binary\sdl\SwapFloat(x)
-  float: difference observed - reference
+  float: observed := document\binary\sdl\SwapFloat(x)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1949,8 +1949,8 @@ A value has a type and the corresponding payload. Inspect the type before readin
   Compare the result of `mpack_node_bin_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\binary\mpack\mpack_node_bin_size(givenNode)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\binary\mpack\mpack_node_bin_size(givenNode)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2663,13 +2663,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   MpackRecord:
       return: int
       run:
-          []char: nameKey "name\0"
-          []char: personName "Ada\0"
-          []char: retriesKey "retries\0"
+          []char: nameKey := "name\0"
+          []char: personName := "Ada\0"
+          []char: retriesKey := "retries\0"
           document\binary\mpack\mpack_writer_t: writer
           document\binary\mpack\mpack_tree_t: tree
-          @char: data 0
-          size_t: bytes 0
+          @char: data := 0
+          size_t: bytes := 0
           document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
           document\binary\mpack_start_map(@writer, 2)
           document\binary\mpack_write_cstr(@writer, @nameKey[0])
@@ -2682,8 +2682,8 @@ A value has a type and the corresponding payload. Inspect the type before readin
           document\binary\mpack_tree_init_data(@tree, data, bytes)
           document\binary\mpack_tree_parse(@tree)
           Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
-          document\binary\mpack\mpack_node_t: root document\binary\mpack_tree_root(@tree)
-          document\binary\mpack\mpack_node_t: name document\binary\mpack_node_map_cstr(root, @nameKey[0])
+          document\binary\mpack\mpack_node_t: root := document\binary\mpack_tree_root(@tree)
+          document\binary\mpack\mpack_node_t: name := document\binary\mpack_node_map_cstr(root, @nameKey[0])
           Standard\assert(document\binary\mpack_node_strlen(name) = 3)
           Standard\assert(Standard\memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
           Standard\assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
@@ -3287,7 +3287,7 @@ HasThreeItems:
     @document\binary\mpack\mpack_tag_t: arrayTag
     return: int
     run:
-        uint32_t: count document\binary\mpack\mpack_tag_array_count(arrayTag)
+        uint32_t: count := document\binary\mpack\mpack_tag_array_count(arrayTag)
         return: count = 3
 ```
 
@@ -3741,8 +3741,8 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   Compare the result of `mpack_tag_bytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint32_t: measured document\binary\mpack\mpack_tag_bytes(tag)
-  int: atLeast16 measured >= 16
+  uint32_t: measured := document\binary\mpack\mpack_tag_bytes(tag)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4601,8 +4601,8 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   Record the answer from `cmp_object_is_long` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\cmp\cmp_object_is_long(obj)
+  int: matches := 0
+  native_bool: flag := document\binary\cmp\cmp_object_is_long(obj)
   if: flag
       matches += 1
   ```

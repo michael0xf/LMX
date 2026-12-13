@@ -165,10 +165,10 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsGifSingleFrame:
     return: int
     run:
-        @Standard\File: file Standard\fopen("pixel.gif" "wb")
+        @Standard\File: file := Standard\fopen("pixel.gif" "wb")
         Standard\assert(file != 0 && Standard\fwrite(@SystemsFixtures\gif[0] 1 length(SystemsFixtures\gif) file) = length(SystemsFixtures\gif))
         Standard\assert(Standard\fclose(file) = 0)
-        @image\gifdec\gd_GIF: gif image\gifdec\gd_open_gif("pixel.gif")
+        @image\gifdec\gd_GIF: gif := image\gifdec\gd_open_gif("pixel.gif")
         Standard\assert(gif != 0 && gif\width = 1 && gif\height = 1)
         [3]uchar: rgb
         Standard\assert(image\gifdec\gd_get_frame(gif) = 1)

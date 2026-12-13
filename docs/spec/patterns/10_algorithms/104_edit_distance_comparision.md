@@ -35,12 +35,12 @@ Python min и JavaScript Math.min не скрывают DP: все три кан
 
 ```lmx
 EditState:
-    @: left 0
-    @: right 0
-    @: same 0
-    @: previous 0
-    @: current 0
-    int: i 0
+    @: left := 0
+    @: right := 0
+    @: same := 0
+    @: previous := 0
+    @: current := 0
+    int: i := 0
 
 EditPrepare:
     @: left
@@ -48,10 +48,10 @@ EditPrepare:
     @: same
     return: @
     make:
-        @: state (@: left 0; @: right 0; @: same 0; @: previous 0; @: current 0; int: i 0)
-        state\left := left
-        state\right := right
-        state\same := same
+        @: state := (@: left := 0; @: right := 0; @: same := 0; @: previous := 0; @: current := 0; int: i := 0)
+        state\@\left := left
+        state\@\right := right
+        state\@\same := same
         return: state
 
 EditCell:
@@ -61,17 +61,17 @@ EditCell:
     return: int
     value:
         throws: copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws) ReceiverIndex
-        @: first FxSeqRead\read(state\left, state\i - 1)
-        @: second FxSeqRead\read(state\right, j - 1)
-        @: flag FxApply\apply(state\same, FxTwo\make(first second))
-        int: cost 1
+        @: first := FxSeqRead\read(state\@\left, state\int\i - 1)
+        @: second := FxSeqRead\read(state\@\right, j - 1)
+        @: flag := FxApply\apply(state\@\same, FxTwo\make(first second))
+        int: cost := 1
         if: FxSeqPredicate\truth(flag) != 0
             cost := 0
-        int: best state\previous[j] + 1
+        int: best := state\@\previous[j] + 1
         if: west + 1 < best
             best := west + 1
-        if: state\previous[j - 1] + cost < best
-            best := state\previous[j - 1] + cost
+        if: state\@\previous[j - 1] + cost < best
+            best := state\@\previous[j - 1] + cost
         return: best
 ```
 
@@ -87,10 +87,10 @@ EditDistance:
     return: int
     run:
         throws: copy(@FxSeqAllocate\make\throws) copy(@EditCell\value\throws)
-        @: state EditPrepare\make(left right same)
-        int: m length(right)
+        @: state := EditPrepare\make(left right same)
+        int: m := length(right)
         state\previous := FxSeqAllocate\make([]int, m + 1)
-        int: j 0
+        int: j := 0
         while: j <= m
             state\previous[j] := j
             j += 1
@@ -129,11 +129,11 @@ EditRow:
     return: @
     build:
         throws: copy(@FxSeqAllocate\make\throws) copy(@range\throws) copy(@foldl\throws) copy(@partial\throws) ReceiverIndex
-        state\previous := previous
-        state\i := i
-        state\current := FxSeqAllocate\make([]int, length(state\right) + 1)
+        state\@\previous := previous
+        state\int\i := i
+        state\current := FxSeqAllocate\make([]int, length(state\@\right) + 1)
         state\current[0] := i
-        foldl(range(1, length(state\right) + 1), (i record), partial(@EditWrite\cell, (state)))
+        foldl(range(1, length(state\@\right) + 1), (i record), partial(@EditWrite\cell, (state)))
         return: state\current
 
 EditDistance:
@@ -143,9 +143,9 @@ EditDistance:
     return: int
     run:
         throws: copy(@range\throws) copy(@foldl\throws) copy(@partial\throws) ReceiverIndex
-        @: state EditPrepare\make(left right same)
-        @: initial range(0, length(right) + 1)
-        @: previous \foldl(range(1, length(left) + 1), (initial record), partial(@EditRow\build, (state)))
+        @: state := EditPrepare\make(left right same)
+        @: initial := range(0, length(right) + 1)
+        @: previous := \foldl(range(1, length(left) + 1), (initial record), partial(@EditRow\build, (state)))
         return: previous[length(right)]
 ```
 

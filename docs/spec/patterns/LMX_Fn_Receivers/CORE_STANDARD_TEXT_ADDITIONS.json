@@ -11,7 +11,7 @@
       "scope": "First literal byte-substring index at or after clamped start; -1 absent. Empty part matches the chosen valid boundary.",
       "definition": "FxIndexOf",
       "characters": 143,
-      "sha256": "633b98b45a5e49b23b5484b9afd12d7d23540ae8725fa5e0c8aa0536aac0a523",
+      "sha256": "1bf8093ea08a7f3198a38cb4d35a650d561cb22e705c99a30d6d97f81a018276",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -28,7 +28,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\indexOf",
+        "target": "StandardOperands\\const\\@\\indexOf",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -40,8 +40,8 @@
         "declared_inputs": [
           "@: text",
           "@: part",
-          "int: start 0",
-          "@: same 0"
+          "int: start := 0",
+          "@: same := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -55,7 +55,7 @@
           "ReceiverIndex"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxIndexOf:\n    @: text\n    @: part\n    int: start 0\n    @: same 0\n    return: int"
+        "source_declaration": "FxIndexOf:\n    @: text\n    @: part\n    int: start := 0\n    @: same := 0\n    return: int"
       }
     },
     {
@@ -66,7 +66,7 @@
       "scope": "Last literal byte-substring index at or before clamped start; overlapping candidates are tested, -1 absent.",
       "definition": "FxLastIndexOf",
       "characters": 162,
-      "sha256": "dbe135fc3a61486a61d8cf7f822e3851d38ee6cdadbc6faeea043e1df3069da8",
+      "sha256": "9454049b89dce1bdffaa882d3e53840de995311b4be5ac303d2f17167517aa49",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -83,7 +83,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\lastIndexOf",
+        "target": "StandardOperands\\const\\@\\lastIndexOf",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -95,8 +95,8 @@
         "declared_inputs": [
           "@: text",
           "@: part",
-          "int: start length(text)",
-          "@: same 0"
+          "int: start := length(text)",
+          "@: same := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -110,7 +110,7 @@
           "ReceiverIndex"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxLastIndexOf:\n    @: text\n    @: part\n    int: start length(text)\n    @: same 0\n    return: int"
+        "source_declaration": "FxLastIndexOf:\n    @: text\n    @: part\n    int: start := length(text)\n    @: same := 0\n    return: int"
       }
     },
     {
@@ -120,8 +120,8 @@
       "arguments": "first; second; order=0",
       "scope": "Unsigned-octet lexicographic order -1/0/1; exact case-sensitive content, length breaks an equal-prefix tie.",
       "definition": "FxCompare",
-      "characters": 464,
-      "sha256": "20e856017a021ef5f1eedaac7f160e0c5279eb4c160e2957273e35574d00ccae",
+      "characters": 474,
+      "sha256": "752c4d99382e681fd35d87fbff7255999d565c3530b34893dd0a3141456f32ba",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -138,7 +138,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\compare",
+        "target": "StandardOperands\\const\\@\\compare",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -150,7 +150,7 @@
         "declared_inputs": [
           "@: first",
           "@: second",
-          "@: order 0"
+          "@: order := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -164,7 +164,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxCompare:\n    @: first\n    @: second\n    @: order 0\n    return: int"
+        "source_declaration": "FxCompare:\n    @: first\n    @: second\n    @: order := 0\n    return: int"
       }
     },
     {
@@ -174,8 +174,8 @@
       "arguments": "text; chars; predicate=0; same=0",
       "scope": "Fresh byte slice after removing any chosen boundary characters on both sides; default is six ASCII whitespace characters.",
       "definition": "FxTrim",
-      "characters": 135,
-      "sha256": "d3b7e66e97146a4d58fe52fea81aea4f556e55d3bb7b218c4c83c0326f431007",
+      "characters": 131,
+      "sha256": "4b1fecd817cd1abee6c2638d4f07a99e3372e3b452ccbd98216761c5a5116a0b",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -192,7 +192,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\trim_default",
+        "target": "StandardOperands\\const\\@\\trim_default",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -228,8 +228,8 @@
       "arguments": "text; chars; predicate=0; same=0",
       "scope": "The same shared trim algorithm at the start only.",
       "definition": "FxTrimStart",
-      "characters": 140,
-      "sha256": "2ef126cee3d78cd30695454974c343cc978a49874c0003d5c7d428d71be6e4fa",
+      "characters": 136,
+      "sha256": "e23f99ba3197ee00f16bef4c165be4e112ece2254b25de38d6822503ea9b1d2b",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -246,7 +246,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\trimStart_default",
+        "target": "StandardOperands\\const\\@\\trimStart_default",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -282,8 +282,8 @@
       "arguments": "text; chars; predicate=0; same=0",
       "scope": "The same shared trim algorithm at the end only.",
       "definition": "FxTrimEnd",
-      "characters": 138,
-      "sha256": "fc05e459ca75b83f89e52eec53481bc8e3e1f1cc609bda6165669209cf7a61f2",
+      "characters": 134,
+      "sha256": "86fe9b0757b93c9d553901d5e6b83db033e5ac2cd5a98e5c4de6c2e3d3c0a80c",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -300,7 +300,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\trimEnd_default",
+        "target": "StandardOperands\\const\\@\\trimEnd_default",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -337,7 +337,7 @@
       "scope": "Required finite repetition count; nonpositive count gives empty; preflight result size.",
       "definition": "FxTextCycle",
       "characters": 154,
-      "sha256": "8f89eae1d7d0bbf629b23b47626c3fe10cbfbc65169dc21acd581bcbf95e9352",
+      "sha256": "3ceb38d04a6f9738ba7da25c07224fd4cfabae4366bb4379612f50a8f6e8181f",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -354,7 +354,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\cycle_text",
+        "target": "StandardOperands\\const\\@\\cycle_text",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -366,7 +366,7 @@
         "declared_inputs": [
           "[]char: items",
           "int: count",
-          "int: rejectNegative 0"
+          "int: rejectNegative := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -379,7 +379,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxTextCycle:\n    []char: items\n    int: count\n    int: rejectNegative 0\n    return: []char"
+        "source_declaration": "FxTextCycle:\n    []char: items\n    int: count\n    int: rejectNegative := 0\n    return: []char"
       }
     },
     {
@@ -389,8 +389,8 @@
       "arguments": "text; width; fill",
       "scope": "Fresh byte string of at least width units; repeat then truncate fill at the left, preserve text when already long enough.",
       "definition": "FxPadLeft",
-      "characters": 104,
-      "sha256": "c43d4f479a0fbfa73d17daeb9cd735a10a7392c36bfe90843705f42affc2cddb",
+      "characters": 101,
+      "sha256": "d60a7eb6fd2e182203a318445585a521e022604b88a3c66b77191b54952dbd66",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -407,7 +407,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\padLeft_default",
+        "target": "StandardOperands\\const\\@\\padLeft_default",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -440,8 +440,8 @@
       "arguments": "text; width; fill",
       "scope": "The same shared padding algorithm with padding on the right.",
       "definition": "FxPadRight",
-      "characters": 105,
-      "sha256": "70192fc751a4488ebfebcc7ce19ff4f31762deea1c11031338826ecf53a2b549",
+      "characters": 102,
+      "sha256": "0ad3be680fd1d7b53d330c85d6475f2e2c79ba04d898c3819857867e0fab25a8",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -458,7 +458,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\padRight_default",
+        "target": "StandardOperands\\const\\@\\padRight_default",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -491,8 +491,8 @@
       "arguments": "text; from; to; same=0",
       "scope": "Simultaneous literal byte substitution, equal-size alphabets, first duplicate source entry wins, unknown bytes retained.",
       "definition": "FxTranslate",
-      "characters": 420,
-      "sha256": "adb3cf4f04e44e2e511faf416586fe4b3162716cba4639c81c40214fe70dfc66",
+      "characters": 426,
+      "sha256": "009530cc5ae69fe10699e08bfa78e2a49779d8d401edee42be207ecb1b3b7d2f",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -509,7 +509,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\translate",
+        "target": "StandardOperands\\const\\@\\translate",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -522,7 +522,7 @@
           "@: text",
           "@: from",
           "@: to",
-          "@: same 0"
+          "@: same := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -539,7 +539,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxTranslate:\n    @: text\n    @: from\n    @: to\n    @: same 0\n    return: @"
+        "source_declaration": "FxTranslate:\n    @: text\n    @: from\n    @: to\n    @: same := 0\n    return: @"
       }
     },
     {
@@ -549,8 +549,8 @@
       "arguments": "parts; separator",
       "scope": "Separate sequence parts and concatenate; empty parts returns a fresh empty sequence of separator profile.",
       "definition": "FxTextJoin",
-      "characters": 124,
-      "sha256": "6a3a841873f4fb9b6fd27c85e26ce510d12f1184cc973034e807e87f16e51831",
+      "characters": 125,
+      "sha256": "656fead7f6f1b0a7dc65a7e12696f6b50ff73f9392f549fdd457b34dc0c15093",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -567,7 +567,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\join_text",
+        "target": "StandardOperands\\const\\@\\join_text",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -578,7 +578,7 @@
         "source": "src/sequence_profiles.lmx",
         "declared_inputs": [
           "@: parts",
-          "[]char: separator \"\""
+          "[]char: separator := \"\""
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -592,7 +592,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxTextJoin:\n    @: parts\n    []char: separator \"\"\n    return: []char"
+        "source_declaration": "FxTextJoin:\n    @: parts\n    []char: separator := \"\"\n    return: []char"
       }
     },
     {
@@ -602,8 +602,8 @@
       "arguments": "value; base=10) / format(value; profile; arguments=()",
       "scope": "Exact signed bigint to lowercase digits in radix 2..36; shared with the internal nonnegative decimal name builder.",
       "definition": "FxFormat",
-      "characters": 570,
-      "sha256": "6b77dce938c8ff1bdeaa0d6376d46383eb9b874e2594df08cd41ce88d6e48571",
+      "characters": 584,
+      "sha256": "b7b9947e84214c70cadfddaa6884238473644f57b3d05ac725ed3e8a9cd07392",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -620,7 +620,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\format_default",
+        "target": "StandardOperands\\const\\@\\format_default",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -631,7 +631,7 @@
         "source": "src/coreStandardText.lmx",
         "declared_inputs": [
           "bigint: value",
-          "int: base 10"
+          "int: base := 10"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -645,7 +645,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxFormat:\n    bigint: value\n    int: base 10\n    return: []char"
+        "source_declaration": "FxFormat:\n    bigint: value\n    int: base := 10\n    return: []char"
       }
     },
     {
@@ -655,8 +655,8 @@
       "arguments": "text; base=10) / parse(source; profile; arguments=()",
       "scope": "Strict whole-input signed bigint parse in radix 2..36; optional sign, ASCII digits case-insensitive, no whitespace/prefix/trailing text.",
       "definition": "FxParse",
-      "characters": 608,
-      "sha256": "69d8d5bb205d30b024533f013876551c6890c71b4411837e739015b62ad56cf0",
+      "characters": 622,
+      "sha256": "acc17d32b55a038694a5943a560d0f8d55d77964efa9b00d01f2f7bb057fce90",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -673,7 +673,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\parse_default",
+        "target": "StandardOperands\\const\\@\\parse_default",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -684,7 +684,7 @@
         "source": "src/coreStandardText.lmx",
         "declared_inputs": [
           "[]char: text",
-          "int: base 10"
+          "int: base := 10"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -701,7 +701,7 @@
           "ReceiverIndex"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxParse:\n    []char: text\n    int: base 10\n    return: bigint"
+        "source_declaration": "FxParse:\n    []char: text\n    int: base := 10\n    return: bigint"
       }
     },
     {
@@ -711,8 +711,8 @@
       "arguments": "text; affix; same=0",
       "scope": "Remove one exact leading affix when present; fresh slice either way.",
       "definition": "FxRemovePrefix",
-      "characters": 130,
-      "sha256": "cc7f04d05f734a36cb338dfb8b782b067c33ccd0df8775e93c835cdc2ae87298",
+      "characters": 127,
+      "sha256": "9cb4372ef79dbe380b1457d64e4559c8059ebb93012aeb5333192198518c8ef8",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -729,7 +729,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\removePrefix",
+        "target": "StandardOperands\\const\\@\\removePrefix",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -764,8 +764,8 @@
       "arguments": "text; affix; same=0",
       "scope": "The same affix-removal algorithm at the end.",
       "definition": "FxRemoveSuffix",
-      "characters": 130,
-      "sha256": "db5e65a69b88a3b8e979e5eb2dcdef369a8bcf019d3552685eceac9ffbc8f508",
+      "characters": 127,
+      "sha256": "516cd181fbfdd482545ebb7017c0b8982a4f2de58529bc7f0e4caee305649568",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/strings/",
         "https://perldoc.perl.org/perlfunc",
@@ -782,7 +782,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\removeSuffix",
+        "target": "StandardOperands\\const\\@\\removeSuffix",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -813,7 +813,7 @@
   ],
   "new_kernel_primitives": [],
   "lmx_executed": false,
-  "source_sha256": "1ae384b47875e094a945277e19b2eca2965d838642b45aedec6d2a953a0529f1",
+  "source_sha256": "d28fa693996ca9762738f542cad4699af1d6b7ea7892a57d62f96cceca48a19f",
   "canonical_inventory": "catalog.json",
   "canonical_migration": "CANONICAL_MIGRATION.json",
   "runtime_executed": false

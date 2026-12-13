@@ -38,14 +38,14 @@ make_counter — определение предметного объекта п
 
 ```lmx
 Counter:
-    int: value 0
+    int: value := 0
     Add:
         int: delta
         return: int
         add:
-            @: owner parent(node)
-            owner\value += delta
-            return: owner\value
+            @: owner := parent(node)
+            owner\int\value += delta
+            return: owner\int\value
 
 
 
@@ -54,10 +54,10 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        @: first (merge(@Counter, (int: value initial)))
-        @: second (merge(@Counter, (int: value 100)))
-        []@: out []
-        int: value first\Add\add(1)
+        @: first := (merge(@Counter, (int: value := initial)))
+        @: second := (merge(@Counter, (int: value := 100)))
+        []@: out := []
+        int: value := first\Add\add(1)
         FxSeqPush\append(out, (value record))
         value := first\Add\add(3)
         FxSeqPush\append(out, (value record))
@@ -74,21 +74,21 @@ Example:
 
 ```lmx
 Counter:
-    int: value 0
+    int: value := 0
     Add:
         int: delta
         return: int
         add:
-            @: owner parent(node)
-            owner\value += delta
-            return: owner\value
+            @: owner := parent(node)
+            owner\int\value += delta
+            return: owner\int\value
 
 Example:
     int: initial
     return: @
     run:
-        @: first (merge(@Counter, (int: value initial)))
-        @: second (merge(@Counter, (int: value 100)))
+        @: first := (merge(@Counter, (int: value := initial)))
+        @: second := (merge(@Counter, (int: value := 100)))
         return: (first\Add\add(1); first\Add\add(3); second\Add\add(2); first\Add\add(-2))
 ```
 

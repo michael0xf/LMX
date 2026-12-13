@@ -11,7 +11,7 @@
 TaggedSize:
     return: size_t
     run:
-        size_t: tagLength crypto\libsodium\crypto_aead_aegis128l_abytes()
+        size_t: tagLength := crypto\libsodium\crypto_aead_aegis128l_abytes()
         return: tagLength + 100
 ```
 
@@ -263,8 +263,8 @@ crypto\libsodium\crypto_aead_aegis128l_keybytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_aead_aegis128l_keybytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_aead_aegis128l_keybytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_aead_aegis128l_keybytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -415,8 +415,8 @@ crypto\libsodium\crypto_aead_aegis256_abytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_aead_aegis256_abytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_aead_aegis256_abytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_aead_aegis256_abytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -1817,8 +1817,8 @@ crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_aead_chacha20poly1305_keybytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -4245,8 +4245,8 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
 Сравним результат `crypto_box_curve25519xsalsa20poly1305_boxzerobytes` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
-int: atLeast16 measured >= 16
+size_t: measured := crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -5202,8 +5202,8 @@ crypto\libsodium\crypto_box_sealbytes()
 Сравним результат `crypto_box_sealbytes` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured crypto\libsodium\crypto_box_sealbytes()
-int: atLeast16 measured >= 16
+size_t: measured := crypto\libsodium\crypto_box_sealbytes()
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -5516,8 +5516,8 @@ crypto\libsodium\crypto_core_ed25519_is_valid_point(input_p)
 Сохраним ответ `crypto_core_ed25519_is_valid_point` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-int: flag crypto\libsodium\crypto_core_ed25519_is_valid_point(p)
+int: matches := 0
+int: flag := crypto\libsodium\crypto_core_ed25519_is_valid_point(p)
 if: flag
     matches += 1
 ```
@@ -6349,8 +6349,8 @@ crypto\libsodium\crypto_core_keccak1600_statebytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_core_keccak1600_statebytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_core_keccak1600_statebytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_core_keccak1600_statebytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -6541,8 +6541,8 @@ crypto\libsodium\crypto_core_ristretto255_is_valid_point(input_p)
 Сохраним ответ `crypto_core_ristretto255_is_valid_point` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-int: flag crypto\libsodium\crypto_core_ristretto255_is_valid_point(p)
+int: matches := 0
+int: flag := crypto\libsodium\crypto_core_ristretto255_is_valid_point(p)
 if: flag
     matches += 1
 ```
@@ -7893,8 +7893,8 @@ crypto\libsodium\crypto_generichash_bytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_generichash_bytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_generichash_bytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_generichash_bytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -8374,8 +8374,8 @@ crypto\libsodium\crypto_hash_sha256_bytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_hash_sha256_bytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_hash_sha256_bytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_hash_sha256_bytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -8567,8 +8567,8 @@ crypto\libsodium\crypto_hash_sha3256_bytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_hash_sha3256_bytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_hash_sha3256_bytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_hash_sha3256_bytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -9090,8 +9090,8 @@ crypto\libsodium\crypto_ipcrypt_bytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_ipcrypt_bytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_ipcrypt_bytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_ipcrypt_bytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -10275,8 +10275,8 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_kdf_hkdf_sha256_keybytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -11297,8 +11297,8 @@ crypto\libsodium\crypto_kem_seedbytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_kem_seedbytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_kem_seedbytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_kem_seedbytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -11846,8 +11846,8 @@ crypto\libsodium\crypto_kx_seedbytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_kx_seedbytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_kx_seedbytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_kx_seedbytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -13226,8 +13226,8 @@ crypto\libsodium\crypto_pwhash_argon2i_strbytes()
 Сравним результат `crypto_pwhash_argon2i_strbytes` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured crypto\libsodium\crypto_pwhash_argon2i_strbytes()
-int: atLeast16 measured >= 16
+size_t: measured := crypto\libsodium\crypto_pwhash_argon2i_strbytes()
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -14917,8 +14917,8 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
 Сравним результат `crypto_pwhash_scryptsalsa208sha256_strbytes` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
-int: atLeast16 measured >= 16
+size_t: measured := crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -15120,8 +15120,8 @@ crypto\libsodium\crypto_pwhash_strbytes()
 Сравним результат `crypto_pwhash_strbytes` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured crypto\libsodium\crypto_pwhash_strbytes()
-int: atLeast16 measured >= 16
+size_t: measured := crypto\libsodium\crypto_pwhash_strbytes()
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -15525,8 +15525,8 @@ crypto\libsodium\crypto_scalarmult_ed25519_bytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_scalarmult_ed25519_bytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_scalarmult_ed25519_bytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_scalarmult_ed25519_bytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -16759,8 +16759,8 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_secretstream_xchacha20poly1305_abytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -17397,8 +17397,8 @@ crypto\libsodium\crypto_shorthash_siphash24_bytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_shorthash_siphash24_bytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_shorthash_siphash24_bytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_shorthash_siphash24_bytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -17590,8 +17590,8 @@ crypto\libsodium\crypto_sign_bytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_sign_bytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_sign_bytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_sign_bytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -18910,8 +18910,8 @@ crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_stream_chacha20_ietf_keybytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -19284,8 +19284,8 @@ crypto\libsodium\crypto_stream_keybytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_stream_keybytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_stream_keybytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_stream_keybytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -19687,8 +19687,8 @@ crypto\libsodium\crypto_stream_salsa208_keybytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_stream_salsa208_keybytes()` байтов?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_stream_salsa208_keybytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_stream_salsa208_keybytes()
+size_t: hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -20698,8 +20698,8 @@ crypto\libsodium\crypto_xof_shake128_blockbytes()
 Сравним результат `crypto_xof_shake128_blockbytes` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured crypto\libsodium\crypto_xof_shake128_blockbytes()
-int: atLeast16 measured >= 16
+size_t: measured := crypto\libsodium\crypto_xof_shake128_blockbytes()
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -21923,9 +21923,9 @@ random\libsodium\randombytes_uniform(input_upper_bound)
 Выберем случайный номер места в ряду из двенадцати кресел. Нумерация начинается с единицы.
 
 ```lm2
-uint32_t: seats 12
-uint32_t: index random\libsodium\randombytes_uniform(seats)
-uint32_t: seat index + 1
+uint32_t: seats := 12
+uint32_t: index := random\libsodium\randombytes_uniform(seats)
+uint32_t: seat := index + 1
 ```
 
 Верхняя граница исключена, поэтому `index` лежит между 0 и 11. После прибавления единицы получим номер от 1 до 12.
@@ -22336,9 +22336,9 @@ MoreSystemsSodiumAuthentication:
     run:
         [SodiumNative\crypto_auth_hmacsha256_KEYBYTES()]uchar: key
         [SodiumNative\crypto_auth_hmacsha256_BYTES()]uchar: tag
-        []uchar: message [97 109 111 117 110 116 61 49 48 0]
+        []uchar: message := [97 109 111 117 110 116 61 49 48 0]
         Standard\assert(crypto\libsodium\init() >= 0)
-        uint: i 0
+        uint: i := 0
         while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
             key[i] := i
             i += 1

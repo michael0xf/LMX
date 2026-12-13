@@ -11,7 +11,7 @@
 SiderealAngle:
     return: double
     run:
-        double: julianDate 2451545.0
+        double: julianDate := 2451545.0
         return: orbit\sgp4\gstime(julianDate)
 ```
 
@@ -408,12 +408,12 @@ SatelliteEpochState:
         Standard\memset(@tle 0 sizeof(tle))
         [3]double: position
         [3]double: velocity
-        [3]double: expected_position [7022.46529266, -1400.08296755, 0.03995155]
-        [3]double: expected_velocity [1.893841015, 6.405893759, 4.534807250]
+        [3]double: expected_position := [7022.46529266, -1400.08296755, 0.03995155]
+        [3]double: expected_velocity := [1.893841015, 6.405893759, 4.534807250]
         orbit\parseLines(@tle @line1[0] @line2[0])
         orbit\getRV(@tle 0 @position[0] @velocity[0])
         Standard\assert(tle\sgp4Error = 0)
-        int: i 0
+        int: i := 0
         while: i < 3
             Standard\assert(math\fabs(position[i] - expected_position[i]) < 1e-5)
             Standard\assert(math\fabs(velocity[i] - expected_velocity[i]) < 1e-8)
@@ -744,8 +744,8 @@ orbit\sgp4\parseEpoch(input_rec input_str)
 Сверим ответ `parseEpoch` с контрольным значением `expected` того же типа.
 
 ```lm2
-long: observed orbit\sgp4\parseEpoch(rec str)
-int: matches observed = expected
+long: observed := orbit\sgp4\parseEpoch(rec str)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -889,8 +889,8 @@ orbit\sgp4\sgp4init(input_opsmode input_satrec)
 Сохраним ответ `sgp4init` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag orbit\sgp4\sgp4init(opsmode satrec)
+int: matches := 0
+native_bool: flag := orbit\sgp4\sgp4init(opsmode satrec)
 if: flag
     matches += 1
 ```

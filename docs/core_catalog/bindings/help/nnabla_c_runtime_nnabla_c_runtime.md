@@ -11,7 +11,7 @@ A saved NNabla model declares binary format 3. Compare it with the format expect
 MatchesModelVersion:
     return: int
     run:
-        const: int: version ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+        const: int: version := ml\nnabla\nnabla_c_runtime\rt_nnb_version()
         return: version = 3
 ```
 
@@ -2421,8 +2421,8 @@ ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
 Call `exec_abs` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_abs(f)
-int: matched observed = expectedStatus
+ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_abs(f)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2593,8 +2593,8 @@ ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
 Call `exec_batch_matmul` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_batch_matmul(f)
-int: matched observed = expectedStatus
+ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_batch_matmul(f)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2637,8 +2637,8 @@ ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
 Call `exec_batch_normalization` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_batch_normalization(f)
-int: matched observed = expectedStatus
+ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_batch_normalization(f)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3051,8 +3051,8 @@ ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
 Call `exec_depthwise_convolution` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(f)
-int: matched observed = expectedStatus
+ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(f)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3159,8 +3159,8 @@ ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
 Call `exec_elu` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_elu(f)
-int: matched observed = expectedStatus
+ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_elu(f)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3523,8 +3523,8 @@ ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
 Call `exec_mean_subtraction` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(f)
-int: matched observed = expectedStatus
+ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(f)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3703,8 +3703,8 @@ ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
 Call `exec_pad` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_pad(f)
-int: matched observed = expectedStatus
+ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_pad(f)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3939,8 +3939,8 @@ ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
 Call `exec_relu` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_relu(f)
-int: matched observed = expectedStatus
+ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_relu(f)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3963,10 +3963,10 @@ include: "../bindings/extensions/nnabla_c_runtime_nnabla_c_runtime.lm2"
 ReluTensor:
     return: int
     run:
-        [1]int: shape [4]
-        [4]float: values [-2, 0, 3, -0.5]
-        [4]float: result [0, 0, 0, 0]
-        [4]float: expected [0, 0, 3, 0]
+        [1]int: shape := [4]
+        [4]float: values := [-2, 0, 3, -0.5]
+        [4]float: result := [0, 0, 0, 0]
+        [4]float: expected := [0, 0, 3, 0]
         # Tensor descriptors connect the shapes and storage to this operation.
         NnablaNative\Variable: input
         NnablaNative\Variable: output
@@ -3980,8 +3980,8 @@ ReluTensor:
         output\shape\data := @shape[0]
         output\type := NnablaNative\floatData()
         output\data := @result[0]
-        [1]@NnablaNative\Variable: inputs [@input]
-        [1]@NnablaNative\Variable: outputs [@output]
+        [1]@NnablaNative\Variable: inputs := [@input]
+        [1]@NnablaNative\Variable: outputs := [@output]
         NnablaNative\ReluContext: local
         ml\nnabla\nnabla_c_runtime\rt_function_t: operation
         Standard\memset(@local 0 sizeof(local))
@@ -3993,7 +3993,7 @@ ReluTensor:
         operation\local_context := @local
         Standard\assert(ml\nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
         Standard\assert(ml\nnabla\exec_relu(@operation) = NnablaNative\success())
-        int: i 0
+        int: i := 0
         while: i < 4
             Standard\assert(result[i] = expected[i])
             i := i + 1
@@ -4230,8 +4230,8 @@ ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
 Call `exec_slice` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_slice(f)
-int: matched observed = expectedStatus
+ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_slice(f)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -4274,8 +4274,8 @@ ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
 Call `exec_softmax` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_softmax(f)
-int: matched observed = expectedStatus
+ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_softmax(f)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -4414,8 +4414,8 @@ ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
 Call `exec_sum` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_sum(f)
-int: matched observed = expectedStatus
+ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_sum(f)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -5354,8 +5354,8 @@ ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
 Call `free_flip_local_context` once and compare the status with the one expected for this case.
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\free_flip_local_context(f)
-int: matched observed = expectedStatus
+ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\free_flip_local_context(f)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -6999,8 +6999,8 @@ ml\nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
 Compare the result of `rt_input_size` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured ml\nnabla\nnabla_c_runtime\rt_input_size(context index)
-int: atLeast16 measured >= 16
+int: measured := ml\nnabla\nnabla_c_runtime\rt_input_size(context index)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

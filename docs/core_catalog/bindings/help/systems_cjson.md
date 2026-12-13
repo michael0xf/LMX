@@ -12,7 +12,7 @@ LastItemIndex:
     const: @document\json\cjson\cJSON: items
     return: int
     run:
-        int: length document\json\cjson\GetArraySize(items)
+        int: length := document\json\cjson\GetArraySize(items)
         return: length - 1
 ```
 
@@ -148,17 +148,17 @@ include: "../bindings/document.lm2"
 JsonPatch:
     return: int
     run:
-        []char: taskJson "{\"priority\":1,\"tags\":[\"todo\"]}\0"
-        []char: changesJson "[{\"op\":\"replace\",\"path\":\"/priority\",\"value\":3},{\"op\":\"add\",\"path\":\"/tags/-\",\"value\":\"review\"}]\0"
-        []char: priorityKey "priority\0"
-        []char: tagsKey "tags\0"
-        @document\json\cjson\cJSON: root document\json\Parse(@taskJson[0])
-        @document\json\cjson\cJSON: patch document\json\Parse(@changesJson[0])
+        []char: taskJson := "{\"priority\":1,\"tags\":[\"todo\"]}\0"
+        []char: changesJson := "[{\"op\":\"replace\",\"path\":\"/priority\",\"value\":3},{\"op\":\"add\",\"path\":\"/tags/-\",\"value\":\"review\"}]\0"
+        []char: priorityKey := "priority\0"
+        []char: tagsKey := "tags\0"
+        @document\json\cjson\cJSON: root := document\json\Parse(@taskJson[0])
+        @document\json\cjson\cJSON: patch := document\json\Parse(@changesJson[0])
         Standard\assert(root != 0 && patch != 0)
         Standard\assert(document\json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
         Standard\assert(document\json\GetNumberValue(document\json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
         Standard\assert(document\json\GetArraySize(document\json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
-        @char: encoded document\json\PrintUnformatted(root)
+        @char: encoded := document\json\PrintUnformatted(root)
         Standard\assert(encoded != 0)
         Standard\puts(encoded)
         document\json\free(encoded)
@@ -301,8 +301,8 @@ document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
 Save the address returned by `cJSONUtils_GeneratePatches` and check it before accessing the data.
 
 ```lm2
-@document\json\cjson\cJSON: address document\json\cjson\cJSONUtils_GeneratePatches(from to)
-int: hasAddress address != 0
+@document\json\cjson\cJSON: address := document\json\cjson\cJSONUtils_GeneratePatches(from to)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -933,8 +933,8 @@ document\json\cjson\AddNumberToObject(input_object input_name input_number)
 Save the address returned by `AddNumberToObject` and check it before accessing the data.
 
 ```lm2
-@document\json\cjson\cJSON: address document\json\cjson\AddNumberToObject(object name number)
-int: hasAddress address != 0
+@document\json\cjson\cJSON: address := document\json\cjson\AddNumberToObject(object name number)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2050,15 +2050,15 @@ include: "../bindings/document.lm2"
 JsonArrayTotal:
     return: int
     run:
-        []char: pricesJson "{\"prices\":[12,18,7]}\0"
-        []char: pricesKey "prices\0"
-        @document\json\cjson\cJSON: root document\json\Parse(@pricesJson[0])
+        []char: pricesJson := "{\"prices\":[12,18,7]}\0"
+        []char: pricesKey := "prices\0"
+        @document\json\cjson\cJSON: root := document\json\Parse(@pricesJson[0])
         Standard\assert(root != 0)
-        @document\json\cjson\cJSON: prices document\json\GetObjectItemCaseSensitive(root, @pricesKey[0])
+        @document\json\cjson\cJSON: prices := document\json\GetObjectItemCaseSensitive(root, @pricesKey[0])
         Standard\assert(document\json\IsArray(prices))
-        int: count document\json\GetArraySize(prices)
-        double: total 0
-        int: i 0
+        int: count := document\json\GetArraySize(prices)
+        double: total := 0
+        int: i := 0
         while: i < count
             total := total + document\json\GetNumberValue(document\json\GetArrayItem(prices, i))
             i := i + 1
@@ -2165,8 +2165,8 @@ document\json\cjson\GetNumberValue(input_item)
 The number node item stores a unit price of 12.5. Find the cost of three items.
 
 ```lm2
-double: unitPrice document\json\cjson\GetNumberValue(item)
-double: total 3.0 * unitPrice
+double: unitPrice := document\json\cjson\GetNumberValue(item)
+double: total := 3.0 * unitPrice
 ```
 
 The total is 37.5. Check the node type first because other types yield NaN.
@@ -2763,8 +2763,8 @@ document\json\cjson\ParseWithLength(input_value input_buffer_length)
 Save the address returned by `ParseWithLength` and check it before accessing the data.
 
 ```lm2
-@document\json\cjson\cJSON: address document\json\cjson\ParseWithLength(givenValue buffer_length)
-int: hasAddress address != 0
+@document\json\cjson\cJSON: address := document\json\cjson\ParseWithLength(givenValue buffer_length)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2894,8 +2894,8 @@ document\json\cjson\Print(input_item)
 Save the address returned by `Print` and check it before accessing the data.
 
 ```lm2
-@char: address document\json\cjson\Print(item)
-int: hasAddress address != 0
+@char: address := document\json\cjson\Print(item)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3039,17 +3039,17 @@ include: "../bindings/document.lm2"
 JsonBuildRoundtrip:
     return: int
     run:
-        []char: nameKey "name\0"
-        []char: personName "Ada \"L.\"\0"
-        []char: tasksKey "tasks\0"
-        @document\json\cjson\cJSON: root document\json\CreateObject()
+        []char: nameKey := "name\0"
+        []char: personName := "Ada \"L.\"\0"
+        []char: tasksKey := "tasks\0"
+        @document\json\cjson\cJSON: root := document\json\CreateObject()
         Standard\assert(root != 0)
         Standard\assert(document\json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
         Standard\assert(document\json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
-        @char: encoded document\json\PrintUnformatted(root)
+        @char: encoded := document\json\PrintUnformatted(root)
         Standard\assert(encoded != 0)
         Standard\assert(Standard\strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
-        @document\json\cjson\cJSON: restored document\json\Parse(encoded)
+        @document\json\cjson\cJSON: restored := document\json\Parse(encoded)
         Standard\assert(restored != 0 && document\json\Compare(root, restored, 1))
         Standard\puts(encoded)
         document\json\Delete(restored)
@@ -3305,8 +3305,8 @@ document\json\cjson\Version()
 Save the address returned by `Version` and check it before accessing the data.
 
 ```lm2
-const: @char: address document\json\cjson\Version()
-int: hasAddress address != 0
+const: @char: address := document\json\cjson\Version()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

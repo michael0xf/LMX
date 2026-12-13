@@ -296,8 +296,8 @@
   Сохраним ответ `mongoc_client_encryption_get_key_by_alt_name` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(client_encryption keyaltname key_doc givenError)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(client_encryption keyaltname key_doc givenError)
   if: flag
       matches += 1
   ```
@@ -624,8 +624,8 @@
   Сохраним ответ `mongoc_client_enable_auto_encryption` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_client_enable_auto_encryption(client opts givenError)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_client_enable_auto_encryption(client opts givenError)
   if: flag
       matches += 1
   ```
@@ -1670,8 +1670,8 @@
   Сохраним адрес, возвращённый `mongoc_client_get_crypt_shared_version`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(client)
-  int: hasAddress address != 0
+  const: @char: address := db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(client)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

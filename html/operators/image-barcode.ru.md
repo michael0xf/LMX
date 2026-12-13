@@ -151,16 +151,16 @@
   DmtxRoundtrip:
       return: int
       run:
-          []char: input "box-42\0"
-          @image\barcode\libdmtx\DmtxEncode: encoder image\barcode\dmtxEncodeCreate()
+          []char: input := "box-42\0"
+          @image\barcode\libdmtx\DmtxEncode: encoder := image\barcode\dmtxEncodeCreate()
           Standard\assert(encoder != 0)
           Standard\assert(image\barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
-          @image\barcode\libdmtx\DmtxDecode: decoder image\barcode\dmtxDecodeCreate(encoder\image, 1)
+          @image\barcode\libdmtx\DmtxDecode: decoder := image\barcode\dmtxDecodeCreate(encoder\image, 1)
           Standard\assert(decoder != 0)
-          image\barcode\libdmtx\DmtxTime: limit image\barcode\dmtxTimeAdd(image\barcode\dmtxTimeNow(), 2000)
-          @image\barcode\libdmtx\DmtxRegion: region image\barcode\dmtxRegionFindNext(decoder, @limit)
+          image\barcode\libdmtx\DmtxTime: limit := image\barcode\dmtxTimeAdd(image\barcode\dmtxTimeNow(), 2000)
+          @image\barcode\libdmtx\DmtxRegion: region := image\barcode\dmtxRegionFindNext(decoder, @limit)
           Standard\assert(region != 0)
-          @image\barcode\libdmtx\DmtxMessage: message image\barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
+          @image\barcode\libdmtx\DmtxMessage: message := image\barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
           Standard\assert(message != 0 && message\outputIdx = 6 && Standard\memcmp(message\output, @input[0], 6) = 0)
           Standard\assert(image\barcode\dmtxMessageDestroy(@message) = DmtxNative\DmtxPass())
           Standard\assert(image\barcode\dmtxRegionDestroy(@region) = DmtxNative\DmtxPass())
@@ -241,8 +241,8 @@
   Сверим ответ `dmtxEncodeGetProp` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed image\barcode\libdmtx\dmtxEncodeGetProp(enc prop)
-  int: matches observed = expected
+  int: observed := image\barcode\libdmtx\dmtxEncodeGetProp(enc prop)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -515,8 +515,8 @@
   Сверим ответ `dmtxDecodeGetProp` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed image\barcode\libdmtx\dmtxDecodeGetProp(dec prop)
-  int: matches observed = expected
+  int: observed := image\barcode\libdmtx\dmtxDecodeGetProp(dec prop)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -647,8 +647,8 @@
   Сравним результат `dmtxGetBlockDataSize` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured image\barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx blockIdx)
-  int: atLeast16 measured >= 16
+  int: measured := image\barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx blockIdx)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -838,8 +838,8 @@
   Вектор edge идёт вдоль стороны штрихкода и имеет координаты 3 и 4. Приведём его длину к единице.
 
   ```lm2
-  double: original image\barcode\libdmtx\dmtxVector2Norm(edge)
-  int: usable original > 0.0
+  double: original := image\barcode\libdmtx\dmtxVector2Norm(edge)
+  int: usable := original > 0.0
   ```
 
   Функция вернёт прежнюю длину 5. В самом векторе останутся координаты 0,6 и 0,8.
@@ -1374,8 +1374,8 @@ EdgeLength:
   Сверим ответ `dmtxTimeExceeded` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed image\barcode\libdmtx\dmtxTimeExceeded(timeout)
-  int: matches observed = expected
+  int: observed := image\barcode\libdmtx\dmtxTimeExceeded(timeout)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1511,8 +1511,8 @@ EdgeLength:
   Сверим ответ `dmtxImageGetProp` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed image\barcode\libdmtx\dmtxImageGetProp(img prop)
-  int: matches observed = expected
+  int: observed := image\barcode\libdmtx\dmtxImageGetProp(img prop)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1722,8 +1722,8 @@ EdgeLength:
   Измерим отклонение результата `dmtxDistanceFromRay2` от опорного значения `reference`.
 
   ```lm2
-  double: observed image\barcode\libdmtx\dmtxDistanceFromRay2(r q)
-  double: difference observed - reference
+  double: observed := image\barcode\libdmtx\dmtxDistanceFromRay2(r q)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1947,8 +1947,8 @@ EdgeLength:
   Сохраним адрес, возвращённый `dmtxVersion`, и проверим его перед обращением к данным.
 
   ```lm2
-  @char: address image\barcode\libdmtx\dmtxVersion()
-  int: hasAddress address != 0
+  @char: address := image\barcode\libdmtx\dmtxVersion()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

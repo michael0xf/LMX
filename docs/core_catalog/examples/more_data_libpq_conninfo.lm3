@@ -5,12 +5,12 @@ include: "../bindings/extensions/postgresql_postgresql_libpq.lm2"
 LibpqConninfo:
     return: int
     run:
-        @char: error 0
-        @db\sql\postgresql_libpq\PQconninfoOption: options db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
-        int: databaseFound 0
-        int: userFound 0
+        @char: error := 0
+        @db\sql\postgresql_libpq\PQconninfoOption: options := db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
+        int: databaseFound := 0
+        int: userFound := 0
         Standard\assert(options != 0 && error = 0)
-        @db\sql\postgresql_libpq\PQconninfoOption: option options
+        @db\sql\postgresql_libpq\PQconninfoOption: option := options
         while: option\keyword != 0
             if: Standard\strcmp(option\keyword, "dbname") = 0
                 databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0

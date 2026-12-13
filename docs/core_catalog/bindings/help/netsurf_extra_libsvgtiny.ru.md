@@ -14,9 +14,9 @@ ReadRectangle:
     const: @char: url
     return: image\svg\libsvgtiny\svgtiny_code
     run:
-        size_t: length 108
-        int: width 16
-        int: height 8
+        size_t: length := 108
+        int: width := 16
+        int: height := 8
         return: image\svg\libsvgtiny\svgtiny_parse(diagram svg length url width height)
 ```
 
@@ -69,8 +69,8 @@ image\svg\libsvgtiny\svgtiny_create()
 Сохраним адрес, возвращённый `svgtiny_create`, и проверим его перед обращением к данным.
 
 ```lm2
-@image\svg\libsvgtiny\struct_svgtiny_diagram: address image\svg\libsvgtiny\svgtiny_create()
-int: hasAddress address != 0
+@image\svg\libsvgtiny\struct_svgtiny_diagram: address := image\svg\libsvgtiny\svgtiny_create()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -161,8 +161,8 @@ include: "../bindings/extensions/netsurf_extra_libsvgtiny.lm2"
 SvgtinyRectangle:
     return: int
     run:
-        []char: svgSource "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='50'><rect x='1' y='2' width='10' height='20' fill='red'/></svg>\0"
-        @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram image\svg\svgtiny_create()
+        []char: svgSource := "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='50'><rect x='1' y='2' width='10' height='20' fill='red'/></svg>\0"
+        @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram := image\svg\svgtiny_create()
         Standard\assert(diagram != 0)
         Standard\assert(image\svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative\svgtiny_OK())
         Standard\assert(diagram\width = 100 && diagram\height = 50 && diagram\shape_count = 1)

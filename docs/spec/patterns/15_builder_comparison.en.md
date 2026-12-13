@@ -12,8 +12,8 @@ The call `Rectangle\demo()` returns **22**.
 
 ```lmx
 Rectangle:
-    int: width 0
-    int: height 0
+    int: width := 0
+    int: height := 0
     return: int
     area:
         return: width * height
@@ -21,19 +21,19 @@ Rectangle:
         int: value
         return: Rectangle
         set_width:
-            node\width := value
+            node\int\width := value
         set_height:
-            node\height := value
+            node\int\height := value
         finish:
             return: (merge(@Rectangle, ()))
     ---
     demo:
         builder\set_width(3)
         builder\set_height(4)
-        @: first builder\finish()
+        @: first := builder\finish()
         builder\set_width(5)
         builder\set_height(2)
-        @: second builder\finish()
+        @: second := builder\finish()
         return: first\area() + second\area()
 ```
 

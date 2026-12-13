@@ -375,9 +375,9 @@
   Проверим `MEMORY_BUFFER_ALLOC` без промежуточного вывода.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -644,7 +644,7 @@ SameBlock:
     const: @[]uint8_t: second
     return: int
     run:
-        int: status crypto\monocypher\crypto_verify16(first second)
+        int: status := crypto\monocypher\crypto_verify16(first second)
         return: status = 0
 ```
 
@@ -792,8 +792,8 @@ SameBlock:
   Сверим ответ `mbedtls_platform_set_calloc_free` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
-  int: matches observed = expected
+  int: observed := crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

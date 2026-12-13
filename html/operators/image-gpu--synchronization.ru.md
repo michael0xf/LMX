@@ -250,8 +250,8 @@
   Сохраним ответ `WaitForGPUIdle` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\WaitForGPUIdle(device)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\WaitForGPUIdle(device)
   if: flag
       matches += 1
   ```
@@ -1308,8 +1308,8 @@ Flush отправляет накопленные команды, Finish ожи�
   Сохраним ответ `FlushRenderer` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\FlushRenderer(renderer)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\FlushRenderer(renderer)
   if: flag
       matches += 1
   ```

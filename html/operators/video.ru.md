@@ -580,15 +580,15 @@
   MoreSystemsH264Golomb:
       return: int
       run:
-          []uchar: bytes [0xa6]
+          []uchar: bytes := [0xa6]
           video\h264bsd\strmData_t: stream
           stream\pStrmBuffStart := @bytes[0]
           stream\pStrmCurrPos := @bytes[0]
           stream\bitPosInWord := 0
           stream\strmBuffSize := 1
           stream\strmBuffReadBits := 0
-          uint: value 99
-          uint: expected 0
+          uint: value := 99
+          uint: expected := 0
           while: expected < 3
               Standard\assert(video\h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative\HANTRO_OK())
               Standard\assert(value = expected)
@@ -2133,9 +2133,9 @@
   MoreSystemsPlmpegYuvRgb:
       return: int
       run:
-          []uchar: luma [16 235 16 235]
-          []uchar: cb [128]
-          []uchar: cr [128]
+          []uchar: luma := [16 235 16 235]
+          []uchar: cb := [128]
+          []uchar: cr := [128]
           [12]uchar: rgb
           video\pl_mpeg\plm_frame_t: frame
           Standard\memset(@frame 0 sizeof(frame))
@@ -2151,12 +2151,12 @@
           frame\cr\height := 1
           frame\cr\data := @cr[0]
           video\pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
-          int: i 0
+          int: i := 0
           while: i < 4
-              int: expected 0
+              int: expected := 0
               if: i % 2 != 0
                   expected := 254
-              int: channel 0
+              int: channel := 0
               while: channel < 3
                   Standard\assert(rgb[3 * i + channel] = expected)
                   channel += 1
@@ -2352,8 +2352,8 @@
   Сверим ответ `H264E_encode` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed video\minih264\H264E_encode(enc scratch run_param frame coded_data sizeof_coded_data)
-  int: matches observed = expected
+  int: observed := video\minih264\H264E_encode(enc scratch run_param frame coded_data sizeof_coded_data)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2650,29 +2650,29 @@
       run:
           [1024]uchar: pixels
           [768]uchar: rgb
-          int: i 0
+          int: i := 0
           while: i < 256
               pixels[4 * i] := 128
               pixels[4 * i + 1] := 128
               pixels[4 * i + 2] := 128
               pixels[4 * i + 3] := 255
               i += 1
-          @Standard\File: file Standard\tmpfile()
+          @Standard\File: file := Standard\tmpfile()
           Standard\assert(file != 0)
-          int: n 0
+          int: n := 0
           while: n < 4
               video\jo_mpeg\jo_write_mpeg(file @pixels[0] 16 16 25)
               n += 1
           Standard\assert(Standard\fflush(file) = 0)
           Standard\rewind(file)
-          @video\pl_mpeg\plm_buffer_t: buffer video\pl_mpeg\plm_buffer_create_with_file(file 0)
+          @video\pl_mpeg\plm_buffer_t: buffer := video\pl_mpeg\plm_buffer_create_with_file(file 0)
           Standard\assert(buffer != 0)
-          @video\pl_mpeg\plm_video_t: decoder video\pl_mpeg\plm_video_create_with_buffer(buffer 1)
+          @video\pl_mpeg\plm_video_t: decoder := video\pl_mpeg\plm_video_create_with_buffer(buffer 1)
           Standard\assert(decoder != 0)
           video\pl_mpeg\plm_video_set_no_delay(decoder 1)
           n := 0
           while: n < 4
-              @video\pl_mpeg\plm_frame_t: frame video\pl_mpeg\plm_video_decode(decoder)
+              @video\pl_mpeg\plm_frame_t: frame := video\pl_mpeg\plm_video_decode(decoder)
               Standard\assert(frame != 0 && frame\width = 16 && frame\height = 16)
               Standard\assert(video\pl_mpeg\plm_video_get_framerate(decoder) = 25.0)
               video\pl_mpeg\plm_frame_to_rgb(frame @rgb[0] 48)
@@ -4105,8 +4105,8 @@
   Сравним результат `plm_get_width` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured video\pl_mpeg\plm_get_width(self)
-  int: atLeast16 measured >= 16
+  int: measured := video\pl_mpeg\plm_get_width(self)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4495,9 +4495,9 @@ BlackVideoFrame:
     @FILE: file
     const: @uchar: pixels
     run:
-        int: width 16
-        int: height 16
-        int: fps 30
+        int: width := 16
+        int: height := 16
+        int: fps := 30
         video\jo_mpeg\jo_write_mpeg(file pixels width height fps)
 ```
 
@@ -4519,7 +4519,7 @@ CanReadStartCode:
     @video\pl_mpeg\plm_buffer_t: buffer
     return: int
     run:
-        size_t: remaining video\pl_mpeg\plm_buffer_get_remaining(buffer)
+        size_t: remaining := video\pl_mpeg\plm_buffer_get_remaining(buffer)
         return: remaining >= 4
 ```
 
@@ -4557,8 +4557,8 @@ CanReadStartCode:
   Сверим ответ `nestegg_read_reset` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed video\nestegg\nestegg_read_reset(context)
-  int: matches observed = expected
+  int: observed := video\nestegg\nestegg_read_reset(context)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4686,12 +4686,12 @@ CanReadStartCode:
           config\gop := 1
           config\const_input_flag := 1
           config\num_layers := 1
-          int: persistentSize 0
-          int: scratchSize 0
+          int: persistentSize := 0
+          int: scratchSize := 0
           Standard\assert(video\minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native\H264E_STATUS_SUCCESS())
-          @video\minih264\H264E_persist_t: encoder Standard\malloc(persistentSize)
-          @video\minih264\H264E_scratch_t: scratch Standard\malloc(scratchSize)
-          @uchar: pixels Standard\malloc(384)
+          @video\minih264\H264E_persist_t: encoder := Standard\malloc(persistentSize)
+          @video\minih264\H264E_scratch_t: scratch := Standard\malloc(scratchSize)
+          @uchar: pixels := Standard\malloc(384)
           Standard\assert(encoder != 0 && scratch != 0 && pixels != 0)
           Standard\memset(pixels 128 384)
           Standard\assert(video\minih264\H264E_init(encoder @config) = Minih264Native\H264E_STATUS_SUCCESS())
@@ -4709,17 +4709,17 @@ CanReadStartCode:
           options\desired_frame_bytes := 1000
           options\qp_min := 10
           options\qp_max := 20
-          @uchar: encoded 0
-          int: size 0
-          int: sps 0
-          int: pps 0
-          int: idr 0
+          @uchar: encoded := 0
+          int: size := 0
+          int: sps := 0
+          int: pps := 0
+          int: idr := 0
           Standard\assert(video\minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native\H264E_STATUS_SUCCESS())
           Standard\assert(encoded != 0 && size > 8)
-          int: i 0
+          int: i := 0
           while: i + 3 < size
               if: encoded[i] = 0 && encoded[i + 1] = 0 && encoded[i + 2] = 1
-                  int: kind encoded[i + 3] & 31
+                  int: kind := encoded[i + 3] & 31
                   sps := sps | (kind = 7)
                   pps := pps | (kind = 8)
                   idr := idr | (kind = 5)
@@ -7147,7 +7147,7 @@ CanReadStartCode:
   MoreSystemsWebmSignature:
       return: int
       run:
-          []uchar: header [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]
+          []uchar: header := [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]
           Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 12) = 1)
           Standard\assert(video\nestegg\nestegg_sniff_mkv(@header[0] 12) = 0)
           Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 4) = 0)
@@ -7219,8 +7219,8 @@ OddFrameWidth:
 LeadingZeros:
     return: video\h264bsd\u32
     run:
-        video\h264bsd\u32: word 1
-        video\h264bsd\u32: bitCount 8
+        video\h264bsd\u32: word := 1
+        video\h264bsd\u32: bitCount := 8
         return: video\h264bsd\h264bsdCountLeadingZeros(word bitCount)
 ```
 
@@ -7242,7 +7242,7 @@ DetectWebm:
     const: @uchar: header
     return: int
     run:
-        size_t: length 4
+        size_t: length := 4
         return: video\nestegg\nestegg_sniff_webm(header length)
 ```
 

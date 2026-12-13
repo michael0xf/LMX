@@ -3,7 +3,7 @@ Steps:
         int: n
         return: int
         run:
-            int: value 1
+            int: value := 1
             while: n > 0
                 value := 1 - value
                 n -= 1

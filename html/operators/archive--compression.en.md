@@ -146,8 +146,8 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
       return: int
       run:
           [256]uint8_t: state
-          [4]uint8_t: samples [10, 13, 16, 19]
-          [4]uint8_t: original [10, 13, 16, 19]
+          [4]uint8_t: samples := [10, 13, 16, 19]
+          [4]uint8_t: original := [10, 13, 16, 19]
           archive\Delta_Init(@state[0])
           archive\Delta_Encode(@state[0], 1, @samples[0], 4)
           Standard\assert(samples[0] = 10 && samples[1] = 3 && samples[2] = 3 && samples[3] = 3)
@@ -709,8 +709,8 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   Compare the result of `findFrameCompressedSize` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed archive\zstd\findFrameCompressedSize(src srcSize)
-  int: matches observed = expected
+  size_t: observed := archive\zstd\findFrameCompressedSize(src srcSize)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1010,8 +1010,8 @@ Reserve four bytes for a block header before compressing ten bytes with LZ4.
 BlockWithHeader:
     return: int
     run:
-        int: sourceBytes 10
-        int: capacity archive\lz4\compressBound(sourceBytes)
+        int: sourceBytes := 10
+        int: capacity := archive\lz4\compressBound(sourceBytes)
         if: capacity = 0
             return: 0
         return: capacity + 4
@@ -1035,8 +1035,8 @@ Before compressing 100 bytes, find the extra space needed beyond the input lengt
 CompressionMargin:
     return: archive\zlib\uLong
     run:
-        archive\zlib\uLong: sourceBytes 100
-        archive\zlib\uLong: capacity archive\zlib\compressBound(sourceBytes)
+        archive\zlib\uLong: sourceBytes := 100
+        archive\zlib\uLong: capacity := archive\zlib\compressBound(sourceBytes)
         return: capacity - sourceBytes
 ```
 
@@ -1572,8 +1572,8 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   Compare the result of `deflateReset` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed archive\zlib\deflateReset(strm)
-  int: matches observed = expected
+  int: observed := archive\zlib\deflateReset(strm)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1924,8 +1924,8 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   Compare the result of `deflateSetDictionary` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed archive\zlib\deflateSetDictionary(strm dictionary dictLength)
-  int: matches observed = expected
+  int: observed := archive\zlib\deflateSetDictionary(strm dictionary dictLength)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2564,22 +2564,22 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   HeatshrinkRoundtrip:
       return: int
       run:
-          []char: input "abababababababababababababababab\0"
+          []char: input := "abababababababababababababababab\0"
           [64]uint8_t: compressed
           [64]uint8_t: restored
-          @archive\heatshrink\heatshrink_encoder: encoder archive\heatshrink_encoder_alloc(8, 4)
-          @archive\heatshrink\heatshrink_decoder: decoder archive\heatshrink_decoder_alloc(64, 8, 4)
+          @archive\heatshrink\heatshrink_encoder: encoder := archive\heatshrink_encoder_alloc(8, 4)
+          @archive\heatshrink\heatshrink_decoder: decoder := archive\heatshrink_decoder_alloc(64, 8, 4)
           size_t: accepted
           size_t: produced
-          size_t: encoded 0
-          size_t: decoded 0
-          int: finished 0
+          size_t: encoded := 0
+          size_t: decoded := 0
+          int: finished := 0
           Standard\assert(encoder != 0 && decoder != 0)
           Standard\assert(archive\heatshrink_encoder_sink(encoder, (cast: (@uint8_t) @input[0]), 32, @accepted) = HeatshrinkNative\HSER_SINK_OK() && accepted = 32)
           while: !finished
-              archive\heatshrink\HSE_finish_res: finish archive\heatshrink_encoder_finish(encoder)
+              archive\heatshrink\HSE_finish_res: finish := archive\heatshrink_encoder_finish(encoder)
               Standard\assert(finish >= 0)
-              archive\heatshrink\HSE_poll_res: poll HeatshrinkNative\HSER_POLL_MORE()
+              archive\heatshrink\HSE_poll_res: poll := HeatshrinkNative\HSER_POLL_MORE()
               while: poll = HeatshrinkNative\HSER_POLL_MORE()
                   Standard\assert(encoded < 64)
                   poll := archive\heatshrink_encoder_poll(encoder, @compressed[encoded], 64 - encoded, @produced)
@@ -2588,7 +2588,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
               finished := finish = HeatshrinkNative\HSER_FINISH_DONE()
           Standard\assert(encoded < 32)
           Standard\assert(archive\heatshrink_decoder_sink(decoder, @compressed[0], encoded, @accepted) = HeatshrinkNative\HSDR_SINK_OK() && accepted = encoded)
-          archive\heatshrink\HSD_poll_res: decodePoll HeatshrinkNative\HSDR_POLL_MORE()
+          archive\heatshrink\HSD_poll_res: decodePoll := HeatshrinkNative\HSDR_POLL_MORE()
           while: decodePoll = HeatshrinkNative\HSDR_POLL_MORE()
               Standard\assert(decoded < 64)
               decodePoll := archive\heatshrink_decoder_poll(decoder, @restored[decoded], 64 - decoded, @produced)
@@ -2638,8 +2638,8 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   Compare the result of `mz_deflateEnd` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed archive\miniz\mz_deflateEnd(pStream)
-  int: matches observed = expected
+  int: observed := archive\miniz\mz_deflateEnd(pStream)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2858,8 +2858,8 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   Compare the result of `LZ4F_compressionLevel_max` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed archive\lz4\LZ4F_compressionLevel_max()
-  int: matches observed = expected
+  int: observed := archive\lz4\LZ4F_compressionLevel_max()
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2916,12 +2916,12 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
           [4200]char: fast
           [4200]char: dense
           [4096]char: restored
-          int: i 0
+          int: i := 0
           while: i < 4096
               input[i] := i % 37
               i += 1
-          int: fastSize archive\compress_default(@input[0] @fast[0] 4096 4200)
-          int: denseSize archive\compress_HC(@input[0] @dense[0] 4096 4200 12)
+          int: fastSize := archive\compress_default(@input[0] @fast[0] 4096 4200)
+          int: denseSize := archive\compress_HC(@input[0] @dense[0] 4096 4200 12)
           if: fastSize <= 0 || denseSize <= 0 || denseSize > fastSize
               return: 1
           if: archive\decompress_safe(@dense[0] @restored[0] denseSize 4096) != 4096
@@ -2990,16 +2990,16 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   Lz4BlockRoundtrip:
       return: int
       run:
-          []char: input "abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"
+          []char: input := "abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"
           [80]char: compressed
           [48]char: restored
           [8]char: tooSmall
           if: archive\compressBound(48) > 80
               return: 1
-          int: count archive\compress_default(@input[0] @compressed[0] 48 80)
+          int: count := archive\compress_default(@input[0] @compressed[0] 48 80)
           if: count <= 0
               return: 1
-          int: decoded archive\decompress_safe(@compressed[0] @restored[0] count 48)
+          int: decoded := archive\decompress_safe(@compressed[0] @restored[0] count 48)
           if: decoded != 48 || Standard\memcmp(@input[0] @restored[0] 48) != 0
               return: 1
           if: archive\decompress_safe(@compressed[0] @tooSmall[0] count 8) >= 0
@@ -3378,26 +3378,26 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   ZstdReuseContext:
       return: int
       run:
-          []char: first "first packet"
-          []char: second "second packet: longer and independent"
-          @archive\zstd\ZSTD_CCtx: context archive\createCCtx()
+          []char: first := "first packet"
+          []char: second := "second packet: longer and independent"
+          @archive\zstd\ZSTD_CCtx: context := archive\createCCtx()
           if: context = 0
               return: 1
           [128]uchar: packed
           [64]uchar: restored
-          int: failed 0
-          int: i 0
+          int: failed := 0
+          int: i := 0
           while: i < 2
-              @char: message @first[0]
-              size_t: messageSize length(first)
+              @char: message := @first[0]
+              size_t: messageSize := length(first)
               if: i = 1
                   message := @second[0]
                   messageSize := length(second)
-              size_t: count archive\compressCCtx(context @packed[0] 128 message messageSize (1 + i * 4))
+              size_t: count := archive\compressCCtx(context @packed[0] 128 message messageSize (1 + i * 4))
               if: archive\isError(count) != 0
                   failed := 1
                   break
-              size_t: decoded archive\decompress(@restored[0] 64 @packed[0] count)
+              size_t: decoded := archive\decompress(@restored[0] 64 @packed[0] count)
               if: archive\isError(decoded) != 0 || decoded != messageSize
                   failed := 1
                   break
@@ -3804,17 +3804,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
       run:
           [256]uchar: input
           [256]uchar: restored
-          size_t: i 0
+          size_t: i := 0
           while: i < 256
               input[i] := 0xaa
               if: i % 2 != 0
                   input[i] := 0x55
               i += 1
-          size_t: packedSize 0
-          @: packed archive\tdefl_compress_mem_to_heap(@input[0] 256 @packedSize 128)
+          size_t: packedSize := 0
+          @: packed := archive\tdefl_compress_mem_to_heap(@input[0] 256 @packedSize 128)
           if: packed = 0
               return: 1
-          size_t: decoded archive\tinfl_decompress_mem_to_mem(@restored[0] 256 packed packedSize 0)
+          size_t: decoded := archive\tinfl_decompress_mem_to_mem(@restored[0] 256 packed packedSize 0)
           archive\mz_free(packed)
           if: decoded != 256 || Standard\memcmp(@input[0] @restored[0] 256) != 0
               return: 1
@@ -4096,18 +4096,18 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   ZlibMessageRoundtrip:
       return: int
       run:
-          []uchar: input [114 101 100 32 103 114 101 101 110 32 98 108 117 101 32 114 101 100 32 103 114 101 101 110 32 98 108 117 101]
-          archive\zlib\uLong: inputSize 29
-          archive\zlib\uLongf: packedSize archive\zlib\compressBound(inputSize)
-          @archive\zlib\Bytef: packed Standard\malloc(packedSize)
+          []uchar: input := [114 101 100 32 103 114 101 101 110 32 98 108 117 101 32 114 101 100 32 103 114 101 101 110 32 98 108 117 101]
+          archive\zlib\uLong: inputSize := 29
+          archive\zlib\uLongf: packedSize := archive\zlib\compressBound(inputSize)
+          @archive\zlib\Bytef: packed := Standard\malloc(packedSize)
           if: packed = 0
               return: 1
-          int: result archive\zlib\compress2(packed @packedSize @input[0] inputSize 9)
+          int: result := archive\zlib\compress2(packed @packedSize @input[0] inputSize 9)
           if: result != 0
               Standard\free(packed)
               return: 1
           [29]uchar: restored
-          archive\zlib\uLongf: restoredSize 29
+          archive\zlib\uLongf: restoredSize := 29
           result := archive\zlib\uncompress(@restored[0] @restoredSize packed packedSize)
           Standard\free(packed)
           if: result != 0 || restoredSize != inputSize

@@ -1,5 +1,5 @@
 Reading:
-    dynamic: int: scale 2
+    dynamic: int: scale := 2
     dynamic: value
     Eval:
         return: int

@@ -652,8 +652,8 @@
   Вызовем `dom_nodelist_get_length` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_nodelist_get_length(list length)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_nodelist_get_length(list length)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1171,8 +1171,8 @@
   Вызовем `dom_namednodemap_get_length` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_namednodemap_get_length(map length)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_namednodemap_get_length(map length)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1287,8 +1287,8 @@
   Вызовем `dom_characterdata_get_length` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_characterdata_get_length(cdata length)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_characterdata_get_length(cdata length)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1535,8 +1535,8 @@
   Вызовем `dom_html_base_font_element_set_size` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_base_font_element_set_size(element size)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_base_font_element_set_size(element size)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.

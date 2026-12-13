@@ -251,8 +251,8 @@
   Сохраним адрес, возвращённый `decDoubleZero`, и проверим его перед обращением к данным.
 
   ```lm2
-  @number\decimal\decnumber\decDouble: address number\decimal\decnumber\decDoubleZero(inputDecDouble1)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decDouble: address := number\decimal\decnumber\decDoubleZero(inputDecDouble1)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -472,8 +472,8 @@
   Сохраним адрес, возвращённый `decNumberZero`, и проверим его перед обращением к данным.
 
   ```lm2
-  @number\decimal\decnumber\decNumber: address number\decimal\decnumber\decNumberZero(inputDecNumber1)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decNumberZero(inputDecNumber1)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1993,8 +1993,8 @@
   Сохраним адрес, возвращённый `decQuadZero`, и проверим его перед обращением к данным.
 
   ```lm2
-  @number\decimal\decnumber\decQuad: address number\decimal\decnumber\decQuadZero(inputDecQuad1)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decQuad: address := number\decimal\decnumber\decQuadZero(inputDecQuad1)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2026,8 +2026,8 @@
   Сохраним адрес, возвращённый `decSingleZero`, и проверим его перед обращением к данным.
 
   ```lm2
-  @number\decimal\decnumber\decSingle: address number\decimal\decnumber\decSingleZero(inputDecSingle1)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decSingle: address := number\decimal\decnumber\decSingleZero(inputDecSingle1)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

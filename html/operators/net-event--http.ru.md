@@ -2367,8 +2367,8 @@ HTTP-сервер связывает адрес прослушивания с о
   Сохраним ответ `evhttp_request_is_owned` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  int: flag net\event\libevent\evhttp_request_is_owned(req)
+  int: matches := 0
+  int: flag := net\event\libevent\evhttp_request_is_owned(req)
   if: flag
       matches += 1
   ```

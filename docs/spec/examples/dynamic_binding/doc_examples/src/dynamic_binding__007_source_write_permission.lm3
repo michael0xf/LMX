@@ -11,11 +11,11 @@ ExternalReadWrite:
 RunUnmarkedRead:
     return: int
     run:
-        int: x 5
+        int: x := 5
         return: ExternalReadWrite\Worker\read()
 
 RunUnmarkedWrite:
     return: int
     run:
-        int: x 5
+        int: x := 5
         return: ExternalReadWrite\Worker\write()

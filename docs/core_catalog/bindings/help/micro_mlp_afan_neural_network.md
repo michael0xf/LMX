@@ -11,8 +11,8 @@ A network predicted 3 when the expected output was 1. Measure the loss as half t
 PredictionLoss:
     return: double
     run:
-        double: prediction 3.0
-        double: target 1.0
+        double: prediction := 3.0
+        double: target := 1.0
         return: ml\afan_neural_network\compute_error(prediction target)
 ```
 
@@ -231,8 +231,8 @@ ml\afan_neural_network\compute_loss_derivative(input_output input_expected_outpu
 Measure how far the result of `compute_loss_derivative` lies from `reference`.
 
 ```lm2
-double: observed ml\afan_neural_network\compute_loss_derivative(output expected_output loss_function)
-double: difference observed - reference
+double: observed := ml\afan_neural_network\compute_loss_derivative(output expected_output loss_function)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -319,9 +319,9 @@ include: "../bindings/extensions/micro_mlp_afan_neural_network.lm2"
 LinearNeuron:
     return: int
     run:
-        [2]int: sizes [1, 1]
-        [1]double: input [3]
-        @ml\afan_neural_network\NeuralNetwork: net ml\create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
+        [2]int: sizes := [1, 1]
+        [1]double: input := [3]
+        @ml\afan_neural_network\NeuralNetwork: net := ml\create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
         Standard\assert(net != 0)
         net\layers[1]\neurons[0]\weights[0] := 2
         net\layers[1]\neurons[0]\bias := 1
@@ -424,8 +424,8 @@ ml\afan_neural_network\load_network(input_filename)
 Save the address returned by `load_network` and check it before accessing the data.
 
 ```lm2
-@ml\afan_neural_network\NeuralNetwork: address ml\afan_neural_network\load_network(filename)
-int: hasAddress address != 0
+@ml\afan_neural_network\NeuralNetwork: address := ml\afan_neural_network\load_network(filename)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

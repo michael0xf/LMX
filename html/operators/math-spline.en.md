@@ -143,13 +143,13 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   LinearSplinePoint:
       return: int
       run:
-          math\spline\tinyspline\tsBSpline: spline math\spline\ts_bspline_init()
-          math\spline\tinyspline\tsDeBoorNet: net math\spline\ts_deboornet_init()
-          [4]double: control [0, 0, 4, 8]
+          math\spline\tinyspline\tsBSpline: spline := math\spline\ts_bspline_init()
+          math\spline\tinyspline\tsDeBoorNet: net := math\spline\ts_deboornet_init()
+          [4]double: control := [0, 0, 4, 8]
           Standard\assert(math\spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
           Standard\assert(math\spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
           Standard\assert(math\spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
-          const: @double: point math\spline\ts_deboornet_result_ptr(@net)
+          const: @double: point := math\spline\ts_deboornet_result_ptr(@net)
           Standard\assert(math\fabs(point[0] - 1) < 1e-12 && math\fabs(point[1] - 2) < 1e-12)
           math\spline\ts_deboornet_free(@net)
           math\spline\ts_bspline_free(@spline)
@@ -683,8 +683,8 @@ Knots divide the parameter domain into spans, while control points determine the
   Compare the result of `ts_bspline_num_knots` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured math\spline\tinyspline\ts_bspline_num_knots(spline)
-  int: atLeast16 measured >= 16
+  size_t: measured := math\spline\tinyspline\ts_bspline_num_knots(spline)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1039,8 +1039,8 @@ Knots divide the parameter domain into spans, while control points determine the
   Compare the result of `ts_knots_equal` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed math\spline\tinyspline\ts_knots_equal(x y)
-  int: matches observed = expected
+  int: observed := math\spline\tinyspline\ts_knots_equal(x y)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1100,8 +1100,8 @@ Knots divide the parameter domain into spans, while control points determine the
   Compare the result of `ts_deboornet_len_points` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured math\spline\tinyspline\ts_deboornet_len_points(net)
-  int: atLeast16 measured >= 16
+  size_t: measured := math\spline\tinyspline\ts_deboornet_len_points(net)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1785,8 +1785,8 @@ Knots divide the parameter domain into spans, while control points determine the
   Compare the result of `ts_bspline_order` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed math\spline\tinyspline\ts_bspline_order(spline)
-  int: matches observed = expected
+  size_t: observed := math\spline\tinyspline\ts_bspline_order(spline)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1998,7 +1998,7 @@ SplineOrder:
     const: @math\spline\tinyspline\tsBSpline: spline
     return: size_t
     run:
-        size_t: degree math\spline\tinyspline\ts_bspline_degree(spline)
+        size_t: degree := math\spline\tinyspline\ts_bspline_degree(spline)
         return: degree + 1
 ```
 
@@ -2566,8 +2566,8 @@ A cubic spline has degree 3. The order is one greater, giving 4.
   Compare the result of `ts_deboornet_len_result` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured math\spline\tinyspline\ts_deboornet_len_result(net)
-  int: atLeast16 measured >= 16
+  size_t: measured := math\spline\tinyspline\ts_deboornet_len_result(net)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

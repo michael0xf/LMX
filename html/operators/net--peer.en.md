@@ -157,8 +157,8 @@ Creation, address binding and connect or listen prepare a connection for communi
   Record the answer from `cn_server_is_client_connected` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag net\cute_net\cn_server_is_client_connected(server client_index)
+  int: matches := 0
+  native_bool: flag := net\cute_net\cn_server_is_client_connected(server client_index)
   if: flag
       matches += 1
   ```
@@ -1069,8 +1069,8 @@ Operations transfer the next chunk or report received data; interpret the result
   Save the address returned by `enet_peer_receive` and check it before accessing the data.
 
   ```lm2
-  @net\enet\ENetPacket: address net\enet\enet_peer_receive(inputENetPeer1 channelID)
-  int: hasAddress address != 0
+  @net\enet\ENetPacket: address := net\enet\enet_peer_receive(inputENetPeer1 channelID)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1160,8 +1160,8 @@ Queues retain pending work and event servicing advances communication.
   Record the answer from `cn_server_pop_event` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag net\cute_net\cn_server_pop_event(server event)
+  int: matches := 0
+  native_bool: flag := net\cute_net\cn_server_pop_event(server event)
   if: flag
       matches += 1
   ```

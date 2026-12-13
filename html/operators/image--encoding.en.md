@@ -678,8 +678,8 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   Save the address returned by `WebPAnimEncoderGetError` and check it before accessing the data.
 
   ```lm2
-  const: @char: address image\libwebp\WebPAnimEncoderGetError(enc)
-  int: hasAddress address != 0
+  const: @char: address := image\libwebp\WebPAnimEncoderGetError(enc)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -935,13 +935,13 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   MoreSystemsWebpLossless:
       return: int
       run:
-          []uchar: pixels [20 40 60 255 90 120 150 128]
-          @uchar: encoded 0
-          size_t: size image\libwebp\WebPEncodeLosslessRGBA(@pixels[0] 2 1 8 @encoded)
+          []uchar: pixels := [20 40 60 255 90 120 150 128]
+          @uchar: encoded := 0
+          size_t: size := image\libwebp\WebPEncodeLosslessRGBA(@pixels[0] 2 1 8 @encoded)
           Standard\assert(size > 0 && encoded != 0)
-          int: width 0
-          int: height 0
-          @uchar: restored image\libwebp\WebPDecodeRGBA(encoded size @width @height)
+          int: width := 0
+          int: height := 0
+          @uchar: restored := image\libwebp\WebPDecodeRGBA(encoded size @width @height)
           Standard\assert(restored != 0 && width = 2 && height = 1)
           Standard\assert(Standard\memcmp(restored @pixels[0] 8) = 0)
           image\libwebp\WebPFree(restored)
@@ -1016,8 +1016,8 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   Compare the version number with a previously recorded `expectedVersion`.
 
   ```lm2
-  int: versionCode image\libwebp\WebPGetEncoderVersion()
-  int: sameVersion versionCode = expectedVersion
+  int: versionCode := image\libwebp\WebPGetEncoderVersion()
+  int: sameVersion := versionCode = expectedVersion
   ```
 
   If they differ, both numbers remain available for display.
@@ -1162,13 +1162,13 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   PngRgbaRoundtrip:
       return: int
       run:
-          []uchar: pixels [255 0 0 255 0 255 0 255 0 0 255 128 255 255 255 255]
-          @uchar: png 0
-          @uchar: restored 0
-          size_t: size 0
-          uint: width 0
-          uint: height 0
-          uint: error image\lodepng_encode32(@png @size @pixels[0] 2 2)
+          []uchar: pixels := [255 0 0 255 0 255 0 255 0 0 255 128 255 255 255 255]
+          @uchar: png := 0
+          @uchar: restored := 0
+          size_t: size := 0
+          uint: width := 0
+          uint: height := 0
+          uint: error := image\lodepng_encode32(@png @size @pixels[0] 2 2)
           if: error != 0
               Standard\free(png)
               return: 1
@@ -1177,7 +1177,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
           if: error != 0
               Standard\free(restored)
               return: 1
-          int: ok width = 2 && height = 2 && Standard\memcmp(restored @pixels[0] 16) = 0
+          int: ok := width = 2 && height = 2 && Standard\memcmp(restored @pixels[0] 16) = 0
           Standard\free(restored)
           if: ok = 0
               return: 1
@@ -1305,13 +1305,13 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   PngGrayToRgba:
       return: int
       run:
-          []uchar: gray [0 85 170 255]
-          @uchar: png 0
-          @uchar: rgba 0
-          size_t: size 0
-          uint: width 0
-          uint: height 0
-          uint: error image\lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative\LCT_GREY() 8)
+          []uchar: gray := [0 85 170 255]
+          @uchar: png := 0
+          @uchar: rgba := 0
+          size_t: size := 0
+          uint: width := 0
+          uint: height := 0
+          uint: error := image\lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative\LCT_GREY() 8)
           if: error != 0
               Standard\free(png)
               return: 1
@@ -1327,8 +1327,8 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
           if: error != 0
               Standard\free(rgba)
               return: 1
-          int: ok width = 4 && height = 1
-          uint: i 0
+          int: ok := width = 4 && height = 1
+          uint: i := 0
           while: i < 4
               if: rgba[4 * i] != gray[i] || rgba[4 * i + 1] != gray[i] || rgba[4 * i + 2] != gray[i] || rgba[4 * i + 3] != 255
                   ok := 0
@@ -1422,17 +1422,17 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   MoreSystemsQoiPixels:
       return: int
       run:
-          []uchar: pixels [255 0 0 255 0 255 0 128 0 0 255 0]
+          []uchar: pixels := [255 0 0 255 0 255 0 128 0 0 255 0]
           image\qoi\qoi_desc: format
           image\qoi\qoi_desc: restored
           format\width := 3
           format\height := 1
           format\channels := 4
           format\colorspace := QoiNative\QOI_SRGB()
-          int: size 0
-          @: encoded image\qoi\qoi_encode(@pixels[0] @format @size)
+          int: size := 0
+          @: encoded := image\qoi\qoi_encode(@pixels[0] @format @size)
           Standard\assert(encoded != 0 && size > 0)
-          @: decoded image\qoi\qoi_decode(encoded size @restored 4)
+          @: decoded := image\qoi\qoi_decode(encoded size @restored 4)
           Standard\assert(decoded != 0 && restored\width = 3 && restored\height = 1 && restored\channels = 4)
           Standard\assert(Standard\memcmp(decoded @pixels[0] 12) = 0)
           Standard\free(decoded)
@@ -1620,8 +1620,8 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   Record the answer from `SaveBMP` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\sdl\SaveBMP(surface file)
+  int: matches := 0
+  native_bool: flag := image\sdl\SaveBMP(surface file)
   if: flag
       matches += 1
   ```
@@ -2633,10 +2633,10 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   Find Huffman codes of at most three bits for four symbols with known frequencies. Reserve four entries in `lengths`.
 
   ```lm2
-  size_t: symbols 4
-  uint: bitLimit 3
-  uint: status image\lodepng\lodepng_huffman_code_lengths(lengths frequencies symbols bitLimit)
-  int: ready status = 0
+  size_t: symbols := 4
+  uint: bitLimit := 3
+  uint: status := image\lodepng\lodepng_huffman_code_lengths(lengths frequencies symbols bitLimit)
+  int: ready := status = 0
   ```
 
   When `ready` is 1, each entry of `lengths` gives the code length for the corresponding symbol. Use these lengths to build the code.
@@ -2673,8 +2673,8 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   Compare the result of `stbiw_convert_wchar_to_utf8` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed image\stb\stbiw_convert_wchar_to_utf8(buffer bufferlen input)
-  int: matches observed = expected
+  int: observed := image\stb\stbiw_convert_wchar_to_utf8(buffer bufferlen input)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

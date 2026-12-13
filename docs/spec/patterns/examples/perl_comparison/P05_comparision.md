@@ -42,9 +42,9 @@ Example:
     []int: items
     return: @
     run:
-        int: negative 0
-        int: below 1
-        int: i 0
+        int: negative := 0
+        int: below := 1
+        int: i := 0
         while: i < length(items)
             if: items[i] < 0
                 negative := 1
@@ -76,7 +76,7 @@ Example:
     return: @
     run:
         throws: copy(@partial\throws) copy(@any\throws) copy(@all\throws)
-        int: negative any(items, partial(@Below\test, (0)))
+        int: negative := any(items, partial(@Below\test, (0)))
         return: (negative; all(items, partial(@Below\test, (10))))
 ```
 

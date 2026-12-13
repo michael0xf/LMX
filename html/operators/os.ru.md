@@ -746,8 +746,8 @@
   Сохраним ответ `UnsetEnvironmentVariable` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\UnsetEnvironmentVariable(env name)
+  int: matches := 0
+  native_bool: flag := os\sdl\UnsetEnvironmentVariable(env name)
   if: flag
       matches += 1
   ```
@@ -1059,8 +1059,8 @@
   Сохраним адрес, возвращённый `GetAndroidJNIEnv`, и проверим его перед обращением к данным.
 
   ```lm2
-  @: address os\sdl\GetAndroidJNIEnv()
-  int: hasAddress address != 0
+  @: address := os\sdl\GetAndroidJNIEnv()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1117,8 +1117,8 @@
   Вызовем `os_proc_mutex_get` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  os\apr\apr_status_t: observed os\apr\os_proc_mutex_get(ospmutex pmutex)
-  int: matched observed = expectedStatus
+  os\apr\apr_status_t: observed := os\apr\os_proc_mutex_get(ospmutex pmutex)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1340,8 +1340,8 @@
   Сохраним адрес, возвращённый `LoadObject`, и проверим его перед обращением к данным.
 
   ```lm2
-  @os\sdl\SDL_SharedObject: address os\sdl\LoadObject(sofile)
-  int: hasAddress address != 0
+  @os\sdl\SDL_SharedObject: address := os\sdl\LoadObject(sofile)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1972,8 +1972,8 @@
   Сохраним ответ `GetGDKTaskQueue` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\GetGDKTaskQueue(outTaskQueue)
+  int: matches := 0
+  native_bool: flag := os\sdl\GetGDKTaskQueue(outTaskQueue)
   if: flag
       matches += 1
   ```
@@ -3225,8 +3225,8 @@
   Сохраним ответ `IsTV` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\IsTV()
+  int: matches := 0
+  native_bool: flag := os\sdl\IsTV()
   if: flag
       matches += 1
   ```
@@ -3575,8 +3575,8 @@
   Сохраним ответ `InitSubSystem` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\InitSubSystem(flags)
+  int: matches := 0
+  native_bool: flag := os\sdl\InitSubSystem(flags)
   if: flag
       matches += 1
   ```
@@ -3884,8 +3884,8 @@
   Сохраним адрес, возвращённый `version_string`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address os\apr\version_string()
-  int: hasAddress address != 0
+  const: @char: address := os\apr\version_string()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3945,8 +3945,8 @@
   Сохраним ответ `SetHintWithPriority` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\SetHintWithPriority(name givenValue priority)
+  int: matches := 0
+  native_bool: flag := os\sdl\SetHintWithPriority(name givenValue priority)
   if: flag
       matches += 1
   ```
@@ -4209,8 +4209,8 @@
   Сохраним ответ `GetHintBoolean` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\GetHintBoolean(name default_value)
+  int: matches := 0
+  native_bool: flag := os\sdl\GetHintBoolean(name default_value)
   if: flag
       matches += 1
   ```
@@ -4638,8 +4638,8 @@
   Сохраним ответ `SetAppMetadata` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\SetAppMetadata(appname appversion appidentifier)
+  int: matches := 0
+  native_bool: flag := os\sdl\SetAppMetadata(appname appversion appidentifier)
   if: flag
       matches += 1
   ```
@@ -4721,8 +4721,8 @@
   Сохраним ответ `Init` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\sdl\Init(flags)
+  int: matches := 0
+  native_bool: flag := os\sdl\Init(flags)
   if: flag
       matches += 1
   ```
@@ -4889,14 +4889,14 @@
       return: int
       run:
           Standard\assert(os\apr\initialize() = AprNative\APR_SUCCESS())
-          @os\memory\apr\apr_pool_t: pool 0
+          @os\memory\apr\apr_pool_t: pool := 0
           Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
-          @seq\apr\apr_hash_t: settings seq\apr\hash_make(pool)
+          @seq\apr\apr_hash_t: settings := seq\apr\hash_make(pool)
           Standard\assert(settings != 0)
           seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
           seq\apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
           Standard\assert(seq\apr\hash_count(settings) = 2)
-          @char: port seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
+          @char: port := seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
           Standard\assert(port != 0 && Standard\strcmp(port "8080") = 0)
           seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
           Standard\assert(seq\apr\hash_count(settings) = 1 && seq\apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)
@@ -5025,10 +5025,10 @@ LDAP — протокол доступа к каталогу, например �
   Прочитаем версию протокола действующего сеанса OpenLDAP. Коду 0x0011 соответствует параметр LDAP_OPT_PROTOCOL_VERSION.
 
   ```lm2
-  int: version 0
+  int: version := 0
   @os\apr_util\apr_ldap_err_t: detail
-  int: status os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
-  int: usesV3 status = 0 && version = 3
+  int: status := os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
+  int: usesV3 := status = 0 && version = 3
   ```
 
   Для сеанса LDAP версии 3 при успешном чтении получим единицу. При ошибке подробности доступны через detail.
@@ -5056,8 +5056,8 @@ LDAP — протокол доступа к каталогу, например �
 
   ```lm2
   @os\apr_util\apr_ldap_err_t: info
-  int: status os\apr_util\ldap_info(pool, @info)
-  int: ready status = 0 && info != 0
+  int: status := os\apr_util\ldap_info(pool, @info)
+  int: ready := status = 0 && info != 0
   ```
 
   При успехе поле reason содержит название реализации. Прочитайте его до очистки пула.
@@ -5086,7 +5086,7 @@ LDAP — протокол доступа к каталогу, например �
   ```lm2
   @os\apr_util\LDAP: connection
   @os\apr_util\apr_ldap_err_t: detail
-  int: status os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
+  int: status := os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
   ```
 
   Код 0 означает, что дескриптор подготовлен. Аутентификация в каталоге остаётся отдельным шагом.
@@ -5113,8 +5113,8 @@ LDAP — протокол доступа к каталогу, например �
   Сервер каталога может перенаправить клиента на другой сервер. До запуска рабочих потоков подготовим таблицу для повторной аутентификации.
 
   ```lm2
-  os\apr_util\apr_status_t: status os\apr_util\ldap_rebind_init(servicePool)
-  int: ready status = 0
+  os\apr_util\apr_status_t: status := os\apr_util\ldap_rebind_init(servicePool)
+  int: ready := status = 0
   ```
 
   Нулевой код означает успех. Пул servicePool должен оставаться действительным, пока потоки пользуются таблицей.
@@ -5141,9 +5141,9 @@ LDAP — протокол доступа к каталогу, например �
   Выберем версию 3 протокола в созданном сеансе OpenLDAP. Передадим адрес числа 3 для параметра LDAP_OPT_PROTOCOL_VERSION.
 
   ```lm2
-  int: version 3
+  int: version := 3
   @os\apr_util\apr_ldap_err_t: detail
-  int: status os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
+  int: status := os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
   ```
 
   При коде 0 сеанс использует выбранную версию. При ошибке проверьте описание причины через detail.
@@ -5170,8 +5170,8 @@ LDAP — протокол доступа к каталогу, например �
   Перед перезапуском службы закроем все соединения LDAP и завершим работу подсистемы TLS.
 
   ```lm2
-  int: status os\apr_util\ldap_ssl_deinit()
-  int: finished status = 0
+  int: status := os\apr_util\ldap_ssl_deinit()
+  int: finished := status = 0
   ```
 
   При успехе получим 1. На платформах, где отдельная очистка не нужна, функция тоже возвращает код 0.
@@ -5199,8 +5199,8 @@ LDAP — протокол доступа к каталогу, например �
 
   ```lm2
   @os\apr_util\apr_ldap_err_t: detail
-  int: status os\apr_util\ldap_ssl_init(pool 0 0, @detail)
-  int: initialized status = 0
+  int: status := os\apr_util\ldap_ssl_init(pool 0 0, @detail)
+  int: initialized := status = 0
   ```
 
   Код 0 подтверждает завершение инициализации. Для проверки сертификата сервера потребуются настройки доверенных центров сертификации.
@@ -5823,8 +5823,8 @@ Skip list хранит элементы в заданном порядке ср�
   Сравним результат `GetNumLogicalCPUCores` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured os\sdl\GetNumLogicalCPUCores()
-  int: atLeast16 measured >= 16
+  int: measured := os\sdl\GetNumLogicalCPUCores()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -6304,8 +6304,8 @@ Skip list хранит элементы в заданном порядке ср�
   Вызовем `generate_random_bytes` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  os\apr\apr_status_t: observed os\apr\generate_random_bytes(buf length)
-  int: matched observed = expectedStatus
+  os\apr\apr_status_t: observed := os\apr\generate_random_bytes(buf length)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -6766,8 +6766,8 @@ Skip list хранит элементы в заданном порядке ср�
   Вызовем `gid_compare` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  os\apr\apr_status_t: observed os\apr\gid_compare(left right)
-  int: matched observed = expectedStatus
+  os\apr\apr_status_t: observed := os\apr\gid_compare(left right)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -6934,8 +6934,8 @@ Skip list хранит элементы в заданном порядке ср�
   Сохраним ответ `ldap_is_ldap_url` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  int: flag os\apr_util\ldap_is_ldap_url(url)
+  int: matches := 0
+  int: flag := os\apr_util\ldap_is_ldap_url(url)
   if: flag
       matches += 1
   ```
@@ -7376,8 +7376,8 @@ Skip list хранит элементы в заданном порядке ср�
   Сверим ответ `os_thread_equal` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed os\apr\os_thread_equal(tid1 tid2)
-  int: matches observed = expected
+  int: observed := os\apr\os_thread_equal(tid1 tid2)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -8022,8 +8022,8 @@ Skip list хранит элементы в заданном порядке ср�
   Сравним результат `skiplist_size` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured os\apr\skiplist_size(sl)
-  int: atLeast16 measured >= 16
+  size_t: measured := os\apr\skiplist_size(sl)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -8360,7 +8360,7 @@ Skip list хранит элементы в заданном порядке ср�
 LowercaseLetter:
     return: char
     run:
-        char: code 65
+        char: code := 65
         return: os\gb\char_to_lower(code)
 ```
 

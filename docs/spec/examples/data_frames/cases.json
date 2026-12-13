@@ -1,6 +1,6 @@
 {
   "schema": "lmx-data-frame-cases-v1",
-  "revision": "2026-12-02",
+  "revision": "2026-12-13",
   "rules": [
     "docs/spec/LMX_semantics.ru.md#retained-data-frame",
     "docs/spec/LMX_semantics.en.md#retained-data-frame",
@@ -14,8 +14,8 @@
     {
       "id": "001_own_and_retained_outer",
       "source": "001_own_and_retained_outer.lm3",
-      "title_ru": "Общий DATA и сохранённый внешний DATA",
-      "note_ru": "При вызове повторно используется активный DATA того же owner. Полный механизм аргументов выполняется при каждом вызове; CODE-локалы, управление и результат вызова отдельны.",
+      "title_ru": "Собственное место и внешний владелец",
+      "note_ru": "Методы Scope имеют общую шапку с входом x. Каждый вызов получает свой x. У Deep такого входа нет. Имена в Deep лексически связаны с внешним Scope.",
       "source_role": "DATA_FRAGMENT",
       "observations": [
         {
@@ -23,24 +23,61 @@
           "ordinary_call": "Scope\\Main()",
           "kind": "value",
           "expected": 99,
-          "note_ru": "C и Main используют общий активный DATA Scope: оба чтения дают 9. Повторного применения исходного default 5 нет. Deep читает то же сохранённое внешнее место."
+          "note_ru": "C получает 9 при автозаполнении собственного входа, Deep читает 9 во внешнем месте. Одна пара чтений не различает эти два способа."
         },
         {
           "id": "outer-write",
           "ordinary_call": "Scope\\WriteMain()",
           "kind": "value",
           "expected": 12,
-          "note_ru": "Deep\\write записывает существующее место x в активном внешнем Scope. Исходный Scope\\x остаётся 5."
+          "note_ru": "Deep\\write присваивает 12 внешнему x, доступному в WriteMain. В графе Scope\\int\\x по-прежнему равно 5."
         },
         {
-          "id": "explicit-actual-over-shared-data",
+          "id": "explicit-own-actual",
           "ordinary_call": "Scope\\ExplicitMain()",
           "kind": "value",
-          "expected": 22,
-          "note_ru": "Явный actual 2 заново проходит связывание и приём в общий DATA x. C возвращает 2; после возврата Main также видит 2. Автоматического восстановления 9 и copy-back нет."
+          "expected": 29,
+          "note_ru": "C(2) вернул 2. После возврата у ExplicitMain осталось 9. Итого 2 * 10 + 9 = 29."
+        },
+        {
+          "id": "omitted-own-write",
+          "ordinary_call": "Scope\\Omitted()",
+          "kind": "value",
+          "expected": 99,
+          "note_ru": "change() получает 9, меняет собственный x на 10 и возвращает прежнее число. В Omitted осталось 9."
+        },
+        {
+          "id": "explicit-own-write",
+          "ordinary_call": "Scope\\Supplied()",
+          "kind": "value",
+          "expected": 79,
+          "note_ru": "change(7) получает 7 и присваивает собственному x. В Supplied осталось 9."
+        },
+        {
+          "id": "shadowed-outer",
+          "ordinary_call": "Scope\\Shadowed()",
+          "kind": "value",
+          "expected": 9,
+          "note_ru": "В Shadow объявлен свой x. Присваивание в Shadow\\change оставляет внешнюю девятку в покое."
+        },
+        {
+          "id": "required-after-autofill",
+          "ordinary_call": "Scope\\CheckMissing()",
+          "kind": "ordinary_refusal",
+          "expected": null,
+          "note_ru": "Достигнутая проверка required: x отвергает пропуск даже при наличии значения 9 в кадре."
+        },
+        {
+          "id": "required-explicit-zero",
+          "ordinary_call": "Scope\\CheckZero()",
+          "kind": "value",
+          "expected": 0,
+          "note_ru": "Явно поданный ноль удовлетворяет required."
         }
       ],
-      "structural_checks": []
+      "structural_checks": [
+        "Each call to change has its own x, with or without an actual. The free x in Deep reaches the active outer place. The graph retains Scope\\int\\x = 5."
+      ]
     },
     {
       "id": "002_multiple_depths",
@@ -79,16 +116,16 @@
     {
       "id": "004_recursive_own_data",
       "source": "004_recursive_own_data.lm3",
-      "title_ru": "Рекурсия с общим DATA и отдельными CODE-локалами",
-      "note_ru": "Рекурсивные step переиспользуют активный DATA Sum и записывают очередной n через полный механизм actuals. Нужное прежнее n явно копируется в собственный CODE-локал savedN.",
+      "title_ru": "Рекурсия с собственными аргументами",
+      "note_ru": "У каждого step собственный n. Внешний visits меняют все четыре вызова. Локальная копия savedN нужна для проверки равенства после возврата.",
       "source_role": "DATA_FRAGMENT",
       "observations": [
         {
-          "id": "recursive-shared-data",
+          "id": "recursive-own-input",
           "ordinary_call": "Recursion\\run()",
           "kind": "value",
           "expected": 64,
-          "note_ru": "Сумма сохранённых CODE-local savedN равна 6, вызовов четыре. После рекурсивного возврата общий n=0; проверка n!=0 отвергает ошибочную реализацию с новыми DATA-кадрами на каждом step. savedN каждой активации при этом сохраняется."
+          "note_ru": "После возврата из вложенного вызова n = savedN. Сумма 3 + 2 + 1 равна 6, visits равно 4. Проверка отклоняет перезапись приостановленного входа."
         }
       ],
       "structural_checks": []
@@ -97,7 +134,7 @@
       "id": "005_independent_activations",
       "source": "005_independent_activations.lm3",
       "title_ru": "Независимые внешние активации",
-      "note_ru": "После завершения Counter\\run активного DATA Counter больше нет. Следующий независимый вызов создаёт новый DATA; сохранение не является глобальным кэшем.",
+      "note_ru": "Два независимых вызова начинают со значения, описанного в графе.",
       "source_role": "DATA_FRAGMENT",
       "observations": [
         {
@@ -109,7 +146,7 @@
             2,
             0
           ],
-          "note_ru": "Два независимых вызова дают 2 и 2; сырой графовый Counter\\count по-прежнему содержит 0."
+          "note_ru": "В каждом вызове получено 2. В графе Counter\\int\\count остаётся 0."
         }
       ],
       "structural_checks": []
@@ -153,7 +190,7 @@
             9,
             7
           ],
-          "note_ru": "Локал local=9 скопирован в собственный формал value; явно переданный объект изменён через state\\value. Это не захват места local."
+          "note_ru": "Вход value получает значение 9. Переданная ссылка позволяет изменить поле state\\int\\value в объекте."
         },
         {
           "id": "no-code-local-capture",
@@ -185,7 +222,7 @@
         }
       ],
       "structural_checks": [
-        "Raw Model\\const\\value and Model\\const\\[0]value select the same declared int field. Occurrence selection is not a physical Array<@> slot write.",
+        "Model\\const\\int\\value and Model\\const\\int\\[0]value select the same field. The occurrence index selects a name within the int Structure.",
         "The admitted frame const value remains 5; no copy-back or publication from the frame is performed."
       ]
     },
@@ -197,10 +234,10 @@
       "source_role": "PURE_GRAPH",
       "observations": [],
       "structural_checks": [
-        "empty refers to the arena record with the distinct uninit:int TypeRef and zero-byte value payload; no initialized numeric zero or reserved int payload is invented.",
-        "zero refers to an initialized int arena record with value 0; its initialized TypeRef and payload distinguish it from empty although both declarations spell int.",
-        "seven refers to an initialized int arena record with value 7; no extra Structure wrapper replaces this primitive record.",
-        "const remains an ordinary written Structure whose fixed field refers to the initialized int record with value 11. Type, initialization and terminal value can be reconstructed from the pure graph."
+        "PrimitiveData\\int retains the three fields empty, zero and seven in order. The graph preserves the enclosing int and const Structures through serialization.",
+        "PrimitiveData\\int\\empty has uninit:int and a zero-byte payload.",
+        "PrimitiveData\\int\\zero and PrimitiveData\\int\\seven are initialized int leaves with values 0 and 7.",
+        "PrimitiveData\\const\\int\\fixed holds 11. The visible name in a call remains fixed."
       ]
     },
     {
@@ -225,42 +262,41 @@
     {
       "id": "011_repeated_argument_binding",
       "source": "011_repeated_argument_binding.lm3",
-      "title_ru": "Повторный приём аргументов в общий DATA",
-      "note_ru": "Позиционные и именованные actuals обрабатываются при каждом вызове. Готовое пропущенное место сохраняется, а явный actual заменяет общее место после обычного приёма.",
+      "title_ru": "Повторный приём аргументов при общей шапке",
+      "note_ru": "В каждом вызове inspect явные аргументы заполняют собственные места. Пропущенный x получает текущее значение вызывающего по лексической связи.",
       "source_role": "DATA_FRAGMENT",
       "observations": [
         {
           "id": "repeat-positional",
           "ordinary_call": "SharedArguments\\positional()",
           "kind": "value",
-          "expected": 2323,
-          "note_ru": "inspect(2 3) получает и сохраняет общий x=2,y=3; оба чтения в вызываемом и после возврата дают 23."
+          "expected": 2398,
+          "note_ru": "inspect(2 3) возвращает 23. В positional остаются x = 9 и y = 8. Получается 23 * 100 + 98."
         },
         {
           "id": "repeat-named",
           "ordinary_call": "SharedArguments\\named()",
           "kind": "value",
-          "expected": 9494,
-          "note_ru": "inspect(y:=4) сохраняет готовое общее x=9 и принимает y=4; оба чтения дают 94."
+          "expected": 9498,
+          "note_ru": "inspect(y := 4) получает 9 для x и 4 для y. В named остаются x = 9 и y = 8. Получается 94 * 100 + 98."
         },
         {
           "id": "repeat-admission",
           "ordinary_call": "SharedArguments\\refused()",
           "kind": "ordinary_refusal",
           "expected": null,
-          "note_ru": "Повторное использование DATA не пропускает проверку int-приёма для явно переданной строки. Ожидается обычный отказ приёма, без придуманного диагностического кода и без нового обещания атомарности всего набора actuals."
+          "note_ru": "Строка не удовлетворяет требованию int. Явная передача не обходит проверку типа."
         }
       ],
       "structural_checks": [
-        "Each invocation runs the ordinary positional/named actual, W/E, admission, binding and reached-required mechanisms. Reuse does not skip this processing.",
-        "Every call has distinct CODE-local/control/result state; DATA places belonging to the same active owner are common."
+        "Run positional and named mapping, binding and admission once per call. The original caller x and y retain their values."
       ]
     },
     {
       "id": "012_code_local_and_raw_record",
       "source": "012_code_local_and_raw_record.lm3",
       "title_ru": "Явный путь к исходной записи CODE",
-      "note_ru": "Общий DATA не публикует локальное место исполняемого CODE. Явный путь к записи метода читает чистый граф с исходным литералом.",
+      "note_ru": "Локальное присваивание меняет значение текущего вызова. Явный путь читает исходную запись.",
       "source_role": "DATA_FRAGMENT",
       "observations": [
         {
@@ -272,8 +308,7 @@
         }
       ],
       "structural_checks": [
-        "CodeGraph\\run\\local is the written primitive source record, not a published CODE-local slot.",
-        "readSource and run reuse the same active DATA CodeGraph, while run local remains exclusive to its CODE invocation."
+        "CodeGraph\\run\\int\\local still holds 5. The active run keeps 9 in its local."
       ]
     }
   ]

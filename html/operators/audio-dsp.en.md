@@ -538,8 +538,8 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   Compare the result of `bsequence_get_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\bsequence_get_length(_bs)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\bsequence_get_length(_bs)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1203,8 +1203,8 @@ A window function gives a sample's weight within a finite block. Spectral analys
   Measure how far the result of `kaiser_beta_As` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\kaiser_beta_As(_as)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\kaiser_beta_As(_as)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2066,8 +2066,8 @@ A window function gives a sample's weight within a finite block. Spectral analys
   Compare the result of `cvsd_print` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\cvsd_print(_q)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\cvsd_print(_q)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2567,8 +2567,8 @@ A window function gives a sample's weight within a finite block. Spectral analys
   Save the address returned by `liquid_libversion` and check it before accessing the data.
 
   ```lm2
-  const: @char: address audio\dsp\liquid_dsp\liquid_libversion()
-  int: hasAddress address != 0
+  const: @char: address := audio\dsp\liquid_dsp\liquid_libversion()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2893,7 +2893,7 @@ The three parts of a liquid-dsp version occupy one byte each. Version 1.8.3 is e
 LiquidMajorVersion:
     return: int
     run:
-        int: version audio\dsp\liquid_dsp\liquid_libversion_number()
+        int: version := audio\dsp\liquid_dsp\liquid_libversion_number()
         return: version >> 16
 ```
 

@@ -12,8 +12,8 @@ RecordChecksum:
     const: @: bytes
     return: uint32_t
     run:
-        uint32_t: initial 0
-        size_t: count 9
+        uint32_t: initial := 0
+        size_t: count := 9
         return: db\flash\flashdb\fdb_calc_crc32(initial bytes count)
 ```
 
@@ -326,7 +326,7 @@ db\flash\flashdb\fdb_kv_iterate(input_db input_itr)
 Walk the database using an initialized iterator. Count one entry for every successful step.
 
 ```lm2
-size_t: count 0
+size_t: count := 0
 while: db\flash\flashdb\fdb_kv_iterate(store iterator)
     count += 1
 ```
@@ -461,9 +461,9 @@ FlashdbKey:
         db\flash\flashdb\struct_fdb_default_kv: defaults
         Standard\memset(@database, 0, sizeof(database))
         Standard\memset(@defaults, 0, sizeof(defaults))
-        uint32_t: sectorSize 4096
-        uint32_t: maximumSize 16384
-        native_bool: fileMode true
+        uint32_t: sectorSize := 4096
+        uint32_t: maximumSize := 16384
+        native_bool: fileMode := true
         db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
         db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
         db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
@@ -475,11 +475,11 @@ FlashdbKey:
         db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
         db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
         Standard\assert(db\flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = FlashdbNative\FDB_NO_ERR())
-        const: @char: value db\flash\fdb_kv_get(@database, "mode")
+        const: @char: value := db\flash\fdb_kv_get(@database, "mode")
         Standard\assert(value != 0 && Standard\strcmp(value, "auto") = 0)
         Standard\assert(db\flash\fdb_kvdb_check(@database) = FlashdbNative\FDB_NO_ERR() && db\flash\fdb_kvdb_deinit(@database) = FlashdbNative\FDB_NO_ERR())
         [32]char: path
-        int: i 0
+        int: i := 0
         while: i < 4
             Standard\assert(FlashdbNative\storageFileName(path, length(path), i) > 0)
             Standard\remove(@path[0])
@@ -558,8 +558,8 @@ db\flash\flashdb\fdb_kv_set_default(input_db)
 Restore the defaults in a test database after checking the settings. This operation replaces saved entries.
 
 ```lm2
-db\flash\flashdb\fdb_err_t: status db\flash\flashdb\fdb_kv_set_default(testStore)
-int: restored status = 0
+db\flash\flashdb\fdb_err_t: status := db\flash\flashdb\fdb_kv_set_default(testStore)
+int: restored := status = 0
 ```
 
 A zero status confirms that the defaults were restored. The next test can then rely on the initial settings.
@@ -1084,9 +1084,9 @@ db\flash\flashdb\fdb_tsl_max_blob_count(input_db)
 A log receives one reading per minute. Check whether its total capacity covers a day if each reading uses the maximum allowed space.
 
 ```lm2
-size_t: minutes 1440
-size_t: capacity db\flash\flashdb\fdb_tsl_max_blob_count(logStore)
-int: fullDay capacity >= minutes
+size_t: minutes := 1440
+size_t: capacity := db\flash\flashdb\fdb_tsl_max_blob_count(logStore)
+int: fullDay := capacity >= minutes
 ```
 
 One day requires 1,440 entries. The capacity estimate covers the entire log, including space already in use.

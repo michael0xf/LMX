@@ -524,8 +524,8 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   Record the answer from `RenderDebugText` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\RenderDebugText(renderer x y str)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\RenderDebugText(renderer x y str)
   if: flag
       matches += 1
   ```
@@ -977,8 +977,8 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   Compare the result of `GetNumGPUDrivers` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured image\gpu\sdl\GetNumGPUDrivers()
-  int: atLeast16 measured >= 16
+  int: measured := image\gpu\sdl\GetNumGPUDrivers()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1240,8 +1240,8 @@ No arguments: sg_isvalid reports whether the current Sokol graphics subsystem is
   Record the answer from `sg_isvalid` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sokol\sg_isvalid()
+  int: matches := 0
+  native_bool: flag := image\gpu\sokol\sg_isvalid()
   if: flag
       matches += 1
   ```

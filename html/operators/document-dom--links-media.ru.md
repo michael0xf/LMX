@@ -45,8 +45,8 @@ HTML-ссылки и встроенные объекты имеют специа
   Вызовем `dom_html_anchor_element_blur` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_anchor_element_blur(ele)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_anchor_element_blur(ele)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1235,8 +1235,8 @@ HTML-ссылки и встроенные объекты имеют специа
   Вызовем `dom_html_image_element_get_width` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_image_element_get_width(image width)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_image_element_get_width(image width)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1753,8 +1753,8 @@ HTML-ссылки и встроенные объекты имеют специа
   Вызовем `dom_html_frame_element_set_no_resize` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_frame_element_set_no_resize(ele no_resize)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_frame_element_set_no_resize(ele no_resize)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2387,8 +2387,8 @@ HTML-ссылки и встроенные объекты имеют специа
   Вызовем `dom_html_applet_element_get_width` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_applet_element_get_width(applet width)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_applet_element_get_width(applet width)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.

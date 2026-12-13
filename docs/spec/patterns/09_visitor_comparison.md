@@ -18,7 +18,7 @@ Nodes:
         throw: NoAction()
     on_pair: copy(@on_number)
     Number:
-        int: value 3
+        int: value := 3
         return: int
         accept:
             throws: NoAction
@@ -26,8 +26,8 @@ Nodes:
             return: on_number()
     ---
     Pair:
-        int: left 4
-        int: right 5
+        int: left := 4
+        int: right := 5
         return: int
         accept:
             throws: NoAction
@@ -43,7 +43,7 @@ Actions:
         dynamic: left right
         return: left + right
     demo:
-        int: result 0
+        int: result := 0
         result := Nodes\Number\accept()
         result += Nodes\Pair\accept()
         catch:

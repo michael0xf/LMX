@@ -121,7 +121,7 @@ Format conversion changes sample representation; channel conversion changes chan
   QuietByte:
       return: int
       run:
-          audio\sdl\SDL_AudioFormat: format 0x0008
+          audio\sdl\SDL_AudioFormat: format := 0x0008
           return: audio\sdl\GetSilenceValueForFormat(format)
   ```
 
@@ -1068,8 +1068,8 @@ Format conversion changes sample representation; channel conversion changes chan
       const: @audio\miniaudio\ma_channel_converter_config: stereoToMono
       return: int
       run:
-          size_t: bytes 0
-          audio\miniaudio\ma_result: status audio\miniaudio\ma_channel_converter_get_heap_size(stereoToMono, @bytes)
+          size_t: bytes := 0
+          audio\miniaudio\ma_result: status := audio\miniaudio\ma_channel_converter_get_heap_size(stereoToMono, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 256
@@ -1576,7 +1576,7 @@ Format conversion changes sample representation; channel conversion changes chan
       const: @audio\miniaudio\ma_pcm_rb: ring
       return: int
       run:
-          audio\miniaudio\ma_uint32: rate audio\miniaudio\ma_pcm_rb_get_sample_rate(ring)
+          audio\miniaudio\ma_uint32: rate := audio\miniaudio\ma_pcm_rb_get_sample_rate(ring)
           return: rate = 48000
   ```
 

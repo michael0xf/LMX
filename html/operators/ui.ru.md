@@ -296,8 +296,8 @@
   Сохраним ответ `OpenURL` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\sdl\OpenURL(url)
+  int: matches := 0
+  native_bool: flag := ui\sdl\OpenURL(url)
   if: flag
       matches += 1
   ```
@@ -1052,8 +1052,8 @@ ResetAssertionReport вызывается без аргументов и очи�
   Сохраним ответ `nk_init_default` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  ui\nuklear\nk_bool: flag ui\nuklear\nk_init_default(inputStructNkContext1 inputStructNkUserFont2)
+  int: matches := 0
+  ui\nuklear\nk_bool: flag := ui\nuklear\nk_init_default(inputStructNkContext1 inputStructNkUserFont2)
   if: flag
       matches += 1
   ```
@@ -1424,8 +1424,8 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   Сохраним адрес, возвращённый `nk__begin`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @ui\nuklear\struct_nk_command: address ui\nuklear\nk__begin(inputStructNkContext1)
-  int: hasAddress address != 0
+  const: @ui\nuklear\struct_nk_command: address := ui\nuklear\nk__begin(inputStructNkContext1)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2283,8 +2283,8 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   Измерим отклонение результата `nk_window_get_width` от опорного значения `reference`.
 
   ```lm2
-  float: observed ui\nuklear\nk_window_get_width(ctx)
-  float: difference observed - reference
+  float: observed := ui\nuklear\nk_window_get_width(ctx)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2663,8 +2663,8 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   Сохраним ответ `nk_window_is_closed` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  ui\nuklear\nk_bool: flag ui\nuklear\nk_window_is_closed(ctx name)
+  int: matches := 0
+  ui\nuklear\nk_bool: flag := ui\nuklear\nk_window_is_closed(ctx name)
   if: flag
       matches += 1
   ```
@@ -2980,8 +2980,8 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   Сохраним ответ `nk_input_has_mouse_click` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  ui\nuklear\nk_bool: flag ui\nuklear\nk_input_has_mouse_click(inputStructNkInput1 inputEnumNkButtons2)
+  int: matches := 0
+  ui\nuklear\nk_bool: flag := ui\nuklear\nk_input_has_mouse_click(inputStructNkInput1 inputEnumNkButtons2)
   if: flag
       matches += 1
   ```
@@ -3253,8 +3253,8 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   Сохраним ответ `ShowMessageBox` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\sdl\ShowMessageBox(messageboxdata buttonid)
+  int: matches := 0
+  native_bool: flag := ui\sdl\ShowMessageBox(messageboxdata buttonid)
   if: flag
       matches += 1
   ```
@@ -4175,8 +4175,8 @@ ACharVariableName или aIntVariableName — имя глобального ст
   Сохраним адрес, возвращённый `tinyfd_getGlobalChar`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName)
-  int: hasAddress address != 0
+  const: @char: address := ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -4219,7 +4219,7 @@ ACharVariableName или aIntVariableName — имя глобального ст
   MoreSystemsTinyfdConsoleSettings:
       return: int
       run:
-          int: original ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
+          int: original := ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
           Standard\assert(original >= 0)
           Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
           Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
@@ -4244,7 +4244,7 @@ UnknownOption:
     const: @char: name
     return: int
     run:
-        int: option ui\tinyfiledialogs\tinyfd_getGlobalInt(name)
+        int: option := ui\tinyfiledialogs\tinyfd_getGlobalInt(name)
         return: option = -1
 ```
 
@@ -4278,8 +4278,8 @@ AIntVariableName — имя глобального целочисленного 
   Сверим ответ `tinyfd_setGlobalInt` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed ui\tinyfiledialogs\tinyfd_setGlobalInt(aIntVariableName aValue)
-  int: matches observed = expected
+  int: observed := ui\tinyfiledialogs\tinyfd_setGlobalInt(aIntVariableName aValue)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4486,8 +4486,8 @@ AIntVariableName — имя глобального целочисленного 
   Сохраним ответ `HasClipboardData` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\sdl\HasClipboardData(mime_type)
+  int: matches := 0
+  native_bool: flag := ui\sdl\HasClipboardData(mime_type)
   if: flag
       matches += 1
   ```
@@ -4896,8 +4896,8 @@ AIntVariableName — имя глобального целочисленного 
   Сохраним адрес, возвращённый `CreateTrayMenu`, и проверим его перед обращением к данным.
 
   ```lm2
-  @ui\sdl\SDL_TrayMenu: address ui\sdl\CreateTrayMenu(tray)
-  int: hasAddress address != 0
+  @ui\sdl\SDL_TrayMenu: address := ui\sdl\CreateTrayMenu(tray)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5077,8 +5077,8 @@ Tray — значок системного tray; DestroyTray освобожда�
   Сохраним ответ `GetTrayEntryChecked` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\sdl\GetTrayEntryChecked(entry)
+  int: matches := 0
+  native_bool: flag := ui\sdl\GetTrayEntryChecked(entry)
   if: flag
       matches += 1
   ```

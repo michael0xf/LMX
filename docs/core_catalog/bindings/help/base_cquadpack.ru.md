@@ -11,13 +11,13 @@
 WeightedValue:
     return: double
     run:
-        double: point 3.0
-        double: centre 1.0
-        double: unused2 0.0
-        double: unused3 0.0
-        double: unused4 0.0
-        int: rule 0
-        double: weight math\integrate\cquadpack\lmx_quadpack_dqwgtc(point centre unused2 unused3 unused4 rule)
+        double: point := 3.0
+        double: centre := 1.0
+        double: unused2 := 0.0
+        double: unused3 := 0.0
+        double: unused4 := 0.0
+        int: rule := 0
+        double: weight := math\integrate\cquadpack\lmx_quadpack_dqwgtc(point centre unused2 unused3 unused4 rule)
         return: weight * 8.0
 ```
 
@@ -190,8 +190,8 @@ math\integrate\cquadpack\c99_quad_qmc_sobol(input_func input_dim input_num_sampl
 Измерим отклонение результата `c99_quad_qmc_sobol` от опорного значения `reference`.
 
 ```lm2
-double: observed math\integrate\cquadpack\c99_quad_qmc_sobol(func dim num_samples userdata)
-double: difference observed - reference
+double: observed := math\integrate\cquadpack\c99_quad_qmc_sobol(func dim num_samples userdata)
+double: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -636,7 +636,7 @@ InfiniteDecayIntegral:
         double: error
         int: evaluations
         int: status
-        double: integral math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+        double: integral := math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
         Standard\assert(status = 0 && evaluations > 0)
         Standard\assert(math\fabs(integral - 1) < 1e-9 && error < 1e-9)
         Standard\puts("integral exp(-x) on [0,+infinity) = 1 within 1e-9")

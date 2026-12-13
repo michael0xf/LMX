@@ -88,8 +88,8 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   Save the address returned by `xmlNewTextReaderFilename` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\xmlTextReader: address document\xml\libxml2\xmlNewTextReaderFilename(URI)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlTextReader: address := document\xml\libxml2\xmlNewTextReaderFilename(URI)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -465,8 +465,8 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   Save the address returned by `xmlTextReaderGetAttributeNo` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\xmlChar: address document\xml\libxml2\xmlTextReaderGetAttributeNo(reader no)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlChar: address := document\xml\libxml2\xmlTextReaderGetAttributeNo(reader no)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1180,8 +1180,8 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   Compare the result of `xmlTextReaderGetParserLineNumber` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured document\xml\libxml2\xmlTextReaderGetParserLineNumber(reader)
-  int: atLeast16 measured >= 16
+  int: measured := document\xml\libxml2\xmlTextReaderGetParserLineNumber(reader)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

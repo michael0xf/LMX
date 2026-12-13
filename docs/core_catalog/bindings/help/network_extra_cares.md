@@ -109,12 +109,12 @@ net\dns\cares\ares_create_query(input_name input_dnsclass input_recordType input
 Prepare an IPv4 address query for the C string name containing example.com. Class Internet and record type A both have code 1. Use identifier 42 to match the reply.
 
 ```lm2
-int: dnsClass 1
-int: recordType 1
-ushort: queryId 42
+int: dnsClass := 1
+int: recordType := 1
+ushort: queryId := 42
 @uchar: packet
-int: length 0
-int: status net\dns\cares\ares_create_query(name dnsClass recordType queryId 1, @packet, @length, 0)
+int: length := 0
+int: status := net\dns\cares\ares_create_query(name dnsClass recordType queryId 1, @packet, @length, 0)
 ```
 
 Status 0 yields a 29-byte packet. The final zero omits extension fields. Release the packet with ares_free_string when done.
@@ -289,8 +289,8 @@ net\dns\cares\ares_dns_class_tostr(input_qclass)
 Save the address returned by `ares_dns_class_tostr` and check it before accessing the data.
 
 ```lm2
-const: @char: address net\dns\cares\ares_dns_class_tostr(qclass)
-int: hasAddress address != 0
+const: @char: address := net\dns\cares\ares_dns_class_tostr(qclass)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -601,8 +601,8 @@ net\dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opc
 Call `ares_dns_record_create` once and compare the status with the one expected for this case.
 
 ```lm2
-net\dns\cares\ares_status_t: observed net\dns\cares\ares_dns_record_create(dnsrec id flags opcode rcode)
-int: matched observed = expectedStatus
+net\dns\cares\ares_status_t: observed := net\dns\cares\ares_dns_record_create(dnsrec id flags opcode rcode)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -883,8 +883,8 @@ net\dns\cares\ares_dns_record_query_cnt(input_dnsrec)
 Compare the result of `ares_dns_record_query_cnt` with a reference value `expected` of the same type.
 
 ```lm2
-size_t: observed net\dns\cares\ares_dns_record_query_cnt(dnsrec)
-int: matches observed = expected
+size_t: observed := net\dns\cares\ares_dns_record_query_cnt(dnsrec)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -965,8 +965,8 @@ net\dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
 Call `ares_dns_record_query_set_name` once and compare the status with the one expected for this case.
 
 ```lm2
-net\dns\cares\ares_status_t: observed net\dns\cares\ares_dns_record_query_set_name(dnsrec idx name)
-int: matched observed = expectedStatus
+net\dns\cares\ares_status_t: observed := net\dns\cares\ares_dns_record_query_set_name(dnsrec idx name)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1019,8 +1019,8 @@ net\dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
 Call `ares_dns_record_query_set_type` once and compare the status with the one expected for this case.
 
 ```lm2
-net\dns\cares\ares_status_t: observed net\dns\cares\ares_dns_record_query_set_type(dnsrec idx qtype)
-int: matched observed = expectedStatus
+net\dns\cares\ares_status_t: observed := net\dns\cares\ares_dns_record_query_set_type(dnsrec idx qtype)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1791,8 +1791,8 @@ net\dns\cares\ares_dns_rr_get_ttl(input_rr)
 Compare the result of `ares_dns_rr_get_ttl` with a reference value `expected` of the same type.
 
 ```lm2
-uint: observed net\dns\cares\ares_dns_rr_get_ttl(rr)
-int: matches observed = expected
+uint: observed := net\dns\cares\ares_dns_rr_get_ttl(rr)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2915,8 +2915,8 @@ net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
 Save the address returned by `ares_inet_ntop` and check it before accessing the data.
 
 ```lm2
-const: @char: address net\dns\cares\ares_inet_ntop(af src dst size)
-int: hasAddress address != 0
+const: @char: address := net\dns\cares\ares_inet_ntop(af src dst size)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3105,8 +3105,8 @@ net\dns\cares\ares_library_init(input_flags)
 Compare the result of `ares_library_init` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\dns\cares\ares_library_init(flags)
-int: matches observed = expected
+int: observed := net\dns\cares\ares_library_init(flags)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3131,16 +3131,16 @@ MoreSystemsCaresDnsPacket:
     return: int
     run:
         Standard\assert(net\dns\cares\ares_library_init(CaresNative\ARES_LIB_INIT_ALL()) = CaresNative\ARES_SUCCESS())
-        @net\dns\cares\ares_dns_record_t: query 0
-        @net\dns\cares\ares_dns_record_t: parsed 0
+        @net\dns\cares\ares_dns_record_t: query := 0
+        @net\dns\cares\ares_dns_record_t: parsed := 0
         Standard\assert(net\dns\cares\ares_dns_record_create(@query 0x1234 CaresNative\ARES_FLAG_RD() CaresNative\ARES_OPCODE_QUERY() CaresNative\ARES_RCODE_NOERROR()) = CaresNative\ARES_SUCCESS())
         Standard\assert(net\dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative\ARES_REC_TYPE_A() CaresNative\ARES_CLASS_IN()) = CaresNative\ARES_SUCCESS())
-        @uchar: wire 0
-        size_t: size 0
+        @uchar: wire := 0
+        size_t: size := 0
         Standard\assert(net\dns\cares\ares_dns_write(query @wire @size) = CaresNative\ARES_SUCCESS() && size > 12)
         Standard\assert(net\dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative\ARES_SUCCESS())
         Standard\assert(net\dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net\dns\cares\ares_dns_record_query_cnt(parsed) = 1)
-        @char: name 0
+        @char: name := 0
         net\dns\cares\ares_dns_rec_type_t: type
         net\dns\cares\ares_dns_class_t: category
         Standard\assert(net\dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative\ARES_SUCCESS())
@@ -4301,8 +4301,8 @@ net\dns\cares\ares_set_servers_csv(input_channel input_servers)
 Compare the result of `ares_set_servers_csv` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\dns\cares\ares_set_servers_csv(channel servers)
-int: matches observed = expected
+int: observed := net\dns\cares\ares_set_servers_csv(channel servers)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4664,8 +4664,8 @@ net\dns\cares\ares_version(input_version)
 Save the address returned by `ares_version` and check it before accessing the data.
 
 ```lm2
-const: @char: address net\dns\cares\ares_version(version)
-int: hasAddress address != 0
+const: @char: address := net\dns\cares\ares_version(version)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

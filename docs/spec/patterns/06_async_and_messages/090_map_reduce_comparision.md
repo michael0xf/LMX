@@ -19,7 +19,7 @@ MapperMessage:
     @: odd
     @: barrier
     map:
-        @: reducer even
+        @: reducer := even
         if: value % 2 = 1
             reducer := odd
         post:
@@ -29,13 +29,13 @@ MapperMessage:
                 barrier\accepted
 
 ReducerMessage:
-    int: count 0
+    int: count := 0
     return: int
     add:
-        node\count += 1
+        node\int\count += 1
         return: read()
     read:
-        return: node\count
+        return: node\int\count
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.

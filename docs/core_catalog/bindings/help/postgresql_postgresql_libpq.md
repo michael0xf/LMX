@@ -12,7 +12,7 @@ FirstCharacter:
     const: @char: text
     return: int
     run:
-        int: encoding 6
+        int: encoding := 6
         return: db\sql\postgresql_libpq\PQmblen(text encoding)
 ```
 
@@ -1409,12 +1409,12 @@ include: "../bindings/extensions/postgresql_postgresql_libpq.lm2"
 LibpqConninfo:
     return: int
     run:
-        @char: error 0
-        @db\sql\postgresql_libpq\PQconninfoOption: options db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
-        int: databaseFound 0
-        int: userFound 0
+        @char: error := 0
+        @db\sql\postgresql_libpq\PQconninfoOption: options := db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
+        int: databaseFound := 0
+        int: userFound := 0
         Standard\assert(options != 0 && error = 0)
-        @db\sql\postgresql_libpq\PQconninfoOption: option options
+        @db\sql\postgresql_libpq\PQconninfoOption: option := options
         while: option\keyword != 0
             if: Standard\strcmp(option\keyword, "dbname") = 0
                 databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0
@@ -3140,8 +3140,8 @@ db\sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
 Compare the version number with a previously recorded `expectedVersion`.
 
 ```lm2
-int: versionCode db\sql\postgresql_libpq\PQfullProtocolVersion(conn)
-int: sameVersion versionCode = expectedVersion
+int: versionCode := db\sql\postgresql_libpq\PQfullProtocolVersion(conn)
+int: sameVersion := versionCode = expectedVersion
 ```
 
 If they differ, both numbers remain available for display.
@@ -4314,8 +4314,8 @@ db\sql\postgresql_libpq\PQnotifies(input_conn)
 Save the address returned by `PQnotifies` and check it before accessing the data.
 
 ```lm2
-@db\sql\postgresql_libpq\PGnotify: address db\sql\postgresql_libpq\PQnotifies(conn)
-int: hasAddress address != 0
+@db\sql\postgresql_libpq\PGnotify: address := db\sql\postgresql_libpq\PQnotifies(conn)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5575,8 +5575,8 @@ db\sql\postgresql_libpq\PQresultMemorySize(input_res)
 Compare the result of `PQresultMemorySize` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured db\sql\postgresql_libpq\PQresultMemorySize(res)
-int: atLeast16 measured >= 16
+size_t: measured := db\sql\postgresql_libpq\PQresultMemorySize(res)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -5754,8 +5754,8 @@ db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
 Compare the result of `PQsendClosePortal` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed db\sql\postgresql_libpq\PQsendClosePortal(conn portal)
-int: matches observed = expected
+int: observed := db\sql\postgresql_libpq\PQsendClosePortal(conn portal)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5834,8 +5834,8 @@ db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
 Compare the result of `PQsendDescribePortal` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed db\sql\postgresql_libpq\PQsendDescribePortal(conn portal)
-int: matches observed = expected
+int: observed := db\sql\postgresql_libpq\PQsendDescribePortal(conn portal)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6018,8 +6018,8 @@ db\sql\postgresql_libpq\PQsendQuery(input_conn input_query)
 Compare the result of `PQsendQuery` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed db\sql\postgresql_libpq\PQsendQuery(conn query)
-int: matches observed = expected
+int: observed := db\sql\postgresql_libpq\PQsendQuery(conn query)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -7596,8 +7596,8 @@ db\sql\postgresql_libpq\lo_tell(input_conn input_fd)
 Compare the result of `lo_tell` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed db\sql\postgresql_libpq\lo_tell(conn fd)
-int: matches observed = expected
+int: observed := db\sql\postgresql_libpq\lo_tell(conn fd)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

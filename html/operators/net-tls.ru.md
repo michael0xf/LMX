@@ -659,8 +659,8 @@ TLS защищает уже выбранное транспортное соед
   Проверим, успешно ли завершился вызов `mbedtls_ssl_conf_max_frag_len`.
 
   ```lm2
-  int: status net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
-  int: succeeded status = 0
+  int: status := net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1656,8 +1656,8 @@ TLS защищает уже выбранное транспортное соед
   Сохраним адрес, возвращённый `mbedtls_ssl_get_version`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
-  int: hasAddress address != 0
+  const: @char: address := net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2101,8 +2101,8 @@ TLS защищает уже выбранное транспортное соед
   Проверим, успешно ли завершился вызов `mbedtls_ssl_set_hs_ecjpake_password_opaque`.
 
   ```lm2
-  int: status net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
-  int: succeeded status = 0
+  int: status := net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -2496,8 +2496,8 @@ TLS защищает уже выбранное транспортное соед
   Сверим ответ `mbedtls_ssl_ciphersuite_get_cipher_key_bitlen` с контрольным значением `expected` того же типа.
 
   ```lm2
-  size_t: observed net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
-  int: matches observed = expected
+  size_t: observed := net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2883,8 +2883,8 @@ TLS защищает уже выбранное транспортное соед
   Проверим, успешно ли завершился вызов `mbedtls_ssl_conf_psk_opaque`.
 
   ```lm2
-  int: status net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
-  int: succeeded status = 0
+  int: status := net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -3200,8 +3200,8 @@ TLS защищает уже выбранное транспортное соед
   Проверим, успешно ли завершился вызов `mbedtls_ssl_set_hs_psk_opaque`.
 
   ```lm2
-  int: status net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
-  int: succeeded status = 0
+  int: status := net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -3561,8 +3561,8 @@ Handshake согласует параметры и проверяет сторо
   Сохраним ответ `mbedtls_ssl_is_handshake_over` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  int: flag net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
+  int: matches := 0
+  int: flag := net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
   if: flag
       matches += 1
   ```
@@ -3830,8 +3830,8 @@ Handshake согласует параметры и проверяет сторо
   Сверим ответ `mbedtls_ssl_session_get_id_len` с контрольным значением `expected` того же типа.
 
   ```lm2
-  size_t: observed net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
-  int: matches observed = expected
+  size_t: observed := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4001,8 +4001,8 @@ Handshake согласует параметры и проверяет сторо
   Проверим, успешно ли завершился вызов `mbedtls_ssl_session_reset`.
 
   ```lm2
-  int: status net\tls\mbedtls\mbedtls_ssl_session_reset(ssl)
-  int: succeeded status = 0
+  int: status := net\tls\mbedtls\mbedtls_ssl_session_reset(ssl)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -4077,8 +4077,8 @@ Handshake согласует параметры и проверяет сторо
   Проверим, успешно ли завершился вызов `mbedtls_ssl_cache_remove`.
 
   ```lm2
-  int: status net\tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
-  int: succeeded status = 0
+  int: status := net\tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -4393,8 +4393,8 @@ Handshake согласует параметры и проверяет сторо
   Проверим, успешно ли завершился вызов `mbedtls_ssl_set_session`.
 
   ```lm2
-  int: status net\tls\mbedtls\mbedtls_ssl_set_session(ssl session)
-  int: succeeded status = 0
+  int: status := net\tls\mbedtls\mbedtls_ssl_set_session(ssl session)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -4485,8 +4485,8 @@ Read и write обрабатывают прикладные байты чере�
   Сверим ответ `mbedtls_ssl_check_pending` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed net\tls\mbedtls\mbedtls_ssl_check_pending(ssl)
-  int: matches observed = expected
+  int: observed := net\tls\mbedtls\mbedtls_ssl_check_pending(ssl)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

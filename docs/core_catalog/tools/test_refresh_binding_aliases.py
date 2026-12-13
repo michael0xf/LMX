@@ -23,7 +23,7 @@ def fixture():
                   "                double: x", "                return: double", "                sqrt:",
                   "                    return: c." + prefix + "_sqrt(x)",
                   "        " + prefix + "_double_x :: math\\" + library + "\\double\\x",
-                  "        @" + prefix + "_double_x: sqrt " + body]
+                  "        @" + prefix + "_double_x: sqrt := " + body]
         eid = "capi_" + library
         entries[eid] = {
             "id": eid, "component": "test:" + library, "symbol": prefix + "_sqrt",
@@ -36,7 +36,7 @@ def fixture():
             "data": [{"name": "x", "type": "double"}], "return": "double", "mode": "direct_scalar",
             "help_file": "bindings/help/test.md", "help_anchor": "method-" + eid, "old_routes": [body, alias],
         }
-    lines += ["    @math\\sdl\\SDL_double_x: sqrt math\\sdl\\double\\x\\sqrt"]
+    lines += ["    @math\\sdl\\SDL_double_x: sqrt := math\\sdl\\double\\x\\sqrt"]
     text = "\n".join(lines) + "\n"
     locations = adapters.source_locations(text)
     for row in entries.values():
@@ -88,7 +88,7 @@ class BindingAliasRefreshTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         entries, text = fixture()
         routes, owners = adapters.binding_routes(entries, {})
-        policy = 'C99DefaultBindings:\n    @: choice0 ("math\\\\sqrt";"math\\\\sdl\\\\sqrt")\n'
+        policy = 'C99DefaultBindings:\n    @: choice0 := ("math\\\\sqrt";"math\\\\sdl\\\\sqrt")\n'
         files = {"bindings/math.lm2": text.encode(), "bindings/defaults.lmx": policy.encode(),
                  "bindings/native/test.lmx": b"NativeFacts:\n    []char: retained \"original\"\n",
                  "bindings/help/test.md": b"# Existing help\n"}
@@ -117,8 +117,8 @@ class BindingAliasRefreshTests(unittest.TestCase):
         for name in ("bindings/native/test.lmx", "bindings/help/test.md"):
             self.assertEqual(after[name], before[name])
         source = after["bindings/math.lm2"].decode()
-        self.assertIn("    @math\\sdl\\SDL_double_x: sqrt math\\sdl_sqrt\n", source)
-        self.assertIn("    @math\\cephes\\cephes_double_x: cephes_sqrt math\\cephes\\double\\x\\sqrt\n", source)
+        self.assertIn("    @math\\sdl\\SDL_double_x: sqrt := math\\sdl_sqrt\n", source)
+        self.assertIn("    @math\\cephes\\cephes_double_x: cephes_sqrt := math\\cephes\\double\\x\\sqrt\n", source)
         current = json.loads(gzip.decompress(after[refresh.INDEX]))
         locations = adapters.source_locations(source)
         for eid, row in current["entries"].items():

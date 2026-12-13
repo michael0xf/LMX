@@ -19,16 +19,16 @@ FxSeqAny:
     return: int
     any:
         throws: copy(@FxThrows\predicate)
-        @: sourceItems items
+        @: sourceItems := items
         FxSeqInfo\get(sourceItems)
-        int: count length(sourceItems)
+        int: count := length(sourceItems)
         if: count = 0
             return: 0
-        @: callback accepts
-        int: i 0
+        @: callback := accepts
+        int: i := 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems i)
-            @: value FxApply\apply(callback, FxOne\make(item))
+            @: item := FxSeqRead\read(sourceItems i)
+            @: value := FxApply\apply(callback, FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 return: 1
             i += 1
@@ -40,16 +40,16 @@ FxSeqAll:
     return: int
     all:
         throws: copy(@FxThrows\predicate)
-        @: sourceItems items
+        @: sourceItems := items
         FxSeqInfo\get(sourceItems)
-        int: count length(sourceItems)
+        int: count := length(sourceItems)
         if: count = 0
             return: 1
-        @: callback accepts
-        int: i 0
+        @: callback := accepts
+        int: i := 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems i)
-            @: value FxApply\apply(callback, FxOne\make(item))
+            @: item := FxSeqRead\read(sourceItems i)
+            @: value := FxApply\apply(callback, FxOne\make(item))
             if: FxSeqPredicate\truth(value) = 0
                 return: 0
             i += 1
@@ -61,46 +61,47 @@ FxSeqIndex:
     return: @
     index:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
-        @: sourceItems items
+        @: sourceItems := items
         FxSeqInfo\get(sourceItems)
-        int: count length(sourceItems)
+        int: count := length(sourceItems)
         if: count = 0
             return: FxNone\none()
-        @: callback accepts
-        int: i 0
+        @: callback := accepts
+        int: i := 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems i)
-            @: value FxApply\apply(callback, FxOne\make(item))
+            @: item := FxSeqRead\read(sourceItems i)
+            @: value := FxApply\apply(callback, FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
                 return: FxSome\some(value := (i FxRecordOperands\record))
             i += 1
         return: FxNone\none()
 
 FxRecordOperands:
+    lmx: T
     @: left
-    int: depth
-    const: int: PRIORITY sys\priority("+")
+    operatorPriority: "+"
+    required: left
     return: @
     record:
         return: left
 
 FxMaybe:
-    int: present 0
-    @: value 0
+    int: present := 0
+    @: value := 0
 
 FxSome:
     @: value
     return: @FxMaybe
     some:
-        @: result (int: present 0; @: value 0)
-        result\present := 1
-        result\value := value
+        @: result := (int: present := 0; @: value := 0)
+        result\int\present := 1
+        result\@\value := value
         return: result
 
 FxNone:
     return: @FxMaybe
     none:
-        return: (int: present 0; @: value 0)
+        return: (int: present := 0; @: value := 0)
 ```
 
 ## Common Lisp: отдельная реализация того же профиля

@@ -226,8 +226,8 @@ Contexts hold decoder settings and working storage. The same source collection a
   Compare the result of `stb_mod_eucl` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed image\stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
-  int: matches observed = expected
+  int: observed := image\stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -281,9 +281,9 @@ Map index −7 into a ring of three slots. Euclidean division gives a remainder 
 PositiveRemainder:
     return: int
     run:
-        int: dividend -7
-        int: divisor 3
-        int: quotient image\stb\stb_div_eucl(dividend divisor)
+        int: dividend := -7
+        int: divisor := 3
+        int: quotient := image\stb\stb_div_eucl(dividend divisor)
         return: dividend - quotient * divisor
 ```
 
@@ -338,8 +338,8 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   Save the address returned by `spng_strerror` and check it before accessing the data.
 
   ```lm2
-  const: @char: address image\libspng\spng_strerror(err)
-  int: hasAddress address != 0
+  const: @char: address := image\libspng\spng_strerror(err)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -996,8 +996,8 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   Compare the result of `njGetHeight` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured image\nanojpeg\njGetHeight()
-  int: atLeast16 measured >= 16
+  int: measured := image\nanojpeg\njGetHeight()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1082,9 +1082,9 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
           Standard\assert(image\nanojpeg\njDecode(@SystemsFixtures\jpeg[0] length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
           Standard\assert(image\nanojpeg\njGetWidth() = 8 && image\nanojpeg\njGetHeight() = 8 && image\nanojpeg\njIsColor() = 0)
           Standard\assert(image\nanojpeg\njGetImageSize() = 64)
-          @uchar: pixels image\nanojpeg\njGetImage()
+          @uchar: pixels := image\nanojpeg\njGetImage()
           Standard\assert(pixels != 0)
-          int: i 0
+          int: i := 0
           while: i < 64
               Standard\assert(pixels[i] = 128)
               i += 1
@@ -1147,13 +1147,13 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   MoreSystemsSpngDecode:
       return: int
       run:
-          @image\libspng\spng_ctx: context image\libspng\spng_ctx_new(0)
+          @image\libspng\spng_ctx: context := image\libspng\spng_ctx_new(0)
           Standard\assert(context != 0)
           Standard\assert(image\libspng\spng_set_png_buffer(context @SystemsFixtures\png[0] length(SystemsFixtures\png)) = 0)
-          size_t: size 0
+          size_t: size := 0
           Standard\assert(image\libspng\spng_decoded_image_size(context SpngNative\SPNG_FMT_RGBA8() @size) = 0 && size = 8)
           [8]uchar: pixels
-          []uchar: expected [255 0 0 255 0 255 0 128]
+          []uchar: expected := [255 0 0 255 0 255 0 128]
           Standard\assert(image\libspng\spng_decode_image(context @pixels[0] 8 SpngNative\SPNG_FMT_RGBA8() 0) = 0)
           Standard\assert(Standard\memcmp(@pixels[0] @expected[0] 8) = 0)
           image\libspng\spng_ctx_free(context)
@@ -1692,7 +1692,7 @@ After `njInit`, decode a 16 × 8 JPEG successfully. Find the horizontal boundary
 ImageCentre:
     return: int
     run:
-        int: width image\nanojpeg\njGetWidth()
+        int: width := image\nanojpeg\njGetWidth()
         return: width / 2
 ```
 
@@ -1749,8 +1749,8 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
   Save the address returned by `stb_include_string` and check it before accessing the data.
 
   ```lm2
-  @char: address image\stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
-  int: hasAddress address != 0
+  @char: address := image\stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2028,8 +2028,8 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
   Record the answer from `stbi_is_hdr` and count true results.
 
   ```lm2
-  int: matches 0
-  int: flag image\stb\stbi_is_hdr(filename)
+  int: matches := 0
+  int: flag := image\stb\stbi_is_hdr(filename)
   if: flag
       matches += 1
   ```
@@ -2102,8 +2102,8 @@ SelectIcon:
     @image\libnsbmp\ico_collection: icons
     return: @image\libnsbmp\bmp_image
     run:
-        uint16_t: width 32
-        uint16_t: height 32
+        uint16_t: width := 32
+        uint16_t: height := 32
         return: image\libnsbmp\ico_find(icons width height)
 ```
 
@@ -2138,8 +2138,8 @@ The result points to the matching image in the collection. Keep the collection a
   Save the address returned by `strkey` and check it before accessing the data.
 
   ```lm2
-  @char: address image\stb\strkey(n)
-  int: hasAddress address != 0
+  @char: address := image\stb\strkey(n)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

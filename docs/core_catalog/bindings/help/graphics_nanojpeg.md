@@ -11,7 +11,7 @@ After `njInit`, decode a 16 × 8 JPEG successfully. Find the horizontal boundary
 ImageCentre:
     return: int
     run:
-        int: width image\nanojpeg\njGetWidth()
+        int: width := image\nanojpeg\njGetWidth()
         return: width / 2
 ```
 
@@ -125,8 +125,8 @@ image\nanojpeg\njGetHeight()
 Compare the result of `njGetHeight` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured image\nanojpeg\njGetHeight()
-int: atLeast16 measured >= 16
+int: measured := image\nanojpeg\njGetHeight()
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -273,9 +273,9 @@ MoreSystemsJpegGray:
         Standard\assert(image\nanojpeg\njDecode(@SystemsFixtures\jpeg[0] length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
         Standard\assert(image\nanojpeg\njGetWidth() = 8 && image\nanojpeg\njGetHeight() = 8 && image\nanojpeg\njIsColor() = 0)
         Standard\assert(image\nanojpeg\njGetImageSize() = 64)
-        @uchar: pixels image\nanojpeg\njGetImage()
+        @uchar: pixels := image\nanojpeg\njGetImage()
         Standard\assert(pixels != 0)
-        int: i 0
+        int: i := 0
         while: i < 64
             Standard\assert(pixels[i] = 128)
             i += 1

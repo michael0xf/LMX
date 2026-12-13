@@ -11,7 +11,7 @@ TIFF LogL10 reserves code zero for black. Convert that code to linear luminance.
 BlackLuminance:
     return: double
     run:
-        int: sample 0
+        int: sample := 0
         return: image\tiff\libtiff\LogL10toY(sample)
 ```
 
@@ -174,8 +174,8 @@ image\tiff\libtiff\LogL16toY(input_arg1)
 Measure how far the result of `LogL16toY` lies from `reference`.
 
 ```lm2
-double: observed image\tiff\libtiff\LogL16toY(inputInt1)
-double: difference observed - reference
+double: observed := image\tiff\libtiff\LogL16toY(inputInt1)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1051,8 +1051,8 @@ image\tiff\libtiff\TIFFDataWidth(input_arg1)
 Compare the result of `TIFFDataWidth` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured image\tiff\libtiff\TIFFDataWidth(inputTIFFDataType1)
-int: atLeast16 measured >= 16
+int: measured := image\tiff\libtiff\TIFFDataWidth(inputTIFFDataType1)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -1739,8 +1739,8 @@ image\tiff\libtiff\TIFFFileno(input_arg1)
 A TIFF file was opened through file descriptor `original`. Check which descriptor is associated with `tiff`.
 
 ```lm2
-int: descriptor image\tiff\libtiff\TIFFFileno(tiff)
-int: sameFileDescriptor descriptor = original
+int: descriptor := image\tiff\libtiff\TIFFFileno(tiff)
+int: sameFileDescriptor := descriptor = original
 ```
 
 If the descriptor has not been changed since opening, the original number is returned and `sameFileDescriptor` equals 1.
@@ -1845,8 +1845,8 @@ image\tiff\libtiff\TIFFFlush(input_tif)
 Compare the result of `TIFFFlush` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\tiff\libtiff\TIFFFlush(tif)
-int: matches observed = expected
+int: observed := image\tiff\libtiff\TIFFFlush(tif)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2401,8 +2401,8 @@ image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
 Compare the result of `TIFFGetStrileByteCount` with a threshold of 16, including the boundary.
 
 ```lm2
-uint64_t: measured image\tiff\libtiff\TIFFGetStrileByteCount(tif strile)
-int: atLeast16 measured >= 16
+uint64_t: measured := image\tiff\libtiff\TIFFGetStrileByteCount(tif strile)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -2480,8 +2480,8 @@ image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
 Compare the result of `TIFFGetStrileOffset` with a reference value `expected` of the same type.
 
 ```lm2
-uint64_t: observed image\tiff\libtiff\TIFFGetStrileOffset(tif strile)
-int: matches observed = expected
+uint64_t: observed := image\tiff\libtiff\TIFFGetStrileOffset(tif strile)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2558,8 +2558,8 @@ image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
 Compare the result of `TIFFGetTagListCount` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured image\tiff\libtiff\TIFFGetTagListCount(inputTIFF1)
-int: atLeast16 measured >= 16
+int: measured := image\tiff\libtiff\TIFFGetTagListCount(inputTIFF1)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -2671,8 +2671,8 @@ image\tiff\libtiff\TIFFGetVersion()
 Save the address returned by `TIFFGetVersion` and check it before accessing the data.
 
 ```lm2
-const: @char: address image\tiff\libtiff\TIFFGetVersion()
-int: hasAddress address != 0
+const: @char: address := image\tiff\libtiff\TIFFGetVersion()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2923,8 +2923,8 @@ image\tiff\libtiff\TIFFIsTiled(input_arg1)
 Record the answer from `TIFFIsTiled` and count true results.
 
 ```lm2
-int: matches 0
-int: flag image\tiff\libtiff\TIFFIsTiled(inputTIFF1)
+int: matches := 0
+int: flag := image\tiff\libtiff\TIFFIsTiled(inputTIFF1)
 if: flag
     matches += 1
 ```
@@ -3866,8 +3866,8 @@ image\tiff\libtiff\TIFFReadDirectory(input_tif)
 Compare the result of `TIFFReadDirectory` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\tiff\libtiff\TIFFReadDirectory(tif)
-int: matches observed = expected
+int: observed := image\tiff\libtiff\TIFFReadDirectory(tif)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4158,8 +4158,8 @@ image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
 Compare the result of `TIFFReadRGBAStrip` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\tiff\libtiff\TIFFReadRGBAStrip(inputTIFF1 inputUint32T2 inputUint32T3)
-int: matches observed = expected
+int: observed := image\tiff\libtiff\TIFFReadRGBAStrip(inputTIFF1 inputUint32T2 inputUint32T3)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4406,10 +4406,10 @@ include: "fixtures/more_data_tiff_scanline.lm3"
 TiffScanline:
     return: int
     run:
-        @Standard\File: file Standard\fopen("pixels.tif", "wb")
+        @Standard\File: file := Standard\fopen("pixels.tif", "wb")
         Standard\assert(file != 0 && Standard\fwrite(@TiffScanlineFixture\bytes[0], 1, 124, file) = 124)
         Standard\assert(Standard\fclose(file) = 0)
-        @image\tiff\libtiff\TIFF: tiffImage image\tiff\TIFFOpen("pixels.tif", "r")
+        @image\tiff\libtiff\TIFF: tiffImage := image\tiff\TIFFOpen("pixels.tif", "r")
         [2]uint8_t: pixels
         Standard\assert(tiffImage != 0 && image\tiff\TIFFScanlineSize(tiffImage) = 2)
         Standard\assert(image\tiff\TIFFReadScanline(tiffImage, @pixels[0], 0, 0) = 1)
@@ -5604,8 +5604,8 @@ image\tiff\libtiff\TIFFTileSize64(input_tif)
 Compare the result of `TIFFTileSize64` with a threshold of 16, including the boundary.
 
 ```lm2
-uint64_t: measured image\tiff\libtiff\TIFFTileSize64(tif)
-int: atLeast16 measured >= 16
+uint64_t: measured := image\tiff\libtiff\TIFFTileSize64(tif)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -6175,8 +6175,8 @@ image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
 Compare the result of `TIFFWriteDirectory` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\tiff\libtiff\TIFFWriteDirectory(inputTIFF1)
-int: matches observed = expected
+int: observed := image\tiff\libtiff\TIFFWriteDirectory(inputTIFF1)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6647,8 +6647,8 @@ image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
 Compare the result of `uv_decode` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\tiff\libtiff\uv_decode(inputDouble1 inputDouble2 inputInt3)
-int: matches observed = expected
+int: observed := image\tiff\libtiff\uv_decode(inputDouble1 inputDouble2 inputInt3)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6691,8 +6691,8 @@ image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
 Compare the result of `uv_encode` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\tiff\libtiff\uv_encode(inputDouble1 inputDouble2 inputInt3)
-int: matches observed = expected
+int: observed := image\tiff\libtiff\uv_encode(inputDouble1 inputDouble2 inputInt3)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

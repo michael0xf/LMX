@@ -15,7 +15,7 @@ ReadMp3Frame:
     @audio\dr_mp3\drmp3dec_frame_info: information
     return: int
     run:
-        int: size 16
+        int: size := 16
         return: audio\dr_mp3\drmp3dec_decode_frame(decoder data size samples information)
 ```
 
@@ -1092,7 +1092,7 @@ include: "../bindings/standard.lm2"
 MoreSystemsMp3PcmQuantize:
     return: int
     run:
-        []float: samples [-1.0, -0.5, 0.0, 0.5, 1.0]
+        []float: samples := [-1.0, -0.5, 0.0, 0.5, 1.0]
         [5]short: pcm
         audio\dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
         Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)

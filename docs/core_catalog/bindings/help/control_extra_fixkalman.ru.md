@@ -437,8 +437,8 @@ math\filter\fixkalman\kalman_get_input_vector(input_kf)
 Сохраним адрес, возвращённый `kalman_get_input_vector`, и проверим его перед обращением к данным.
 
 ```lm2
-@math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16: address math\filter\fixkalman\kalman_get_input_vector(kf)
-int: hasAddress address != 0
+@math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16: address := math\filter\fixkalman\kalman_get_input_vector(kf)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

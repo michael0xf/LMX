@@ -11,8 +11,8 @@
 PaddingToPowerOfTwo:
     return: int
     run:
-        int: samples 17
-        int: length math\transform\pffft\pffft_next_power_of_two(samples)
+        int: samples := 17
+        int: length := math\transform\pffft\pffft_next_power_of_two(samples)
         return: length - samples
 ```
 
@@ -372,7 +372,7 @@ math\transform\pffft\pffft_is_power_of_two(input_N)
 BlockLength:
     return: int
     run:
-        int: samples 768
+        int: samples := 768
         return: math\transform\pffft\pffft_is_power_of_two(samples)
 ```
 
@@ -449,8 +449,8 @@ math\transform\pffft\pffft_min_fft_size(input_transform)
 Сравним результат `pffft_min_fft_size` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured math\transform\pffft\pffft_min_fft_size(transform)
-int: atLeast16 measured >= 16
+int: measured := math\transform\pffft\pffft_min_fft_size(transform)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -726,12 +726,12 @@ include: "../bindings/extensions/numeric_extra_pffft.lm2"
 RealFftRoundtrip:
     return: int
     run:
-        @math\transform\pffft\PFFFT_Setup: plan math\transform\pffft_new_setup(32 PffftNative\realTransform())
-        @float: input math\transform\pffft_aligned_malloc(32 * sizeof(float))
-        @float: spectrum math\transform\pffft_aligned_malloc(32 * sizeof(float))
-        @float: output math\transform\pffft_aligned_malloc(32 * sizeof(float))
+        @math\transform\pffft\PFFFT_Setup: plan := math\transform\pffft_new_setup(32 PffftNative\realTransform())
+        @float: input := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+        @float: spectrum := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+        @float: output := math\transform\pffft_aligned_malloc(32 * sizeof(float))
         Standard\assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
-        int: i 0
+        int: i := 0
         while: i < 32
             input[i] := 1
             i := i + 1
@@ -1348,7 +1348,7 @@ math\transform\pffft\pffftd_next_power_of_two(input_N)
 TransformLength:
     return: int
     run:
-        int: samples 1000
+        int: samples := 1000
         return: math\transform\pffft\pffftd_next_power_of_two(samples)
 ```
 

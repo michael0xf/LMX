@@ -31,8 +31,8 @@ Arithmetic:
 ApplyProbe:
     return: int
     run:
-        @: chosen @Arithmetic\twice
-        int: first chosen(7)
+        @: chosen := @Arithmetic\twice
+        int: first := chosen(7)
         chosen := @Arithmetic\plusOne
         return: first * 100 + chosen(7)
 ```
@@ -105,9 +105,9 @@ Candidate:
 SignatureProbe:
     return: int
     run:
-        @PairOperation: selected @Candidate\encode
-        int: first selected(a := 2, b := 7)
-        int: second Candidate\encode(a := 2, b := 7)
+        @PairOperation: selected := @Candidate\encode
+        int: first := selected(a := 2, b := 7)
+        int: second := Candidate\encode(a := 2, b := 7)
         return: first * 100 + second
 ```
 
@@ -128,7 +128,7 @@ Candidate:
 SignatureProbe:
     return: int
     run:
-        @PairOperation: selected @Candidate\encode
+        @PairOperation: selected := @Candidate\encode
         return: selected(a := 2, b := 7) * 100 + Candidate\encode(a := 2, b := 7)
 ```
 
@@ -191,23 +191,23 @@ example = let args = Arguments { a = 2, b = 7 }
 
 ```lmx
 CapturePrototype:
-    int: saved 0
-    @: binary 0
+    int: saved := 0
+    @: binary := 0
     inputs:
         int: second
         return: int
         apply:
-            return: node\binary(node\saved second)
+            return: node\binary(node\int\saved second)
 
 Curry:
     @: binary
     int: first
     return: @
     capture:
-        @: instance (merge(@CapturePrototype, ()))
-        @: owner parent(@instance\inputs)
-        owner\saved := first
-        owner\binary := binary
+        @: instance := (merge(@CapturePrototype, ()))
+        @: owner := parent(@instance\inputs)
+        owner\int\saved := first
+        owner\@\binary := binary
         return: @instance\inputs\apply
 
 Addition:
@@ -220,9 +220,9 @@ Addition:
 ClosureProbe:
     return: int
     run:
-        @: add5 Curry\capture(@Addition\add, 5)
-        @: add100 Curry\capture(@Addition\add, 100)
-        int: saved 1000
+        @: add5 := Curry\capture(@Addition\add, 5)
+        @: add100 := Curry\capture(@Addition\add, 100)
+        int: saved := 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
@@ -242,9 +242,9 @@ ClosureProbe:
     return: int
     run:
         throws: copy(@partial\throws)
-        @: add5 partial(@Addition\add, (5))
-        @: add100 partial(@Addition\add, (100))
-        int: saved 1000
+        @: add5 := partial(@Addition\add, (5))
+        @: add100 := partial(@Addition\add, (100))
+        int: saved := 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
@@ -311,13 +311,13 @@ Addition:
 DefaultProbe:
     return: int
     run:
-        int: y 100
-        @: fiveContext (merge(@Addition, (int: y 5)))
-        @: add5 fiveContext\add
-        int: first add5(1)
-        int: second add5(1, y := 25)
-        int: third add5(1, y := 0)
-        int: fourth add5(1)
+        int: y := 100
+        @: fiveContext := (merge(@Addition, (int: y := 5)))
+        @: add5 := fiveContext\add
+        int: first := add5(1)
+        int: second := add5(1, y := 25)
+        int: third := add5(1, y := 0)
+        int: fourth := add5(1)
         return: first * 1000000 + second * 10000 + third * 100 + fourth
 ```
 
@@ -336,9 +336,9 @@ Addition:
 DefaultProbe:
     return: int
     run:
-        int: y 100
-        @: fiveContext (merge(@Addition, (int: y 5)))
-        @: add5 fiveContext\add
+        int: y := 100
+        @: fiveContext := (merge(@Addition, (int: y := 5)))
+        @: add5 := fiveContext\add
         return: add5(1) * 1000000 + add5(1, y := 25) * 10000 + add5(1, y := 0) * 100 + add5(1)
 ```
 
@@ -394,24 +394,24 @@ example = map (addWithDefault 1) [Nothing, Just 25, Just 0, Nothing]
 
 ```lmx
 Source:
-    dynamic: int: y 5
+    dynamic: int: y := 5
     methods:
         int: x
         return: int
         contextual:
             return: x + y
         lexical:
-            @: owner parent()
+            @: owner := parent()
             return: x + owner\dynamic\y
 
 BindingProbe:
     return: int
     run:
-        @: copied (merge(@Source, ()))
+        @: copied := (merge(@Source, ()))
         Source\dynamic\y := 8
-        int: y 25
-        int: a copied\methods\contextual(1)
-        int: b copied\methods\lexical(1)
+        int: y := 25
+        int: a := copied\methods\contextual(1)
+        int: b := copied\methods\lexical(1)
         return: a * 100 + b
 ```
 
@@ -421,22 +421,22 @@ BindingProbe:
 
 ```lmx
 Source:
-    dynamic: int: y 5
+    dynamic: int: y := 5
     methods:
         int: x
         return: int
         contextual:
             return: x + y
         lexical:
-            @: owner parent()
+            @: owner := parent()
             return: x + owner\dynamic\y
 
 BindingProbe:
     return: int
     run:
-        @: copied (merge(@Source, ()))
+        @: copied := (merge(@Source, ()))
         Source\dynamic\y := 8
-        int: y 25
+        int: y := 25
         return: copied\methods\contextual(1) * 100 + copied\methods\lexical(1)
 ```
 
@@ -512,9 +512,9 @@ Functions:
 CompositionProbe:
     return: int
     run:
-        int: first Functions\twice(4)
+        int: first := Functions\twice(4)
         first := Functions\next(first)
-        int: second Functions\next(4)
+        int: second := Functions\next(4)
         second := Functions\twice(second)
         return: first * 100 + second
 ```
@@ -601,11 +601,11 @@ RawOps:
         return: sys\eval(left) + sys\eval(left)
 
 Meter:
-    int: calls 0
+    int: calls := 0
     return: int
     next:
-        node\calls += 1
-        return: node\calls
+        node\int\calls += 1
+        return: node\int\calls
 
 Evaluation:
     return: int
@@ -696,7 +696,7 @@ StateProbe:
     @: action
     return: int
     run:
-        dynamic: int: y 0
+        dynamic: int: y := 0
         action()
         return: y
 ```
@@ -773,18 +773,18 @@ Cycles:
             body()
 
 Numbers:
-    int: position 0
+    int: position := 0
     return: int
     next:
         throws: Stop
-        if: node\position >= 3
+        if: node\int\position >= 3
             throw: Stop()
-        node\position += 1
-        return: node\position
+        node\int\position += 1
+        return: node\int\position
     demo:
-        node\position := 0
-        int: total 0
-        Cycles\iterate: int: item Numbers\next()
+        node\int\position := 0
+        int: total := 0
+        Cycles\iterate: int: item := Numbers\next()
             item *= 2
             total += item
         return: total
@@ -861,18 +861,18 @@ example = do
 
 ```lmx
 RecordModel:
-    int: width 2
-    int: height 3
+    int: width := 2
+    int: height := 3
 
 RecordPatch:
-    int: height 5
-    int: depth 7
+    int: height := 5
+    int: depth := 7
 
 MergeProbe:
     return: int
     run:
-        @: result (merge(@RecordModel, @RecordPatch))
-        return: result\width * 100 + result\height * 10 + result\depth
+        @: result := (merge(@RecordModel, @RecordPatch))
+        return: result\int\width * 100 + result\int\height * 10 + result\int\depth
 ```
 
 [Полный исходник](examples/haskell_comparision/source/lmx/procedural/R01.lm3). 186 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
@@ -881,18 +881,18 @@ MergeProbe:
 
 ```lmx
 RecordModel:
-    int: width 2
-    int: height 3
+    int: width := 2
+    int: height := 3
 
 RecordPatch:
-    int: height 5
-    int: depth 7
+    int: height := 5
+    int: depth := 7
 
 MergeProbe:
     return: int
     run:
-        @: result derive(@RecordModel, @RecordPatch)
-        return: result\width * 100 + result\height * 10 + result\depth
+        @: result := derive(@RecordModel, @RecordPatch)
+        return: result\int\width * 100 + result\int\height * 10 + result\int\depth
 ```
 
 [Полный исходник](examples/haskell_comparision/source/lmx/R01.lm3). 185 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
@@ -954,14 +954,14 @@ example = extended Map.! "width" * 100
 
 ```lmx
 Pair:
-    int: first 2
-    int: second 7
+    int: first := 2
+    int: second := 7
 
 StreamProbe:
     return: int
     run:
-        int: a 0
-        int: b 0
+        int: a := 0
+        int: b := 0
         (a b) := (copy(@Pair))
         return: a * 10 + b
 ```
@@ -1024,7 +1024,7 @@ example = case fieldStream (Pair 2 7) of
 
 ```lmx
 Provider:
-    int: value 7
+    int: value := 7
     return: int
     read:
         return: value
@@ -1033,11 +1033,11 @@ ImportProbe:
     return: int
     run:
         import: Provider
-        int: value 99
-        int: original read()
-        @: copied (merge(@Provider, ()))
-        @: copiedOwner parent(@copied\read)
-        copiedOwner\value := 12
+        int: value := 99
+        int: original := read()
+        @: copied := (merge(@Provider, ()))
+        @: copiedOwner := parent(@copied\read)
+        copiedOwner\int\value := 12
         return: original * 100 + copied\read()
 ```
 
@@ -1112,29 +1112,29 @@ example = do
 
 ```lmx
 ReadSource:
-    int: calls 0
+    int: calls := 0
     return: int
     next:
-        node\calls += 1
-        return: 40 + node\calls
+        node\int\calls += 1
+        return: 40 + node\int\calls
 
 ComputedInput:
-    int: value ReadSource\next()
+    int: value := ReadSource\next()
     return: int
     changeLocal:
-        int: seen value
+        int: seen := value
         value := 99
         return: seen
 
 LocalProbe:
     return: int
     run:
-        ReadSource\calls := 0
-        int: first ComputedInput\changeLocal()
-        int: second ComputedInput\changeLocal()
+        ReadSource\int\calls := 0
+        int: first := ComputedInput\changeLocal()
+        int: second := ComputedInput\changeLocal()
         return: first * 100 + second
     explicitInitialization:
-        ReadSource\calls := 0
+        ReadSource\int\calls := 0
         int: i
         i := ReadSource\next()
         i += 3
@@ -1212,17 +1212,17 @@ example = do
 
 ```lmx
 SharedValue:
-    int: value 7
+    int: value := 7
 
 SharedPair:
-    @: left @SharedValue
-    @: right @SharedValue
+    @: left := @SharedValue
+    @: right := @SharedValue
 SharingProbe:
     return: int
     run:
-        @: copied (merge(@SharedPair, ()))
-        copied\left\value := 21
-        return: copied\right\value * 100 + SharedValue\value
+        @: copied := (merge(@SharedPair, ()))
+        copied\@\left\value := 21
+        return: copied\@\right\value * 100 + SharedValue\int\value
 ```
 
 [Общий исходник](examples/haskell_comparision/source/lmx/R06a.lm3). Обе формы используют этот текст. 196 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
@@ -1288,16 +1288,16 @@ example = do
 
 ```lmx
 Ring:
-    int: value 3
-    @: self 0
+    int: value := 3
+    @: self := 0
 
 CycleProbe:
     return: int
     run:
-        Ring\self := @Ring
-        @: copied (merge(@Ring, ()))
-        copied\self\value := 8
-        return: copied\self\value * 10 + Ring\value
+        Ring\@\self := @Ring
+        @: copied := (merge(@Ring, ()))
+        copied\@\self\value := 8
+        return: copied\@\self\value * 10 + Ring\int\value
 ```
 
 [Общий исходник](examples/haskell_comparision/source/lmx/R06b.lm3). Обе формы используют этот текст. 146 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
@@ -1444,12 +1444,12 @@ UninitializedGraph:
         number := 5
         return: number
     graphWrite:
-        UninitializedGraph\number := 5
-        return: UninitializedGraph\number
+        UninitializedGraph\int\number := 5
+        return: UninitializedGraph\int\number
 
 ReadyValues:
-    int: number 0
-    @: reference 0
+    int: number := 0
+    @: reference := 0
 ```
 
 [Общий исходник](examples/haskell_comparision/source/lmx/R09.lm3). Обе формы используют этот текст. 189 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
@@ -1521,18 +1521,18 @@ readyReference = Ready Nothing
 
 ```lmx
 Slots:
-    int: x 1
-    int: y 2
+    int: x := 1
+    int: y := 2
 
 Replacement:
-    int: z 9
+    int: z := 9
 
 SlotProbe:
     return: int
     run:
-        @: same @Slots
+        @: same := @Slots
         same[1] := Replacement[0]
-        return: length(@Slots) * 100 + Slots\z
+        return: length(@Slots) * 100 + Slots\int\z
 ```
 
 [Общий исходник](examples/haskell_comparision/source/lmx/A01.lm3). Обе формы используют этот текст. 128 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
@@ -1603,11 +1603,11 @@ TicketCode:
     accepts:
         if: length(candidate) != 5
             return: 0
-        int: i 0
+        int: i := 0
         while: i < 5
             if: i != 2
-                char: first '0'
-                char: last '9'
+                char: first := '0'
+                char: last := '9'
                 if: i < 2
                     first := 'A'
                     last := 'Z'
@@ -1693,22 +1693,22 @@ Measurement:
     biased:
         return: sample() + 1
     readsTwice:
-        int: discarded read()
+        int: discarded := read()
         return: sample()
 
 SamplingCheck:
     @: candidate
-    int: calls 0
+    int: calls := 0
     return: int
     fixedRead:
-        node\calls += 1
+        node\int\calls += 1
         return: 7
     check:
-        node\calls := 0
-        int: result candidate(gain := 4, read := fixedRead)
+        node\int\calls := 0
+        int: result := candidate(gain := 4, read := fixedRead)
         if: result != 28
             return: 0
-        return: node\calls = 1
+        return: node\int\calls = 1
 ```
 
 [Полный исходник](examples/haskell_comparision/source/lmx/procedural/V03.lm3). 309 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
@@ -1725,20 +1725,20 @@ Measurement:
     biased:
         return: sample() + 1
     readsTwice:
-        int: discarded read()
+        int: discarded := read()
         return: sample()
 
 SamplingCheck:
     @: candidate
-    int: calls 0
+    int: calls := 0
     return: int
     fixedRead:
-        node\calls += 1
+        node\int\calls += 1
         return: 7
     check:
-        node\calls := 0
-        int: result candidate(gain := 4, read := fixedRead)
-        return: result = 28 && node\calls = 1
+        node\int\calls := 0
+        int: result := candidate(gain := 4, read := fixedRead)
+        return: result = 28 && node\int\calls = 1
 ```
 
 [Полный исходник](examples/haskell_comparision/source/lmx/V03.lm3). 299 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
@@ -1885,43 +1885,43 @@ check candidate = (candidate >> pure 0) `catch` (\NoSample -> pure 1)
 ```lmx
 Indicator:
     int: command
-    int: fault 0
-    int: commanded 0
-    int: sensed 0
-    int: writes 0
-    int: reads 0
-    int: trace 0
+    int: fault := 0
+    int: commanded := 0
+    int: sensed := 0
+    int: writes := 0
+    int: reads := 0
+    int: trace := 0
     return: int
     mark:
-        node\trace := node\trace * 10 + command
+        node\int\trace := node\int\trace * 10 + command
         return: 1
     set:
-        node\commanded := command
-        node\writes += 1
+        node\int\commanded := command
+        node\int\writes += 1
         mark(command)
-        if: node\fault = 0
-            node\sensed := command
-        if: node\fault = 1
-            node\sensed := 0
-        if: node\fault = 2
-            node\sensed := 1
+        if: node\int\fault = 0
+            node\int\sensed := command
+        if: node\int\fault = 1
+            node\int\sensed := 0
+        if: node\int\fault = 2
+            node\int\sensed := 1
         return: 1
     observe:
-        node\reads += 1
+        node\int\reads += 1
         mark(2)
-        return: node\sensed
+        return: node\int\sensed
 
 Commissioning:
     @: candidate
     int: command
     return: int
     cycle:
-        int: ack candidate\set(command := command)
-        int: seen candidate\observe()
+        int: ack := candidate\set(command := command)
+        int: seen := candidate\observe()
         return: ack = 1 && seen = command
     check:
-        int: on cycle(candidate := candidate, command := 1)
-        int: off cycle(candidate := candidate, command := 0)
+        int: on := cycle(candidate := candidate, command := 1)
+        int: off := cycle(candidate := candidate, command := 0)
         return: on && off
 ```
 
@@ -2008,14 +2008,14 @@ check candidate = do
 
 ```lmx
 Counter:
-    int: value 0
+    int: value := 0
     int: delta
     return: int
     add:
-        node\value += delta
+        node\int\value += delta
         return: read()
     read:
-        return: node\value
+        return: node\int\value
 ```
 
 [Общий исходник](examples/haskell_comparision/source/lmx/M01.lm3). Обе формы используют этот текст. 93 непробельных символов; 9 непустых строк. Все объявления и Throws включены.
@@ -2082,10 +2082,10 @@ counterLoop inbox value = do
 
 ```lmx
 Lamp:
-    int: state 0
+    int: state := 0
     int: command
     set:
-        node\state := command
+        node\int\state := command
 ```
 
 [Общий исходник](examples/haskell_comparision/source/lmx/M05.lm3). Обе формы используют этот текст. 49 непробельных символов; 5 непустых строк. Все объявления и Throws включены.
@@ -2170,7 +2170,7 @@ lampLoop inbox state = do
 | --- | --- |
 | `Context: ... method: ...` в DATA | `method` — обычная Structure. При её вызове DATA берётся из её фактического `parent`, здесь `Context`; та же головная форма в CODE является обычным вызовом |
 | `Unary :: (int: x; return: int)` | Именованное описание позиционной сигнатуры; исполняемого тела здесь нет |
-| `@: p @Context\method` | Ссылка на существующую Structure без вызова; `p(...)` — отдельный вызов |
+| `@: p := @Context\method` | Ссылка на существующую Structure без вызова; `p(...)` — отдельный вызов |
 | `copy(@A)` / `merge(@A @B)` | Потоки скопированных / объединённых полей. Один структурный результат записывается `(copy(@A))` / `(merge(@A @B))` |
 | Обычное `x` / принимающий `dynamic` / `node\x` | Без пометки принимающего имени действует лексическое разрешение. `dynamic` разрешает приоритет одноимённого поля namespace вызывающего. Для чтения и автозаполнения источник может быть обычным; непосредственная динамическая запись требует `dynamic` у source-поля и обычного допуска лексической записи. `node\` явно выбирает лексический источник; это не «подняться на одного родителя» |
 | Присваивание локальному месту | Меняет значение текущей активации. Оно не заменяет своим результатом исходный инициализатор и не создаёт новое поле |
@@ -2194,7 +2194,7 @@ lampLoop inbox state = do
 
 Граф сохраняет программу как данные: её объявления, выражения, вложенные структуры и группы. Поэтому к коду можно обратиться обычным путём, изучить его или изменить. Базовые примитивы и массивы примитивов построитель записывает как готовые значения соответствующего типа.
 
-Вызов и его результат — разные вещи. Например, в `int: i findValue()` граф хранит объявление и написанный вызов `findValue()`. Во время исполнения появляется рабочее значение `i`. Присваивание этой локальной переменной меняет рабочее значение, сохраняя исходную форму программы.
+Вызов и его результат — разные вещи. Например, в `int: i := findValue()` граф хранит объявление и написанный вызов `findValue()`. Во время исполнения появляется рабочее значение `i`. Присваивание этой локальной переменной меняет рабочее значение, сохраняя исходную форму программы.
 
 Изменение самого графа должно быть явным. У записи `uninit:T` ещё нет места с готовым значением, поэтому локальное присваивание не позволяет записать число в такую исходную запись. Как изменять хранимые поля и исполняемые фрагменты, объясняют [правила присваивания в граф](../LMX_semantics.ru.md#graph-fragment-assignment) и примеры R09–R10.
 
@@ -2356,9 +2356,9 @@ Haskell-обратный аналог для показанного `Expr` — �
 
 Тип и все его постфиксы находятся слева от двоеточия: `@Model: p`, `@int: left`,
 `[]Model: arr`, `[]int: values`. Явная квадратная инициализация допускает имя
-либо безымянное значение: `[]Model: arr [Model Model]`, `[]Model: [Model Model]`,
-`[]int: values [1 2 3]`, `[]int: [1 2 3]`. Сочетания ссылок и массивов сохраняют
-порядок постфиксов и обычный тип элементов. `@: value expression` остаётся
+либо безымянное значение: `[]Model: arr := [Model Model]`, `[]Model: [Model Model]`,
+`[]int: values := [1 2 3]`, `[]int: [1 2 3]`. Сочетания ссылок и массивов сохраняют
+порядок постфиксов и обычный тип элементов. `@: value := expression` остаётся
 объявлением общей ссылки на значение, а не способом записать тип после имени.
 [Полные формы и различающие проверки](../TYPE_DECLARATION_FORMS.md).
 
@@ -2511,7 +2511,7 @@ Message — изолированный граф с владением. Испо�
 <a id="m04"></a>
 ### M04. Таймаут считается от отправки; аргументы не вычисляются заново
 
-Подготовка Q2 исполняет `nextX()` и `nextY()` по одному разу, получая `(2,20)`. После отправки исходные локали отправителя меняются на `(99,99)`. Задана форма `timeout: ms: int: time 500`; путь настройки — `timeout\ms\time`, без дополнительного узла `int`.
+Подготовка Q2 исполняет `nextX()` и `nextY()` по одному разу, получая `(2,20)`. После отправки исходные локали отправителя меняются на `(99,99)`. Задана форма `timeout: ms: int: time := 500`; путь настройки — `timeout\ms\time`, без дополнительного узла `int`.
 
 Стенд удерживает ответ до **512 ms** после исходной отправки. Проверяются отдельно исходные аргументы `(2,20)`, неизменная настройка `timeout\ms\time = 500` и фактическое время, переданное обработчику `unanswered`. Истечение может быть обслужено уже после достижения `500 ms`; само удержание ответа до `512 ms` не предписывает точного времени запуска обработчика. В детерминированном варианте стенд впервые обслуживает это ожидание при `512 ms`, и тогда наблюдаемое время равно `512`, а настройка по-прежнему `500`. Счётчики производителей остаются по **1**. Подготовка описания до отправки не является началом этого интервала.
 
@@ -2728,7 +2728,7 @@ runghc examples/haskell_comparision/Analogies.hs
 
 **Ожидается:** DefaultProbe\run() → 6260106 (6,26,1,6).
 
-**Связь двух форм.** Обе текущие записи сохраняют прямой merge: процедурная явно хранит результаты четырёх вызовов, функциональная сразу собирает их в возвращаемое значение. `bindFields(@Addition\add, (int: y 5))` — дополнительный общий способ объединить создание копии и выбор метода; для пояснения этой замены третья копия всей программы не нужна.
+**Связь двух форм.** Обе текущие записи сохраняют прямой merge: процедурная явно хранит результаты четырёх вызовов, функциональная сразу собирает их в возвращаемое значение. `bindFields(@Addition\add, (int: y := 5))` — дополнительный общий способ объединить создание копии и выбор метода; для пояснения этой замены третья копия всей программы не нужна.
 
 **Граница сравнения.** Обычный merge создаёт копию с готовым y=5; явные y=25 и y=0 заменяют default только в соответствующем вызове. Имена, четыре вызова и результат сохранены; тонкий bindFields описан одной заменой, без повторной программы.
 
@@ -2740,7 +2740,7 @@ runghc examples/haskell_comparision/Analogies.hs
 
 На свежем источнике результат — **2606**: `contextual(1)` получает `25` через видимое принимающее объявление `dynamic: int: y`, а `lexical(1)` читает скопированное `5` по явному пути владельца. Оригинальный `Source\dynamic\y` уже содержит `8`. `copy` сохраняет написанное разрешение принимающего имени; `merge` использует те же обычные правила.
 
-В H05 объявление `y` находится в `Source`, выше непосредственного DATA `methods`; в самом `methods` формалом остаётся `x`. Поэтому `contextual(1, y := 25)` не является допустимой именованной передачей формала этого метода. Причина — место объявления, а не отсутствие у `dynamic` статуса полноценной декларации. Перенос `dynamic: y` в непосредственный parent/DATA сделал бы `y` обычным формальным аргументом с вычисляемым типом. В показанном варианте выполняется чтение: `BindingProbe` объявляет обычное `int: y 25`, без модификатора на стороне источника. `lexical` получает фактического владельца через `parent()` и читает `owner\dynamic\y`.
+В H05 объявление `y` находится в `Source`, выше непосредственного DATA `methods`; в самом `methods` формалом остаётся `x`. Поэтому `contextual(1, y := 25)` не является допустимой именованной передачей формала этого метода. Причина — место объявления, а не отсутствие у `dynamic` статуса полноценной декларации. Перенос `dynamic: y` в непосредственный parent/DATA сделал бы `y` обычным формальным аргументом с вычисляемым типом. В показанном варианте выполняется чтение: `BindingProbe` объявляет обычное `int: y := 25`, без модификатора на стороне источника. `lexical` получает фактического владельца через `parent()` и читает `owner\dynamic\y`.
 
 Удобная Haskell-модель такого динамического источника — явно передаваемое окружение `Env -> Int -> Int`; для лексического варианта — функция, созданная с конкретным `Env`. Это способ представить зависимость, а не утверждение, что Haskell сам использует неявное динамическое связывание. [Основание](../LMX_semantics.ru.md#binding-caller-place).
 
@@ -2782,15 +2782,15 @@ lazy создаёт типизированный nullary-callable и кешир�
 
 ### Пояснения к H08
 
-`StateProbe\run(Context\Own\step)` → **0**. Принимающее объявление `dynamic: int: y` непосредственно в DATA `Own` создаёт собственный формал: при отсутствии actual он получает копию `0` из namespace runner. `StateProbe\run(Context\Free\step)` → **3**. В DATA `Free` собственного `y` нет; для его употребления действует видимое принимающее объявление `dynamic: int: y` у лексического предка `Context`, поэтому выбирается место непосредственного вызывающего. Runner объявляет `dynamic: int: y 0`: это разрешает динамическую запись именно в его source-поле при обычном допуске записи, типа, const/immutable и времени жизни. Эта связь выбрана через `dynamic`; она не является лексическим захватом CODE-локали runner.
+`StateProbe\run(Context\Own\step)` → **0**. Принимающее объявление `dynamic: int: y` непосредственно в DATA `Own` создаёт собственный формал: при отсутствии actual он получает копию `0` из namespace runner. `StateProbe\run(Context\Free\step)` → **3**. В DATA `Free` собственного `y` нет; для его употребления действует видимое принимающее объявление `dynamic: int: y` у лексического предка `Context`, поэтому выбирается место непосредственного вызывающего. Runner объявляет `dynamic: int: y := 0`: это разрешает динамическую запись именно в его source-поле при обычном допуске записи, типа, const/immutable и времени жизни. Эта связь выбрана через `dynamic`; она не является лексическим захватом CODE-локали runner.
 
 Здесь различаются собственное объявление непосредственного DATA и употребление имени с видимым объявлением у предка. Одного отсутствия собственного `y` недостаточно для динамического поиска: принимающее разрешение `dynamic` обязательно. Непомеченное имя использовало бы обычное лексическое разрешение. Явный графовый путь выбирает указанное место по своему договору.
 
 У Haskell чистый переход состояния можно записать `step y = y + 3` и передать новое значение дальше. Действие с общей изменяемой ячейкой потребует явно выбранного механизма состояния, например `IORef` внутри `IO`. LMX допускает обе организации, но точное место записи определяется его правилами связывания.
 
-Дополнительный отрицательный случай: объявить локальное `int: missing` без actual, initializer и доступного лексического или динамического источника, затем потребить его через `int: seen missing`. Обычный допуск отвергает отдельный тип `uninit:int`; выдуманный нуль не появляется. Это условие отсутствия всех источников. Неинициализированная запись графа сама по себе не отменяет доступное место активного лексического DATA; такой положительный случай показан в примерах общего кадра.
+Дополнительный отрицательный случай: объявить локальное `int: missing` без actual, initializer и доступного лексического или динамического источника, затем потребить его через `int: seen := missing`. Обычный допуск отвергает отдельный тип `uninit:int`; выдуманный нуль не появляется. Это условие отсутствия всех источников. Неинициализированная запись графа сама по себе не отменяет доступное место активного лексического DATA; такой положительный случай показан в примерах общего кадра.
 
-Тело `y += 3` записано один раз в `Context\Free\step`. При вызове через `Context\Own\step` оно получает место `y` текущей активации Own, уже заполненное копией значения runner; запись остаётся внутри Own. При прямом вызове оно получает место самого runner. Это намеренная проверка собственного формала и непосредственной записи в caller-place, поэтому принимающие `dynamic` и source-пометка runner сохранены. Единый `StateProbe\run` показывает оба случая без повторения проверочного тела. При замене source-поля runner на обычное `int: y 0` чтение и автозаполнение остаются допустимыми, но непосредственная динамическая запись в это поле не разрешена. Этот отказ не меняет правила явных ссылок, собственных локалей или владения.
+Тело `y += 3` записано один раз в `Context\Free\step`. При вызове через `Context\Own\step` оно получает место `y` текущей активации Own, уже заполненное копией значения runner; запись остаётся внутри Own. При прямом вызове оно получает место самого runner. Это намеренная проверка собственного формала и непосредственной записи в caller-place, поэтому принимающие `dynamic` и source-пометка runner сохранены. Единый `StateProbe\run` показывает оба случая без повторения проверочного тела. При замене source-поля runner на обычное `int: y := 0` чтение и автозаполнение остаются допустимыми, но непосредственная динамическая запись в это поле не разрешена. Этот отказ не меняет правила явных ссылок, собственных локалей или владения.
 
 Полные действующие листинги и обе стилевые метрики: [H08](#h08).
 
@@ -2800,7 +2800,7 @@ Haskell-выражения `sum (map (*2) [1,2,3])` и `sum (take 3 (map (*2) [1
 
 [H09.lm3](examples/haskell_comparision/source/lmx/H09.lm3) снова содержит полный короткий `Cycles\iterate` из 22-Nov. Декларация и связанное тело исполняются обычными вызовами; это прямо описанный авторский пример [текущей нормы](../LMX_semantics.ru.md#declaration-arguments). `Stop` внутри `catch` относится только к источнику; отказ тела не перехватывается и не переименовывается. Отдельный adapter `iterateUntilStop` с `FxCallFailure` остаётся [показан рядом](examples/library_comparisons/h09_iterator_comparision.md), но его другой API отказов не требуется этому сценарию и не получает приоритета только из-за размещения в ядре.
 
-`Numbers\demo()` → **12**. next вызывается **четыре** раза: три значения и один Stop. Тело исполняется **три** раза. Форма `int: item Numbers\next()` сохранена; очередной шаг исполняет её в принимающем корневом namespace, а тело использует полученное место item. Повторного вычисления инициализатора только ради входа в тело нет.
+`Numbers\demo()` → **12**. next вызывается **четыре** раза: три значения и один Stop. Тело исполняется **три** раза. Форма `int: item := Numbers\next()` сохранена; очередной шаг исполняет её в принимающем корневом namespace, а тело использует полученное место item. Повторного вычисления инициализатора только ради входа в тело нет.
 
 Нулевой элемент тоже является элементом. Отдельная серия **−2, 0, 4, Stop**, где тело прибавляет **3** и дважды читает item, даёт **22**, три исполнения тела и четыре вызова шага. Это D-01 из [корпуса](LMX_regression_examples.to_fable.en.md); условие сохранено; локальная реализация цикла полностью включена в общий листинг обеих совпадающих минимальных форм и в каждую из их равных метрик.
 
@@ -2901,7 +2901,7 @@ Haskell-ближайший аналог позиционного обмена �
 
 `Operands\Example\demo()` → **20**, то есть `7 + 13`. Один записанный граф выражения исполняется с двумя входами. Операнд находится по обычному имени метода и структурному DATA-контракту; отдельной регистрации в словаре операторов нет.
 
-Метод `add` соответствует двустороннему шаблону `left`, `depth`, `right`; `right` остаётся одним аргументом. Этот шаблон проверяется раньше односторонних форм. Приоритет задаёт готовое свойство `PRIORITY`, а требование к результату — собственный `return`. [Выбор оператора и группировка](../EXPRESSION_GROUPING.md).
+Первый вход `lmx` получает общий тип операции. `operatorPriority` разделяет левую и правую стороны, по одному аргументу с каждой стороны. Способ применения определяется присутствующими сторонами и `required`. Явный `depth` передают последним по имени.
 
 Вложенный `Example` остаётся собственным фактическим DATA методов `calculate` и `demo`; поля заголовка из внешнего `Operands` не добавляются к их позиционным входам. Контракт данного fixture — бинарное применение `add`: один левый и ровно один правый `int`. Проверка произвольной арности и вариадический обход в этот сценарий не входят.
 
@@ -3010,7 +3010,7 @@ Haskell можно дать явный результат `Either Failure Int` �
 
 Из обсуждения автомобиля берём одну законченно определённую процедуру: включить индикатор, прочитать обратную связь, выключить, снова прочитать. ACK команды и состояние датчика проверяются отдельно.
 
-Для каждой строки стенд создаёт свежую копию `device = (merge(@Indicator, (int: fault F)))`, подставляя конкретное значение `F`, и вызывает `Commissioning\check(candidate := device)`. Это запись подготовки стенда; присваивание без объявления новой переменной не предлагается.
+Для каждой строки стенд создаёт свежую копию `device = (merge(@Indicator, (int: fault := F)))`, подставляя конкретное значение `F`, и вызывает `Commissioning\check(candidate := device)`. Это запись подготовки стенда; присваивание без объявления новой переменной не предлагается.
 
 Счётчики `writes`, `reads`, `trace` и конечные `commanded/sensed` стенд наблюдает у фактического скопированного владельца `parent(device\set)`; `parent(device\observe)` должен указывать на того же владельца. Внешний группирующий контейнер `device` имеет собственные ячейки, поэтому чтение `device\writes` само по себе не заменяет наблюдение состояния, которое меняет `node\writes` в методе. Это следует из [контракта копирования](../LMX_semantics.ru.md#composition).
 

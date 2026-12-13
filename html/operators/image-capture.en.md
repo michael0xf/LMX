@@ -51,8 +51,8 @@ For one frame, acquire it with SDL_AcquireCameraFrame, inspect the pixels and re
   Save the address returned by `AcquireCameraFrame` and check it before accessing the data.
 
   ```lm2
-  @image\capture\sdl\SDL_Surface: address image\capture\sdl\AcquireCameraFrame(camera timestampNS)
-  int: hasAddress address != 0
+  @image\capture\sdl\SDL_Surface: address := image\capture\sdl\AcquireCameraFrame(camera timestampNS)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -592,8 +592,8 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   Compare the result of `GetNumCameraDrivers` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured image\capture\sdl\GetNumCameraDrivers()
-  int: atLeast16 measured >= 16
+  int: measured := image\capture\sdl\GetNumCameraDrivers()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

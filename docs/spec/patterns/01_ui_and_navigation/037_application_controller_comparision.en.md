@@ -14,15 +14,15 @@ Two screens and one event. History, session restoration, back navigation, and tr
 
 ```lmx
 Navigation:
-    int: screen 1
+    int: screen := 1
     int: valid
     return: int
     submit:
-        if: node\screen = 1 && valid != 0
-            node\screen := 2
-        return: node\screen
+        if: node\int\screen = 1 && valid != 0
+            node\int\screen := 2
+        return: node\int\screen
     demo:
-        node\screen := 1
+        node\int\screen := 1
         return: submit(valid := 1)
 ```
 

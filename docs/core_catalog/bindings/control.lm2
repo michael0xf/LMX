@@ -39,7 +39,7 @@ control:
         ---
         pid_mixed_ref_PIDController_float_float_pid_setpoint_measurement_to_float :: control\pid\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float
         pid_ref_PIDController_pid_to_void :: control\pid\ref_PIDController\pid_to_void
-        @pid_ref_PIDController_pid_to_void: PIDController_Init control\pid\ref_PIDController\pid_to_void\PIDController_Init
-        @pid_mixed_ref_PIDController_float_float_pid_setpoint_measurement_to_float: PIDController_Update control\pid\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float\PIDController_Update
-    @control\pid\pid_ref_PIDController_pid_to_void: PIDController_Init control\pid\ref_PIDController\pid_to_void\PIDController_Init
-    @control\pid\pid_mixed_ref_PIDController_float_float_pid_setpoint_measurement_to_float: PIDController_Update control\pid\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float\PIDController_Update
+        @pid_ref_PIDController_pid_to_void: PIDController_Init := control\pid\ref_PIDController\pid_to_void\PIDController_Init
+        @pid_mixed_ref_PIDController_float_float_pid_setpoint_measurement_to_float: PIDController_Update := control\pid\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float\PIDController_Update
+    @control\pid\pid_ref_PIDController_pid_to_void: PIDController_Init := control\pid\ref_PIDController\pid_to_void\PIDController_Init
+    @control\pid\pid_mixed_ref_PIDController_float_float_pid_setpoint_measurement_to_float: PIDController_Update := control\pid\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float\PIDController_Update

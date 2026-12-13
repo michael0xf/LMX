@@ -50,8 +50,8 @@
   Сверим ответ `hid_get_input_report` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed io\device\sdl\hid_get_input_report(dev data length)
-  int: matches observed = expected
+  int: observed := io\device\sdl\hid_get_input_report(dev data length)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -220,8 +220,8 @@
   Сверим ответ `hid_write` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed io\device\sdl\hid_write(dev data length)
-  int: matches observed = expected
+  int: observed := io\device\sdl\hid_write(dev data length)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -365,8 +365,8 @@ Init/exit управляют подсистемой HID без аргумент�
   Сохраним адрес, возвращённый `hid_enumerate`, и проверим его перед обращением к данным.
 
   ```lm2
-  @io\device\sdl\SDL_hid_device_info: address io\device\sdl\hid_enumerate(vendor_id product_id)
-  int: hasAddress address != 0
+  @io\device\sdl\SDL_hid_device_info: address := io\device\sdl\hid_enumerate(vendor_id product_id)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

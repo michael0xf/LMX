@@ -58,9 +58,9 @@ Identifier:
     test:
         if: length(text) = 0 || Ascii\letter(text[0]) = 0
             return: 0
-        int: i 1
+        int: i := 1
         while: i < length(text)
-            char: value text[i]
+            char: value := text[i]
             if: Ascii\letter(value) = 0 && (value < '0' || value > '9') && value != '_'
                 return: 0
             i += 1
@@ -71,11 +71,11 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqPush\append\throws)
-        @: info FxSeqInfo\get(items)
-        @: out FxSeqAllocate\make(info\arrayType 0)
-        int: i 0
+        @: info := FxSeqInfo\get(items)
+        @: out := FxSeqAllocate\make(info\arrayType 0)
+        int: i := 0
         while: i < length(items)
-            @: value FxSeqRead\read(items i)
+            @: value := FxSeqRead\read(items i)
             if: Identifier\test(\value) != 0
                 FxSeqPush\append(out value)
             i += 1
@@ -99,7 +99,7 @@ Example:
     return: @
     run:
         throws: copy(@filter\throws)
-        @: accepted filter(items, @Identifier\test)
+        @: accepted := filter(items, @Identifier\test)
         return: (accepted; length(items) - length(accepted))
 ```
 

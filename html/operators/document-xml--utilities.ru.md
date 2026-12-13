@@ -278,8 +278,8 @@
   Сравним результат `xmlDictSize` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured document\xml\libxml2\xmlDictSize(dict)
-  int: atLeast16 measured >= 16
+  int: measured := document\xml\libxml2\xmlDictSize(dict)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -900,8 +900,8 @@
   Сравним результат `xmlHashSize` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured document\xml\libxml2\xmlHashSize(hash)
-  int: atLeast16 measured >= 16
+  int: measured := document\xml\libxml2\xmlHashSize(hash)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1327,8 +1327,8 @@
   Сравним результат `xmlMemSize` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured document\xml\libxml2\xmlMemSize(ptr)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\xml\libxml2\xmlMemSize(ptr)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1512,8 +1512,8 @@
   Сохраним адрес, возвращённый `xmlGetLastError`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @document\xml\libxml2\xmlError: address document\xml\libxml2\xmlGetLastError()
-  int: hasAddress address != 0
+  const: @document\xml\libxml2\xmlError: address := document\xml\libxml2\xmlGetLastError()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

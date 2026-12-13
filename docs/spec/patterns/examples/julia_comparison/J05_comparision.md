@@ -38,10 +38,10 @@ Example:
     int: baseline
     return: int
     run:
-        int: total 0
-        int: i 0
+        int: total := 0
+        int: i := 0
         while: i < length(xs)
-            int: delta xs[i] - baseline
+            int: delta := xs[i] - baseline
             total += delta * delta
             i += 1
         return: total
@@ -58,7 +58,7 @@ Example:
     return: int
     run:
         throws: copy(@sum\throws)
-        @: delta xs - baseline
+        @: delta := xs - baseline
         return: \sum(delta * delta)
 ```
 

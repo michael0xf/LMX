@@ -7,7 +7,7 @@ MoreSystemsTarMember:
     run:
         archive\microtar\mtar_t: tar
         archive\microtar\mtar_header_t: header
-        []char: text "milk, bread"
+        []char: text := "milk, bread"
         [12]char: restored
         Standard\memset(@restored[0] 0 12)
         Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())

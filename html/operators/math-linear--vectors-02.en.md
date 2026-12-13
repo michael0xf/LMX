@@ -140,8 +140,8 @@ Vector components, arithmetic, norms, directions and products.
   The vector readings holds four temperatures of 18, 20, 21 and 21 degrees. Find their mean.
 
   ```lm2
-  float: total math\linear\cglm\vec4_hadd(readings)
-  float: mean total / 4.0
+  float: total := math\linear\cglm\vec4_hadd(readings)
+  float: mean := total / 4.0
   ```
 
   They sum to 80 and average 20 degrees.
@@ -1605,8 +1605,8 @@ Vector components, arithmetic, norms, directions and products.
   Record the answer from `glmc_ivec2_eq` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glmc_ivec2_eq(v val)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glmc_ivec2_eq(v val)
   if: flag
       matches += 1
   ```
@@ -2252,8 +2252,8 @@ Vector components, arithmetic, norms, directions and products.
   Record the answer from `glmc_ivec3_eq` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glmc_ivec3_eq(v val)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glmc_ivec3_eq(v val)
   if: flag
       matches += 1
   ```
@@ -3532,8 +3532,8 @@ Vector components, arithmetic, norms, directions and products.
   Record the answer from `glmc_vec2_eq` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glmc_vec2_eq(v val)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glmc_vec2_eq(v val)
   if: flag
       matches += 1
   ```
@@ -4711,8 +4711,8 @@ Vector components, arithmetic, norms, directions and products.
   Record the answer from `glmc_vec3_isvalid` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glmc_vec3_isvalid(v)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glmc_vec3_isvalid(v)
   if: flag
       matches += 1
   ```

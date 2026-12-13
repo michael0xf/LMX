@@ -3735,7 +3735,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   HasAudioDriver:
       return: int
       run:
-          int: count audio\sdl\GetNumAudioDrivers()
+          int: count := audio\sdl\GetNumAudioDrivers()
           return: count > 0
   ```
 

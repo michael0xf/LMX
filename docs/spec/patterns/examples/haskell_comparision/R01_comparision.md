@@ -10,18 +10,18 @@
 
 ```lmx
 RecordModel:
-    int: width 2
-    int: height 3
+    int: width := 2
+    int: height := 3
 
 RecordPatch:
-    int: height 5
-    int: depth 7
+    int: height := 5
+    int: depth := 7
 
 MergeProbe:
     return: int
     run:
-        @: result (merge(@RecordModel, @RecordPatch))
-        return: result\width * 100 + result\height * 10 + result\depth
+        @: result := (merge(@RecordModel, @RecordPatch))
+        return: result\int\width * 100 + result\int\height * 10 + result\int\depth
 ```
 
 [Полный исходник](source/lmx/procedural/R01.lm3). 186 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
@@ -30,18 +30,18 @@ MergeProbe:
 
 ```lmx
 RecordModel:
-    int: width 2
-    int: height 3
+    int: width := 2
+    int: height := 3
 
 RecordPatch:
-    int: height 5
-    int: depth 7
+    int: height := 5
+    int: depth := 7
 
 MergeProbe:
     return: int
     run:
-        @: result derive(@RecordModel, @RecordPatch)
-        return: result\width * 100 + result\height * 10 + result\depth
+        @: result := derive(@RecordModel, @RecordPatch)
+        return: result\int\width * 100 + result\int\height * 10 + result\int\depth
 ```
 
 [Полный исходник](source/lmx/R01.lm3). 185 непробельных символов; 11 непустых строк. Все объявления и Throws включены.

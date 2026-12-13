@@ -22,8 +22,8 @@ Arithmetic:
 ApplyProbe:
     return: int
     run:
-        @: chosen @Arithmetic\twice
-        int: first chosen(7)
+        @: chosen := @Arithmetic\twice
+        int: first := chosen(7)
         chosen := @Arithmetic\plusOne
         return: first * 100 + chosen(7)
 ```

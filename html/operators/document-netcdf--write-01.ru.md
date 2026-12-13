@@ -866,8 +866,8 @@ varn задаёт несколько прямоугольных областей
   Проверим, успешно ли завершился вызов `ncmpi_mput_var_int`.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_mput_var_int(ncid num varids buf)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_mput_var_int(ncid num varids buf)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1354,8 +1354,8 @@ varn задаёт несколько прямоугольных областей
   Проверим, успешно ли завершился вызов `nc_put_var1`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_put_var1(ncid varid indexp op)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_put_var1(ncid varid indexp op)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -2006,8 +2006,8 @@ start задаёт начало, count — число элементов по к
   Проверим, успешно ли завершился вызов `nc_put_vara`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_put_vara(ncid varid startp countp op)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_put_vara(ncid varid startp countp op)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -2643,8 +2643,8 @@ stride выбирает расстояние между соседними эл�
   Проверим, успешно ли завершился вызов `nc_put_vars`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_put_vars(ncid varid startp countp stridep op)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_put_vars(ncid varid startp countp stridep op)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -3283,8 +3283,8 @@ imap задаёт расстояния между элементами по ос
   Сверим ответ `NC_NOTNC3_put_varm` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed document\netcdf\netcdf\NC_NOTNC3_put_varm(ncid varid start edges stride imapp value0 memtype)
-  int: matches observed = expected
+  int: observed := document\netcdf\netcdf\NC_NOTNC3_put_varm(ncid varid start edges stride imapp value0 memtype)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3936,8 +3936,8 @@ imap задаёт расстояния между элементами по ос
   Проверим, успешно ли завершился вызов `nc_put_var`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_put_var(ncid varid op)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_put_var(ncid varid op)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -4014,7 +4014,7 @@ imap задаёт расстояния между элементами по ос
           int: file
           int: dimension
           int: variable
-          [3]int: input [5, 10, 15]
+          [3]int: input := [5, 10, 15]
           [3]int: output
           Standard\assert(document\netcdf\nc_create("readings.nc", NetcdfNative\NC_CLOBBER(), @file) = NetcdfNative\NC_NOERR())
           Standard\assert(document\netcdf\nc_def_dim(file, "sample", 3, @dimension) = NetcdfNative\NC_NOERR())
@@ -4633,8 +4633,8 @@ imap задаёт расстояния между элементами по ос
   Проверим, успешно ли завершился вызов `nc_put_vlen_element`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_put_vlen_element(ncid typeid1 vlen_element len data)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_put_vlen_element(ncid typeid1 vlen_element len data)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

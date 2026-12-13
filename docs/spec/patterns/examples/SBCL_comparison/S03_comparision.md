@@ -104,10 +104,10 @@ Example:
     []int: costs
     return: @
     run:
-        int: remaining initial
-        int: accepted 0
-        int: rejected 0
-        int: i 0
+        int: remaining := initial
+        int: accepted := 0
+        int: rejected := 0
+        int: i := 0
         while: i < length(costs)
             if: costs[i] <= remaining
                 remaining -= costs[i]
@@ -128,9 +128,9 @@ Payment:
     int: cost
     return: @
     accept:
-        int: remaining \state[0]
-        int: accepted \state[1]
-        int: rejected \state[2]
+        int: remaining := \state[0]
+        int: accepted := \state[1]
+        int: rejected := \state[2]
         if: cost <= remaining
             return: (remaining - cost; accepted + 1; rejected)
         return: (remaining; accepted; rejected + 1)

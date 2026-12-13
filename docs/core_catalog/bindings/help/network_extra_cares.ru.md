@@ -109,12 +109,12 @@ net\dns\cares\ares_create_query(input_name input_dnsclass input_recordType input
 Подготовим запрос адреса IPv4 для имени example.com. Передадим это имя в строке C name. Число 1 обозначает класс Internet и тип записи A, а номер 42 позволит узнать ответ.
 
 ```lm2
-int: dnsClass 1
-int: recordType 1
-ushort: queryId 42
+int: dnsClass := 1
+int: recordType := 1
+ushort: queryId := 42
 @uchar: packet
-int: length 0
-int: status net\dns\cares\ares_create_query(name dnsClass recordType queryId 1, @packet, @length, 0)
+int: length := 0
+int: status := net\dns\cares\ares_create_query(name dnsClass recordType queryId 1, @packet, @length, 0)
 ```
 
 При коде 0 получим пакет длиной 29 байтов. Последний нуль отключает дополнительные поля. После работы освободите пакет через ares_free_string.
@@ -289,8 +289,8 @@ net\dns\cares\ares_dns_class_tostr(input_qclass)
 Сохраним адрес, возвращённый `ares_dns_class_tostr`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address net\dns\cares\ares_dns_class_tostr(qclass)
-int: hasAddress address != 0
+const: @char: address := net\dns\cares\ares_dns_class_tostr(qclass)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -601,8 +601,8 @@ net\dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opc
 Вызовем `ares_dns_record_create` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\dns\cares\ares_status_t: observed net\dns\cares\ares_dns_record_create(dnsrec id flags opcode rcode)
-int: matched observed = expectedStatus
+net\dns\cares\ares_status_t: observed := net\dns\cares\ares_dns_record_create(dnsrec id flags opcode rcode)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -883,8 +883,8 @@ net\dns\cares\ares_dns_record_query_cnt(input_dnsrec)
 Сверим ответ `ares_dns_record_query_cnt` с контрольным значением `expected` того же типа.
 
 ```lm2
-size_t: observed net\dns\cares\ares_dns_record_query_cnt(dnsrec)
-int: matches observed = expected
+size_t: observed := net\dns\cares\ares_dns_record_query_cnt(dnsrec)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -965,8 +965,8 @@ net\dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
 Вызовем `ares_dns_record_query_set_name` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\dns\cares\ares_status_t: observed net\dns\cares\ares_dns_record_query_set_name(dnsrec idx name)
-int: matched observed = expectedStatus
+net\dns\cares\ares_status_t: observed := net\dns\cares\ares_dns_record_query_set_name(dnsrec idx name)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1018,8 +1018,8 @@ net\dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
 Вызовем `ares_dns_record_query_set_type` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\dns\cares\ares_status_t: observed net\dns\cares\ares_dns_record_query_set_type(dnsrec idx qtype)
-int: matched observed = expectedStatus
+net\dns\cares\ares_status_t: observed := net\dns\cares\ares_dns_record_query_set_type(dnsrec idx qtype)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1790,8 +1790,8 @@ net\dns\cares\ares_dns_rr_get_ttl(input_rr)
 Сверим ответ `ares_dns_rr_get_ttl` с контрольным значением `expected` того же типа.
 
 ```lm2
-uint: observed net\dns\cares\ares_dns_rr_get_ttl(rr)
-int: matches observed = expected
+uint: observed := net\dns\cares\ares_dns_rr_get_ttl(rr)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2914,8 +2914,8 @@ net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
 Сохраним адрес, возвращённый `ares_inet_ntop`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address net\dns\cares\ares_inet_ntop(af src dst size)
-int: hasAddress address != 0
+const: @char: address := net\dns\cares\ares_inet_ntop(af src dst size)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3103,8 +3103,8 @@ net\dns\cares\ares_library_init(input_flags)
 Сверим ответ `ares_library_init` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\dns\cares\ares_library_init(flags)
-int: matches observed = expected
+int: observed := net\dns\cares\ares_library_init(flags)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3129,16 +3129,16 @@ MoreSystemsCaresDnsPacket:
     return: int
     run:
         Standard\assert(net\dns\cares\ares_library_init(CaresNative\ARES_LIB_INIT_ALL()) = CaresNative\ARES_SUCCESS())
-        @net\dns\cares\ares_dns_record_t: query 0
-        @net\dns\cares\ares_dns_record_t: parsed 0
+        @net\dns\cares\ares_dns_record_t: query := 0
+        @net\dns\cares\ares_dns_record_t: parsed := 0
         Standard\assert(net\dns\cares\ares_dns_record_create(@query 0x1234 CaresNative\ARES_FLAG_RD() CaresNative\ARES_OPCODE_QUERY() CaresNative\ARES_RCODE_NOERROR()) = CaresNative\ARES_SUCCESS())
         Standard\assert(net\dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative\ARES_REC_TYPE_A() CaresNative\ARES_CLASS_IN()) = CaresNative\ARES_SUCCESS())
-        @uchar: wire 0
-        size_t: size 0
+        @uchar: wire := 0
+        size_t: size := 0
         Standard\assert(net\dns\cares\ares_dns_write(query @wire @size) = CaresNative\ARES_SUCCESS() && size > 12)
         Standard\assert(net\dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative\ARES_SUCCESS())
         Standard\assert(net\dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net\dns\cares\ares_dns_record_query_cnt(parsed) = 1)
-        @char: name 0
+        @char: name := 0
         net\dns\cares\ares_dns_rec_type_t: type
         net\dns\cares\ares_dns_class_t: category
         Standard\assert(net\dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative\ARES_SUCCESS())
@@ -4295,8 +4295,8 @@ net\dns\cares\ares_set_servers_csv(input_channel input_servers)
 Сверим ответ `ares_set_servers_csv` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\dns\cares\ares_set_servers_csv(channel servers)
-int: matches observed = expected
+int: observed := net\dns\cares\ares_set_servers_csv(channel servers)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4657,8 +4657,8 @@ net\dns\cares\ares_version(input_version)
 Сохраним адрес, возвращённый `ares_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address net\dns\cares\ares_version(version)
-int: hasAddress address != 0
+const: @char: address := net\dns\cares\ares_version(version)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

@@ -109,7 +109,7 @@ These methods build and invoke other methods: bind arguments, compose computatio
 | `return: T` in DATA | Describe the result type of a child method. |
 | `return: value` in CODE | Finish the current call with a result; bare `return` finishes without a value. |
 
-A method's DATA is its actual parent.
+The actual parent of a method supplies its DATA. Even with a common header each call gets its own input places. An omitted input can obtain a value from the active frame of the same lexical declaration. `required` checks explicit supply in this call.
 
 ```lmx
 SumData:

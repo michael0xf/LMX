@@ -111,8 +111,8 @@
   Сравним результат `stbcc_grid_sizeof` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured image\stb\stbcc_grid_sizeof()
-  int: atLeast16 measured >= 16
+  size_t: measured := image\stb\stbcc_grid_sizeof()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

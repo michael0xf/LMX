@@ -80,8 +80,8 @@
   Сохраним адрес, возвращённый `sapp_x11_get_window`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @: address image\gpu\sokol\sapp_x11_get_window()
-  int: hasAddress address != 0
+  const: @: address := image\gpu\sokol\sapp_x11_get_window()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -153,8 +153,8 @@
   Сохраним адрес, возвращённый `sapp_win32_get_hwnd`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @: address image\gpu\sokol\sapp_win32_get_hwnd()
-  int: hasAddress address != 0
+  const: @: address := image\gpu\sokol\sapp_win32_get_hwnd()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -394,8 +394,8 @@
   Измерим отклонение результата `sapp_widthf` от опорного значения `reference`.
 
   ```lm2
-  float: observed image\gpu\sokol\sapp_widthf()
-  float: difference observed - reference
+  float: observed := image\gpu\sokol\sapp_widthf()
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

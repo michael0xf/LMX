@@ -68,7 +68,7 @@ Example:
     @: tree
     return: int
     run:
-        @: tail \tree[1]
+        @: tail := \tree[1]
         return: \tree[0] + \tail[0] * \tail[1]
 ```
 

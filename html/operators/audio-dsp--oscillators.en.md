@@ -92,8 +92,8 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   Measure how far the result of `randexpf` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\randexpf(_lambda)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\randexpf(_lambda)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -594,8 +594,8 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   Compare the result of `channel_cccf_add_awgn` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\channel_cccf_add_awgn(_q _noise_floor _snr)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\channel_cccf_add_awgn(_q _noise_floor _snr)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -688,8 +688,8 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   Compare the result of `dds_cccf_get_num_stages` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\dds_cccf_get_num_stages(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\dds_cccf_get_num_stages(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -795,8 +795,8 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   Compare the result of `modem_gen_rand_sym` with a reference value `expected` of the same type.
 
   ```lm2
-  uint: observed audio\dsp\liquid_dsp\modem_gen_rand_sym(_q)
-  int: matches observed = expected
+  uint: observed := audio\dsp\liquid_dsp\modem_gen_rand_sym(_q)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1125,8 +1125,8 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   Compare the result of `msourcecf_get_num_samples` with a threshold of 16, including the boundary.
 
   ```lm2
-  ulonglong: measured audio\dsp\liquid_dsp\msourcecf_get_num_samples(_q)
-  int: atLeast16 measured >= 16
+  ulonglong: measured := audio\dsp\liquid_dsp\msourcecf_get_num_samples(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1545,8 +1545,8 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   Compare the result of `nco_crcf_pll_set_bandwidth` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(_q _bw)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(_q _bw)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1744,10 +1744,10 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
   Find both roots of x² − 1. Start with the constant term and keep the zero coefficient of x.
 
   ```lm2
-  []double: coefficients [-1.0, 0.0, 1.0]
+  []double: coefficients := [-1.0, 0.0, 1.0]
   [2]double_complex: roots
-  uint: count 3
-  int: status audio\dsp\liquid_dsp\poly_findroots_durandkerner(coefficients, count, roots)
+  uint: count := 3
+  int: status := audio\dsp\liquid_dsp\poly_findroots_durandkerner(coefficients, count, roots)
   ```
 
   Pass both arrays by name to the `@[]...` formals, without copying. On status 0, `roots` contains approximately −1 and 1, in either order.
@@ -1775,9 +1775,9 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   ```lm2
   [1]double_complex: roots
-  uint: count 2
-  int: status audio\dsp\liquid_dsp\polyc_findroots_durandkerner(coefficients, count, roots)
-  int: solved status = 0
+  uint: count := 2
+  int: status := audio\dsp\liquid_dsp\polyc_findroots_durandkerner(coefficients, count, roots)
+  int: solved := status = 0
   ```
 
   A linear equation has one root. When `solved` is 1, `roots[0]` contains i.
@@ -1805,8 +1805,8 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   ```lm2
   [2]float_complex: roots
-  uint: count 3
-  int: status audio\dsp\liquid_dsp\polycf_findroots_durandkerner(coefficients, count, roots)
+  uint: count := 3
+  int: status := audio\dsp\liquid_dsp\polycf_findroots_durandkerner(coefficients, count, roots)
   ```
 
   On status 0 the roots are close to i and 2 + i. Expand i(x − i)(x − 2 − i) to check the coefficients.
@@ -1833,10 +1833,10 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
   Solve x² − 5x + 6 = 0 in single precision. The count of 3 includes every coefficient.
 
   ```lm2
-  []float: coefficients [6.0, -5.0, 1.0]
+  []float: coefficients := [6.0, -5.0, 1.0]
   [2]float_complex: roots
-  uint: count 3
-  int: status audio\dsp\liquid_dsp\polyf_findroots_durandkerner(coefficients, count, roots)
+  uint: count := 3
+  int: status := audio\dsp\liquid_dsp\polyf_findroots_durandkerner(coefficients, count, roots)
   ```
 
   On status 0 the two roots are close to 2 and 3. Their sum of 5 and product of 6 agree with the coefficients.
@@ -2055,8 +2055,8 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
   Compare the result of `symstreamcf_get_num_samples_total` with a threshold of 16, including the boundary.
 
   ```lm2
-  ulonglong: measured audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(_q)
-  int: atLeast16 measured >= 16
+  ulonglong: measured := audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2653,8 +2653,8 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
   Compare the result of `synth_crcf_get_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\synth_crcf_get_length(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\synth_crcf_get_length(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

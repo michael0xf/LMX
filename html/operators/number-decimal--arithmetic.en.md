@@ -251,8 +251,8 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
   Save the address returned by `decDoubleZero` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\decnumber\decDouble: address number\decimal\decnumber\decDoubleZero(inputDecDouble1)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decDouble: address := number\decimal\decnumber\decDoubleZero(inputDecDouble1)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -472,8 +472,8 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
   Save the address returned by `decNumberZero` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\decnumber\decNumber: address number\decimal\decnumber\decNumberZero(inputDecNumber1)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decNumberZero(inputDecNumber1)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1993,8 +1993,8 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
   Save the address returned by `decQuadZero` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\decnumber\decQuad: address number\decimal\decnumber\decQuadZero(inputDecQuad1)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decQuad: address := number\decimal\decnumber\decQuadZero(inputDecQuad1)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2026,8 +2026,8 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
   Save the address returned by `decSingleZero` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\decnumber\decSingle: address number\decimal\decnumber\decSingleZero(inputDecSingle1)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decSingle: address := number\decimal\decnumber\decSingleZero(inputDecSingle1)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

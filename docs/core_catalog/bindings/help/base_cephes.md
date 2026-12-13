@@ -11,8 +11,8 @@ Find the probability below the centre of a standard normal distribution. At the 
 NormalMidpoint:
     return: double
     run:
-        double: offset 0.0
-        double: errorFunction math\cephes\erf(offset)
+        double: offset := 0.0
+        double: errorFunction := math\cephes\erf(offset)
         return: (errorFunction + 1.0) / 2.0
 ```
 
@@ -341,8 +341,8 @@ include: "../bindings/math.lm2"
 CephesBinomialInspection:
     return: int
     run:
-        double: accepted math\bdtr(1 10 0.1)
-        double: rejected math\bdtrc(1 10 0.1)
+        double: accepted := math\bdtr(1 10 0.1)
+        double: rejected := math\bdtrc(1 10 0.1)
         Standard\assert(math\fabs(accepted - 0.7360989291) < 1e-12)
         Standard\assert(math\fabs(accepted + rejected - 1.0) < 1e-12)
         Standard\puts("accept = 0.7360989291; reject = 0.2639010709")
@@ -451,8 +451,8 @@ With both parameters set to one, the beta integral has a constant integrand.
 UniformWeight:
     return: double
     run:
-        double: first 1.0
-        double: second 1.0
+        double: first := 1.0
+        double: second := 1.0
         return: math\cephes\beta(first second)
 ```
 
@@ -526,8 +526,8 @@ math\cephes\cabs(input_z)
 Measure how far the result of `cabs` lies from `reference`.
 
 ```lm2
-double: observed math\cephes\cabs(z)
-double: difference observed - reference
+double: observed := math\cephes\cabs(z)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -775,7 +775,7 @@ A cube has a volume of 125 cm³.
 CubeEdge:
     return: double
     run:
-        double: volume 125.0
+        double: volume := 125.0
         return: math\cephes\cbrt(volume)
 ```
 
@@ -1267,7 +1267,7 @@ An 8 m cable makes an angle of 60° with the ground. Find its horizontal project
 GroundDistance:
     return: double
     run:
-        double: degrees 60.0
+        double: degrees := 60.0
         return: math\cephes\cosdg(degrees) * 8.0
 ```
 
@@ -1765,7 +1765,7 @@ The prefix kilo means ten to the third power.
 KilometreInMetres:
     return: double
     run:
-        double: exponent 3.0
+        double: exponent := 3.0
         return: math\cephes\exp10(exponent)
 ```
 
@@ -1810,7 +1810,7 @@ A colour code occupies eight bits. How many colours can it represent?
 ColorCount:
     return: double
     run:
-        double: bits 8.0
+        double: bits := 8.0
         return: math\cephes\exp2(bits)
 ```
 
@@ -2103,7 +2103,7 @@ How many ways can five distinct books be arranged? Use Γ(6) = 5!.
 Permutations:
     return: double
     run:
-        double: argument 6.0
+        double: argument := 6.0
         return: math\cephes\gamma(argument)
 ```
 
@@ -2127,8 +2127,8 @@ include: "../bindings/math.lm2"
 CephesGammaFactorial:
     return: int
     run:
-        double: orders math\gamma(6.0)
-        double: half math\gamma(0.5)
+        double: orders := math\gamma(6.0)
+        double: half := math\gamma(0.5)
         Standard\assert(orders = 120.0)
         Standard\assert(math\fabs(half - math\sqrt(3.14159265358979323846)) < 1e-12)
         Standard\puts("permutations of five tasks = 120")
@@ -2336,8 +2336,8 @@ Find the diagonal of a 12 cm by 5 cm screen.
 ScreenDiagonal:
     return: double
     run:
-        double: width 12.0
-        double: height 5.0
+        double: width := 12.0
+        double: height := 5.0
         return: math\cephes\hypot(width height)
 ```
 
@@ -2659,7 +2659,7 @@ Check a sensor reading of 23.5 before taking an average.
 ValidReading:
     return: int
     run:
-        double: reading 23.5
+        double: reading := 23.5
         return: math\cephes\isfinite(reading)
 ```
 
@@ -2774,7 +2774,7 @@ include: "../bindings/math.lm2"
 CephesBesselRadialNode:
     return: int
     run:
-        double: node 2.4048255576957728
+        double: node := 2.4048255576957728
         Standard\assert(math\j0(0.0) = 1.0)
         Standard\assert(math\fabs(math\j0(node)) < 1e-12)
         Standard\assert(math\j0(2.0) > 0.0)
@@ -3155,8 +3155,8 @@ Scale 0.75 by a factor of 16 using a binary exponent of 4.
 EnlargeFraction:
     return: double
     run:
-        double: fraction 0.75
-        int: shift 4
+        double: fraction := 0.75
+        int: shift := 4
         return: math\cephes\ldexp(fraction shift)
 ```
 
@@ -3261,7 +3261,7 @@ Two scales differ by a factor of 10,000.
 ScaleOrders:
     return: double
     run:
-        double: ratio 10000.0
+        double: ratio := 10000.0
         return: math\cephes\log10(ratio)
 ```
 
@@ -3315,9 +3315,9 @@ include: "../bindings/math.lm2"
 CephesSmallRelativeChange:
     return: int
     run:
-        double: relativeChange 1e-12
-        double: logarithmicChange math\log1p(relativeChange)
-        double: recovered math\expm1(logarithmicChange)
+        double: relativeChange := 1e-12
+        double: logarithmicChange := math\log1p(relativeChange)
+        double: recovered := math\expm1(logarithmicChange)
         Standard\assert(logarithmicChange > 0.0)
         Standard\assert(math\fabs(recovered - relativeChange) < 1e-27)
         Standard\puts("relative change recovered = 1e-12")
@@ -3361,7 +3361,7 @@ Encode a choice among 32 options.
 ChoiceBits:
     return: double
     run:
-        double: choices 32.0
+        double: choices := 32.0
         return: math\cephes\log2(choices)
 ```
 
@@ -3404,8 +3404,8 @@ math\cephes\mtherr(input_name input_code)
 Compare the result of `mtherr` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed math\cephes\mtherr(name code)
-int: matches observed = expected
+int: observed := math\cephes\mtherr(name code)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3545,7 +3545,7 @@ What is the probability that a normally distributed value lies below its mean?
 BelowAverage:
     return: double
     run:
-        double: deviations 0.0
+        double: deviations := 0.0
         return: math\cephes\ndtr(deviations)
 ```
 
@@ -3569,8 +3569,8 @@ include: "../bindings/math.lm2"
 CephesNormalTolerance:
     return: int
     run:
-        double: sigma 0.5
-        double: probability math\ndtr(1.0 / sigma) - math\ndtr(-1.0 / sigma)
+        double: sigma := 0.5
+        double: probability := math\ndtr(1.0 / sigma) - math\ndtr(-1.0 / sigma)
         Standard\assert(math\fabs(probability - 0.9544997361036416) < 1e-12)
         Standard\puts("within tolerance = 95.45%")
         return: 0
@@ -3613,7 +3613,7 @@ Find the median of a standard normal distribution from a cumulative probability 
 MedianPosition:
     return: double
     run:
-        double: probability 0.5
+        double: probability := 0.5
         return: math\cephes\ndtri(probability)
 ```
 
@@ -3637,8 +3637,8 @@ include: "../bindings/math.lm2"
 CephesNormalQuantile:
     return: int
     run:
-        double: z math\ndtri(0.95)
-        double: cutoff 100.0 + 15.0 * z
+        double: z := math\ndtri(0.95)
+        double: cutoff := 100.0 + 15.0 * z
         Standard\assert(math\fabs(cutoff - 124.67280440427209) < 1e-10)
         Standard\assert(math\fabs(math\ndtr(z) - 0.95) < 1e-12)
         Standard\puts("95th percentile = 124.673")
@@ -3715,9 +3715,9 @@ math\cephes\p1evl(input_x input_coef input_N)
 Evaluate x² + 2x + 3 at x = 4. The array at coefficients holds 2 and 3. The leading coefficient 1 is implicit.
 
 ```lm2
-double: x 4.0
-int: degree 2
-double: value math\cephes\p1evl(x coefficients degree)
+double: x := 4.0
+int: degree := 2
+double: value := math\cephes\p1evl(x coefficients degree)
 ```
 
 The result is 16 + 8 + 3 = 27.
@@ -3802,8 +3802,8 @@ include: "../bindings/math.lm2"
 CephesPoissonCapacity:
     return: int
     run:
-        double: overload math\pdtrc(4 2.0)
-        double: withinCapacity math\pdtr(4 2.0)
+        double: overload := math\pdtrc(4 2.0)
+        double: withinCapacity := math\pdtr(4 2.0)
         Standard\assert(math\fabs(overload - 0.05265301734371116) < 1e-12)
         Standard\assert(math\fabs(overload + withinCapacity - 1.0) < 1e-12)
         Standard\puts("overload probability = 0.0526530173")
@@ -3889,8 +3889,8 @@ include: "../bindings/math.lm2"
 CalibrationPolynomial:
     return: int
     run:
-        [3]double: coefficients [2.0, -3.0, 5.0]
-        double: measurement math\polevl(3.0 @coefficients[0] 2)
+        [3]double: coefficients := [2.0, -3.0, 5.0]
+        double: measurement := math\polevl(3.0 @coefficients[0] 2)
         Standard\assert(measurement = 14.0)
         Standard\puts("calibrated = 14")
         return: 0
@@ -3965,8 +3965,8 @@ A grid has eight cells along each of its three axes.
 GridCells:
     return: double
     run:
-        double: side 8.0
-        int: dimensions 3
+        double: side := 8.0
+        int: dimensions := 3
         return: math\cephes\powi(side dimensions)
 ```
 
@@ -4043,9 +4043,9 @@ Convert a right angle from degrees, minutes and seconds to radians.
 QuarterTurn:
     return: double
     run:
-        double: degrees 90.0
-        double: minutes 0.0
-        double: seconds 0.0
+        double: degrees := 90.0
+        double: minutes := 0.0
+        double: seconds := 0.0
         return: math\cephes\radian(degrees minutes seconds)
 ```
 
@@ -4180,7 +4180,7 @@ A 6 m ladder makes a 30° angle with the ground. Find the height of its top.
 LadderHeight:
     return: double
     run:
-        double: degrees 30.0
+        double: degrees := 30.0
         return: math\cephes\sindg(degrees) * 6.0
 ```
 
@@ -4317,7 +4317,7 @@ A square plot covers 144 m².
 SquareSide:
     return: double
     run:
-        double: area 144.0
+        double: area := 144.0
         return: math\cephes\sqrt(area)
 ```
 
@@ -4422,8 +4422,8 @@ math\cephes\struve(input_v input_x)
 Measure how far the result of `struve` lies from `reference`.
 
 ```lm2
-double: observed math\cephes\struve(v x)
-double: difference observed - reference
+double: observed := math\cephes\struve(v x)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -4497,7 +4497,7 @@ A 45° slope spans 3 m horizontally. Find its rise.
 RampRise:
     return: double
     run:
-        double: degrees 45.0
+        double: degrees := 45.0
         return: math\cephes\tandg(degrees) * 3.0
 ```
 

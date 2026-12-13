@@ -427,8 +427,8 @@
   Проверим, успешно ли завершился вызов `nc_rename_var`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_rename_var(ncid varid name)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_rename_var(ncid varid name)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -2153,8 +2153,8 @@ ParallelLookup:
   Проверим, успешно ли завершился вызов `ncmpi_inq_num_fix_vars`.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(ncid nvarsp)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(ncid nvarsp)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

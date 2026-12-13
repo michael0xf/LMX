@@ -124,8 +124,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Compare pure green with half the luminance of white. Use rgb components 0, 1 and 0.
 
   ```lm2
-  float: brightness math\linear\cglm\luminance(rgb)
-  int: bright brightness > 0.5
+  float: brightness := math\linear\cglm\luminance(rgb)
+  int: bright := brightness > 0.5
   ```
 
   The green channel contributes about 0.715, so the test passes.
@@ -441,12 +441,12 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   CglmBoundedProgress:
       return: int
       run:
-          [3]float: readings [10.0, 35.0, 90.0]
-          [3]float: expected [0.0, 50.0, 200.0]
-          int: i 0
+          [3]float: readings := [10.0, 35.0, 90.0]
+          [3]float: expected := [0.0, 50.0, 200.0]
+          int: i := 0
           while: i < 3
-              float: fraction math\linear\percentc(20.0 80.0 readings[i])
-              float: pixels math\linear\lerpc(0.0 200.0 fraction)
+              float: fraction := math\linear\percentc(20.0 80.0 readings[i])
+              float: pixels := math\linear\lerpc(0.0 200.0 fraction)
               Standard\assert(pixels = expected[i])
               i := i + 1
           Standard\puts("progress bars = 0, 50, 200 pixels")
@@ -561,9 +561,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Compare a signal with a threshold of 0.6.
 
   ```lm2
-  float: threshold 0.6
-  float: level 0.8
-  float: high math\linear\cglm\step(threshold level)
+  float: threshold := 0.6
+  float: level := 0.8
+  float: high := math\linear\cglm\step(threshold level)
   ```
 
   The signal exceeds the threshold, so `high` is 1.

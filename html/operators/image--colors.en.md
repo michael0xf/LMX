@@ -240,8 +240,8 @@ Red:
   Record the answer from `SetSurfacePalette` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\sdl\SetSurfacePalette(surface palette)
+  int: matches := 0
+  native_bool: flag := image\sdl\SetSurfacePalette(surface palette)
   if: flag
       matches += 1
   ```
@@ -497,7 +497,7 @@ Red:
   PixelLabel:
       return: const: @char
       run:
-          image\sdl\SDL_PixelFormat: format 0x17101803
+          image\sdl\SDL_PixelFormat: format := 0x17101803
           return: image\sdl\GetPixelFormatName(format)
   ```
 
@@ -1331,8 +1331,8 @@ A pixel requires 32 bits, or four bytes before compression.
   Save the address returned by `SharpYuvGetConversionMatrix` and check it before accessing the data.
 
   ```lm2
-  const: @image\libwebp\SharpYuvConversionMatrix: address image\libwebp\SharpYuvGetConversionMatrix(matrix_type)
-  int: hasAddress address != 0
+  const: @image\libwebp\SharpYuvConversionMatrix: address := image\libwebp\SharpYuvGetConversionMatrix(matrix_type)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1593,10 +1593,10 @@ A pixel requires 32 bits, or four bytes before compression.
   MoreSystemsTpngRgba:
       return: int
       run:
-          uint: width 0
-          uint: height 0
-          []uchar: expected [255 0 0 255 0 255 0 128]
-          @uchar: rgba image\tpng\tpng_get_rgba(@SystemsFixtures\png[0] length(SystemsFixtures\png) @width @height)
+          uint: width := 0
+          uint: height := 0
+          []uchar: expected := [255 0 0 255 0 255 0 128]
+          @uchar: rgba := image\tpng\tpng_get_rgba(@SystemsFixtures\png[0] length(SystemsFixtures\png) @width @height)
           Standard\assert(rgba != 0 && width = 2 && height = 1)
           Standard\assert(Standard\memcmp(rgba @expected[0] 8) = 0)
           Standard\free(rgba)
@@ -1636,7 +1636,7 @@ TryPng:
     @uint32_t: height
     return: @uint8_t
     run:
-        uint32_t: size 8
+        uint32_t: size := 8
         return: image\tpng\tpng_get_rgba(signature size width height)
 ```
 
@@ -1905,8 +1905,8 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   Record the answer from `SurfaceHasColorKey` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\sdl\SurfaceHasColorKey(surface)
+  int: matches := 0
+  native_bool: flag := image\sdl\SurfaceHasColorKey(surface)
   if: flag
       matches += 1
   ```
@@ -2014,8 +2014,8 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   Record the answer from `lodepng_is_greyscale_type` and count true results.
 
   ```lm2
-  int: matches 0
-  uint: flag image\lodepng\lodepng_is_greyscale_type(info)
+  int: matches := 0
+  uint: flag := image\lodepng\lodepng_is_greyscale_type(info)
   if: flag
       matches += 1
   ```

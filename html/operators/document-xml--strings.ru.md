@@ -478,8 +478,8 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
   В начале буфера `utf` находится буква «я» в UTF-8. Проверим, сколько байтов занимает первый знак.
 
   ```lm2
-  int: bytes document\xml\libxml2\xmlUTF8Size(utf)
-  int: twoBytes bytes = 2
+  int: bytes := document\xml\libxml2\xmlUTF8Size(utf)
+  int: twoBytes := bytes = 2
   ```
 
   Для «я» получим 2. Если функция вернёт −1, использовать результат как длину нельзя.
@@ -1070,8 +1070,8 @@ Utf8ByteCount:
   Сохраним адрес, возвращённый `xmlGetEncodingAlias`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\XML_DEPRECATED_const_char: address document\xml\libxml2\xmlGetEncodingAlias(alias)
-  int: hasAddress address != 0
+  @document\xml\libxml2\XML_DEPRECATED_const_char: address := document\xml\libxml2\xmlGetEncodingAlias(alias)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1554,8 +1554,8 @@ Utf8ByteCount:
   Сохраним адрес, возвращённый `xmlCharStrdup`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\xmlChar: address document\xml\libxml2\xmlCharStrdup(cur)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlChar: address := document\xml\libxml2\xmlCharStrdup(cur)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

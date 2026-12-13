@@ -130,8 +130,8 @@
   Сохраним адрес, возвращённый `createStream`, и проверим его перед обращением к данным.
 
   ```lm2
-  @archive\lz4\LZ4_stream_t: address archive\lz4\createStream()
-  int: hasAddress address != 0
+  @archive\lz4\LZ4_stream_t: address := archive\lz4\createStream()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2176,8 +2176,8 @@
   Сравним результат `DStreamInSize` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured archive\zstd\DStreamInSize()
-  int: atLeast16 measured >= 16
+  size_t: measured := archive\zstd\DStreamInSize()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2652,7 +2652,7 @@
 HasZstd16:
     return: int
     run:
-        uint: version archive\zstd\versionNumber()
+        uint: version := archive\zstd\versionNumber()
         return: version >= 10600
 ```
 

@@ -174,8 +174,8 @@
   Вызовем `free_flip_local_context` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\free_flip_local_context(f)
-  int: matched observed = expectedStatus
+  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\free_flip_local_context(f)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -529,8 +529,8 @@
   Вызовем `exec_slice` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_slice(f)
-  int: matched observed = expectedStatus
+  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_slice(f)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1232,8 +1232,8 @@
   Вызовем `exec_abs` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_abs(f)
-  int: matched observed = expectedStatus
+  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_abs(f)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1994,8 +1994,8 @@
   Вызовем `exec_batch_matmul` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_batch_matmul(f)
-  int: matched observed = expectedStatus
+  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_batch_matmul(f)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2072,8 +2072,8 @@
   Вызовем `exec_batch_normalization` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_batch_normalization(f)
-  int: matched observed = expectedStatus
+  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_batch_normalization(f)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2150,8 +2150,8 @@
   Вызовем `exec_mean_subtraction` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(f)
-  int: matched observed = expectedStatus
+  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(f)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2235,8 +2235,8 @@
   Вызовем `exec_sum` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_sum(f)
-  int: matched observed = expectedStatus
+  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_sum(f)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2599,8 +2599,8 @@
   Вызовем `exec_relu` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_relu(f)
-  int: matched observed = expectedStatus
+  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_relu(f)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2625,10 +2625,10 @@
   ReluTensor:
       return: int
       run:
-          [1]int: shape [4]
-          [4]float: values [-2, 0, 3, -0.5]
-          [4]float: result [0, 0, 0, 0]
-          [4]float: expected [0, 0, 3, 0]
+          [1]int: shape := [4]
+          [4]float: values := [-2, 0, 3, -0.5]
+          [4]float: result := [0, 0, 0, 0]
+          [4]float: expected := [0, 0, 3, 0]
           # Tensor descriptors connect the shapes and storage to this operation.
           NnablaNative\Variable: input
           NnablaNative\Variable: output
@@ -2642,8 +2642,8 @@
           output\shape\data := @shape[0]
           output\type := NnablaNative\floatData()
           output\data := @result[0]
-          [1]@NnablaNative\Variable: inputs [@input]
-          [1]@NnablaNative\Variable: outputs [@output]
+          [1]@NnablaNative\Variable: inputs := [@input]
+          [1]@NnablaNative\Variable: outputs := [@output]
           NnablaNative\ReluContext: local
           ml\nnabla\nnabla_c_runtime\rt_function_t: operation
           Standard\memset(@local 0 sizeof(local))
@@ -2655,7 +2655,7 @@
           operation\local_context := @local
           Standard\assert(ml\nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
           Standard\assert(ml\nnabla\exec_relu(@operation) = NnablaNative\success())
-          int: i 0
+          int: i := 0
           while: i < 4
               Standard\assert(result[i] = expected[i])
               i := i + 1
@@ -2980,8 +2980,8 @@
   Вызовем `exec_elu` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_elu(f)
-  int: matched observed = expectedStatus
+  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_elu(f)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -3141,8 +3141,8 @@
   Вызовем `exec_softmax` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_softmax(f)
-  int: matched observed = expectedStatus
+  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_softmax(f)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -3455,8 +3455,8 @@
   Вызовем `exec_depthwise_convolution` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(f)
-  int: matched observed = expectedStatus
+  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(f)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -4163,8 +4163,8 @@
   Сравним результат `rt_input_size` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured ml\nnabla\nnabla_c_runtime\rt_input_size(context index)
-  int: atLeast16 measured >= 16
+  int: measured := ml\nnabla\nnabla_c_runtime\rt_input_size(context index)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4480,7 +4480,7 @@
 MatchesModelVersion:
     return: int
     run:
-        const: int: version ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+        const: int: version := ml\nnabla\nnabla_c_runtime\rt_nnb_version()
         return: version = 3
 ```
 
@@ -4588,8 +4588,8 @@ MatchesModelVersion:
   Вызовем `exec_pad` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed ml\nnabla\nnabla_c_runtime\exec_pad(f)
-  int: matched observed = expectedStatus
+  ml\nnabla\nnabla_c_runtime\rt_function_error_t: observed := ml\nnabla\nnabla_c_runtime\exec_pad(f)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.

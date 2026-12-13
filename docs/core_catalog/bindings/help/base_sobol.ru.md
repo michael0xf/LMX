@@ -11,7 +11,7 @@
 BitWidth:
     return: int
     run:
-        int: number 1024
+        int: number := 1024
         return: random\sobol\lmx_sobol_i4_bit_hi1(number)
 ```
 
@@ -144,10 +144,10 @@ include: "../bindings/random.lm2"
 SobolSquareSamples:
     return: int
     run:
-        int: seed 0
+        int: seed := 0
         [2]float: point
-        [8]float: expected [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
-        int: i 0
+        [8]float: expected := [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
+        int: i := 0
         while: i < 4
             random\lmx_sobol_i4_sobol(2 @seed @point[0])
             Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
@@ -193,8 +193,8 @@ random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
 Сохраним адрес, возвращённый `lmx_sobol_i4_sobol_generate`, и проверим его перед обращением к данным.
 
 ```lm2
-@float: address random\sobol\lmx_sobol_i4_sobol_generate(m n skip)
-int: hasAddress address != 0
+@float: address := random\sobol\lmx_sobol_i4_sobol_generate(m n skip)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

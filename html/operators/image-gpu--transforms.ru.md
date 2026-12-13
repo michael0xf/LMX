@@ -2273,8 +2273,8 @@ Scissor:
   Камера повернулась на пол-оборота. Выведем угол в градусах.
 
   ```lm2
-  float: radians 3.14159265
-  float: degrees image\gpu\sokol\sgl_deg(radians)
+  float: radians := 3.14159265
+  float: degrees := image\gpu\sokol\sgl_deg(radians)
   ```
 
   Пол-оборота соответствует 180°.

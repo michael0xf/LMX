@@ -15,16 +15,16 @@ This is a minimal credit protocol, not a complete Reactive Streams implementatio
 ```lmx
 ProducerMessage:
     int: value
-    int: credit 0
+    int: credit := 0
     @: consumer
     return: int
     grant:
-        node\credit += 1
-        return: node\credit
+        node\int\credit += 1
+        return: node\int\credit
     offer:
-        if: node\credit = 0
+        if: node\int\credit = 0
             return: 0
-        node\credit -= 1
+        node\int\credit -= 1
         post:
             ask:
                 consumer\accept(value := value)

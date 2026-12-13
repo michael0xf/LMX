@@ -197,8 +197,8 @@ Registration defines the observed sources; waiting returns ready events.
   Call `pollcb_wakeup` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\event\apr\apr_status_t: observed net\event\apr\pollcb_wakeup(pollcb)
-  int: matched observed = expectedStatus
+  net\event\apr\apr_status_t: observed := net\event\apr\pollcb_wakeup(pollcb)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1226,8 +1226,8 @@ An event associates a source with a handler and the base that services it.
   Save the address returned by `get_version` and check it before accessing the data.
 
   ```lm2
-  const: @char: address net\event\libevent\get_version()
-  int: hasAddress address != 0
+  const: @char: address := net\event\libevent\get_version()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2135,8 +2135,8 @@ A base retains registrations and dispatches ready events.
   Compare the result of `base_get_num_events` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured net\event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
-  int: atLeast16 measured >= 16
+  int: measured := net\event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -3018,8 +3018,8 @@ Error codes and text describe operation outcomes; capability information helps s
   Check whether `evthread_make_base_notifiable` succeeded.
 
   ```lm2
-  int: status net\event\libevent\evthread_make_base_notifiable(base)
-  int: succeeded status = 0
+  int: status := net\event\libevent\evthread_make_base_notifiable(base)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -3297,8 +3297,8 @@ A timer schedules handling after an interval; time queries help determine the ne
   Compare the result of `evutil_configure_monotonic_time` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed net\event\libevent\evutil_configure_monotonic_time(timer flags)
-  int: matches observed = expected
+  int: observed := net\event\libevent\evutil_configure_monotonic_time(timer flags)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3417,8 +3417,8 @@ Creation, address binding and connect or listen prepare a connection for communi
   Check whether `evutil_parse_sockaddr_port` succeeded.
 
   ```lm2
-  int: status net\event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
-  int: succeeded status = 0
+  int: status := net\event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

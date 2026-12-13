@@ -13,7 +13,7 @@ SkipRectangle:
     ui\microui\mu_Rect: rectangle
     return: int
     run:
-        int: clipping ui\microui\mu_check_clip(context rectangle)
+        int: clipping := ui\microui\mu_check_clip(context rectangle)
         return: clipping = 2
 ```
 
@@ -1446,9 +1446,9 @@ ui\microui\mu_number_ex(input_ctx input_value input_step input_fmt input_opt)
 Display a number field with step 0.5. Redraw the related graph only if the value changes.
 
 ```lm2
-ui\microui\mu_Real: step 0.5
-int: flags ui\microui\mu_number_ex(ctx amount step format options)
-int: redraw flags = 4
+ui\microui\mu_Real: step := 0.5
+int: flags := ui\microui\mu_number_ex(ctx amount step format options)
+int: redraw := flags = 4
 ```
 
 Dragging to a new value sets `MU_RES_CHANGE`, which has value 4. This makes `redraw` equal to 1.

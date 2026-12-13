@@ -11,8 +11,8 @@
 GridPoints:
     return: int
     run:
-        int: level 3
-        int: nodes math\integrate\sparse_grid_hw\lmx_sparse_cce_order(level)
+        int: level := 3
+        int: nodes := math\integrate\sparse_grid_hw\lmx_sparse_cce_order(level)
         return: nodes * nodes
 ```
 
@@ -133,8 +133,8 @@ math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(input_l)
 Сверим ответ `lmx_sparse_ccl_order` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(l)
-int: matches observed = expected
+int: observed := math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(l)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -465,10 +465,10 @@ GaussianQuadrature:
     run:
         [3]double: x
         [3]double: w
-        double: value 0
-        double: mass 0
+        double: value := 0
+        double: mass := 0
         math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
-        int: i 0
+        int: i := 0
         while: i < 3
             value := value + w[i] * x[i] * x[i] * x[i] * x[i]
             mass := mass + w[i]
@@ -1134,8 +1134,8 @@ math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(input_rule_order input_dim 
 Сравним результат `lmx_sparse_nwspgr_size` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(rule_order dim k)
-int: atLeast16 measured >= 16
+int: measured := math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(rule_order dim k)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

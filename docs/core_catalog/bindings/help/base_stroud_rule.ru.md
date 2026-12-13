@@ -11,7 +11,7 @@
 BallOfRadiusTwo:
     return: double
     run:
-        double: unitVolume math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
+        double: unitVolume := math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
         return: unitVolume * 8.0
 ```
 
@@ -384,8 +384,8 @@ math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(input_r)
 Измерим отклонение результата `lmx_stroud_ball_volume_3d` от опорного значения `reference`.
 
 ```lm2
-double: observed math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(r)
-double: difference observed - reference
+double: observed := math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(r)
+double: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -684,8 +684,8 @@ math\integrate\stroud_rule\lmx_stroud_circle_area_2d(input_r)
 Найдём площадь круглого стола диаметром 1,2 м. Функция принимает радиус.
 
 ```lm2
-double: diameter 1.2
-double: area math\integrate\stroud_rule\lmx_stroud_circle_area_2d(diameter / 2.0)
+double: diameter := 1.2
+double: area := math\integrate\stroud_rule\lmx_stroud_circle_area_2d(diameter / 2.0)
 ```
 
 Столешница занимает около 1,131 м².
@@ -1742,14 +1742,14 @@ SquareEnergyIntegral:
     run:
         [8]double: nodes
         [4]double: weights
-        double: integral 0
-        double: mass 0
+        double: integral := 0
+        double: mass := 0
         Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
         math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
-        int: i 0
+        int: i := 0
         while: i < 4
-            double: x nodes[2 * i]
-            double: y nodes[2 * i + 1]
+            double: x := nodes[2 * i]
+            double: y := nodes[2 * i + 1]
             integral := integral + weights[i] * (x * x + y * y)
             mass := mass + weights[i]
             i := i + 1
@@ -3924,8 +3924,8 @@ math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(input_n)
 Сравним результат `lmx_stroud_gw_02_xiu_size` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(n)
-int: atLeast16 measured >= 16
+int: measured := math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(n)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3966,8 +3966,8 @@ math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(input_r)
 Измерим отклонение результата `lmx_stroud_hexagon_area_2d` от опорного значения `reference`.
 
 ```lm2
-double: observed math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(r)
-double: difference observed - reference
+double: observed := math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(r)
+double: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -4537,8 +4537,8 @@ math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(input_r input_h)
 Измерим отклонение результата `lmx_stroud_lens_half_h_area_2d` от опорного значения `reference`.
 
 ```lm2
-double: observed math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(r h)
-double: difference observed - reference
+double: observed := math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(r h)
+double: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -5638,8 +5638,8 @@ math\integrate\stroud_rule\lmx_stroud_r8_psi(input_xx)
 Вычислим постоянную Эйлера с помощью дигамма-функции. В точке 1 её значение равно этой постоянной с обратным знаком.
 
 ```lm2
-double: x 1.0
-double: gamma 0.0 - math\integrate\stroud_rule\lmx_stroud_r8_psi(x)
+double: x := 1.0
+double: gamma := 0.0 - math\integrate\stroud_rule\lmx_stroud_r8_psi(x)
 ```
 
 Получим приблизительно 0,577216.
@@ -7457,8 +7457,8 @@ math\integrate\stroud_rule\lmx_stroud_square_unit_size(input_rule)
 Сравним результат `lmx_stroud_square_unit_size` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured math\integrate\stroud_rule\lmx_stroud_square_unit_size(rule)
-int: atLeast16 measured >= 16
+int: measured := math\integrate\stroud_rule\lmx_stroud_square_unit_size(rule)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -7703,8 +7703,8 @@ math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(input_rule)
 Сравним результат `lmx_stroud_tetra_unit_size` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(rule)
-int: atLeast16 measured >= 16
+int: measured := math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(rule)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -8517,8 +8517,8 @@ math\integrate\stroud_rule\lmx_stroud_tvec_even(input_nt)
 Сохраним адрес, возвращённый `lmx_stroud_tvec_even`, и проверим его перед обращением к данным.
 
 ```lm2
-@double: address math\integrate\stroud_rule\lmx_stroud_tvec_even(nt)
-int: hasAddress address != 0
+@double: address := math\integrate\stroud_rule\lmx_stroud_tvec_even(nt)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

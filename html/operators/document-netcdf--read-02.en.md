@@ -535,8 +535,8 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
   Check whether `ncmpi_mget_var_int` succeeded.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_mget_var_int(ncid num varids bufs)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_mget_var_int(ncid num varids bufs)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1974,8 +1974,8 @@ stride selects the distance between adjacent elements along each file dimension.
   Check whether `ncmpi_iget_vars_int` succeeded.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_iget_vars_int(ncid varid start count stride ip req)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_iget_vars_int(ncid varid start count stride ip req)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -2137,8 +2137,8 @@ stride selects the distance between adjacent elements along each file dimension.
   Check whether `ncrecget` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\ncrecget(ncid recnum datap)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\ncrecget(ncid recnum datap)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

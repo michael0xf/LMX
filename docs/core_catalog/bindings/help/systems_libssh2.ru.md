@@ -12,7 +12,7 @@ IsNonblocking:
     @net\ssh\libssh2\LIBSSH2_SESSION: session
     return: int
     run:
-        int: blocking net\ssh\libssh2\session_get_blocking(session)
+        int: blocking := net\ssh\libssh2\session_get_blocking(session)
         return: blocking = 0
 ```
 
@@ -256,8 +256,8 @@ net\ssh\libssh2\agent_get_identity_path(input_agent)
 Сохраним адрес, возвращённый `agent_get_identity_path`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address net\ssh\libssh2\agent_get_identity_path(agent)
-int: hasAddress address != 0
+const: @char: address := net\ssh\libssh2\agent_get_identity_path(agent)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -311,8 +311,8 @@ net\ssh\libssh2\agent_init(input_session)
 Сохраним адрес, возвращённый `agent_init`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\ssh\libssh2\LIBSSH2_AGENT: address net\ssh\libssh2\agent_init(session)
-int: hasAddress address != 0
+@net\ssh\libssh2\LIBSSH2_AGENT: address := net\ssh\libssh2\agent_init(session)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -787,8 +787,8 @@ net\ssh\libssh2\channel_eof(input_channel)
 Сверим ответ `channel_eof` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\ssh\libssh2\channel_eof(channel)
-int: matches observed = expected
+int: observed := net\ssh\libssh2\channel_eof(channel)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1021,8 +1021,8 @@ net\ssh\libssh2\channel_free(input_channel)
 Сверим ответ `channel_free` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\ssh\libssh2\channel_free(channel)
-int: matches observed = expected
+int: observed := net\ssh\libssh2\channel_free(channel)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2225,15 +2225,15 @@ include: "../bindings/extensions/systems_libssh2.lm2"
 MoreSystemsSshKnownHost:
     return: int
     run:
-        []char: key "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
-        []char: line "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
+        []char: key := "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
+        []char: line := "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
         Standard\assert(net\ssh\libssh2\init(0) = 0)
-        @net\ssh\libssh2\LIBSSH2_SESSION: session SshNative\createSession()
+        @net\ssh\libssh2\LIBSSH2_SESSION: session := SshNative\createSession()
         Standard\assert(session != 0)
-        @net\ssh\libssh2\LIBSSH2_KNOWNHOSTS: hosts net\ssh\libssh2\knownhost_init(session)
+        @net\ssh\libssh2\LIBSSH2_KNOWNHOSTS: hosts := net\ssh\libssh2\knownhost_init(session)
         Standard\assert(hosts != 0)
         Standard\assert(net\ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative\LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
-        int: flags SshNative\LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative\LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative\LIBSSH2_KNOWNHOST_KEY_ED25519()
+        int: flags := SshNative\LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative\LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative\LIBSSH2_KNOWNHOST_KEY_ED25519()
         Standard\assert(net\ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_MATCH())
         Standard\assert(net\ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
         net\ssh\libssh2\knownhost_free(hosts)
@@ -3377,8 +3377,8 @@ net\ssh\libssh2\publickey_shutdown(input_pkey)
 Сверим ответ `publickey_shutdown` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\ssh\libssh2\publickey_shutdown(pkey)
-int: matches observed = expected
+int: observed := net\ssh\libssh2\publickey_shutdown(pkey)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3621,8 +3621,8 @@ net\ssh\libssh2\session_banner_get(input_session)
 Сохраним адрес, возвращённый `session_banner_get`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address net\ssh\libssh2\session_banner_get(session)
-int: hasAddress address != 0
+const: @char: address := net\ssh\libssh2\session_banner_get(session)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3666,8 +3666,8 @@ net\ssh\libssh2\session_banner_set(input_session input_banner)
 Сверим ответ `session_banner_set` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\ssh\libssh2\session_banner_set(session banner)
-int: matches observed = expected
+int: observed := net\ssh\libssh2\session_banner_set(session banner)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3936,8 +3936,8 @@ net\ssh\libssh2\session_free(input_session)
 Сверим ответ `session_free` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\ssh\libssh2\session_free(session)
-int: matches observed = expected
+int: observed := net\ssh\libssh2\session_free(session)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4125,8 +4125,8 @@ net\ssh\libssh2\session_handshake(input_session input_sock)
 Проверим, успешно ли завершился вызов `session_handshake`.
 
 ```lm2
-int: status net\ssh\libssh2\session_handshake(session sock)
-int: succeeded status = 0
+int: status := net\ssh\libssh2\session_handshake(session sock)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -4821,8 +4821,8 @@ net\ssh\libssh2\sftp_get_channel(input_sftp)
 Сохраним адрес, возвращённый `sftp_get_channel`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\ssh\libssh2\LIBSSH2_CHANNEL: address net\ssh\libssh2\sftp_get_channel(sftp)
-int: hasAddress address != 0
+@net\ssh\libssh2\LIBSSH2_CHANNEL: address := net\ssh\libssh2\sftp_get_channel(sftp)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -4885,8 +4885,8 @@ net\ssh\libssh2\sftp_init(input_session)
 Сохраним адрес, возвращённый `sftp_init`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\ssh\libssh2\LIBSSH2_SFTP: address net\ssh\libssh2\sftp_init(session)
-int: hasAddress address != 0
+@net\ssh\libssh2\LIBSSH2_SFTP: address := net\ssh\libssh2\sftp_init(session)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5386,8 +5386,8 @@ net\ssh\libssh2\sftp_shutdown(input_sftp)
 Сверим ответ `sftp_shutdown` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\ssh\libssh2\sftp_shutdown(sftp)
-int: matches observed = expected
+int: observed := net\ssh\libssh2\sftp_shutdown(sftp)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5538,8 +5538,8 @@ net\ssh\libssh2\sftp_tell(input_handle)
 Сверим ответ `sftp_tell` с контрольным значением `expected` того же типа.
 
 ```lm2
-size_t: observed net\ssh\libssh2\sftp_tell(handle)
-int: matches observed = expected
+size_t: observed := net\ssh\libssh2\sftp_tell(handle)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5802,8 +5802,8 @@ net\ssh\libssh2\userauth_authenticated(input_session)
 Сверим ответ `userauth_authenticated` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\ssh\libssh2\userauth_authenticated(session)
-int: matches observed = expected
+int: observed := net\ssh\libssh2\userauth_authenticated(session)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -6222,8 +6222,8 @@ net\ssh\libssh2\version(input_req_version_num)
 Сохраним адрес, возвращённый `version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address net\ssh\libssh2\version(req_version_num)
-int: hasAddress address != 0
+const: @char: address := net\ssh\libssh2\version(req_version_num)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -6267,8 +6267,8 @@ net\ssh\libssh2\session_init_ex(input_my_alloc input_my_free input_my_realloc in
 После инициализации libssh2 создадим сеанс SSH со стандартным распределителем памяти. Для этого передадим три нулевых указателя на функции и пустой контекст.
 
 ```lm2
-@net\ssh\libssh2\LIBSSH2_SESSION: session net\ssh\libssh2\session_init_ex(0 0 0 0)
-int: created session != 0
+@net\ssh\libssh2\LIBSSH2_SESSION: session := net\ssh\libssh2\session_init_ex(0 0 0 0)
+int: created := session != 0
 ```
 
 Ненулевой адрес означает, что объект создан. Подключение к серверу выполняется отдельно. По окончании вызовите session_free.

@@ -15,14 +15,14 @@ A task pool is shown, not proof of two OS threads. Mailbox/buffer size and fairn
 ```lmx
 PoolMessage:
     int: job
-    int: next 0
+    int: next := 0
     @: worker0
     @: worker1
     submit:
-        @: selected worker0
-        if: node\next = 1
+        @: selected := worker0
+        if: node\int\next = 1
             selected := worker1
-        node\next := 1 - node\next
+        node\int\next := 1 - node\int\next
         post:
             ask:
                 selected\work(job := job)

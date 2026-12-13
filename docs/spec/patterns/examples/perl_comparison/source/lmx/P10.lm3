@@ -2,7 +2,7 @@ Frequency:
     @FxGroup: group
     return: @
     row:
-        return: (\group\key; length(group\items))
+        return: (\group\key; length(group\[]int\items))
 
 Example:
     []int: items

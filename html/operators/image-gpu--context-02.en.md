@@ -80,8 +80,8 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   Save the address returned by `sapp_x11_get_window` and check it before accessing the data.
 
   ```lm2
-  const: @: address image\gpu\sokol\sapp_x11_get_window()
-  int: hasAddress address != 0
+  const: @: address := image\gpu\sokol\sapp_x11_get_window()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -153,8 +153,8 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   Save the address returned by `sapp_win32_get_hwnd` and check it before accessing the data.
 
   ```lm2
-  const: @: address image\gpu\sokol\sapp_win32_get_hwnd()
-  int: hasAddress address != 0
+  const: @: address := image\gpu\sokol\sapp_win32_get_hwnd()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -394,8 +394,8 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   Measure how far the result of `sapp_widthf` lies from `reference`.
 
   ```lm2
-  float: observed image\gpu\sokol\sapp_widthf()
-  float: difference observed - reference
+  float: observed := image\gpu\sokol\sapp_widthf()
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

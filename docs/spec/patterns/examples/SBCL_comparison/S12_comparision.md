@@ -59,8 +59,8 @@
 
 ```lmx
 Area:
-    int: width 1
-    int: height 1
+    int: width := 1
+    int: height := 1
     return: int
     area:
         return: width * height

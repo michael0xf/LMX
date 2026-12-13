@@ -4167,8 +4167,8 @@ document\hdf5\hdf5\H5Dget_num_chunks(input_dset_id input_fspace_id input_nchunks
 Проверим ответ HDF5 после `H5Dget_num_chunks`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Dget_num_chunks(dset_id fspace_id nchunks)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Dget_num_chunks(dset_id fspace_id nchunks)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -5368,8 +5368,8 @@ document\hdf5\hdf5\H5Dvlen_reclaim(input_type_id input_space_id input_dxpl_id in
 Проверим ответ HDF5 после `H5Dvlen_reclaim`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Dvlen_reclaim(type_id space_id dxpl_id buf)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Dvlen_reclaim(type_id space_id dxpl_id buf)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -5541,14 +5541,14 @@ include: "../bindings/extensions/scientific_formats_hdf5.lm2"
 Hdf5Dataset:
     return: int
     run:
-        [1]document\hdf5\hdf5\hsize_t: dimensions [3]
-        [3]int: input [2, 4, 8]
+        [1]document\hdf5\hdf5\hsize_t: dimensions := [3]
+        [3]int: input := [2, 4, 8]
         [3]int: output
-        document\hdf5\hdf5\hid_t: file document\hdf5\H5Fcreate("samples.h5", Hdf5Native\H5F_ACC_TRUNC(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+        document\hdf5\hdf5\hid_t: file := document\hdf5\H5Fcreate("samples.h5", Hdf5Native\H5F_ACC_TRUNC(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
         Standard\assert(file >= 0)
-        document\hdf5\hdf5\hid_t: space document\hdf5\H5Screate_simple(1, @dimensions[0], 0)
+        document\hdf5\hdf5\hid_t: space := document\hdf5\H5Screate_simple(1, @dimensions[0], 0)
         Standard\assert(space >= 0)
-        document\hdf5\hdf5\hid_t: dataset document\hdf5\H5Dcreate2(file, "samples", Hdf5Native\H5T_STD_I32LE(), space, Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+        document\hdf5\hdf5\hid_t: dataset := document\hdf5\H5Dcreate2(file, "samples", Hdf5Native\H5T_STD_I32LE(), space, Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
         Standard\assert(dataset >= 0)
         Standard\assert(document\hdf5\H5Dwrite(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @input[0]) >= 0)
         Standard\assert(document\hdf5\H5Dclose(dataset) >= 0 && document\hdf5\H5Sclose(space) >= 0 && document\hdf5\H5Fclose(file) >= 0)
@@ -8622,8 +8622,8 @@ document\hdf5\hdf5\H5FDonion_get_revision_count(input_filename input_fapl_id inp
 Проверим ответ HDF5 после `H5FDonion_get_revision_count`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -11671,8 +11671,8 @@ document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(input_file_id)
 Проверим ответ HDF5 после `H5Freset_mdc_hit_rate_stats`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -13073,8 +13073,8 @@ document\hdf5\hdf5\H5Gget_num_objs(input_loc_id input_num_objs)
 Проверим ответ HDF5 после `H5Gget_num_objs`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -14177,8 +14177,8 @@ image\hdf5\hdf5\H5IMis_image(input_loc_id input_dset_name)
 Проверим ответ HDF5 после `H5IMis_image`.
 
 ```lm2
-image\hdf5\hdf5\H5HL_DLL_herr_t: status image\hdf5\hdf5\H5IMis_image(loc_id dset_name)
-int: failed status < 0
+image\hdf5\hdf5\H5HL_DLL_herr_t: status := image\hdf5\hdf5\H5IMis_image(loc_id dset_name)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -14561,8 +14561,8 @@ image\hdf5\hdf5\H5IMunlink_palette(input_loc_id input_image_name input_pal_name)
 Проверим ответ HDF5 после `H5IMunlink_palette`.
 
 ```lm2
-image\hdf5\hdf5\H5HL_DLL_herr_t: status image\hdf5\hdf5\H5IMunlink_palette(loc_id image_name pal_name)
-int: failed status < 0
+image\hdf5\hdf5\H5HL_DLL_herr_t: status := image\hdf5\hdf5\H5IMunlink_palette(loc_id image_name pal_name)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -16046,8 +16046,8 @@ document\hdf5\hdf5\H5LTfind_attribute(input_loc_id input_name)
 Проверим ответ HDF5 после `H5LTfind_attribute`.
 
 ```lm2
-document\hdf5\hdf5\H5HL_DLL_herr_t: status document\hdf5\hdf5\H5LTfind_attribute(loc_id name)
-int: failed status < 0
+document\hdf5\hdf5\H5HL_DLL_herr_t: status := document\hdf5\hdf5\H5LTfind_attribute(loc_id name)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -21741,8 +21741,8 @@ document\hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
 Проверим ответ HDF5 после `H5Mget_count`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -22603,8 +22603,8 @@ document\hdf5\hdf5\H5Odecr_refcount(input_object_id)
 Проверим ответ HDF5 после `H5Odecr_refcount`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Odecr_refcount(object_id)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Odecr_refcount(object_id)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -25714,8 +25714,8 @@ document\hdf5\hdf5\H5PLsize(input_num_paths)
 Проверим ответ HDF5 после `H5PLsize`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5PLsize(num_paths)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5PLsize(num_paths)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -26346,8 +26346,8 @@ document\hdf5\hdf5\H5PTis_varlen(input_table_id)
 Проверим ответ HDF5 после `H5PTis_varlen`.
 
 ```lm2
-document\hdf5\hdf5\H5HL_DLL_herr_t: status document\hdf5\hdf5\H5PTis_varlen(table_id)
-int: failed status < 0
+document\hdf5\hdf5\H5HL_DLL_herr_t: status := document\hdf5\hdf5\H5PTis_varlen(table_id)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -27964,8 +27964,8 @@ document\hdf5\hdf5\H5Pget_char_encoding(input_plist_id input_encoding)
 Проверим ответ HDF5 после `H5Pget_char_encoding`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pget_char_encoding(plist_id encoding)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pget_char_encoding(plist_id encoding)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -29256,8 +29256,8 @@ document\hdf5\hdf5\H5Pget_external_count(input_plist_id)
 Сравним результат `H5Pget_external_count` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured document\hdf5\hdf5\H5Pget_external_count(plist_id)
-int: atLeast16 measured >= 16
+int: measured := document\hdf5\hdf5\H5Pget_external_count(plist_id)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -32339,8 +32339,8 @@ document\hdf5\hdf5\H5Pget_size(input_id input_name input_size)
 Проверим ответ HDF5 после `H5Pget_size`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pget_size(id name size)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pget_size(id name size)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -32434,8 +32434,8 @@ document\hdf5\hdf5\H5Pget_small_data_block_size(input_fapl_id input_size)
 Проверим ответ HDF5 после `H5Pget_small_data_block_size`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pget_small_data_block_size(fapl_id size)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pget_small_data_block_size(fapl_id size)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -33211,8 +33211,8 @@ document\hdf5\hdf5\H5Pget_vol_id(input_plist_id input_vol_id)
 Проверим ответ HDF5 после `H5Pget_vol_id`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pget_vol_id(plist_id vol_id)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pget_vol_id(plist_id vol_id)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -36319,8 +36319,8 @@ document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(input_dxpl_id input_num_chunk_
 Проверим ответ HDF5 после `H5Pset_dxpl_mpio_chunk_opt_num`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(dxpl_id num_chunk_per_proc)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(dxpl_id num_chunk_per_proc)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -39705,8 +39705,8 @@ document\hdf5\hdf5\H5Pset_hyper_vector_size(input_plist_id input_size)
 Проверим ответ HDF5 после `H5Pset_hyper_vector_size`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pset_hyper_vector_size(plist_id size)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pset_hyper_vector_size(plist_id size)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -41839,8 +41839,8 @@ document\hdf5\hdf5\H5Pset_sieve_buf_size(input_fapl_id input_size)
 Проверим ответ HDF5 после `H5Pset_sieve_buf_size`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pset_sieve_buf_size(fapl_id size)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pset_sieve_buf_size(fapl_id size)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -46400,8 +46400,8 @@ document\table\hdf5\H5TBAget_title(input_loc_id input_table_title)
 Проверим ответ HDF5 после `H5TBAget_title`.
 
 ```lm2
-document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBAget_title(loc_id table_title)
-int: failed status < 0
+document\table\hdf5\H5HL_DLL_herr_t: status := document\table\hdf5\H5TBAget_title(loc_id table_title)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -46676,8 +46676,8 @@ document\table\hdf5\H5TBdelete_record(input_loc_id input_dset_name input_start i
 Проверим ответ HDF5 после `H5TBdelete_record`.
 
 ```lm2
-document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBdelete_record(loc_id dset_name start nrecords)
-int: failed status < 0
+document\table\hdf5\H5HL_DLL_herr_t: status := document\table\hdf5\H5TBdelete_record(loc_id dset_name start nrecords)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -47367,8 +47367,8 @@ document\table\hdf5\H5TBwrite_records(input_loc_id input_dset_name input_start i
 Проверим ответ HDF5 после `H5TBwrite_records`.
 
 ```lm2
-document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBwrite_records(loc_id dset_name start nrecords type_size field_offset dst_sizes buf)
-int: failed status < 0
+document\table\hdf5\H5HL_DLL_herr_t: status := document\table\hdf5\H5TBwrite_records(loc_id dset_name start nrecords type_size field_offset dst_sizes buf)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -47475,8 +47475,8 @@ document\hdf5\hdf5\H5TSmutex_get_attempt_count(input_count)
 Проверим ответ HDF5 после `H5TSmutex_get_attempt_count`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5TSmutex_get_attempt_count(count)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5TSmutex_get_attempt_count(count)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -50115,8 +50115,8 @@ document\hdf5\hdf5\H5Tget_size(input_type_id)
 Сравним результат `H5Tget_size` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured document\hdf5\hdf5\H5Tget_size(type_id)
-int: atLeast16 measured >= 16
+size_t: measured := document\hdf5\hdf5\H5Tget_size(type_id)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -52074,8 +52074,8 @@ document\hdf5\hdf5\H5VLblob_optional(input_obj input_connector_id input_blob_id 
 Проверим ответ HDF5 после `H5VLblob_optional`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
+int: failed := status < 0
 ```
 
 Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -54812,8 +54812,8 @@ document\hdf5\hdf5\H5VLobject(input_obj_id)
 Сохраним адрес, возвращённый `H5VLobject`, и проверим его перед обращением к данным.
 
 ```lm2
-@: address document\hdf5\hdf5\H5VLobject(obj_id)
-int: hasAddress address != 0
+@: address := document\hdf5\hdf5\H5VLobject(obj_id)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -57150,8 +57150,8 @@ document\hdf5\hdf5\H5resize_memory(input_mem input_size)
 Сохраним адрес, возвращённый `H5resize_memory`, и проверим его перед обращением к данным.
 
 ```lm2
-@: address document\hdf5\hdf5\H5resize_memory(mem size)
-int: hasAddress address != 0
+@: address := document\hdf5\hdf5\H5resize_memory(mem size)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

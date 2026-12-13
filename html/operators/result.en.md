@@ -35,7 +35,7 @@ Result stores one of two outcomes: an ok value or an err reason. mapResult handl
 | --- | --- |
 | `throws` | Describe the method's finite set of named recoverable failures. |
 | `throw` | Finish the call with a named failure and its supplied data. |
-| `catch` | Group named handlers under shared DATA. |
+| `catch` | Group named handlers under a common header. Each call owns its inputs. |
 
 [Failures and handlers](../LMX_semantics.en.md#exceptions)
 

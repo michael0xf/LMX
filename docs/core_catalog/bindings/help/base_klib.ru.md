@@ -11,8 +11,8 @@
 UpperHalf:
     return: double
     run:
-        double: offset 0.0
-        double: tail seq\klib\kf_erfc(offset)
+        double: offset := 0.0
+        double: tail := seq\klib\kf_erfc(offset)
         return: tail / 2.0
 ```
 
@@ -297,8 +297,8 @@ seq\klib\bgzf_is_bgzf(input_fn)
 Сохраним ответ `bgzf_is_bgzf` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-int: flag seq\klib\bgzf_is_bgzf(fn)
+int: matches := 0
+int: flag := seq\klib\bgzf_is_bgzf(fn)
 if: flag
     matches += 1
 ```
@@ -1431,8 +1431,8 @@ seq\klib\kbi_popcount64(input_y)
 Сравним результат `kbi_popcount64` с порогом 16, включая саму границу.
 
 ```lm2
-uint64_t: measured seq\klib\kbi_popcount64(y)
-int: atLeast16 measured >= 16
+uint64_t: measured := seq\klib\kbi_popcount64(y)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2211,8 +2211,8 @@ seq\klib\kf_gammap(input_s input_z)
 Измерим отклонение результата `kf_gammap` от опорного значения `reference`.
 
 ```lm2
-double: observed seq\klib\kf_gammap(s z)
-double: difference observed - reference
+double: observed := seq\klib\kf_gammap(s z)
+double: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2286,8 +2286,8 @@ seq\klib\kf_lgamma(input_z)
 Измерим отклонение результата `kf_lgamma` от опорного значения `reference`.
 
 ```lm2
-double: observed seq\klib\kf_lgamma(z)
-double: difference observed - reference
+double: observed := seq\klib\kf_lgamma(z)
+double: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -3336,7 +3336,7 @@ KlibString:
         Standard\assert(seq\kputs("sensor-", @text) >= 0)
         Standard\assert(seq\kputw(42, @text) >= 0)
         Standard\assert(seq\ks_len(@text) = 9 && Standard\strcmp(seq\ks_str(@text), "sensor-42") = 0)
-        @char: owned seq\ks_release(@text)
+        @char: owned := seq\ks_release(@text)
         Standard\assert(owned != 0 && text\s = 0 && text\l = 0)
         Standard\puts(owned)
         Standard\free(owned)
@@ -3779,8 +3779,8 @@ seq\klib\ks_resize(input_s input_size)
 Сверим ответ `ks_resize` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed seq\klib\ks_resize(s size)
-int: matches observed = expected
+int: observed := seq\klib\ks_resize(s size)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4129,8 +4129,8 @@ seq\klib\kson_parse(input_json)
 Сохраним адрес, возвращённый `kson_parse`, и проверим его перед обращением к данным.
 
 ```lm2
-@seq\klib\kson_t: address seq\klib\kson_parse(json)
-int: hasAddress address != 0
+@seq\klib\kson_t: address := seq\klib\kson_parse(json)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

@@ -88,8 +88,8 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   Compare the result of `mongoc_apm_command_failed_get_duration` with a reference value `expected` of the same type.
 
   ```lm2
-  int64_t: observed db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(event)
-  int: matches observed = expected
+  int64_t: observed := db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(event)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1431,8 +1431,8 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   Record the answer from `mongoc_topology_description_has_writable_server` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(td)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(td)
   if: flag
       matches += 1
   ```
@@ -1856,8 +1856,8 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   Compare the result of `mongoc_structured_log_opts_get_max_document_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(opts)
-  int: atLeast16 measured >= 16
+  size_t: measured := db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(opts)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2320,8 +2320,8 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   Record the answer from `mongoc_error_has_label` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_error_has_label(reply label)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_error_has_label(reply label)
   if: flag
       matches += 1
   ```

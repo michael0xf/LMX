@@ -244,8 +244,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Save the address returned by `CreateWindowWithProperties` and check it before accessing the data.
 
   ```lm2
-  @ui\window\sdl\SDL_Window: address ui\window\sdl\CreateWindowWithProperties(props)
-  int: hasAddress address != 0
+  @ui\window\sdl\SDL_Window: address := ui\window\sdl\CreateWindowWithProperties(props)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -549,8 +549,8 @@ Completion operations close an exchange or release resources owned by an object.
   Record the answer from `GL_DestroyContext` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\GL_DestroyContext(context)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\GL_DestroyContext(context)
   if: flag
       matches += 1
   ```
@@ -703,8 +703,8 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
   Record the answer from `GetWindowMouseGrab` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\GetWindowMouseGrab(window)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\GetWindowMouseGrab(window)
   if: flag
       matches += 1
   ```
@@ -793,8 +793,8 @@ The following methods operate on the selected family’s state and data.
   Record the answer from `HideWindow` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\HideWindow(window)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\HideWindow(window)
   if: flag
       matches += 1
   ```
@@ -1179,8 +1179,8 @@ Settings control subsequent work; a callback connects an event to an application
   Record the answer from `SetWindowModal` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\SetWindowModal(window modal)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\SetWindowModal(window modal)
   if: flag
       matches += 1
   ```
@@ -1471,8 +1471,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Record the answer from `GetDisplayBounds` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\GetDisplayBounds(displayID rect)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\GetDisplayBounds(displayID rect)
   if: flag
       matches += 1
   ```
@@ -2683,8 +2683,8 @@ Settings control subsequent work; a callback connects an event to an application
   Record the answer from `SetWindowSize` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\SetWindowSize(window w h)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\SetWindowSize(window w h)
   if: flag
       matches += 1
   ```
@@ -3147,8 +3147,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Record the answer from `GetWindowSurfaceVSync` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\GetWindowSurfaceVSync(window vsync)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\GetWindowSurfaceVSync(window vsync)
   if: flag
       matches += 1
   ```
@@ -3461,8 +3461,8 @@ Settings control subsequent work; a callback connects an event to an application
   Record the answer from `SetWindowTitle` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\SetWindowTitle(window title)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\SetWindowTitle(window title)
   if: flag
       matches += 1
   ```
@@ -3599,8 +3599,8 @@ The following methods operate on the selected family’s state and data.
   Record the answer from `WindowHasSurface` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\WindowHasSurface(window)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\WindowHasSurface(window)
   if: flag
       matches += 1
   ```
@@ -3806,8 +3806,8 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   Request one refresh interval per swap.
 
   ```lm2
-  int: interval 1
-  native_bool: accepted ui\window\sdl\GL_SetSwapInterval(interval)
+  int: interval := 1
+  native_bool: accepted := ui\window\sdl\GL_SetSwapInterval(interval)
   ```
 
   If the driver rejects the request, `accepted` is false.
@@ -4323,8 +4323,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Record the answer from `GL_GetSwapInterval` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\GL_GetSwapInterval(interval)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\GL_GetSwapInterval(interval)
   if: flag
       matches += 1
   ```
@@ -4763,8 +4763,8 @@ The following methods operate on the selected family’s state and data.
   Record the answer from `GL_LoadLibrary` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag ui\window\sdl\GL_LoadLibrary(path)
+  int: matches := 0
+  native_bool: flag := ui\window\sdl\GL_LoadLibrary(path)
   if: flag
       matches += 1
   ```

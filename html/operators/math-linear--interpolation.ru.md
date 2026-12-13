@@ -45,8 +45,8 @@
   Измерим отклонение результата `bezier` от опорного значения `reference`.
 
   ```lm2
-  float: observed math\linear\cglm\bezier(s p0 c0 c1 p1)
-  float: difference observed - reference
+  float: observed := math\linear\cglm\bezier(s p0 c0 c1 p1)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -432,8 +432,8 @@
   Путь анимации равен 320 пикселям. Как далеко объект продвинется за первую половину времени при экспоненциальном разгоне?
 
   ```lm2
-  float: elapsed 0.5
-  float: pixels 320.0 * math\linear\cglm\ease_exp_in(elapsed)
+  float: elapsed := 0.5
+  float: pixels := 320.0 * math\linear\cglm\ease_exp_in(elapsed)
   ```
 
   Пройдена 1/32 пути, то есть 10 пикселей. Основное движение придётся на вторую половину.
@@ -1199,8 +1199,8 @@
 AnimatedPosition:
     return: float
     run:
-        float: time 0.5
-        float: progress math\linear\cglm\glmc_ease_quad_in(time)
+        float: time := 0.5
+        float: progress := math\linear\cglm\glmc_ease_quad_in(time)
         return: progress * 100.0
 ```
 
@@ -1320,8 +1320,8 @@ AnimatedPosition:
   Найдём середину плавного перехода.
 
   ```lm2
-  float: t 0.5
-  float: weight math\linear\cglm\smooth(t)
+  float: t := 0.5
+  float: weight := math\linear\cglm\smooth(t)
   ```
 
   При `t = 0.5` вес равен 0,5.
@@ -1428,10 +1428,10 @@ AnimatedPosition:
   SmoothMotion:
       return: int
       run:
-          float: elapsed 1.0
-          float: duration 4.0
-          float: fraction math\linear\smoothstep(0.0 1.0 elapsed / duration)
-          float: position math\linear\lerp(10.0 30.0 fraction)
+          float: elapsed := 1.0
+          float: duration := 4.0
+          float: fraction := math\linear\smoothstep(0.0 1.0 elapsed / duration)
+          float: position := math\linear\lerp(10.0 30.0 fraction)
           Standard\assert(fraction = 0.15625)
           Standard\assert(position = 13.125)
           Standard\assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)

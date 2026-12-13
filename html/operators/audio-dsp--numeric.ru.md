@@ -850,8 +850,8 @@
   Измерим отклонение результата `sincf` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\sincf(_x)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\sincf(_x)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1098,8 +1098,8 @@
   Проверим число 17 на простоту.
 
   ```lm2
-  uint: candidate 17
-  int: prime audio\dsp\liquid_dsp\liquid_is_prime(candidate)
+  uint: candidate := 17
+  int: prime := audio\dsp\liquid_dsp\liquid_is_prime(candidate)
   ```
 
   У 17 всего два положительных делителя, 1 и 17.

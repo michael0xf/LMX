@@ -11,7 +11,7 @@ The binary representation of 7 is `111`. Check whether the number of set bits is
 OddBitCount:
     return: int
     run:
-        uint: word 7
+        uint: word := 7
         return: code\channel\libcorrect\parity(word)
 ```
 
@@ -435,8 +435,8 @@ code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_le
 Compare the result of `correct_convolutional_encode_len` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured code\channel\libcorrect\correct_convolutional_encode_len(conv msg_len)
-int: atLeast16 measured >= 16
+size_t: measured := code\channel\libcorrect\correct_convolutional_encode_len(conv msg_len)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -692,13 +692,13 @@ MoreSystemsReedSolomonRepair:
     return: int
     run:
         [247]uchar: message
-        int: i 0
+        int: i := 0
         while: i < 247
             message[i] := i
             i += 1
         [255]uchar: encoded
         [247]uchar: restored
-        @code\channel\libcorrect\correct_reed_solomon: codec code\channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
+        @code\channel\libcorrect\correct_reed_solomon: codec := code\channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
         Standard\assert(codec != 0)
         Standard\assert(code\channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
         encoded[1] := encoded[1] ^ 0x55
@@ -967,8 +967,8 @@ code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
 Save the address returned by `create_viterbi27` and check it before accessing the data.
 
 ```lm2
-@: address code\channel\libcorrect\create_viterbi27(num_decoded_bits)
-int: hasAddress address != 0
+@: address := code\channel\libcorrect\create_viterbi27(num_decoded_bits)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

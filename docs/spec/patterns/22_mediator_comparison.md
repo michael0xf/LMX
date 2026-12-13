@@ -13,30 +13,30 @@
 ```lmx
 Room:
     control:
-        int: enabled 0
+        int: enabled := 0
         toggle:
-            node\enabled := 1 - node\enabled
+            node\int\enabled := 1 - node\int\enabled
             notify(event := 1)
     ---
     fan:
-        int: running 0
+        int: running := 0
         stop:
-            node\running := 0
+            node\int\running := 0
             notify(event := 2)
     ---
     int: event
     notify:
         if: event = 1
-            fan\running := control\enabled
+            fan\int\running := control\int\enabled
         if: event = 2
-            control\enabled := 0
+            control\int\enabled := 0
 
 Demo:
     return: int
     run:
-        @: room (merge(@Room, ()))
+        @: room := (merge(@Room, ()))
         room\control\toggle()
-        int: first room\fan\running
+        int: first := room\fan\running
         room\fan\stop()
         return: first * 10 + room\control\enabled
 ```

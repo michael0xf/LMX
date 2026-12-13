@@ -691,8 +691,8 @@
   Сохраним ответ `sg_remove_commit_listener` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sokol\sg_remove_commit_listener(listener)
+  int: matches := 0
+  native_bool: flag := image\gpu\sokol\sg_remove_commit_listener(listener)
   if: flag
       matches += 1
   ```

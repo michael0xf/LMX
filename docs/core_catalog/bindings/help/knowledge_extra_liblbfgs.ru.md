@@ -17,7 +17,7 @@ AtMinimum:
     @math\optimize\liblbfgs\lbfgs_parameter_t: options
     return: int
     run:
-        int: count 16
+        int: count := 16
         return: math\optimize\liblbfgs\lbfgs(count point value evaluate progress context options)
 ```
 
@@ -88,14 +88,14 @@ include: "../bindings/extensions/knowledge_extra_liblbfgs.lm2"
 QuadraticMinimum:
     return: int
     run:
-        @math\optimize\liblbfgs\lbfgsfloatval_t: x math\optimize\lbfgs_malloc(2)
+        @math\optimize\liblbfgs\lbfgsfloatval_t: x := math\optimize\lbfgs_malloc(2)
         math\optimize\liblbfgs\lbfgsfloatval_t: value
         Standard\assert(x != 0)
         x[0] := 0
         x[1] := 0
         math\optimize\liblbfgs\lbfgs_parameter_t: parameters
         math\optimize\lbfgs_parameter_init(@parameters)
-        int: status math\optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
+        int: status := math\optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
         Standard\assert(status = LbfgsNative\success())
         Standard\assert(math\fabs(x[0] - 3) < 1e-6 && math\fabs(x[1] + 2) < 1e-6)
         Standard\assert(value < 1e-12)
@@ -170,8 +170,8 @@ math\optimize\liblbfgs\lbfgs_malloc(input_n)
 Сохраним адрес, возвращённый `lbfgs_malloc`, и проверим его перед обращением к данным.
 
 ```lm2
-@math\optimize\liblbfgs\lbfgsfloatval_t: address math\optimize\liblbfgs\lbfgs_malloc(n)
-int: hasAddress address != 0
+@math\optimize\liblbfgs\lbfgsfloatval_t: address := math\optimize\liblbfgs\lbfgs_malloc(n)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

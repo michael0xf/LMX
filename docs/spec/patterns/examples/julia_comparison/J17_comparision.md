@@ -56,14 +56,14 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqSize\sum\throws) copy(@FxSeqAdmit\admit\throws) copy(@FxSeqRead\read\throws) copy(@FxKernel\arrayWrite\throws) copy(@sys\resize\throws)
-        @: info FxSeqInfo\get(target)
+        @: info := FxSeqInfo\get(target)
         FxSeqInfo\get(values)
-        int: oldSize length(target)
-        int: added length(values)
-        int: newSize FxSeqSize\sum(oldSize added info\maxLength)
-        []@: ready []
+        int: oldSize := length(target)
+        int: added := length(values)
+        int: newSize := FxSeqSize\sum(oldSize added info\maxLength)
+        []@: ready := []
         sys\resize(ready added)
-        int: i 0
+        int: i := 0
         while: i < added
             ready[i] := FxSeqAdmit\admit(target, FxSeqRead\read(values i))
             i += 1
@@ -72,7 +72,7 @@ Example:
         while: i < added
             FxKernel\arrayWrite(target, oldSize + i, ready[i])
             i += 1
-        int: drop length(target) - capacity
+        int: drop := length(target) - capacity
         if: drop > 0
             i := 0
             while: i < capacity
@@ -95,7 +95,7 @@ Example:
     run:
         throws: copy(@append\throws) copy(@splice\throws)
         append(target values)
-        int: drop length(target) - capacity
+        int: drop := length(target) - capacity
         if: drop > 0
             splice(target, 0, drop, ())
         return: target

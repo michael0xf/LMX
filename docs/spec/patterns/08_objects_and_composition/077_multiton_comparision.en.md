@@ -14,10 +14,10 @@ A closed, eager registry with two keys. A lazy open dictionary, eviction, and pr
 
 ```lmx
 First:
-    int: value 0
+    int: value := 0
 
 Second:
-    int: value 0
+    int: value := 0
 
 Registry:
     int: key
@@ -30,13 +30,13 @@ Registry:
 Demo:
     return: int
     run:
-        First\value := 0
-        Second\value := 0
-        @: a Registry\get(key := 0)
-        @: b Registry\get(key := 0)
-        @: c Registry\get(key := 1)
-        a\value := 7
-        return: b\value * 10 + c\value
+        First\int\value := 0
+        Second\int\value := 0
+        @: a := Registry\get(key := 0)
+        @: b := Registry\get(key := 0)
+        @: c := Registry\get(key := 1)
+        a\int\value := 7
+        return: b\int\value * 10 + c\int\value
 ```
 
 Call `Demo\run()`. The uniqueness scope is a specific Registry within one Message; a graph copy or another Message may have its own set.

@@ -1123,8 +1123,8 @@
   Сравним результат `dom_string_length` с порогом 16, включая саму границу.
 
   ```lm2
-  uint32_t: measured document\dom\libdom\dom_string_length(str)
-  int: atLeast16 measured >= 16
+  uint32_t: measured := document\dom\libdom\dom_string_length(str)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

@@ -536,8 +536,8 @@
   Сравним результат `stbtt_GetKerningTableLength` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured text\font\stb\stbtt_GetKerningTableLength(info)
-  int: atLeast16 measured >= 16
+  int: measured := text\font\stb\stbtt_GetKerningTableLength(info)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1219,8 +1219,8 @@
   Сравним результат `stbtt_GetNumberOfFonts` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured text\font\stb\stbtt_GetNumberOfFonts(data)
-  int: atLeast16 measured >= 16
+  int: measured := text\font\stb\stbtt_GetNumberOfFonts(data)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

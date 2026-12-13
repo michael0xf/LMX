@@ -700,8 +700,8 @@ IIR-фильтр использует обратную связь и сохра�
   Измерим отклонение результата `iirdes_freqprewarp` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\iirdes_freqprewarp(_btype _fc _f0)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\iirdes_freqprewarp(_btype _fc _f0)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1521,8 +1521,8 @@ IIR-фильтр использует обратную связь и сохра�
   Сравним результат `iirfilt_cccf_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\iirfilt_cccf_get_length(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\iirfilt_cccf_get_length(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3797,8 +3797,8 @@ IIR-фильтр использует обратную связь и сохра�
   Измерим отклонение результата `liquid_filter_autocorr` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\liquid_filter_autocorr(_h _h_len _lag)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\liquid_filter_autocorr(_h _h_len _lag)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -4249,8 +4249,8 @@ IIR-фильтр использует обратную связь и сохра�
   Сверим ответ `resamp2_cccf_filter_execute` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\resamp2_cccf_filter_execute(_q _x _y0 _y1)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\resamp2_cccf_filter_execute(_q _x _y0 _y1)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

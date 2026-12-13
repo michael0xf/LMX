@@ -452,7 +452,7 @@ MoreSystemsSpritebatchReuse:
         sprite\image_id := 7
         sprite\w := 2
         sprite\h := 2
-        int: i 0
+        int: i := 0
         while: i < 3
             image\sprite\cute_spritebatch\spritebatch_push(@batch sprite)
             i += 1

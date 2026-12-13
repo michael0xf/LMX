@@ -986,8 +986,8 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
       const: @audio\miniaudio\ma_slot_allocator_config: slots
       return: int
       run:
-          size_t: bytes 0
-          audio\miniaudio\ma_result: status audio\miniaudio\ma_slot_allocator_get_heap_size(slots, @bytes)
+          size_t: bytes := 0
+          audio\miniaudio\ma_result: status := audio\miniaudio\ma_slot_allocator_get_heap_size(slots, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 1024
@@ -1239,8 +1239,8 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
       const: @audio\miniaudio\ma_job_queue_config: queue
       return: int
       run:
-          size_t: bytes 0
-          audio\miniaudio\ma_result: status audio\miniaudio\ma_job_queue_get_heap_size(queue, @bytes)
+          size_t: bytes := 0
+          audio\miniaudio\ma_result: status := audio\miniaudio\ma_job_queue_get_heap_size(queue, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 8192

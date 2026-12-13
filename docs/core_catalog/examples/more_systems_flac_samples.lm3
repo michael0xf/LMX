@@ -5,7 +5,7 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsFlacSamples:
     return: int
     run:
-        @audio\dr_flac\drflac: decoder audio\dr_flac\drflac_open_memory(@SystemsFixtures\flac[0] length(SystemsFixtures\flac) 0)
+        @audio\dr_flac\drflac: decoder := audio\dr_flac\drflac_open_memory(@SystemsFixtures\flac[0] length(SystemsFixtures\flac) 0)
         Standard\assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
         [4]short: pcm
         Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)

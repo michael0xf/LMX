@@ -17,7 +17,7 @@ design of 6 December 2026: [architecture](CORE.md#kernel-from-scratch) ·
 **Array revision — 2 December 2026:** [Array storage assignment, declaration and fixed/dynamic lifetime, shared TYPE descriptions, transparent pointer assignment and the distinct lmx-link type](REVISION_2026-12-02_ARRAYS.md). In particular, @link returns the target Structure address, not a pointer to the link record. The [1 December revision](REVISION_2026-12-01_LMX.md) remains provenance for the grouping review, operator templates, DATA filling and shallow copy versus deep merge; current grouping and pointer contracts are specified in the linked normative chapters. Runtime receipts from earlier revisions remain historical.
 
 
-**Concise reference:** [grammar and semantics separately](../short/README.md). The [DATA-frame rule](LMX_semantics.en.md#retained-data-frame) defines reused active DATA, repeated argument binding and separate CODE state; [written graph versus execution](LMX_semantics.en.md#pure-graph-and-execution) states the raw-graph and primitive-arena rules. [Runnable-source witness and declared validation scope](examples/data_frames/README.md#own-and-retained-outer).
+**Concise reference:** [grammar and semantics separately](../short/README.md). The [DATA-frame rule](LMX_semantics.en.md#retained-data-frame) distinguishes per-call formals from direct lexical access to an outer place; [written graph versus execution](LMX_semantics.en.md#pure-graph-and-execution) states the raw-graph and primitive-arena rules. [Runnable-source witness and declared validation scope](examples/data_frames/README.md#own-and-retained-outer).
 
 **Working contracts.** [Grammar](LMX_grammar.en.md), [semantics](LMX_semantics.en.md) and the [L2 specification](L2_spec_en.md) define the language. [Identifier and string-key bytes](reference/field-name-keys.md) gives byte examples for field access, tables and serialization. [Source to graph](LMX_semantics.en.md#from-lmx-contract) covers source files and messages before translation.
 
@@ -35,7 +35,7 @@ design of 6 December 2026: [architecture](CORE.md#kernel-from-scratch) ·
 records the `->` signature name, shortened examples, refreshed comparisons and
 the author's final Expression grouping rules. See the [clean-graph grouping
 chapter](EXPRESSION_GROUPING.md) and [detailed algorithm with reference code](EXPRESSION_ALGORITHM.md).
-Current binary infix operations have left/depth/right; separately declared unary prefix and suffix operations have depth/right and left/depth. Each declared side is one argument. An lmx Array used as a value keeps its group boundary, including after computation. Every named or anonymous group is an LMX Array/Structure. The separate application adapter retains its explicitly declared group contract.
+A user operator has a leading `lmx` input and at most one operand on each side of `operatorPriority`. The occurrence determines the form. An explicit `depth := val` comes last. Each declared side is one argument. An lmx Array used as a value keeps its group boundary, including after computation. Every named or anonymous group is an LMX Array/Structure. The separate application adapter retains its explicitly declared group contract.
 
 This is the documentation layout of the current uploaded archive. Historical notes
 inside individual files can refer to the author's wider repository; those paths do
@@ -70,10 +70,10 @@ functional LMX source independently, including every written declaration and
 `copy(@target\throws)` reference. Green cells mark the actual minimum full count
 in each comparable row. There is no statistical reduction of Throws.
 
-**Pointer and Array declarations.** `@: ptr @myModel` declares a void pointer directly to the Structure referenced by the lmx-link `myModel`. `@Model: ptr @myModel` declares `ptr` with that same target and requires it to satisfy `Model`. The explicit @ does not add a pointer level to a link.
+**Pointer and Array declarations.** `@: ptr := @myModel` declares a void pointer directly to the Structure referenced by the lmx-link `myModel`. `@Model: ptr := @myModel` declares `ptr` with that same target and requires it to satisfy `Model`. The explicit @ does not add a pointer level to a link.
 The forms `@Model: p` and `@int: left` omit the pointer value. Typed arrays place `[]T` before the colon. Both named and
-anonymous square initialization are valid, including `[]Model: arr [Model Model]`,
-`[]Model: [Model Model]`, `[]int: values [1 2 3]`, and `[]int: [1 2 3]`.
+anonymous square initialization are valid, including `[]Model: arr := [Model Model]`,
+`[]Model: [Model Model]`, `[]int: values := [1 2 3]`, and `[]int: [1 2 3]`.
 The [eight positive forms and composition checks](TYPE_DECLARATION_FORMS.md)
 cover these declarations without rewriting genuine universal-reference initializers.
 
@@ -102,7 +102,7 @@ wherever their receiver records occur. An anonymous Structure is not itself a
 call, but its contents can contain calls and initializers with their ordinary
 contracts.
 
-Expression uses one semantic grouper. It selects occurrences without execution; operations consume values, places or retained expressions under their own contracts. Binary infix operations have left/depth/right; separate unary templates have depth/right or left/depth. An lmx Array used as a value retains its group boundary, including computed results without replaying effects. When S1 and S2 are data, the space between them in `1 + 2 + S1 S2 + 4` separates two expressions whose results occupy two elements of the same LMX group. For `S1: 3` and `S2: 5`, that group is `(6 9)`. C-counterpart operations preserve C's exact relative precedence and associativity; additional operations extend the table. `linear` evaluates left to right without priority comparisons. [Current grouping](EXPRESSION_GROUPING.md) · [revision](REVISION_2026-12-02_ARRAYS.md).
+Expression uses one semantic grouper. It selects occurrences without execution; operations consume values, places or retained expressions under their own contracts. A user operator has a leading `lmx` input and at most one operand on each side of `operatorPriority`. The occurrence determines the form. An explicit `depth := val` comes last. An lmx Array used as a value retains its group boundary, including computed results without replaying effects. When S1 and S2 are data, the space between them in `1 + 2 + S1 S2 + 4` separates two expressions whose results occupy two elements of the same LMX group. For `S1: 3` and `S2: 5`, that group is `(6 9)`. C-counterpart operations preserve C's exact relative precedence and associativity; additional operations extend the table. `linear` evaluates left to right without priority comparisons. [Current grouping](EXPRESSION_GROUPING.md) · [revision](REVISION_2026-12-02_ARRAYS.md).
 
 The clean graph is the complete literal source representation, including terminal
 primitive leaves as `{type value}` at addresses referenced by Structure cells.
@@ -132,7 +132,7 @@ The subject chapters are self-contained normative documentation:
 
 | Chapter | Contract and implementation design |
 | --- | --- |
-| [Operation forms](OPERATION_FORMS.md) | All receiver/operand classes, exact names, roles, shared lowering and unary variants |
+| [Operation forms](OPERATION_FORMS.md) | All receiver/operand classes, exact names, roles, shared lowering and forms of use |
 | [Generic operations](GENERIC_OPERATIONS.md) | Unified names, publication, type/->, common comparison, Pattern sources and explicit profiles |
 | [Generic equality](GENERIC_EQUALITY.md) | Default equality, unique, equalFields, identity, errors and one range traversal |
 | [Monadic operations](MONADIC_OPERATIONS.md) | Adaptive whole-value constructors, exact result types and one bind chain |

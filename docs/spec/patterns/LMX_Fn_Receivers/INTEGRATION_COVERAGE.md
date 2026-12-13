@@ -16,7 +16,7 @@ callable composition is `compose`.
 | Canonical `bind` | Maybe and Result use typed short-circuit wrappers over `FxBindChain`; Array delegates to `FxSeqBind`; no legacy callable aliases |
 | `type` and `->` | `FxValueType` observes the record type; `FxToTypes`/`FxToTokens` place the result TYPE last and use one signature-construction body |
 | Receiver and operand forms | Every catalog variant records both targets, roles, source declarations, required fields, exact result and declared finite throws |
-| Prepared operand DATA | One ordinary `FxPreparedOperands` fragment; each consumer supplies its explicit ready priority, requiredness and result |
+| Prepared operand DATA | `FxPreparedOperands` supplies two required sides separated by `operatorPriority` after a common `lmx` input |
 | Value pipelines, projection equality and result retry | `coreGenericOperations.lmx`; `FxPipeBuild` and `FxRetryBuild` publish exact R through the existing `FxWrap` engine protocol |
 | Generic Pattern sources | `RxPreparedSource` plus explicit `ArrayView` and text profiles; the same Pattern/cursor/backtracking/capture engine consumes actual units |
 | Pattern builders and extraction | Generic literal/element/members/within/predicate/boundary/then/sameAs and source-domain slices; text encoding remains an explicit profile |

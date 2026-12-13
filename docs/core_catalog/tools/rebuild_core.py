@@ -96,13 +96,13 @@ def emit_records(path, owner, rows, field_order=None):
                         raise ValueError(f'Non-string field in the declared catalogue subset: {key}')
                     out.append('            '+quote(item))
             elif isinstance(value, bool):
-                out.append(f'        int: {key} {int(value)}')
+                out.append(f'        int: {key} := {int(value)}')
             elif isinstance(value, int):
-                out.append(f'        int: {key} {value}')
+                out.append(f'        int: {key} := {value}')
             else:
                 if not isinstance(value, str):
                     value = json.dumps(value, ensure_ascii=False, separators=(',', ':'))
-                out.append(f'        []char: {key} {quote(value)}')
+                out.append(f'        []char: {key} := {quote(value)}')
         out.append('    ---')
     path.write_text(normalize_text('\n'.join(out) + '\n')[0], encoding='utf-8', newline='\n')
 
@@ -122,7 +122,7 @@ def project_records(path):
             if list_field is None:
                 raise ValueError('Unowned list field in '+str(path))
             current[list_field].append(json.loads(line.strip()))
-        elif match := re.fullmatch(r'        (\[\]char|int): (\w+) (.*)', line):
+        elif match := re.fullmatch(r'        (\[\]char|int): (\w+) := (.*)', line):
             kind, key, value = match.groups()
             current[key] = json.loads(value) if kind != 'int' else int(value)
             list_field=None
@@ -171,7 +171,7 @@ def system_rows(project):
         'compile': 'compile(S)', 'endturn': 'endturn()', 'native': 'native(S=current DATA)',
         'storage': 'storage(S=current DATA)', 'descriptor': 'descriptor(S=current DATA)',
         'capacity': 'capacity(S=current DATA)', 'resize': 'resize(S length)',
-        'reserve': 'reserve(S capacity)', 'typeof': 'typeof(value)', 'toLmx': 'toLmx(S)',
+        'reserve': 'reserve(S capacity)', 'toLmx': 'toLmx(S)',
         'fromLmx': 'fromLmx(text)', 'assert': 'assert(condition)',
         'indexof': 'indexof(field parent) / indexof(field occurrence parent)',
         'name': 'name(NAME)', 'priority': 'priority(nameText)', 'eval': 'eval(rawOccurrence)'
@@ -185,6 +185,9 @@ def system_rows(project):
             row['description'] = 'S is one Array of entrypoint addresses'
         rows.append(row)
     for name, sig, anchor, package in [
+        ('type','type(var)', '<a id="get-type"></a>', 'graph'),
+        ('type@','type@(ptr)', '<a id="get-type"></a>', 'graph'),
+        ('choose','choose(T)', '<a id="choose-type-branch"></a>', 'graph'),
         ('parent','parent(S=current DATA)', '<a id="parent-receiver"></a>', 'graph'),
         ('length','length(S=current DATA)', '<a id="parent-receiver"></a>', 'graph'),
         ('moveField','see governing source', 'The `moveField` method moves', 'graph'),
@@ -305,8 +308,8 @@ def main():
             publication.append('        '+ident(name)+':')
             for variant in variants:
                 publication.append('            '+ident(variant['family'])+':')
-                publication.append('                @: call @'+variant['target'])
-                publication.append('                @: operand '+('' if variant['operandRoute']=='asOperand' else '@')+variant['operandTarget'])
+                publication.append('                @: call := @'+variant['target'])
+                publication.append('                @: operand := '+('' if variant['operandRoute']=='asOperand' else '@')+variant['operandTarget'])
                 publication.append('            ---')
             publication.append('        ---')
         publication.append('    ---')
@@ -340,7 +343,7 @@ def main():
     (out/'summary.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
     md=['# Каталог функций ядра', '', '**Редакция 2026-11-27:** [единый тензорный договор](../../spec/TENSOR_EXPRESSIONS.md) разделяет обычные поэлементные операции, матричные/индексные `[op …]`, `:=` и присваивание срезу с транслированием `.:`. Depth 0 означает максимум, положительное N — N внешних осей без повторного автоматического Map; rank остаётся числом осей Array. Каталог C-функций — источник будущих адаптеров, наличие записи не подтверждает их подключение. Production-интеграция новых профилей — **NOT_RUN**.', '',
         'Исходная опись — [inventory.lmx](inventory.lmx); [JSON-проекция](inventory.json) удобна для инструментария и не вводит JSON в runtime языка.', '',
-        '`declaredInputs` сохраняет написанные объявления входов. `computedTypeInputs` выделяет среди них полные объявления `dynamic: name` с вычисляемым типом; они сохраняют обычные позиции DATA-формалов. У такой формы одновременно разрешено динамическое связывание на принимающей стороне: отдельного объявления с вычисляемым типом без этого разрешения нет. Отсутствующий написанный тип не заменяется на `@`. Входы с явным типом сохраняются без изменения. Обычное поле caller достаточно для чтения и автозаполнения. Непосредственная динамическая запись в выбранное caller-place дополнительно требует `dynamic` у source-поля и обычных условий лексической записи; это не новая форма экспорта. Собственные формалы и локали не становятся alias и не получают copy-back.', '',
+        '`declaredInputs` сохраняет написанные объявления входов. `computedTypeInputs` выделяет среди них полные объявления `dynamic: name` с вычисляемым типом; они сохраняют обычные позиции DATA-формалов. У такой формы разрешено динамическое связывание на принимающей стороне. Независимые формы `T: arg` после `lmx: T` и `type(sample): arg` не требуют `dynamic`. Отсутствующий написанный тип не заменяется на `@`. Входы с явным типом сохраняются без изменения. Обычное поле caller достаточно для чтения и автозаполнения. Непосредственная динамическая запись в выбранное caller-place дополнительно требует `dynamic` у source-поля и обычных условий лексической записи; это не новая форма экспорта. Собственные формалы и локали не становятся alias и не получают copy-back.', '',
         f'В исходном каноническом каталоге **{len(original)} имён и {len(records)} семантических вариантов**. Предложенная группировка сохраняет все тела, роли аргументов, сигнатуры и declared failures. Самосборщик не использовался как замена действующей спецификации.', '',
         '| Пакет | Канонических имён в пакете |', '|---|---:|']
     md.extend(f'| `{k}` | {len(v)} |' for k,v in sorted(packages.items()))

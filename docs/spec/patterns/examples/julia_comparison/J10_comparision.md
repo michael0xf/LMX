@@ -50,10 +50,10 @@ Example:
         throws: copy(@FxSeqPush\append\throws) copy(@record\throws) SequenceSize
         if: length(left) != length(right)
             throw: SequenceSize()
-        []int: out []
-        int: i 0
+        []int: out := []
+        int: i := 0
         while: i < length(left)
-            int: score 2 * left[i] + right[i] * right[i]
+            int: score := 2 * left[i] + right[i] * right[i]
             if: score >= limit
                 FxSeqPush\append(out, (score record))
             i += 1
@@ -74,7 +74,7 @@ Example:
         throws: copy(@compress\throws) copy(@fuse\throws) SequenceSize
         if: length(left) != length(right)
             throw: SequenceSize()
-        @: scores fuse(2 * left + right * right)
+        @: scores := fuse(2 * left + right * right)
         return: compress(scores, scores >= limit)
 ```
 

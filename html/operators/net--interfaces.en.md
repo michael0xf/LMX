@@ -597,8 +597,8 @@ Configuration and conflict detection coordinate an interface address with its ne
   Call `dhcp_start` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\lwip\err_t: observed net\lwip\dhcp_start(netif)
-  int: matched observed = expectedStatus
+  net\lwip\err_t: observed := net\lwip\dhcp_start(netif)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1069,8 +1069,8 @@ These protocols maintain information about neighboring nodes and link-layer addr
   Save the address returned by `nd6_find_route` and check it before accessing the data.
 
   ```lm2
-  @net\lwip\struct_netif: address net\lwip\nd6_find_route(ip6addr)
-  int: hasAddress address != 0
+  @net\lwip\struct_netif: address := net\lwip\nd6_find_route(ip6addr)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1287,8 +1287,8 @@ An interface stores addresses and attachment state; routes select an outgoing pa
   Save the address returned by `ip4_route` and check it before accessing the data.
 
   ```lm2
-  @net\lwip\struct_netif: address net\lwip\ip4_route(dest)
-  int: hasAddress address != 0
+  @net\lwip\struct_netif: address := net\lwip\ip4_route(dest)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2186,8 +2186,8 @@ Joining or leaving a group changes the multicast messages received by an interfa
   Save the address returned by `igmp_lookfor_group` and check it before accessing the data.
 
   ```lm2
-  @net\lwip\struct_igmp_group: address net\lwip\igmp_lookfor_group(ifp addr)
-  int: hasAddress address != 0
+  @net\lwip\struct_igmp_group: address := net\lwip\igmp_lookfor_group(ifp addr)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

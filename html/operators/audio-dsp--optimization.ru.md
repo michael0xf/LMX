@@ -163,8 +163,8 @@
   Сравним результат `qs1dsearch_get_num_steps` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -480,8 +480,8 @@
   Сравним результат `chromosome_get_num_traits` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\chromosome_get_num_traits(_c)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\chromosome_get_num_traits(_c)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1123,8 +1123,8 @@
   Сверим ответ `qnsearch_step` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\qnsearch_step(_g)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\qnsearch_step(_g)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1211,8 +1211,8 @@
   Измерим отклонение результата `liquid_spiral` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\liquid_spiral(_userdata _v _n)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\liquid_spiral(_userdata _v _n)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

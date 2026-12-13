@@ -602,8 +602,8 @@
   Сравним результат `cbufferf_size` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\cbufferf_size(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\cbufferf_size(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -822,8 +822,8 @@
   Сверим ответ `fdelay_crcf_get_m` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint: observed audio\dsp\liquid_dsp\fdelay_crcf_get_m(_q)
-  int: matches observed = expected
+  uint: observed := audio\dsp\liquid_dsp\fdelay_crcf_get_m(_q)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

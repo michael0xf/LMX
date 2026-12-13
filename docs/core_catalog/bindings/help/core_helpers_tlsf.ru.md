@@ -251,8 +251,8 @@ os\memory\tlsf\tlsf_check(input_tlsf)
 Сверим ответ `tlsf_check` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed os\memory\tlsf\tlsf_check(tlsf)
-int: matches observed = expected
+int: observed := os\memory\tlsf\tlsf_check(tlsf)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -368,14 +368,14 @@ include: "../bindings/standard.lm2"
 MoreSystemsTlsfResize:
     return: int
     run:
-        @: storage Standard\malloc(8192)
+        @: storage := Standard\malloc(8192)
         Standard\assert(storage != 0)
-        os\memory\tlsf\tlsf_t: pool os\memory\tlsf\tlsf_create_with_pool(storage 8192)
+        os\memory\tlsf\tlsf_t: pool := os\memory\tlsf\tlsf_create_with_pool(storage 8192)
         Standard\assert(pool != 0)
-        @char: text os\memory\tlsf\tlsf_malloc(pool 16)
+        @char: text := os\memory\tlsf\tlsf_malloc(pool 16)
         Standard\assert(text != 0)
         Standard\memcpy(text "saved message" 14)
-        @char: larger os\memory\tlsf\tlsf_realloc(pool text 128)
+        @char: larger := os\memory\tlsf\tlsf_realloc(pool text 128)
         Standard\assert(larger != 0 && Standard\strcmp(larger "saved message") = 0)
         Standard\assert(os\memory\tlsf\tlsf_block_size(larger) >= 128)
         os\memory\tlsf\tlsf_free(pool larger)
@@ -678,8 +678,8 @@ os\memory\tlsf\tlsf_size()
 Сравним результат `tlsf_size` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured os\memory\tlsf\tlsf_size()
-int: atLeast16 measured >= 16
+size_t: measured := os\memory\tlsf\tlsf_size()
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

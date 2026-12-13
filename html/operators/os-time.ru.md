@@ -524,8 +524,8 @@
   Сохраним ответ `GetDateTimeLocalePreferences` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\time\sdl\GetDateTimeLocalePreferences(dateFormat timeFormat)
+  int: matches := 0
+  native_bool: flag := os\time\sdl\GetDateTimeLocalePreferences(dateFormat timeFormat)
   if: flag
       matches += 1
   ```
@@ -795,8 +795,8 @@
   Сохраним ответ `GetCurrentTime` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\time\sdl\GetCurrentTime(ticks)
+  int: matches := 0
+  native_bool: flag := os\time\sdl\GetCurrentTime(ticks)
   if: flag
       matches += 1
   ```

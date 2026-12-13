@@ -203,8 +203,8 @@ Pixels:
   Сохраним адрес, возвращённый `DuplicateSurface`, и проверим его перед обращением к данным.
 
   ```lm2
-  @image\sdl\SDL_Surface: address image\sdl\DuplicateSurface(surface)
-  int: hasAddress address != 0
+  @image\sdl\SDL_Surface: address := image\sdl\DuplicateSurface(surface)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -478,8 +478,8 @@ Pixels:
   Сохраним ответ `FlipSurface` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\sdl\FlipSurface(surface flip)
+  int: matches := 0
+  native_bool: flag := image\sdl\FlipSurface(surface flip)
   if: flag
       matches += 1
   ```
@@ -669,8 +669,8 @@ Pixels:
   Сохраним ответ `LockSurface` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\sdl\LockSurface(surface)
+  int: matches := 0
+  native_bool: flag := image\sdl\LockSurface(surface)
   if: flag
       matches += 1
   ```
@@ -1041,8 +1041,8 @@ Pixels:
   Сохраним ответ `SurfaceHasRLE` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\sdl\SurfaceHasRLE(surface)
+  int: matches := 0
+  native_bool: flag := image\sdl\SurfaceHasRLE(surface)
   if: flag
       matches += 1
   ```
@@ -1151,14 +1151,14 @@ Pixels:
       return: int
       run:
           [12]uint: pixels
-          image\olive\Olivec_Canvas: canvas image\olive\olivec_canvas(@pixels[0] 4 3 4)
+          image\olive\Olivec_Canvas: canvas := image\olive\olivec_canvas(@pixels[0] 4 3 4)
           image\olive\olivec_fill(canvas 0xff000000)
           image\olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
-          int: y 0
+          int: y := 0
           while: y < 3
-              int: x 0
+              int: x := 0
               while: x < 4
-                  uint: expected 0xff000000
+                  uint: expected := 0xff000000
                   if: y >= 1 && x < 2
                       expected := 0xff0000ff
                   Standard\assert(pixels[y * 4 + x] = expected)
@@ -1266,8 +1266,8 @@ Pixels:
   Сохраним ответ `StretchSurface` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\sdl\StretchSurface(src srcrect dst dstrect scaleMode)
+  int: matches := 0
+  native_bool: flag := image\sdl\StretchSurface(src srcrect dst dstrect scaleMode)
   if: flag
       matches += 1
   ```
@@ -1845,8 +1845,8 @@ Pixels:
   Сохраним ответ `RectEmpty` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\sdl\RectEmpty(r)
+  int: matches := 0
+  native_bool: flag := image\sdl\RectEmpty(r)
   if: flag
       matches += 1
   ```
@@ -2146,7 +2146,7 @@ Pixels:
           image\stb\stbrp_context: context
           [8]image\stb\stbrp_node: nodes
           [4]image\stb\stbrp_rect: items
-          int: i 0
+          int: i := 0
           while: i < 4
               items[i]\id := i
               items[i]\w := 4
@@ -2162,9 +2162,9 @@ Pixels:
           while: i < 4
               if: items[i]\was_packed = 0 || items[i]\x + items[i]\w > 8 || items[i]\y + items[i]\h > 8
                   return: 1
-              int: j 0
+              int: j := 0
               while: j < i
-                  int: separate items[i]\x + items[i]\w <= items[j]\x || items[j]\x + items[j]\w <= items[i]\x || items[i]\y + items[i]\h <= items[j]\y || items[j]\y + items[j]\h <= items[i]\y
+                  int: separate := items[i]\x + items[i]\w <= items[j]\x || items[j]\x + items[j]\w <= items[i]\x || items[i]\y + items[i]\h <= items[j]\y || items[j]\y + items[j]\h <= items[i]\y
                   if: separate = 0
                       return: 1
                   j += 1
@@ -2302,8 +2302,8 @@ Pixels:
   Сверим ответ `olivec_pixel_bilinear` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint32_t: observed image\olive\olivec_pixel_bilinear(sprite nx ny w h)
-  int: matches observed = expected
+  uint32_t: observed := image\olive\olivec_pixel_bilinear(sprite nx ny w h)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2521,8 +2521,8 @@ LastPixel:
     image\olive\Olivec_Canvas: canvas
     return: native_bool
     run:
-        int: column 1
-        int: row 2
+        int: column := 1
+        int: row := 2
         return: image\olive\olivec_in_bounds(canvas column row)
 ```
 
@@ -2653,8 +2653,8 @@ LastPixel:
   Сохраним ответ `olivec_barycentric` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\olive\olivec_barycentric(x1 y1 x2 y2 x3 y3 xp yp u1 u2 det)
+  int: matches := 0
+  native_bool: flag := image\olive\olivec_barycentric(x1 y1 x2 y2 x3 y3 xp yp u1 u2 det)
   if: flag
       matches += 1
   ```
@@ -2706,8 +2706,8 @@ LastPixel:
   Сверим ответ `stbir_build_samplers` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed image\stb\stbir_build_samplers(resize)
-  int: matches observed = expected
+  int: observed := image\stb\stbir_build_samplers(resize)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3243,8 +3243,8 @@ LastPixel:
   Сверим ответ `stbir_resize_extended` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed image\stb\stbir_resize_extended(resize)
-  int: matches observed = expected
+  int: observed := image\stb\stbir_resize_extended(resize)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

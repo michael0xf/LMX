@@ -228,14 +228,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Order:\n    int: quantity 3\n    int: price 10\n    return: int\n    total:\n        return: quantity * price\n\nRepository:\n    @: last 0\n    @: order\n    save:\n        node\\last := order\n\nApplication:\n    @: order\n    @: save\n    return: int\n    submit:\n        save(order := order)\n        return: order\\total()\n    demo:\n        return: submit(@Order, @Repository\\save)\n",
+          "code": "Order:\n    int: quantity := 3\n    int: price := 10\n    return: int\n    total:\n        return: quantity * price\n\nRepository:\n    @: last := 0\n    @: order\n    save:\n        node\\@\\last := order\n\nApplication:\n    @: order\n    @: save\n    return: int\n    submit:\n        save(order := order)\n        return: order\\total()\n    demo:\n        return: submit(@Order, @Repository\\save)\n",
           "notes_ru": "Вызов Application\\demo(). Order не зависит от Repository; save(order:@) сохраняет ссылку в тестовом адаптере. Сокращение 23-Nov: The retained save callback receives the caller order by its declared same-name input.",
           "notes_en": "Call Application\\demo(). Order has no repository dependency; the test adapter save(order:@) retains a reference.",
           "metrics": {
-            "characters": 236,
+            "characters": 244,
             "nonblank_lines": 20,
-            "utf8_bytes": 367,
-            "sha256": "719527ce2487cea1df069a927d7942183f172d8f84b3c18c5dbf512b608a945d"
+            "utf8_bytes": 378,
+            "sha256": "1a767a10d8800044332a612072816636946eb034529ef3bb50419324664745e1"
           }
         },
         {
@@ -360,14 +360,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Publisher:\n    @: audit\n    @: stock\n    @: sendEvent\n    int: quantity\n    publish:\n        sendEvent(destination := audit, quantity := quantity)\n        sendEvent(destination := stock, quantity := quantity)\n\nConsumer:\n    int: total 0\n    int: quantity\n    receiveEvent:\n        node\\total += quantity\n",
+          "code": "Publisher:\n    @: audit\n    @: stock\n    @: sendEvent\n    int: quantity\n    publish:\n        sendEvent(destination := audit, quantity := quantity)\n        sendEvent(destination := stock, quantity := quantity)\n\nConsumer:\n    int: total := 0\n    int: quantity\n    receiveEvent:\n        node\\int\\total += quantity\n",
           "notes_ru": "sendEvent(destination:Message-ref,quantity:int)→без результата — supplied адаптер существующего Message send/post; он создаёт отдельное письмо с сформированными аргументами и доставляет receiveEvent в последовательный turn адресата. Audit и Stock — два отдельно созданных исполняемых Message из Consumer.",
           "notes_en": "sendEvent(destination:Message-ref,quantity:int)→no result is a supplied adapter of existing Message send/post. It forms a separate letter and invokes receiveEvent on the recipient’s serial turn. Audit and Stock are separately created executing Messages based on Consumer.",
           "metrics": {
-            "characters": 215,
+            "characters": 221,
             "nonblank_lines": 13,
-            "utf8_bytes": 304,
-            "sha256": "cd34bda2a4c267e227cd06a67c9729f59364722c5bd143dcd808b95d55f58d2e"
+            "utf8_bytes": 311,
+            "sha256": "60c6926753c60bfcfe721aa652502af46f2c84a915622288a4c552cfac6ca7ae"
           }
         },
         {
@@ -505,14 +505,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxPipe:\n    @: value\n    @: stages\n    return: @\n    pipe:\n        throws: copy(@FxThrows\\call) FxArity ReceiverIndex\n        @: heldStages stages\n        FxSeqInfo\\get(heldStages)\n        @: current value\n        int: i 0\n        while: i < length(heldStages)\n            @: stage \\FxSeqRead\\read(heldStages i)\n            @: shape FxKernel\\signature(stage)\n            if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n                throw: FxArity()\n            current := FxApply\\apply(stage, FxOne\\make(current))\n            i += 1\n        return: current\n",
+          "code": "FxPipe:\n    @: value\n    @: stages\n    return: @\n    pipe:\n        throws: copy(@FxThrows\\call) FxArity ReceiverIndex\n        @: heldStages := stages\n        FxSeqInfo\\get(heldStages)\n        @: current := value\n        int: i := 0\n        while: i < length(heldStages)\n            @: stage := \\FxSeqRead\\read(heldStages i)\n            @: shape := FxKernel\\signature(stage)\n            if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n                throw: FxArity()\n            current := FxApply\\apply(stage, FxOne\\make(current))\n            i += 1\n        return: current\n",
           "notes_ru": "Точное текущее определение FxPipe извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md).",
           "notes_en": "The exact current FxPipe definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 369,
+            "characters": 379,
             "nonblank_lines": 18,
-            "utf8_bytes": 569,
-            "sha256": "bb2e8b08c9f1b699ffff0d95cbcb65b554760bf28063c87ad5eae2308e61ba42"
+            "utf8_bytes": 584,
+            "sha256": "06ce0cd15ff86ffe8d8c9f98daf1ef30a854d8ae5b8764e4da644e55007eb06d"
           }
         },
         {
@@ -593,14 +593,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Board:\n    int: raw 4\n    int: normalized 0\n    int: result 0\n\nExperts:\n    @: board @Board\n    return: int\n    normalize:\n        if: board\\normalized = 0\n            board\\normalized := board\\raw + 1\n            return: 1\n        return: 0\n    derive:\n        if: board\\normalized != 0 && board\\result = 0\n            board\\result := board\\normalized * 2\n            return: 1\n        return: 0\n    demo:\n        board\\normalized := 0\n        board\\result := 0\n        int: changed 1\n        while: changed != 0\n            changed := derive() + normalize()\n        return: board\\result\n",
+          "code": "Board:\n    int: raw := 4\n    int: normalized := 0\n    int: result := 0\n\nExperts:\n    @: board := @Board\n    return: int\n    normalize:\n        if: board\\int\\normalized = 0\n            board\\int\\normalized := board\\int\\raw + 1\n            return: 1\n        return: 0\n    derive:\n        if: board\\int\\normalized != 0 && board\\int\\result = 0\n            board\\int\\result := board\\int\\normalized * 2\n            return: 1\n        return: 0\n    demo:\n        board\\int\\normalized := 0\n        board\\int\\result := 0\n        int: changed := 1\n        while: changed != 0\n            changed := derive() + normalize()\n        return: board\\int\\result\n",
           "notes_ru": "Вызов Experts\\demo(). Доска и источники знаний живут в одном Message; общий граф меняет только его последовательный исполнитель.",
           "notes_en": "Call Experts\\demo(). The board and knowledge sources live in one Message; only its serial executor mutates the graph.",
           "metrics": {
-            "characters": 355,
+            "characters": 405,
             "nonblank_lines": 24,
-            "utf8_bytes": 589,
-            "sha256": "2fdedac6d68ec90362dc9801625fb259e1df7d58231d2fda859488d3c5938937"
+            "utf8_bytes": 644,
+            "sha256": "5c1a77bc5384095f2ca17993ad15660079a86071ad0d1f5c832e1e55f3f61d3e"
           }
         },
         {
@@ -657,14 +657,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Plugins:\n    int: value\n    return: int\n    twice:\n        return: value * 2\n    thrice:\n        return: value * 3\n\nKernel:\n    @: extension @Plugins\\twice\n    @: implementation\n    int: value\n    return: int\n    install:\n        node\\extension := implementation\n        return: 1\n    execute:\n        return: node\\extension(value := value)\n    demo:\n        install(implementation := @Plugins\\twice)\n        int: first execute(value := 5)\n        install(implementation := @Plugins\\thrice)\n        return: first + execute(value := 5)\n",
+          "code": "Plugins:\n    int: value\n    return: int\n    twice:\n        return: value * 2\n    thrice:\n        return: value * 3\n\nKernel:\n    @: extension := @Plugins\\twice\n    @: implementation\n    int: value\n    return: int\n    install:\n        node\\@\\extension := implementation\n        return: 1\n    execute:\n        return: node\\extension(value := value)\n    demo:\n        install(implementation := @Plugins\\twice)\n        int: first := execute(value := 5)\n        install(implementation := @Plugins\\thrice)\n        return: first + execute(value := 5)\n",
           "notes_ru": "Вызов Kernel\\demo(). Изменяется ссылка extension на уже существующий метод. Это не редактирование исполняемого тела и не скрытая компиляция.",
           "notes_en": "Call Kernel\\demo(). extension changes to an existing method. This neither edits a method body nor triggers hidden compilation.",
           "metrics": {
-            "characters": 364,
+            "characters": 370,
             "nonblank_lines": 22,
-            "utf8_bytes": 535,
-            "sha256": "78b0452ae7fed23dbbd5f7f16b45b122199f7af5bce0247d4482131d801da623"
+            "utf8_bytes": 543,
+            "sha256": "7a499b5912787f51fb7a8db22d0e75ea8d9537665dce0e9f175e8e193f766359"
           }
         },
         {
@@ -789,14 +789,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Backends:\n    int: route\n    return: int\n    legacy:\n        return: 100 + route\n    modern:\n        return: 200 + route\n\nRouter:\n    int: migrated 0\n    int: route\n    return: int\n    handle:\n        if: route = 1 && node\\migrated != 0\n            return: Backends\\modern(route)\n        return: Backends\\legacy(route)\n    demo:\n        node\\migrated := 0\n        int: before handle(route := 1)\n        node\\migrated := 1\n        return: before + handle(route := 1) + handle(route := 2)\n",
+          "code": "Backends:\n    int: route\n    return: int\n    legacy:\n        return: 100 + route\n    modern:\n        return: 200 + route\n\nRouter:\n    int: migrated := 0\n    int: route\n    return: int\n    handle:\n        if: route = 1 && node\\int\\migrated != 0\n            return: Backends\\modern(route)\n        return: Backends\\legacy(route)\n    demo:\n        node\\int\\migrated := 0\n        int: before := handle(route := 1)\n        node\\int\\migrated := 1\n        return: before + handle(route := 1) + handle(route := 2)\n",
           "notes_ru": "Вызов Router\\demo(). В HTTP-профиле Router — владелец явной маршрутной Table; изменения принимает своим Message turn. Листинг показывает решение о маршруте после decoder/admission.",
           "notes_en": "Call Router\\demo(). In the HTTP profile Router owns an explicit route Table and changes it on its Message turn. The listing shows routing after decoding/admission.",
           "metrics": {
-            "characters": 316,
+            "characters": 332,
             "nonblank_lines": 20,
-            "utf8_bytes": 487,
-            "sha256": "fb5763600fc354c158c70840d134732aa5b7fbf837366260119aee6ed3d8d95f"
+            "utf8_bytes": 505,
+            "sha256": "a25cbc56be32542f986c0f790230c4165f334276c99092495e8a212d6becee5e"
           }
         },
         {

@@ -443,8 +443,8 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   Check whether `nc_inq_compound_size` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_inq_compound_size(ncid xtype sizep)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_inq_compound_size(ncid xtype sizep)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -783,8 +783,8 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   Check whether `nc_insert_enum` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_insert_enum(ncid xtype name givenValue)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_insert_enum(ncid xtype name givenValue)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -922,8 +922,8 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   Check whether `nc_free_vlen` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_free_vlen(vl)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_free_vlen(vl)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1090,8 +1090,8 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   Check whether `nc_free_string` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_free_string(nelems data)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_free_string(nelems data)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1510,8 +1510,8 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   Compare the result of `nctypelen` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed document\netcdf\netcdf\nctypelen(datatype)
-  int: matches observed = expected
+  int: observed := document\netcdf\netcdf\nctypelen(datatype)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

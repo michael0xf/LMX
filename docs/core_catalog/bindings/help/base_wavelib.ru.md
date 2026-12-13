@@ -11,8 +11,8 @@
 ScalePositions:
     return: int
     run:
-        int: samples 8
-        int: scales math\transform\wavelib\getCWTScaleLength(samples)
+        int: samples := 8
+        int: scales := math\transform\wavelib\getCWTScaleLength(samples)
         return: scales * samples
 ```
 
@@ -370,15 +370,15 @@ include: "../bindings/math.lm2"
 HaarReconstruction:
     return: int
     run:
-        [8]double: input [1, 2, 3, 4, 5, 6, 7, 8]
+        [8]double: input := [1, 2, 3, 4, 5, 6, 7, 8]
         [8]double: output
-        math\transform\wavelib\wave_object: wave math\transform\wave_init("haar")
+        math\transform\wavelib\wave_object: wave := math\transform\wave_init("haar")
         Standard\assert(wave != 0)
-        math\transform\wavelib\wt_object: transform math\transform\wt_init(wave "dwt" 8 1)
+        math\transform\wavelib\wt_object: transform := math\transform\wt_init(wave "dwt" 8 1)
         Standard\assert(transform != 0)
         math\transform\dwt(transform @input[0])
         math\transform\idwt(transform @output[0])
-        int: i 0
+        int: i := 0
         while: i < 8
             Standard\assert(math\fabs(output[i] - input[i]) < 1e-12)
             i := i + 1
@@ -606,8 +606,8 @@ math\transform\wavelib\getDWPTNodelength(input_wt input_X)
 Сравним результат `getDWPTNodelength` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured math\transform\wavelib\getDWPTNodelength(wt X)
-int: atLeast16 measured >= 16
+int: measured := math\transform\wavelib\getDWPTNodelength(wt X)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

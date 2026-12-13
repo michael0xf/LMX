@@ -11,8 +11,8 @@ A full turn is 360 degrees. Convert half a turn to radians and halve it again.
 QuarterTurn:
     return: float
     run:
-        const: float: degrees 180.0
-        float: halfTurn sensor\fusion\FusionDegreesToRadians(degrees)
+        const: float: degrees := 180.0
+        float: halfTurn := sensor\fusion\FusionDegreesToRadians(degrees)
         return: halfTurn / 2.0
 ```
 
@@ -807,8 +807,8 @@ sensor\fusion\FusionConventionToString(input_convention)
 Save the address returned by `FusionConventionToString` and check it before accessing the data.
 
 ```lm2
-const: @char: address sensor\fusion\FusionConventionToString(convention)
-int: hasAddress address != 0
+const: @char: address := sensor\fusion\FusionConventionToString(convention)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1344,7 +1344,7 @@ QuaternionHeading:
         q\element\x := 0
         q\element\y := 0
         q\element\z := 0.7071067811865475
-        sensor\fusion\FusionEuler: angles sensor\FusionQuaternionToEuler(q)
+        sensor\fusion\FusionEuler: angles := sensor\FusionQuaternionToEuler(q)
         Standard\assert(math\fabsf(angles\angle\roll) < 0.001)
         Standard\assert(math\fabsf(angles\angle\pitch) < 0.001)
         Standard\assert(math\fabsf(angles\angle\yaw - 90.0) < 0.001)
@@ -1723,8 +1723,8 @@ sensor\fusion\FusionVectorIsZero(input_v)
 Record the answer from `FusionVectorIsZero` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag sensor\fusion\FusionVectorIsZero(v)
+int: matches := 0
+native_bool: flag := sensor\fusion\FusionVectorIsZero(v)
 if: flag
     matches += 1
 ```

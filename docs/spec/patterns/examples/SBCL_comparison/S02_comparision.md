@@ -96,13 +96,13 @@ Example:
     return: @
     run:
         throws: copy(@sys\resize\throws)
-        []int: accepted []
+        []int: accepted := []
         sys\resize(accepted, length(items))
-        int: used 0
-        int: total 0
-        int: i 0
+        int: used := 0
+        int: total := 0
+        int: i := 0
         while: i < length(items)
-            int: value items[i]
+            int: value := items[i]
             if: value > 0 && value <= limit
                 accepted[used] := value
                 used += 1
@@ -130,7 +130,7 @@ Example:
     return: @
     run:
         throws: copy(@partial\throws) copy(@filter\throws) copy(@sum\throws)
-        @: accepted (filter items partial(@Eligible\accepts, (limit)))
+        @: accepted := (filter items partial(@Eligible\accepts, (limit)))
         return: (accepted; \(sum accepted); length(items) - length(accepted))
 ```
 

@@ -11,7 +11,7 @@ Plan a primality test for a 2048-bit number. Ask LibTomMath how many Miller–Ra
 PrimalityRounds:
     return: int
     run:
-        int: bitCount 2048
+        int: bitCount := 2048
         return: number\bigint\libtommath\prime_rabin_miller_trials(bitCount)
 ```
 
@@ -4530,8 +4530,8 @@ number\bigint\libtommath\sbin_size(input_a)
 Compare the result of `sbin_size` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured number\bigint\libtommath\sbin_size(a)
-int: atLeast16 measured >= 16
+size_t: measured := number\bigint\libtommath\sbin_size(a)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

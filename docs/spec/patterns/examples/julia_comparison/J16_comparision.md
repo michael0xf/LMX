@@ -42,16 +42,16 @@ Example:
     int: hi
     return: int
     run:
-        int: n length(xs)
+        int: n := length(xs)
         if: n = 0
             return: 0
-        int: accepted 0
-        int: i 0
+        int: accepted := 0
+        int: i := 0
         while: i < n
             if: xs[i] >= lo && xs[i] <= hi
                 accepted += 1
             i += 1
-        int: scaled 1000 * accepted
+        int: scaled := 1000 * accepted
         return: (scaled - scaled % n) / n
 ```
 
@@ -67,11 +67,11 @@ Example:
     return: int
     run:
         throws: copy(@sum\throws)
-        int: n length(xs)
+        int: n := length(xs)
         if: n = 0
             return: 0
-        int: accepted \sum((xs >= lo) * (xs <= hi))
-        int: scaled 1000 * accepted
+        int: accepted := \sum((xs >= lo) * (xs <= hi))
+        int: scaled := 1000 * accepted
         return: (scaled - scaled % n) / n
 ```
 

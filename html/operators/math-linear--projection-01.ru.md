@@ -5458,8 +5458,8 @@
   Измерим отклонение результата `project_z` от опорного значения `reference`.
 
   ```lm2
-  float: observed math\linear\cglm\project_z(v m)
-  float: difference observed - reference
+  float: observed := math\linear\cglm\project_z(v m)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

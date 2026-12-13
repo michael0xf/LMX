@@ -64,7 +64,7 @@ def main():
         ('quoted exact names and unary places','Canonical name only; ++var/var++/--var/var-- preserve before/after result and one assignable place'),
         ('RAW/FORM/PLACE/TYPE/void/control forms','Translator routes original role, owner, lifetime, effects and result; no eager VALUE adapter for non-VALUE forms')]:add('GEN',scenario,expected)
     for scenario, expected in [
-        ('three service inputs and original user arity', 'left/depth/right; optional depth belongs to this wrapper occurrence, not the ordinary source logical arguments'),
+        ('one operator template and original user arity', 'common type, present sides and optional final named depth. Depth belongs to this wrapper occurrence, not the ordinary source logical arguments'),
         ('absent depth and an outer dynamic depth field', 'Absence keeps the ordinary method contract and does not read slot 1 or autofill from a same-named outer field'),
         ('explicit depth zero', 'Supplied slot 1 is read once; zero selects maximum logical-axis traversal, never whole-argument invocation'),
         ('op and .(expression)op', 'Only absent or explicit modifier; .op/repeated dots are removed; .( is never a decimal point'),

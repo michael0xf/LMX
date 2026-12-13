@@ -502,8 +502,8 @@ image\gpu\sokol\sapp_frame_duration()
 Convert average frame duration from seconds to milliseconds.
 
 ```lm2
-double: seconds image\gpu\sokol\sapp_frame_duration()
-double: milliseconds seconds * 1000.0
+double: seconds := image\gpu\sokol\sapp_frame_duration()
+double: milliseconds := seconds * 1000.0
 ```
 
 At 60 frames per second each frame takes about 16.67 ms.
@@ -786,8 +786,8 @@ image\gpu\sokol\sapp_gl_is_gles()
 Record the answer from `sapp_gl_is_gles` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sapp_gl_is_gles()
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sapp_gl_is_gles()
 if: flag
     matches += 1
 ```
@@ -860,8 +860,8 @@ image\gpu\sokol\sapp_heightf()
 Divide the screen horizontally between two players.
 
 ```lm2
-float: height image\gpu\sokol\sapp_heightf()
-float: halfHeight height / 2.0
+float: height := image\gpu\sokol\sapp_heightf()
+float: halfHeight := height / 2.0
 ```
 
 At 1080 pixels high, each view gets 540 pixels.
@@ -994,8 +994,8 @@ image\gpu\sokol\sapp_html5_get_dropped_file_size(input_index)
 Compare the result of `sapp_html5_get_dropped_file_size` with a threshold of 16, including the boundary.
 
 ```lm2
-uint32_t: measured image\gpu\sokol\sapp_html5_get_dropped_file_size(index)
-int: atLeast16 measured >= 16
+uint32_t: measured := image\gpu\sokol\sapp_html5_get_dropped_file_size(index)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -1733,8 +1733,8 @@ image\gpu\sokol\sapp_widthf()
 Measure how far the result of `sapp_widthf` lies from `reference`.
 
 ```lm2
-float: observed image\gpu\sokol\sapp_widthf()
-float: difference observed - reference
+float: observed := image\gpu\sokol\sapp_widthf()
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1775,8 +1775,8 @@ image\gpu\sokol\sapp_win32_get_hwnd()
 Save the address returned by `sapp_win32_get_hwnd` and check it before accessing the data.
 
 ```lm2
-const: @: address image\gpu\sokol\sapp_win32_get_hwnd()
-int: hasAddress address != 0
+const: @: address := image\gpu\sokol\sapp_win32_get_hwnd()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1847,8 +1847,8 @@ image\gpu\sokol\sapp_x11_get_window()
 Save the address returned by `sapp_x11_get_window` and check it before accessing the data.
 
 ```lm2
-const: @: address image\gpu\sokol\sapp_x11_get_window()
-int: hasAddress address != 0
+const: @: address := image\gpu\sokol\sapp_x11_get_window()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2018,8 +2018,8 @@ image\gpu\sokol\sargs_isvalid()
 Record the answer from `sargs_isvalid` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sargs_isvalid()
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sargs_isvalid()
 if: flag
     matches += 1
 ```
@@ -2137,10 +2137,10 @@ include: "../bindings/extensions/graphics_sokol.lm2"
 MoreSystemsSokolArguments:
     return: int
     run:
-        []char: program "viewer"
-        []char: width "width=640"
-        []char: sync "vsync=true"
-        []@char: args [@program[0] @width[0] @sync[0]]
+        []char: program := "viewer"
+        []char: width := "width=640"
+        []char: sync := "vsync=true"
+        []@char: args := [@program[0] @width[0] @sync[0]]
         SokolNative\Arguments: config
         Standard\memset(@config 0 sizeof(config))
         config\argc := 3
@@ -4393,8 +4393,8 @@ image\gpu\sokol\sfb_resize(input_fb input_desc)
 Record the answer from `sfb_resize` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sfb_resize(fb desc)
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sfb_resize(fb desc)
 if: flag
     matches += 1
 ```
@@ -4677,8 +4677,8 @@ image\gpu\sokol\sfetch_handle_valid(input_h)
 Record the answer from `sfetch_handle_valid` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sfetch_handle_valid(h)
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sfetch_handle_valid(h)
 if: flag
     matches += 1
 ```
@@ -4963,8 +4963,8 @@ image\gpu\sokol\sg_add_commit_listener(input_listener)
 Record the answer from `sg_add_commit_listener` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sg_add_commit_listener(listener)
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sg_add_commit_listener(listener)
 if: flag
     matches += 1
 ```
@@ -7014,8 +7014,8 @@ image\gpu\sokol\sg_isvalid()
 Record the answer from `sg_isvalid` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sg_isvalid()
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sg_isvalid()
 if: flag
     matches += 1
 ```
@@ -7841,8 +7841,8 @@ image\gpu\sokol\sg_query_buffer_size(input_buf)
 Compare the result of `sg_query_buffer_size` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured image\gpu\sokol\sg_query_buffer_size(buf)
-int: atLeast16 measured >= 16
+size_t: measured := image\gpu\sokol\sg_query_buffer_size(buf)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -9112,8 +9112,8 @@ image\gpu\sokol\sg_remove_commit_listener(input_listener)
 Record the answer from `sg_remove_commit_listener` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sg_remove_commit_listener(listener)
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sg_remove_commit_listener(listener)
 if: flag
     matches += 1
 ```
@@ -9305,8 +9305,8 @@ image\gpu\sokol\sg_stats_enabled()
 Record the answer from `sg_stats_enabled` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag image\gpu\sokol\sg_stats_enabled()
+int: matches := 0
+native_bool: flag := image\gpu\sokol\sg_stats_enabled()
 if: flag
     matches += 1
 ```
@@ -9799,8 +9799,8 @@ image\gpu\sokol\sg_wgpu_queue()
 Save the address returned by `sg_wgpu_queue` and check it before accessing the data.
 
 ```lm2
-const: @: address image\gpu\sokol\sg_wgpu_queue()
-int: hasAddress address != 0
+const: @: address := image\gpu\sokol\sg_wgpu_queue()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -10493,8 +10493,8 @@ image\gpu\sokol\sgl_deg(input_rad)
 Convert a camera’s half-turn to degrees.
 
 ```lm2
-float: radians 3.14159265
-float: degrees image\gpu\sokol\sgl_deg(radians)
+float: radians := 3.14159265
+float: degrees := image\gpu\sokol\sgl_deg(radians)
 ```
 
 A half-turn gives 180°.
@@ -11287,8 +11287,8 @@ image\gpu\sokol\sgl_num_vertices()
 Compare the result of `sgl_num_vertices` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured image\gpu\sokol\sgl_num_vertices()
-int: atLeast16 measured >= 16
+int: measured := image\gpu\sokol\sgl_num_vertices()
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -13795,8 +13795,8 @@ image\gpu\sokol\sshape_vertex_size(input_components)
 Compare the result of `sshape_vertex_size` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured image\gpu\sokol\sshape_vertex_size(components)
-int: atLeast16 measured >= 16
+size_t: measured := image\gpu\sokol\sshape_vertex_size(components)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -13986,8 +13986,8 @@ image\gpu\sokol\stm_round_to_common_refresh_rate(input_frame_ticks)
 Compare the result of `stm_round_to_common_refresh_rate` with a threshold of 16, including the boundary.
 
 ```lm2
-uint64_t: measured image\gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks)
-int: atLeast16 measured >= 16
+uint64_t: measured := image\gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

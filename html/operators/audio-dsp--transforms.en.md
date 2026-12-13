@@ -553,8 +553,8 @@ Transform signals and estimate their spectral characteristics.
   Compare the result of `fft_execute` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\fft_execute(_p)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\fft_execute(_p)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -798,8 +798,8 @@ Transform signals and estimate their spectral characteristics.
   Compare the result of `fftfilt_cccf_get_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\fftfilt_cccf_get_length(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\fftfilt_cccf_get_length(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1975,8 +1975,8 @@ Transform signals and estimate their spectral characteristics.
   Compare the result of `spgramf_get_window_len` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\spgramf_get_window_len(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\spgramf_get_window_len(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2664,8 +2664,8 @@ Transform signals and estimate their spectral characteristics.
   Compare the result of `spwaterfallf_get_num_freq` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

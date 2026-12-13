@@ -14,14 +14,14 @@ The listing does not execute a network round trip. The transport profile specifi
 
 ```lmx
 independent: AccountDto:
-    int: id 0
-    int: cents 0
+    int: id := 0
+    int: cents := 0
 
 Export:
     @: account
     return: @
     dto:
-        return: (merge(@AccountDto, (int: id account\id; int: cents account\cents)))
+        return: (merge(@AccountDto, (int: id := account\int\id; int: cents := account\int\cents)))
 ```
 
 AccountDto is an independent template of two ready-made primitive fields. dto copies it, explicitly writes the computed values into the slots, and returns the completed DTO. The LMX HTTP profile already carries application/lmx; projection precedes serialization and Message intake. simplification: One merge initializes both independent DTO fields; the source account is not returned.

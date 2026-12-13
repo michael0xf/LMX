@@ -13,28 +13,28 @@ The call `Editor\demo()` returns **59**.
 ```lmx
 Editor:
     int: value
-    int: state 0
+    int: state := 0
     return: int
     set:
-        node\state := value
+        node\int\state := value
     read:
-        return: node\state
+        return: node\int\state
     history:
         @: snapshot
         return: Editor
         save:
             return: (merge(@Editor, ()))
         restore:
-            node\state := snapshot\state
+            node\int\state := snapshot\int\state
     ---
     demo:
         set(5)
-        @: first history\save()
+        @: first := history\save()
         set(9)
-        @: second history\save()
+        @: second := history\save()
         set(13)
         history\restore(snapshot := first)
-        int: low read()
+        int: low := read()
         history\restore(snapshot := second)
         return: low * 10 + read()
 ```

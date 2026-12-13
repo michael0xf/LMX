@@ -15,8 +15,8 @@
 glyphs:
     int: kind
     return: @
-    immutable: thin: int: width 2
-    immutable: thick: int: width 3
+    immutable: thin: int: width := 2
+    immutable: thick: int: width := 3
     get:
         if: kind = 0
             return: thin
@@ -28,9 +28,9 @@ glyphs:
         render:
             return: glyph\width * 10 + position
         demo:
-            @: first get(0)
-            @: second get(0)
-            @: third get(1)
+            @: first := get(0)
+            @: second := get(0)
+            @: third := get(1)
             return: render(first 3) + render(second 7) + render(third 1)
 ```
 

@@ -25,22 +25,22 @@ The complete normative contract is [TENSOR_EXPRESSIONS.md](TENSOR_EXPRESSIONS.md
 
 ```lmx
 FuseMinimum:
-    int: scalar 1
-    int: map 1
-    int: mapReduce 0
-    int: contractionMap 0
-    int: streamingWrite 0
-    int: preserveScalarTypes 1
-    int: preserveDemand 1
-    int: reassociate 0
+    int: scalar := 1
+    int: map := 1
+    int: mapReduce := 0
+    int: contractionMap := 0
+    int: streamingWrite := 0
+    int: preserveScalarTypes := 1
+    int: preserveDemand := 1
+    int: reassociate := 0
 ```
 
 These are ordinary fields. Setting mapReduce to 1 does not create a reducer or authorize a backend that cannot fulfill the promise. Implementation references, supported type domains and policy data are ordinary LMX structures and methods, not a second metadata language.
 
 ```lmx
-[2][3]int: A [1 2 3; 4 5 6]
-[2][3]int: B [2 2 2; 2 2 2]
-@: result fuse(A * B + 1)
+[2][3]int: A := [1 2 3; 4 5 6]
+[2][3]int: B := [2 2 2; 2 2 2]
+@: result := fuse(A * B + 1)
 # [3 5 7; 9 11 13]
 ```
 
@@ -93,9 +93,9 @@ Each RHS first obtains its final fresh Array, then ordinary assignment executes.
 Ordinary assignment obtains required pre-write RHS values and validates all actual target admissions before stores. Overlapping permutations therefore use a snapshot:
 
 ```lmx
-int: a 1
-int: b 2
-int: c 3
+int: a := 1
+int: b := 2
+int: c := 3
 (a b c) := (b c a)
 ```
 

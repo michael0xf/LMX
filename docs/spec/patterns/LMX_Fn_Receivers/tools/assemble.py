@@ -59,7 +59,7 @@ PARTS = [
 ]
 
 HEADER = '''# LMX: ОБЩИЕ ПРЯМЫЕ РЕСИВЕРЫ И КОНТЕЙНЕРЫ
-# Редакция 2026-12-02, distinct lmx-link, Array storage assignment, retained DATA. Собрано из src/ и явно запускаемых examples/.
+# Редакция 2026-12-13, единый шаблон оператора, локальные входы каждого вызова. Собрано из src/ и явно запускаемых examples/.
 # DATA-описания ядра; старые Int-специализации сюда не входят.
 # {public_count} вызовных имён и отдельно готовые Pattern/config/type значения. lmx-link references an existing Structure; @link is a pointer to that same target; []@ is a raw pointer array.
 # FxKernel: 8 исходных границ + 5 фаз вызова + 4 доступа к Array + AE01 + AR01 + PD01.

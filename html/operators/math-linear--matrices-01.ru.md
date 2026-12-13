@@ -68,8 +68,8 @@
   Измерим отклонение результата `mat2_det` от опорного значения `reference`.
 
   ```lm2
-  float: observed math\linear\cglm\mat2_det(m)
-  float: difference observed - reference
+  float: observed := math\linear\cglm\mat2_det(m)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2978,8 +2978,8 @@
   Измерим отклонение результата `mat3_det` от опорного значения `reference`.
 
   ```lm2
-  float: observed math\linear\cglm\mat3_det(mat)
-  float: difference observed - reference
+  float: observed := math\linear\cglm\mat3_det(mat)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -4001,8 +4001,8 @@
   Проверим, обратимо ли преобразование transform, которое сжимает все точки в одну плоскость.
 
   ```lm2
-  float: determinant math\linear\cglm\mat4_det(transform)
-  int: singular determinant = 0.0
+  float: determinant := math\linear\cglm\mat4_det(transform)
+  int: singular := determinant = 0.0
   ```
 
   При нулевом масштабе по одной из осей определитель равен нулю. Исходную высоту восстановить нельзя.

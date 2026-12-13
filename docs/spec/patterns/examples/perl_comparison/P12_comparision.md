@@ -55,7 +55,7 @@ Example:
     @: patch
     return: @
     run:
-        @: settings (merge(base patch))
+        @: settings := (merge(base patch))
         return: (settings; settings\width * settings\height)
 ```
 

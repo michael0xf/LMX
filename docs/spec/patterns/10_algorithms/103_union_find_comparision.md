@@ -37,11 +37,11 @@ C++ vector(n,value) и Java Arrays.fill задают исходные значе
 
 ```lmx
 DsuState:
-    int: n 0
-    @: pairs 0
-    @: parent 0
-    @: size 0
-    @: labels 0
+    int: n := 0
+    @: pairs := 0
+    @: parent := 0
+    @: size := 0
+    @: labels := 0
 
 UnionFind:
     int: n
@@ -50,14 +50,14 @@ UnionFind:
     return: @
     run:
         throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws)
-        @: state (int: n 0; @: pairs 0; @: parent 0; @: size 0; @: labels 0)
-        state\n := n
-        state\pairs := pairs
-        state\parent := FxSeqAllocate\make([]int, n)
-        state\size := AlgorithmArray\make([]int, n, (1 record))
-        state\labels := FxSeqAllocate\make([]int, n)
+        @: state := (int: n := 0; @: pairs := 0; @: parent := 0; @: size := 0; @: labels := 0)
+        state\int\n := n
+        state\@\pairs := pairs
+        state\@\parent := FxSeqAllocate\make([]int, n)
+        state\@\size := AlgorithmArray\make([]int, n, (1 record))
+        state\@\labels := FxSeqAllocate\make([]int, n)
         FxApply\apply(traverse, FxOne\make(state))
-        return: state\labels
+        return: state\@\labels
 
 DsuInitialize:
     @: state
@@ -65,7 +65,7 @@ DsuInitialize:
     return: int
     run:
         throws: ReceiverIndex
-        state\parent[vertex] := vertex
+        state\@\parent[vertex] := vertex
         return: vertex
 
 DsuRoot:
@@ -74,9 +74,9 @@ DsuRoot:
     return: int
     run:
         throws: ReceiverIndex
-        while: state\parent[vertex] != vertex
-            state\parent[vertex] := state\parent[state\parent[vertex]]
-            vertex := state\parent[vertex]
+        while: state\@\parent[vertex] != vertex
+            state\@\parent[vertex] := state\@\parent[state\@\parent[vertex]]
+            vertex := state\@\parent[vertex]
         return: vertex
 
 DsuJoin:
@@ -86,14 +86,14 @@ DsuJoin:
     return: int
     run:
         throws: copy(@DsuRoot\run\throws)
-        int: a DsuRoot\run(state, pair[0])
-        int: b DsuRoot\run(state, pair[1])
+        int: a := DsuRoot\run(state, pair[0])
+        int: b := DsuRoot\run(state, pair[1])
         if: a = b
             return: count
-        if: state\size[a] < state\size[b]
+        if: state\@\size[a] < state\@\size[b]
             (a b) := (b a)
-        state\parent[b] := a
-        state\size[a] += state\size[b]
+        state\@\parent[b] := a
+        state\@\size[a] += state\@\size[b]
         return: count - 1
 
 DsuEmit:
@@ -102,8 +102,8 @@ DsuEmit:
     return: int
     run:
         throws: copy(@DsuRoot\run\throws)
-        state\labels[vertex] := DsuRoot\run(state vertex)
-        return: state\labels[vertex]
+        state\@\labels[vertex] := DsuRoot\run(state vertex)
+        return: state\@\labels[vertex]
 ```
 
 ## LMX — процедурный
@@ -116,12 +116,12 @@ DsuProcedural:
     return: int
     run:
         throws: copy(@DsuInitialize\run\throws) copy(@DsuJoin\run\throws) copy(@DsuEmit\run\throws)
-        int: vertex 0
+        int: vertex := 0
         while: vertex < state\n
             DsuInitialize\run(state vertex)
             vertex += 1
-        int: count state\n
-        int: i 0
+        int: count := state\n
+        int: i := 0
         while: i < length(state\pairs)
             count := DsuJoin\run(state, count, state\pairs[i])
             i += 1
@@ -142,9 +142,9 @@ DsuFunctional:
     return: int
     run:
         throws: copy(@range\throws) copy(@map\throws) copy(@foldl\throws) copy(@partial\throws)
-        @: vertices range(0 state\n)
+        @: vertices := range(0 state\n)
         map(vertices, partial(@DsuInitialize\run, (state)))
-        int: count \foldl(state\pairs, (state\n record), partial(@DsuJoin\run, (state)))
+        int: count := \foldl(state\pairs, (state\n record), partial(@DsuJoin\run, (state)))
         map(vertices, partial(@DsuEmit\run, (state)))
         return: count
 ```

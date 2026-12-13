@@ -10,7 +10,8 @@
 
 | Метод | Результат |
 | --- | --- |
-| `sys\typeof(S)` | TypeRef — ссылка на каноническое системное описание фактического типа S. |
+| `type(x)` | Объявленный тип переменной `x` в виде значения `lmx`. |
+| `type@(p)` | Тип конечной цели после прохода по всей цепочке указателей. Нулевой указатель даёт `nil`. |
 | `sys\descriptor(S)` | Для обычной Structure или Array — адреса полей заголовка `parent`, `length`, `storage`. Для канонического описания типа — сам этот объект типа. |
 | `sys\storage(S)` | Указатель на хранилище элементов. |
 | `sys\capacity(S)` | Ёмкость динамического массива. |
@@ -19,10 +20,10 @@
 У `descriptor`, `storage`, `capacity` и `native` отсутствие аргумента выбирает DATA текущего запуска. У фиксированного массива размер неизменен, а ёмкость не предусмотрена.
 
 ```lmx
-[]int: obj [1 2 3]
-@: savedType sys\typeof(obj)
-@: valueFields sys\descriptor(obj)
-@: typeInfo sys\descriptor(savedType)
+[]int: obj := [1 2 3]
+lmx: savedType := type(obj)
+@: valueFields := sys\descriptor(obj)
+@: typeInfo := sys\descriptor(savedType)
 ```
 
 `valueFields` содержит живые адреса трёх полей заголовка `obj`. `savedType` и `typeInfo` ссылаются на одно неизменяемое описание его типа.
@@ -53,8 +54,8 @@
 | `sys\priority(name)` | Готовый приоритет доступной операции, выбранной по байтам строки name. |
 
 ```lmx
-[]char: spelling sys\name(userField)
-int: additionPriority sys\priority("+")
+[]char: spelling := sys\name(userField)
+int: additionPriority := sys\priority("+")
 ```
 
 Первый запрос даёт байты `userField`; объявлять такое поле для чтения его написания не требуется. Второй читает приоритет обычного сложения. Оба запроса используют существующие описания.

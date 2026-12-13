@@ -73,8 +73,8 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Save the address returned by `decDoubleOr` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\decnumber\decDouble: address number\decimal\decnumber\decDoubleOr(inputDecDouble1 inputDecDouble2 inputDecDouble3 inputDecContext4)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decDouble: address := number\decimal\decnumber\decDoubleOr(inputDecDouble1 inputDecDouble2 inputDecDouble3 inputDecContext4)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -589,8 +589,8 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Save the address returned by `decQuadOr` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\decnumber\decQuad: address number\decimal\decnumber\decQuadOr(inputDecQuad1 inputDecQuad2 inputDecQuad3 inputDecContext4)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decQuad: address := number\decimal\decnumber\decQuadOr(inputDecQuad1 inputDecQuad2 inputDecQuad3 inputDecContext4)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -679,8 +679,8 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Save the address returned by `decDoubleCanonical` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\decnumber\decDouble: address number\decimal\decnumber\decDoubleCanonical(inputDecDouble1 inputDecDouble2)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decDouble: address := number\decimal\decnumber\decDoubleCanonical(inputDecDouble1 inputDecDouble2)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -929,8 +929,8 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Save the address returned by `decNumberTrim` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\decnumber\decNumber: address number\decimal\decnumber\decNumberTrim(inputDecNumber1)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decNumberTrim(inputDecNumber1)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1188,21 +1188,21 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
       return: int
       run:
           number\decimal\mpdecimal\mpd_context_t: context
-          uint32_t: status 0
+          uint32_t: status := 0
           number\decimal\defaultcontext(@context)
           context\prec := 28
           context\round := MpDecimalNative\roundHalfEven()
           context\traps := 0
-          @number\decimal\mpdecimal\mpd_t: amount number\decimal\qnew()
-          @number\decimal\mpdecimal\mpd_t: quantum number\decimal\qnew()
-          @number\decimal\mpdecimal\mpd_t: rounded number\decimal\qnew()
+          @number\decimal\mpdecimal\mpd_t: amount := number\decimal\qnew()
+          @number\decimal\mpdecimal\mpd_t: quantum := number\decimal\qnew()
+          @number\decimal\mpdecimal\mpd_t: rounded := number\decimal\qnew()
           Standard\assert(amount != 0 && quantum != 0 && rounded != 0)
           number\decimal\qset_string(amount "1.005" @context @status)
           number\decimal\qset_string(quantum "0.01" @context @status)
           Standard\assert(status = 0)
           number\decimal\qquantize(rounded amount quantum @context @status)
           Standard\assert(status = (MpDecimalNative\roundedFlag() | MpDecimalNative\inexactFlag()))
-          @char: text number\decimal\to_sci(rounded 1)
+          @char: text := number\decimal\to_sci(rounded 1)
           Standard\assert(text != 0)
           Standard\assert(Standard\strcmp(text "1.00") = 0)
           MpDecimalNative\freeText(text)
@@ -1407,8 +1407,8 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Save the address returned by `decQuadCanonical` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\decnumber\decQuad: address number\decimal\decnumber\decQuadCanonical(inputDecQuad1 inputDecQuad2)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decQuad: address := number\decimal\decnumber\decQuadCanonical(inputDecQuad1 inputDecQuad2)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1536,8 +1536,8 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Save the address returned by `decimal32Canonical` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\decnumber\decimal32: address number\decimal\decnumber\decimal32Canonical(inputDecimal321 inputDecimal322)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decimal32: address := number\decimal\decnumber\decimal32Canonical(inputDecimal321 inputDecimal322)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1740,8 +1740,8 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Compare the result of `exp_digits` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed number\decimal\mpdecimal\exp_digits(exp)
-  int: matches observed = expected
+  int: observed := number\decimal\mpdecimal\exp_digits(exp)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2063,8 +2063,8 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Save the address returned by `decNumberReduce` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\decnumber\decNumber: address number\decimal\decnumber\decNumberReduce(inputDecNumber1 inputDecNumber2 inputDecContext3)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decNumberReduce(inputDecNumber1 inputDecNumber2 inputDecContext3)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

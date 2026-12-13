@@ -109,8 +109,8 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   Save the address returned by `xmlNewTextWriterFilename` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\xmlTextWriter: address document\xml\libxml2\xmlNewTextWriterFilename(uri compression)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlTextWriter: address := document\xml\libxml2\xmlNewTextWriterFilename(uri compression)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1246,8 +1246,8 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   Compare the result of `xmlC14NDocSaveTo` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed document\xml\libxml2\xmlC14NDocSaveTo(doc nodes mode inclusive_ns_prefixes with_comments buf)
-  int: matches observed = expected
+  int: observed := document\xml\libxml2\xmlC14NDocSaveTo(doc nodes mode inclusive_ns_prefixes with_comments buf)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2157,8 +2157,8 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   Save the address returned by `xmlSaveToFilename` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\xmlSaveCtxt: address document\xml\libxml2\xmlSaveToFilename(filename encoding options)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlSaveCtxt: address := document\xml\libxml2\xmlSaveToFilename(filename encoding options)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2550,8 +2550,8 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   Compare the result of `xmlOutputBufferGetSize` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\xml\libxml2\xmlOutputBufferGetSize(givenOut)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\xml\libxml2\xmlOutputBufferGetSize(givenOut)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

@@ -142,8 +142,8 @@ Convert symbols to signals and recover symbols from received signals.
   Compare the result of `ampmodem_get_delay_mod` with a reference value `expected` of the same type.
 
   ```lm2
-  uint: observed audio\dsp\liquid_dsp\ampmodem_get_delay_mod(_q)
-  int: matches observed = expected
+  uint: observed := audio\dsp\liquid_dsp\ampmodem_get_delay_mod(_q)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -375,8 +375,8 @@ Convert symbols to signals and recover symbols from received signals.
   Measure how far the result of `cpfskdem_get_beta` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\cpfskdem_get_beta(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\cpfskdem_get_beta(_q)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -864,8 +864,8 @@ Convert symbols to signals and recover symbols from received signals.
   Compare the result of `freqdem_print` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\freqdem_print(_q)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\freqdem_print(_q)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1263,8 +1263,8 @@ Convert symbols to signals and recover symbols from received signals.
   Compare the result of `fskframegen_getframelen` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\fskframegen_getframelen(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\fskframegen_getframelen(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1945,8 +1945,8 @@ Convert symbols to signals and recover symbols from received signals.
   Compare the result of `gmskframegen_getframelen` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\gmskframegen_getframelen(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\gmskframegen_getframelen(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2510,8 +2510,8 @@ Convert symbols to signals and recover symbols from received signals.
   Record the answer from `liquid_modem_is_psk` and count true results.
 
   ```lm2
-  int: matches 0
-  int: flag audio\dsp\liquid_dsp\liquid_modem_is_psk(_ms)
+  int: matches := 0
+  int: flag := audio\dsp\liquid_dsp\liquid_modem_is_psk(_ms)
   if: flag
       matches += 1
   ```
@@ -3505,8 +3505,8 @@ Convert symbols to signals and recover symbols from received signals.
   Compare the result of `qpacketmodem_get_frame_len` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

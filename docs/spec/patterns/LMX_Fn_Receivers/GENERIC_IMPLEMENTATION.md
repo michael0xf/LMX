@@ -13,7 +13,7 @@ Prefix type constructors return canonical TypeRef references to complete normali
 | Source | Role |
 | --- | --- |
 | [kernel_contracts.lmx](src/kernel_contracts.lmx) | Thin existing analyzer/builder/call hooks and five phase hooks for ordinary invocation |
-| [fn_operand.lmx](src/fn_operand.lmx) | Existing `->` operand with explicitly composed left/right, mode and priority |
+| [fn_operand.lmx](src/fn_operand.lmx) | `->` copies the shared DATA with common type, priority separator and two required sides |
 | [generic_functions.lmx](src/generic_functions.lmx) | Exact signature construction, prefix admission, partial/curry/flip/uncurry |
 | [adapter_frames.lmx](src/adapter_frames.lmx) | Real source input policies, projection entries, one-place reads, observation and snapshots |
 | [generic_runtime.lmx](src/generic_runtime.lmx) | Ready-actual apply and wrapper entry without eager argument capture |
@@ -30,10 +30,7 @@ Prefix type constructors return canonical TypeRef references to complete normali
 
 All receivers already enter Expression through P0. The translator supplies their existing semantic action under the original roles. Exact quoted names and ordinary spellings share identity; quoting does not select semantics. Built-in PLACE/control/type operations use the same role-aware path rather than the eager VALUE adapter. See [operation forms](../../OPERATION_FORMS.md) and [publication](PUBLICATION_CONTRACT.md).
 
-The ordinary `FxPreparedOperands` fragment supplies ordinary unmarked `left`, optional `depth`, `right` and
-ready prepared-value mode. Its consumers explicitly supply their own ready
-priority, input requiredness and result. No system template object or implicit
-priority is assumed; see [the exact declarations and priority table](PUBLICATION_CONTRACT.md#prepared-operand-data).
+The `FxPreparedOperands` fragment supplies the first `lmx` input, two required operands and `operatorPriority: "+"`. Consumers supply their result. See [declarations and priority table](PUBLICATION_CONTRACT.md#prepared-operand-data).
 
 ## Callable construction and call preservation
 

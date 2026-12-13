@@ -417,8 +417,8 @@ document\markup\expat\XML_GetCurrentByteCount64(input_parser)
 Сравним результат `XML_GetCurrentByteCount64` с порогом 16, включая саму границу.
 
 ```lm2
-uint64_t: measured document\markup\expat\XML_GetCurrentByteCount64(parser)
-int: atLeast16 measured >= 16
+uint64_t: measured := document\markup\expat\XML_GetCurrentByteCount64(parser)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -940,8 +940,8 @@ document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
 Сравним результат `XML_GetSpecifiedAttributeCount` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured document\markup\expat\XML_GetSpecifiedAttributeCount(parser)
-int: atLeast16 measured >= 16
+int: measured := document\markup\expat\XML_GetSpecifiedAttributeCount(parser)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1078,7 +1078,7 @@ include: "../bindings/extensions/xlsxio_expat.lm2"
 ExpatEvents:
     return: int
     run:
-        document\markup\expat\XML_Parser: parser document\markup\XML_ParserCreate(0)
+        document\markup\expat\XML_Parser: parser := document\markup\XML_ParserCreate(0)
         ExpatNative\Events: events
         Standard\memset(@events, 0, sizeof(events))
         Standard\assert(parser != 0)

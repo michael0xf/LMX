@@ -13,7 +13,7 @@ SameBlock:
     const: @[]uint8_t: second
     return: int
     run:
-        int: status crypto\monocypher\crypto_verify16(first second)
+        int: status := crypto\monocypher\crypto_verify16(first second)
         return: status = 0
 ```
 
@@ -247,12 +247,12 @@ MonocypherAuthenticatedMessage:
     run:
         [32]uint8_t: key
         [24]uint8_t: nonce
-        []uint8_t: header [1 0 2 0]
-        []uint8_t: message [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
+        []uint8_t: header := [1 0 2 0]
+        []uint8_t: message := [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
         [14]uint8_t: ciphertext
         [14]uint8_t: restored
         [16]uint8_t: tag
-        size_t: i 0
+        size_t: i := 0
         while: i < 32
             key[i] := i
             i += 1
@@ -261,7 +261,7 @@ MonocypherAuthenticatedMessage:
             nonce[i] := 80 + i
             i += 1
         crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
-        int: ok crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+        int: ok := crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
         if: ok != 0
             ok := Standard\memcmp(@restored[0] @message[0] 14) = 0
         ciphertext[0] ^= 1
@@ -393,8 +393,8 @@ include: "../bindings/crypto.lm2"
 MonocypherBlake2bStream:
     return: int
     run:
-        []uint8_t: message [97 98 99]
-        []uint8_t: expected [0xbd 0xdd 0x81 0x3c 0x63 0x42 0x39 0x72 0x31 0x71 0xef 0x3f 0xee 0x98 0x57 0x9b 0x94 0x96 0x4e 0x3b 0xb1 0xcb 0x3e 0x42 0x72 0x62 0xc8 0xc0 0x68 0xd5 0x23 0x19]
+        []uint8_t: message := [97 98 99]
+        []uint8_t: expected := [0xbd 0xdd 0x81 0x3c 0x63 0x42 0x39 0x72 0x31 0x71 0xef 0x3f 0xee 0x98 0x57 0x9b 0x94 0x96 0x4e 0x3b 0xb1 0xcb 0x3e 0x42 0x72 0x62 0xc8 0xc0 0x68 0xd5 0x23 0x19]
         [32]uint8_t: direct
         [32]uint8_t: streamed
         crypto\monocypher\crypto_blake2b_ctx: state
@@ -945,14 +945,14 @@ MonocypherSignedMessage:
         [64]uint8_t: secret
         [32]uint8_t: publicKey
         [64]uint8_t: signature
-        []uint8_t: message [112 97 121 58]
-        size_t: i 0
+        []uint8_t: message := [112 97 121 58]
+        size_t: i := 0
         while: i < 32
             seed[i] := i + 7
             i += 1
         crypto\crypto_eddsa_key_pair(@secret[0] @publicKey[0] @seed[0])
         crypto\crypto_eddsa_sign(@signature[0] @secret[0] @message[0] 4)
-        int: ok crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+        int: ok := crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
         message[0] ^= 1
         if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
             ok := 0
@@ -1922,7 +1922,7 @@ MonocypherSharedSecret:
         [32]uint8_t: leftKey
         [32]uint8_t: rightKey
         [32]uint8_t: zero
-        size_t: i 0
+        size_t: i := 0
         while: i < 32
             alice[i] := i + 1
             bob[i] := 64 - i
@@ -1932,7 +1932,7 @@ MonocypherSharedSecret:
         crypto\crypto_x25519_public_key(@bobPublic[0] @bob[0])
         crypto\crypto_x25519(@left[0] @alice[0] @bobPublic[0])
         crypto\crypto_x25519(@right[0] @bob[0] @alicePublic[0])
-        int: ok crypto\crypto_verify32(@left[0] @right[0]) = 0 && crypto\crypto_verify32(@left[0] @zero[0]) != 0
+        int: ok := crypto\crypto_verify32(@left[0] @right[0]) = 0 && crypto\crypto_verify32(@left[0] @zero[0]) != 0
         crypto\crypto_blake2b(@leftKey[0] 32 @left[0] 32)
         crypto\crypto_blake2b(@rightKey[0] 32 @right[0] 32)
         if: crypto\crypto_verify32(@leftKey[0] @rightKey[0]) != 0

@@ -436,8 +436,8 @@
   Измерим отклонение результата `cs_sound_get_pitch` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\cute_sound\cs_sound_get_pitch(sound)
-  float: difference observed - reference
+  float: observed := audio\cute_sound\cs_sound_get_pitch(sound)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2054,7 +2054,7 @@ MonoSource:
     const: @audio\cute_sound\cs_audio_source_t: recording
     return: int
     run:
-        int: channels audio\cute_sound\cs_get_channel_count(recording)
+        int: channels := audio\cute_sound\cs_get_channel_count(recording)
         return: channels = 1
 ```
 

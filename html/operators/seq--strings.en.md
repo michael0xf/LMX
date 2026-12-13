@@ -528,11 +528,11 @@ A string view describes a range without copying, while a mutable string owns its
   StcStringView:
       return: int
       run:
-          []char: input "  color=blue  \0"
-          seq\stc\csview: text seq\csview_trim(seq\csview_from(@input[0]))
-          seq\stc\isize: split seq\csview_find(text, "=")
+          []char: input := "  color=blue  \0"
+          seq\stc\csview: text := seq\csview_trim(seq\csview_from(@input[0]))
+          seq\stc\isize: split := seq\csview_find(text, "=")
           Standard\assert(split = 5)
-          seq\stc\csview: value seq\csview_subview(text, split + 1, text\size - split - 1)
+          seq\stc\csview: value := seq\csview_subview(text, split + 1, text\size - split - 1)
           Standard\assert(value\size = 4 && seq\csview_equals(value, "blue"))
           Standard\assert(Standard\strcmp(@input[0], "  color=blue  ") = 0)
           Standard\puts("color: blue")
@@ -1291,8 +1291,8 @@ A string view describes a range without copying, while a mutable string owns its
   Record the answer from `cregex_is_match` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag seq\stc\cregex_is_match(re input)
+  int: matches := 0
+  native_bool: flag := seq\stc\cregex_is_match(re input)
   if: flag
       matches += 1
   ```
@@ -1505,7 +1505,7 @@ MatchSlots:
     const: @seq\stc\cregex: expression
     return: int
     run:
-        int: captures seq\stc\cregex_captures(expression)
+        int: captures := seq\stc\cregex_captures(expression)
         return: captures + 1
 ```
 
@@ -1700,7 +1700,7 @@ Two groups plus the entire match require three slots.
           Standard\assert(seq\kputs("sensor-", @text) >= 0)
           Standard\assert(seq\kputw(42, @text) >= 0)
           Standard\assert(seq\ks_len(@text) = 9 && Standard\strcmp(seq\ks_str(@text), "sensor-42") = 0)
-          @char: owned seq\ks_release(@text)
+          @char: owned := seq\ks_release(@text)
           Standard\assert(owned != 0 && text\s = 0 && text\l = 0)
           Standard\puts(owned)
           Standard\free(owned)
@@ -1825,8 +1825,8 @@ Two groups plus the entire match require three slots.
   Compare the result of `ks_resize` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed seq\klib\ks_resize(s size)
-  int: matches observed = expected
+  int: observed := seq\klib\ks_resize(s size)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

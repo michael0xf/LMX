@@ -2,7 +2,7 @@
 
 [All operator groups](../operators.en.md)
 
-A form can describe data or specify an action. For instance, `int: x 5` creates a place for a number, `x := 7` changes its contents, and `f(x)` passes the value to a method expecting a number.
+A form can describe data or specify an action. For instance, `int: x := 5` creates a place for a number, `x := 7` changes its contents, and `f(x)` passes the value to a method expecting a number.
 
 Look up a sign in the tables. The links below them lead to its rules and examples.
 
@@ -35,14 +35,18 @@ Look up a sign in the tables. The links below them lead to its rules and example
 
 | Form | Action |
 | --- | --- |
-| `T: name value` | Describe a place requiring T and its initializer; in CODE, execute the declaration. |
+| `T: name := value` | In Structure `T` declare an unknown name with an initial value. |
 | `T: name` | Describe a place requiring T without an initial value. |
-| `@: name value`, `@T: name value` | Declare an ordinary or typed pointer. |
+| `@: name := value`, `@T: name := value` | Declare and initialize a pointer. |
 | `[]: name`, `[]T: name`, `[N]T: name` | Declare an Array without an explicit element type, a dynamic typed Array or a fixed typed Array. |
 | `@T`, `[]T`, `[N]T` in TYPE role | Construct a pointer or Array type description. |
 | `nil: T` | Represent absence of a value of primitive type T. |
 
-A terminal primitive field retains its type together with its value; executing an Array declaration creates its descriptor even without an initializer.
+Array construction also takes place without an initializer. A graph path retains the type, as in `S\int\x`. The call namespace sees the short name `x`. The pair `lmx: T` and `T: x` specifies a type by reference. A head such as `type(sample): x` can compute it directly.
+
+Storage for returned locals and computed results is provided automatically, including `return: @(\right / 2)`.
+
+**User operator.** A single first input `lmx: T` receives the common operation type. The marker `operatorPriority: "*"` sets precedence and separates the left and right inputs, one per side. Each use determines the form. An absent side receives `nil` and counts as unsupplied. Explicit 0 counts as supplied. Only a supplied depth adds `depth := n` last. See the [example and grouping rules](../LMX_semantics.en.md#operand-receiver).
 
 [Signatures and calls](call.en.md#base-call-forms)
 
@@ -79,7 +83,7 @@ An unlabelled transfer selects the nearest eligible region. A label can select a
 | --- | --- |
 | `satisfies(candidate, requirement, Consumer)` | Check Consumer's used fields at every explicitly used nesting level and primitive compatibility under the actor's table, then run the specified `test`; cache the result. |
 | `test` | Define an analytical check of a value or behavior to run during `satisfies`. |
-| `required` | Check that the required place has a value. |
+| `required` | Check explicit supply of an input in this call. DATA checks before CODE begins, CODE checks when the line is reached. |
 | `dynamic` | Permit contract-defined binding to the caller's context; `dynamic: name` declares a place with a computed type. |
 | `const` | Protect a binding against assignment. |
 | `immutable` | Protect a value through every reference to it. |

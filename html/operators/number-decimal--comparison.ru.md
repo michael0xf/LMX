@@ -2300,8 +2300,8 @@
   Сохраним ответ `decimal32IsCanonical` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  uint32_t: flag number\decimal\decnumber\decimal32IsCanonical(inputDecimal321)
+  int: matches := 0
+  uint32_t: flag := number\decimal\decnumber\decimal32IsCanonical(inputDecimal321)
   if: flag
       matches += 1
   ```

@@ -12,7 +12,7 @@ TextWidth:
     const: @document\pdf\pdfgen\struct_pdf_doc: page
     return: float
     run:
-        float: width document\pdf\pdfgen\pdf_width(page)
+        float: width := document\pdf\pdfgen\pdf_width(page)
         return: width - 40.0
 ```
 
@@ -108,8 +108,8 @@ document\pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_nam
 Сверим ответ `pdf_add_bookmark` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed document\pdf\pdfgen\pdf_add_bookmark(pdf page parent name)
-int: matches observed = expected
+int: observed := document\pdf\pdfgen\pdf_add_bookmark(pdf page parent name)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -819,13 +819,13 @@ include: "../bindings/extensions/documents_pdfgen.lm2"
 PdfgenPage:
     return: int
     run:
-        @document\pdf\pdfgen\struct_pdf_doc: pdfDocument document\pdf\pdf_create(200, 100, 0)
+        @document\pdf\pdfgen\struct_pdf_doc: pdfDocument := document\pdf\pdf_create(200, 100, 0)
         float: width
         [5]char: signature
-        @Standard\File: file Standard\tmpfile()
+        @Standard\File: file := Standard\tmpfile()
         Standard\assert(pdfDocument != 0 && file != 0)
         Standard\assert(document\pdf\pdf_set_font(pdfDocument, "Courier") = 0)
-        @document\pdf\pdfgen\struct_pdf_object: page document\pdf\pdf_append_page(pdfDocument)
+        @document\pdf\pdfgen\struct_pdf_object: page := document\pdf\pdf_append_page(pdfDocument)
         Standard\assert(page != 0)
         Standard\assert(document\pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative\PDF_BLACK()) = 0)
         Standard\assert(document\pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
@@ -973,8 +973,8 @@ document\pdf\pdfgen\pdf_height(input_pdf)
 Измерим отклонение результата `pdf_height` от опорного значения `reference`.
 
 ```lm2
-float: observed document\pdf\pdfgen\pdf_height(pdf)
-float: difference observed - reference
+float: observed := document\pdf\pdfgen\pdf_height(pdf)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

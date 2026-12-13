@@ -207,8 +207,8 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
   Сохраним адрес, возвращённый `memcache_find_server_hash`, и проверим его перед обращением к данным.
 
   ```lm2
-  @db\apr_util\apr_memcache_server_t: address db\apr_util\memcache_find_server_hash(mc hash)
-  int: hasAddress address != 0
+  @db\apr_util\apr_memcache_server_t: address := db\apr_util\memcache_find_server_hash(mc hash)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -364,8 +364,8 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
   Вызовем `dbm_delete` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  db\apr_util\apr_status_t: observed db\apr_util\dbm_delete(dbm key)
-  int: matched observed = expectedStatus
+  db\apr_util\apr_status_t: observed := db\apr_util\dbm_delete(dbm key)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.

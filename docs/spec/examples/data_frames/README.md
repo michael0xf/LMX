@@ -1,28 +1,26 @@
-# Как методы делят данные при вызове
+# Где метод меняет переменную
 
-Структура, в которой объявили метод, задаёт его данные (`DATA`). Тело метода (`CODE`)
-содержит команды и локальные переменные. Во время вызова каждое поле данных получает место для значения.
-Совокупность этих мест называют [кадром](../../LMX_semantics.ru.md#retained-data-frame).
+[Кадр вызова](../../LMX_semantics.ru.md#retained-data-frame) хранит аргументы и локальные переменные этого вызова. Шапку аргументов можно записать один раз для нескольких методов. Чтобы определить владельца переменной, мысленно выпишите эту шапку над каждым методом.
 
 <a id="own-and-retained-outer"></a>
 ## Что сохраняется
 
-В независимом вызове создаётся новый кадр. Если у той же структуры в сохранённой цепочке вызовов уже есть активный кадр,
-соседние методы и рекурсивные вызовы пользуются его полями. Доступными остаются и активные кадры внешних структур.
-У каждого вызова при этом свои локальные переменные, ход исполнения и результат.
+В [первом примере](001_own_and_retained_outer.lm3) исходное `Scope\int\x` равно `5`. Вызов `Main` присваивает своему `x` число `9`. У `C` есть такой же вход, который он получает автозаполнением. У `Deep\read` нет собственного `x`, поэтому чтение обращается к внешнему месту. Оба чтения дают `9`, а запись сразу показывает разницу.
 
-В [первом примере](001_own_and_retained_outer.lm3) метод `Scope\Main` меняет поле `x` с 5 на 9.
-Соседний метод `C` и вложенный `Deep\read` видят ту же девятку. Поэтому `Main` возвращает **99**.
-Метод `WriteMain` показывает, как вложенный метод может изменить это поле.
+| Вызов в примере | Источник `x` | Внешний `x` после вызова |
+|---|---|---:|
+| `change()` | Собственный вход получает `9` и меняется на `10` | 9 |
+| `change(7)` | Собственный вход получает `7` и меняется на `10` | 9 |
+| `Deep\write()` | Свободное имя обозначает внешнее место | 12 |
+| `Shadow\change()` | В `Shadow` объявлен собственный `x` | 9 |
 
-При каждом вызове аргументы принимаются заново. Если значение пропущено, уже заполненное поле сохраняет его.
-Если явно передать `C(2)`, двойка останется в общем поле и после возврата. Поэтому `ExplicitMain` даёт **22**.
+Дополнительная пара `CheckMissing` и `CheckZero` различает источник значения и сам факт подачи. Достигнутая строка `required: x` отвергает вызов без аргумента. Явная передача нуля проходит.
 
-## Где проходит граница общих данных
+## Вложенные и независимые вызовы
 
 [002](002_multiple_depths.lm3) проверяет три уровня,
 [003](003_sibling_branches.lm3) — соседние глубокие ветви,
-[004](004_recursive_own_data.lm3) — рекурсию с общим DATA и отдельными CODE-локалами,
+[004](004_recursive_own_data.lm3) — собственный аргумент рекурсии и внешний счётчик,
 [005](005_independent_activations.lm3) — независимые внешние вызовы.
 [006](006_inactive_intermediate.lm3) требует не создавать фиктивный кадр
 неактивного промежуточного DATA. Поэтому вызывать инициализатор пропущенного уровня тоже не нужно.
@@ -34,29 +32,38 @@
 и текущее значение. Например, после изменения локальной переменной в ней хранится 9, а в исходной записи остаётся 5.
 [009](009_primitive_graph_records.lm3) показывает сами записи типа и значения.
 [010](010_root_without_data.lm3) показывает тело корневой программы без собственных полей данных.
-В [011](011_repeated_argument_binding.lm3) сравните, как заполняются одни и те же поля при передаче аргументов
+В [011](011_repeated_argument_binding.lm3) сравните, как заполняются собственные аргументы при передаче аргументов
 по позиции и по имени и что происходит при несовпадении типа.
 
-Таким образом, общие данные определяет место объявления метода, а локальные значения принадлежат отдельному вызову.
 [Входы и результаты](cases.json) позволяют проследить это различие для каждого примера.
 
 <!-- generated-data-frame-sources:start -->
 
 ## Полные канонические исходники
 
-### 001_own_and_retained_outer: Общий DATA и сохранённый внешний DATA
+### 001_own_and_retained_outer: Собственное место и внешний владелец
 
-При вызове повторно используется активный DATA того же owner. Полный механизм аргументов выполняется при каждом вызове; CODE-локалы, управление и результат вызова отдельны.
+Методы Scope имеют общую шапку с входом x. Каждый вызов получает свой x. У Deep такого входа нет. Имена в Deep лексически связаны с внешним Scope.
 
-Наблюдение `Scope\Main()`: ожидается 99. C и Main используют общий активный DATA Scope: оба чтения дают 9. Повторного применения исходного default 5 нет. Deep читает то же сохранённое внешнее место.
+Наблюдение `Scope\Main()`: ожидается 99. C получает 9 при автозаполнении собственного входа, Deep читает 9 во внешнем месте. Одна пара чтений не различает эти два способа.
 
-Наблюдение `Scope\WriteMain()`: ожидается 12. Deep\write записывает существующее место x в активном внешнем Scope. Исходный Scope\x остаётся 5.
+Наблюдение `Scope\WriteMain()`: ожидается 12. Deep\write присваивает 12 внешнему x, доступному в WriteMain. В графе Scope\int\x по-прежнему равно 5.
 
-Наблюдение `Scope\ExplicitMain()`: ожидается 22. Явный actual 2 заново проходит связывание и приём в общий DATA x. C возвращает 2; после возврата Main также видит 2. Автоматического восстановления 9 и copy-back нет.
+Наблюдение `Scope\ExplicitMain()`: ожидается 29. C(2) вернул 2. После возврата у ExplicitMain осталось 9. Итого 2 * 10 + 9 = 29.
+
+Наблюдение `Scope\Omitted()`: ожидается 99. change() получает 9, меняет собственный x на 10 и возвращает прежнее число. В Omitted осталось 9.
+
+Наблюдение `Scope\Supplied()`: ожидается 79. change(7) получает 7 и присваивает собственному x. В Supplied осталось 9.
+
+Наблюдение `Scope\Shadowed()`: ожидается 9. В Shadow объявлен свой x. Присваивание в Shadow\change оставляет внешнюю девятку в покое.
+
+Наблюдение `Scope\CheckMissing()`: ожидается обычный отказ. Достигнутая проверка required: x отвергает пропуск даже при наличии значения 9 в кадре.
+
+Наблюдение `Scope\CheckZero()`: ожидается 0. Явно поданный ноль удовлетворяет required.
 
 ```lmx
 Scope:
-    int: x 5
+    int: x := 5
     return: int
     C:
         return: x
@@ -71,8 +78,8 @@ Scope:
     end: Deep
     Main:
         x := 9
-        int: ownRead C()
-        int: outerRead Deep\read()
+        int: ownRead := C()
+        int: outerRead := Deep\read()
         return: ownRead * 10 + outerRead
     WriteMain:
         x := 9
@@ -80,8 +87,41 @@ Scope:
         return: x
     ExplicitMain:
         x := 9
-        int: supplied C(2)
+        int: supplied := C(2)
         return: supplied * 10 + x
+    change:
+        int: before := x
+        x := 10
+        return: before
+    Omitted:
+        x := 9
+        int: before := change()
+        return: before * 10 + x
+    Supplied:
+        x := 9
+        int: before := change(7)
+        return: before * 10 + x
+    Shadow:
+        int: x
+        return: int
+        change:
+            x := 10
+            return: x
+        end: change
+    end: Shadow
+    Shadowed:
+        x := 9
+        Shadow\change()
+        return: x
+    requireHere:
+        required: x
+        return: x
+    CheckMissing:
+        x := 9
+        return: requireHere()
+    CheckZero:
+        x := 9
+        return: requireHere(0)
 ```
 
 ### 002_multiple_depths: Сохранение на нескольких уровнях
@@ -92,7 +132,7 @@ Scope:
 
 ```lmx
 Outer:
-    int: count 0
+    int: count := 0
     return: int
     LevelOne:
         LevelTwo:
@@ -125,7 +165,7 @@ Outer:
 
 ```lmx
 Branches:
-    int: score 0
+    int: score := 0
     return: int
     Left:
         Deep:
@@ -154,44 +194,44 @@ Branches:
         return: score
 ```
 
-### 004_recursive_own_data: Рекурсия с общим DATA и отдельными CODE-локалами
+### 004_recursive_own_data: Рекурсия с собственными аргументами
 
-Рекурсивные step переиспользуют активный DATA Sum и записывают очередной n через полный механизм actuals. Нужное прежнее n явно копируется в собственный CODE-локал savedN.
+У каждого step собственный n. Внешний visits меняют все четыре вызова. Локальная копия savedN нужна для проверки равенства после возврата.
 
-Наблюдение `Recursion\run()`: ожидается 64. Сумма сохранённых CODE-local savedN равна 6, вызовов четыре. После рекурсивного возврата общий n=0; проверка n!=0 отвергает ошибочную реализацию с новыми DATA-кадрами на каждом step. savedN каждой активации при этом сохраняется.
+Наблюдение `Recursion\run()`: ожидается 64. После возврата из вложенного вызова n = savedN. Сумма 3 + 2 + 1 равна 6, visits равно 4. Проверка отклоняет перезапись приостановленного входа.
 
 ```lmx
 Recursion:
-    int: visits 0
+    int: visits := 0
     return: int
     Sum:
         int: n
         return: int
         step:
             visits := visits + 1
-            int: savedN n
+            int: savedN := n
             if: savedN = 0
                 return: 0
-            int: tail step(savedN - 1)
-            if: n != 0
+            int: tail := step(savedN - 1)
+            if: n != savedN
                 return: 80
-            return: savedN + tail
+            return: n + tail
         end: step
     end: Sum
     run:
-        int: total Sum\step(3)
+        int: total := Sum\step(3)
         return: total * 10 + visits
 ```
 
 ### 005_independent_activations: Независимые внешние активации
 
-После завершения Counter\run активного DATA Counter больше нет. Следующий независимый вызов создаёт новый DATA; сохранение не является глобальным кэшем.
+Два независимых вызова начинают со значения, описанного в графе.
 
-Наблюдение `Check\run()`: ожидается [2, 2, 0]. Два независимых вызова дают 2 и 2; сырой графовый Counter\count по-прежнему содержит 0.
+Наблюдение `Check\run()`: ожидается [2, 2, 0]. В каждом вызове получено 2. В графе Counter\int\count остаётся 0.
 
 ```lmx
 Counter:
-    int: count 0
+    int: count := 0
     return: int
     Child:
         add:
@@ -206,9 +246,9 @@ Counter:
 Check:
     return: @
     run:
-        int: first Counter\run()
-        int: second Counter\run()
-        return: (first second Counter\count)
+        int: first := Counter\run()
+        int: second := Counter\run()
+        return: (first second Counter\int\count)
 ```
 
 ### 006_inactive_intermediate: Пропуск неактивного промежуточного DATA
@@ -219,19 +259,19 @@ Check:
 
 ```lmx
 Probe:
-    int: evaluations 0
+    int: evaluations := 0
 
 Initializer:
     return: int
     run:
-        Probe\evaluations := Probe\evaluations + 1
+        Probe\int\evaluations := Probe\int\evaluations + 1
         return: 77
 
 Outer:
-    int: value 3
+    int: value := 3
     return: @
     Middle:
-        int: unused Initializer\run()
+        int: unused := Initializer\run()
         Deep:
             return: int
             read:
@@ -240,17 +280,17 @@ Outer:
         end: Deep
     end: Middle
     run:
-        Probe\evaluations := 0
+        Probe\int\evaluations := 0
         value := 7
-        int: observed Middle\Deep\read()
-        return: (observed Probe\evaluations)
+        int: observed := Middle\Deep\read()
+        return: (observed Probe\int\evaluations)
 ```
 
 ### 007_code_local_isolation: Локал CODE и явная передача
 
 Непомеченный локал CODE не захватывается вызываемым методом. Явная передача значения и ссылки на объект остаётся обычной. Изменяемый объект создаётся через merge(@Object, ()), поэтому запись не изменяет модель Object.
 
-Наблюдение `Positive\run()`: ожидается [9, 9, 7]. Локал local=9 скопирован в собственный формал value; явно переданный объект изменён через state\value. Это не захват места local.
+Наблюдение `Positive\run()`: ожидается [9, 9, 7]. Вход value получает значение 9. Переданная ссылка позволяет изменить поле state\int\value в объекте.
 
 Наблюдение `MissingLocal\run()`: ожидается обычный отказ. hidden объявлен только внутри CODE run. helper не может найти его как неявно захваченный лексический локал; ожидается обычный отказ разрешения имени, а не конкретный выдуманный код диагностики.
 
@@ -262,30 +302,30 @@ ReadArgument:
         return: value
 
 Object:
-    int: value 0
+    int: value := 0
 
 WriteObject:
     @: state
     return: int
     write:
-        state\value := 7
-        return: state\value
+        state\int\value := 7
+        return: state\int\value
 
 Positive:
     return: @
     run:
-        int: local 9
-        int: received ReadArgument\read(local)
-        @: object (merge(@Object, ()))
+        int: local := 9
+        int: received := ReadArgument\read(local)
+        @: object := (merge(@Object, ()))
         WriteObject\write(object)
-        return: (local received object\value)
+        return: (local received object\int\value)
 
 MissingLocal:
     return: int
     helper:
         return: hidden
     run:
-        int: hidden 9
+        int: hidden := 9
         return: helper()
 ```
 
@@ -298,21 +338,21 @@ const остаётся обычным графовым узлом; его смы
 ```lmx
 Model:
     const:
-        int: value 5
+        int: value := 5
     return: int
     inspect:
-        Model\const\value := 8
+        Model\const\int\value := 8
         return: value
 
 Check:
     return: @
     run:
-        Model\const\value := 5
-        int: live Model\inspect()
-        int: named Model\const\value
-        Model\const\[0]value := 9
-        int: occurrence Model\const\[0]value
-        Model\const\value := 5
+        Model\const\int\value := 5
+        int: live := Model\inspect()
+        int: named := Model\const\int\value
+        Model\const\int\[0]value := 9
+        int: occurrence := Model\const\int\[0]value
+        Model\const\int\value := 5
         return: (live named occurrence)
 ```
 
@@ -322,11 +362,12 @@ Check:
 
 ```lmx
 PrimitiveData:
-    int: empty
-    int: zero 0
-    int: seven 7
+    int:
+        empty
+        zero := 0
+        seven := 7
     const:
-        int: fixed 11
+        int: fixed := 11
 ```
 
 ### 010_root_without_data: R0 без DATA
@@ -336,37 +377,37 @@ PrimitiveData:
 Наблюдение `R0`: ожидается 8. Корень имеет DATA=0; результат исполнения исходника — последнее выражение local. Объявление return для корня не создаётся.
 
 ```lmx
-int: local 7
+int: local := 7
 local := local + 1
 local
 ```
 
-### 011_repeated_argument_binding: Повторный приём аргументов в общий DATA
+### 011_repeated_argument_binding: Повторный приём аргументов при общей шапке
 
-Позиционные и именованные actuals обрабатываются при каждом вызове. Готовое пропущенное место сохраняется, а явный actual заменяет общее место после обычного приёма.
+В каждом вызове inspect явные аргументы заполняют собственные места. Пропущенный x получает текущее значение вызывающего по лексической связи.
 
-Наблюдение `SharedArguments\positional()`: ожидается 2323. inspect(2 3) получает и сохраняет общий x=2,y=3; оба чтения в вызываемом и после возврата дают 23.
+Наблюдение `SharedArguments\positional()`: ожидается 2398. inspect(2 3) возвращает 23. В positional остаются x = 9 и y = 8. Получается 23 * 100 + 98.
 
-Наблюдение `SharedArguments\named()`: ожидается 9494. inspect(y:=4) сохраняет готовое общее x=9 и принимает y=4; оба чтения дают 94.
+Наблюдение `SharedArguments\named()`: ожидается 9498. inspect(y := 4) получает 9 для x и 4 для y. В named остаются x = 9 и y = 8. Получается 94 * 100 + 98.
 
-Наблюдение `SharedArguments\refused()`: ожидается обычный отказ. Повторное использование DATA не пропускает проверку int-приёма для явно переданной строки. Ожидается обычный отказ приёма, без придуманного диагностического кода и без нового обещания атомарности всего набора actuals.
+Наблюдение `SharedArguments\refused()`: ожидается обычный отказ. Строка не удовлетворяет требованию int. Явная передача не обходит проверку типа.
 
 ```lmx
 SharedArguments:
-    int: x 5
-    int: y 7
+    int: x := 5
+    int: y := 7
     return: int
     inspect:
         return: x * 10 + y
     positional:
         x := 9
         y := 8
-        int: observed inspect(2 3)
+        int: observed := inspect(2 3)
         return: observed * 100 + x * 10 + y
     named:
         x := 9
         y := 8
-        int: observed inspect(y := 4)
+        int: observed := inspect(y := 4)
         return: observed * 100 + x * 10 + y
     refused:
         x := 9
@@ -376,7 +417,7 @@ SharedArguments:
 
 ### 012_code_local_and_raw_record: Явный путь к исходной записи CODE
 
-Общий DATA не публикует локальное место исполняемого CODE. Явный путь к записи метода читает чистый граф с исходным литералом.
+Локальное присваивание меняет значение текущего вызова. Явный путь читает исходную запись.
 
 Наблюдение `CodeGraph\run()`: ожидается 95. Живой CODE-local local равен 9; readSource читает исходную запись local=5 по явному графовому пути. Это не доступ к месту приостановленного вызывающего CODE.
 
@@ -384,11 +425,11 @@ SharedArguments:
 CodeGraph:
     return: int
     readSource:
-        return: CodeGraph\run\local
+        return: CodeGraph\run\int\local
     run:
-        int: local 5
+        int: local := 5
         local := 9
-        int: sourceValue readSource()
+        int: sourceValue := readSource()
         return: local * 10 + sourceValue
 ```
 

@@ -133,8 +133,8 @@
   Сравним результат `tessGetVertexCount` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured geo\tessellation\libtess2\tessGetVertexCount(tess)
-  int: atLeast16 measured >= 16
+  int: measured := geo\tessellation\libtess2\tessGetVertexCount(tess)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -271,26 +271,26 @@
   SquareTriangulation:
       return: int
       run:
-          [8]float: contour [0, 0, 2, 0, 2, 2, 0, 2]
-          @geo\tessellation\libtess2\TESStesselator: tess geo\tessellation\tessNewTess(0)
+          [8]float: contour := [0, 0, 2, 0, 2, 2, 0, 2]
+          @geo\tessellation\libtess2\TESStesselator: tess := geo\tessellation\tessNewTess(0)
           Standard\assert(tess != 0)
           geo\tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
           Standard\assert(geo\tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
-          int: count geo\tessellation\tessGetElementCount(tess)
+          int: count := geo\tessellation\tessGetElementCount(tess)
           Standard\assert(count = 2)
-          const: @float: vertices geo\tessellation\tessGetVertices(tess)
-          const: @int: indices geo\tessellation\tessGetElements(tess)
-          double: area 0
-          int: i 0
+          const: @float: vertices := geo\tessellation\tessGetVertices(tess)
+          const: @int: indices := geo\tessellation\tessGetElements(tess)
+          double: area := 0
+          int: i := 0
           while: i < count
-              int: a indices[3 * i]
-              int: b indices[3 * i + 1]
-              int: third indices[3 * i + 2]
+              int: a := indices[3 * i]
+              int: b := indices[3 * i + 1]
+              int: third := indices[3 * i + 2]
               Standard\assert(a != LibTess2Native\undefinedIndex() && b != LibTess2Native\undefinedIndex() && third != LibTess2Native\undefinedIndex())
-              double: ux vertices[2 * b] - vertices[2 * a]
-              double: uy vertices[2 * b + 1] - vertices[2 * a + 1]
-              double: vx vertices[2 * third] - vertices[2 * a]
-              double: vy vertices[2 * third + 1] - vertices[2 * a + 1]
+              double: ux := vertices[2 * b] - vertices[2 * a]
+              double: uy := vertices[2 * b + 1] - vertices[2 * a + 1]
+              double: vx := vertices[2 * third] - vertices[2 * a]
+              double: vy := vertices[2 * third + 1] - vertices[2 * a + 1]
               area := area + 0.5 * math\fabs(ux * vy - uy * vx)
               i := i + 1
           Standard\assert(math\fabs(area - 4) < 1e-6)

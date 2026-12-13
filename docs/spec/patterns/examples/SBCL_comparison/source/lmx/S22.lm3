@@ -1,17 +1,17 @@
 Resource:
-    int: value 42
-    int: width 8
+    int: value := 42
+    int: width := 8
 
 Event:
     int: phase
     int: failed
-    int: events 0
-    int: failure 0
+    int: events := 0
+    int: failure := 0
     run:
         throws: ResourceFailure
-        node\events := node\events * 10 + phase
+        node\int\events := node\int\events * 10 + phase
         if: failed
-            node\failure := phase
+            node\int\failure := phase
             throw: ResourceFailure(phase)
 
 Acquire:
@@ -29,7 +29,7 @@ Action:
     use:
         throws: copy(@Event\run\throws)
         Event\run(2, mode = 1 || mode = 4)
-        return: resource\value + resource\width
+        return: resource\int\value + resource\int\width
 
 Release:
     int: mode
@@ -43,10 +43,10 @@ Example:
     return: @
     run:
         throws: copy(@bracket\throws) copy(@partial\throws)
-        Event\events := 0
-        int: result \bracket(partial(@Acquire\open, (mode)), partial(@Release\close, (mode)), partial(@Action\use, (mode)))
-        return: (result; Event\events)
+        Event\int\events := 0
+        int: result := \bracket(partial(@Acquire\open, (mode)), partial(@Release\close, (mode)), partial(@Action\use, (mode)))
+        return: (result; Event\int\events)
         catch:
             @: outcome
             FxCallFailure:
-                return: (-Event\failure; Event\events)
+                return: (-Event\int\failure; Event\int\events)

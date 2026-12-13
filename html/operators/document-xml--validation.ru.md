@@ -43,8 +43,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Сверим ответ `xmlTextWriterEndDTD` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed document\xml\libxml2\xmlTextWriterEndDTD(writer)
-  int: matches observed = expected
+  int: observed := document\xml\libxml2\xmlTextWriterEndDTD(writer)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1377,8 +1377,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Сверим ответ `xmlValidateNameValue` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed document\xml\libxml2\xmlValidateNameValue(givenValue)
-  int: matches observed = expected
+  int: observed := document\xml\libxml2\xmlValidateNameValue(givenValue)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2105,8 +2105,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Сохраним адрес, возвращённый `xmlCopyEnumeration`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\XML_DEPRECATED_xmlEnumeration: address document\xml\libxml2\xmlCopyEnumeration(cur)
-  int: hasAddress address != 0
+  @document\xml\libxml2\XML_DEPRECATED_xmlEnumeration: address := document\xml\libxml2\xmlCopyEnumeration(cur)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

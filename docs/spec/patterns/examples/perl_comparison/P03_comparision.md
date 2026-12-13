@@ -46,8 +46,8 @@ Example:
     int: initial
     return: @
     run:
-        int: total initial
-        int: i 0
+        int: total := initial
+        int: i := 0
         while: i < length(items)
             total += items[i]
             i += 1
@@ -64,7 +64,7 @@ Example:
     int: initial
     return: @
     run:
-        int: balance (+ initial copy(items))
+        int: balance := (+ initial copy(items))
         return: (balance; balance < 0)
 ```
 

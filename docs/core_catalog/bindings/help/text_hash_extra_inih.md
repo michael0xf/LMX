@@ -270,8 +270,8 @@ document\config\inih\ini_parse_string_length(input_string input_length input_han
 Parse an INI buffer of known length. Send each name and value to the handler and keep the first line number that reports an error.
 
 ```lm2
-int: status document\config\inih\ini_parse_string_length(source byteCount handler context)
-int: errorLine 0
+int: status := document\config\inih\ini_parse_string_length(source byteCount handler context)
+int: errorLine := 0
 if: status > 0
     errorLine := status
 ```

@@ -76,8 +76,8 @@ Settings control subsequent work; a callback connects an event to an application
   Compare the result of `evconnlistener_enable` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed net\event\libevent\evconnlistener_enable(lev)
-  int: matches observed = expected
+  int: observed := net\event\libevent\evconnlistener_enable(lev)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -169,8 +169,8 @@ Completion operations close an exchange or release resources owned by an object.
   Check whether `evutil_closesocket` succeeded.
 
   ```lm2
-  int: status net\event\libevent\evutil_closesocket(sock)
-  int: succeeded status = 0
+  int: status := net\event\libevent\evutil_closesocket(sock)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -261,8 +261,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Compare the result of `evutil_socket_geterror` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed net\event\libevent\evutil_socket_geterror(sock)
-  int: matches observed = expected
+  int: observed := net\event\libevent\evutil_socket_geterror(sock)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -297,8 +297,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Save the address returned by `evconnlistener_new` and check it before accessing the data.
 
   ```lm2
-  @net\event\libevent\struct_evconnlistener: address net\event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
-  int: hasAddress address != 0
+  @net\event\libevent\struct_evconnlistener: address := net\event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -446,8 +446,8 @@ The following methods operate on the selected family’s state and data.
   Check whether `evutil_make_socket_nonblocking` succeeded.
 
   ```lm2
-  int: status net\event\libevent\evutil_make_socket_nonblocking(sock)
-  int: succeeded status = 0
+  int: status := net\event\libevent\evutil_make_socket_nonblocking(sock)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -667,8 +667,8 @@ A timeout determines the next handler invocation or the completion of a pending 
   Check whether `remove_timer` succeeded.
 
   ```lm2
-  int: status net\event\libevent\remove_timer(ev)
-  int: succeeded status = 0
+  int: status := net\event\libevent\remove_timer(ev)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -971,8 +971,8 @@ The following methods operate on the selected family’s state and data.
   Check whether `evrpc_make_request` succeeded.
 
   ```lm2
-  int: status net\event\libevent\evrpc_make_request(ctx)
-  int: succeeded status = 0
+  int: status := net\event\libevent\evrpc_make_request(ctx)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1370,8 +1370,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `evrpc_hook_get_connection` and check it before accessing the data.
 
   ```lm2
-  @net\event\libevent\struct_evhttp_connection: address net\event\libevent\evrpc_hook_get_connection(ctx)
-  int: hasAddress address != 0
+  @net\event\libevent\struct_evhttp_connection: address := net\event\libevent\evrpc_hook_get_connection(ctx)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1426,8 +1426,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Save the address returned by `evrpc_init` and check it before accessing the data.
 
   ```lm2
-  @net\event\libevent\struct_evrpc_base: address net\event\libevent\evrpc_init(server)
-  int: hasAddress address != 0
+  @net\event\libevent\struct_evrpc_base: address := net\event\libevent\evrpc_init(server)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

@@ -1857,8 +1857,8 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   Record the answer from `mp_int_is_odd` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag number\bigint\imath\mp_int_is_odd(z)
+  int: matches := 0
+  native_bool: flag := number\bigint\imath\mp_int_is_odd(z)
   if: flag
       matches += 1
   ```
@@ -2098,7 +2098,7 @@ PositiveInteger:
     number\bigint\imath\mp_int: integerValue
     return: int
     run:
-        int: sign number\bigint\imath\mp_int_compare_zero(integerValue)
+        int: sign := number\bigint\imath\mp_int_compare_zero(integerValue)
         return: sign > 0
 ```
 
@@ -3063,9 +3063,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   ExactFractionSum:
       return: int
       run:
-          number\bigint\imath\mp_rat: a number\bigint\mp_rat_alloc()
-          number\bigint\imath\mp_rat: b number\bigint\mp_rat_alloc()
-          number\bigint\imath\mp_rat: sum number\bigint\mp_rat_alloc()
+          number\bigint\imath\mp_rat: a := number\bigint\mp_rat_alloc()
+          number\bigint\imath\mp_rat: b := number\bigint\mp_rat_alloc()
+          number\bigint\imath\mp_rat: sum := number\bigint\mp_rat_alloc()
           Standard\assert(a != 0 && b != 0 && sum != 0)
           [32]char: text
           Standard\assert(number\bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
@@ -4149,8 +4149,8 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   Record the answer from `mp_int_divisible_value` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag number\bigint\imath\mp_int_divisible_value(a v)
+  int: matches := 0
+  native_bool: flag := number\bigint\imath\mp_int_divisible_value(a v)
   if: flag
       matches += 1
   ```
@@ -5063,7 +5063,7 @@ Plan a primality test for a 2048-bit number. Ask LibTomMath how many Miller–Ra
 PrimalityRounds:
     return: int
     run:
-        int: bitCount 2048
+        int: bitCount := 2048
         return: number\bigint\libtommath\prime_rabin_miller_trials(bitCount)
 ```
 
@@ -5815,8 +5815,8 @@ The result, 6, is a round count. A separate operation performs the primality tes
   Compare the result of `sbin_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured number\bigint\libtommath\sbin_size(a)
-  int: atLeast16 measured >= 16
+  size_t: measured := number\bigint\libtommath\sbin_size(a)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

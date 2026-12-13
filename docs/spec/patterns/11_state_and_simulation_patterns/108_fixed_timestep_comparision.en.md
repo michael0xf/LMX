@@ -24,11 +24,11 @@ After every frame, `0 <= lag < step` and `ticks * step + lag = sum of processed 
 
 ```lmx
 SimulationState:
-    int: step 0
-    int: lag 0
-    int: ticks 0
-    int: position 0
-    int: velocity 0
+    int: step := 0
+    int: lag := 0
+    int: ticks := 0
+    int: position := 0
+    int: velocity := 0
 
 SimulationMake:
     int: step
@@ -38,28 +38,28 @@ SimulationMake:
         throws: InvalidStep InvalidElapsed TimeOverflow
         if: step <= 0
             throw: InvalidStep()
-        int: total 0
-        int: i 0
+        int: total := 0
+        int: i := 0
         while: i < length(deltas)
-            int: elapsed deltas[i]
+            int: elapsed := deltas[i]
             if: elapsed < 0
                 throw: InvalidElapsed()
             if: elapsed > 2147483647 - total
                 throw: TimeOverflow()
             total += elapsed
             i += 1
-        @: state (merge(@SimulationState, ()))
-        state\step := step
+        @: state := (merge(@SimulationState, ()))
+        state\int\step := step
         return: state
 
 Tick:
     @SimulationState: state
     return: @
     update:
-        state\velocity := (state\velocity + 1) % 7
-        state\position := (state\position + state\velocity) % 97
-        state\ticks += 1
-        state\lag -= state\step
+        state\int\velocity := (state\int\velocity + 1) % 7
+        state\int\position := (state\int\position + state\int\velocity) % 97
+        state\int\ticks += 1
+        state\int\lag -= state\int\step
         return: state
 ```
 
@@ -74,15 +74,15 @@ Frames:
     return: @
     run:
         throws: copy(@SimulationMake\make\throws) copy(@sys\resize\throws)
-        @: state SimulationMake\make(step deltas)
-        []@: output []
+        @: state := SimulationMake\make(step deltas)
+        []@: output := []
         sys\resize(output, length(deltas))
-        int: frame 0
+        int: frame := 0
         while: frame < length(deltas)
             state\lag += deltas[frame]
             while: state\lag >= step
                 Tick\update(state)
-            @: snapshot (merge(state, ()))
+            @: snapshot := (merge(state, ()))
             output[frame] := snapshot
             frame += 1
         return: output
@@ -106,9 +106,9 @@ Frame:
     return: @
     advance:
         throws: copy(@foldl\throws) copy(@range\throws)
-        @: next (merge(state, ()))
+        @: next := (merge(state, ()))
         next\lag += elapsed
-        foldl(range(0, next\lag / next\step), next, @TickFold\advance)
+        foldl(range(0, next\lag / next\int\step), next, @TickFold\advance)
         return: FxStdPair\make(next next)
 
 Frames:
@@ -117,8 +117,8 @@ Frames:
     return: @
     run:
         throws: copy(@SimulationMake\make\throws) copy(@mapAccumL\throws)
-        @: initial SimulationMake\make(step deltas)
-        @: result mapAccumL(deltas, initial, @Frame\advance)
+        @: initial := SimulationMake\make(step deltas)
+        @: result := mapAccumL(deltas, initial, @Frame\advance)
         return: result\second
 ```
 

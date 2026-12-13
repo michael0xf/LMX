@@ -11,7 +11,7 @@ In ASCII the capital letter A has code 65. Convert it to lower case.
 LowercaseLetter:
     return: char
     run:
-        char: code 65
+        char: code := 65
         return: os\gb\char_to_lower(code)
 ```
 
@@ -7539,7 +7539,7 @@ include: "../bindings/standard.lm2"
 MoreSystemsGbStringGrowth:
     return: int
     run:
-        text\gb\gbString: caption text\gb\string_make(os\memory\gb\heap_allocator() "Moon")
+        text\gb\gbString: caption := text\gb\string_make(os\memory\gb\heap_allocator() "Moon")
         Standard\assert(caption != 0)
         caption := text\gb\string_appendc(caption " base")
         Standard\assert(caption != 0 && text\gb\string_length(caption) = 9)

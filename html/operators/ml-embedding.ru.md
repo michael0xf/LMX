@@ -41,8 +41,8 @@
   Сохраним адрес, возвращённый `lmx_embedding_status_string`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address ml\embedding\static_embeddings\lmx_embedding_status_string(status)
-  int: hasAddress address != 0
+  const: @char: address := ml\embedding\static_embeddings\lmx_embedding_status_string(status)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -99,8 +99,8 @@
   MeanTokenVector:
       return: int
       run:
-          [4]float: values [3, 0, 0, 3]
-          [2]uint32_t: ids [0, 1]
+          [4]float: values := [3, 0, 0, 3]
+          [2]uint32_t: ids := [0, 1]
           # Vocabulary table with two vectors, each containing two coordinates.
           StaticEmbeddingsNative\Table: table
           table\values := @values[0]
@@ -132,9 +132,9 @@ MeanVector:
     @float: output
     return: ml\embedding\static_embeddings\lmx_embedding_status
     run:
-        size_t: count 2
-        int: normalize 0
-        size_t: capacity 2
+        size_t: count := 2
+        int: normalize := 0
+        size_t: capacity := 2
         return: ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(table ids count normalize output capacity)
 ```
 

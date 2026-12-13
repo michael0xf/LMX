@@ -384,8 +384,8 @@
   Сохраним адрес, возвращённый `xmlSchemaValidCtxtGetParserCtxt`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\schema\libxml2\xmlParserCtxt: address document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(ctxt)
-  int: hasAddress address != 0
+  @document\schema\libxml2\xmlParserCtxt: address := document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(ctxt)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1564,8 +1564,8 @@
   Сохраним адрес, возвращённый `xmlSchemaGetBuiltInType`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\schema\libxml2\xmlSchemaType: address document\schema\libxml2\xmlSchemaGetBuiltInType(givenType)
-  int: hasAddress address != 0
+  @document\schema\libxml2\xmlSchemaType: address := document\schema\libxml2\xmlSchemaGetBuiltInType(givenType)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2064,8 +2064,8 @@
   Сверим ответ `xmlSchemaSAXUnplug` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed document\schema\libxml2\xmlSchemaSAXUnplug(plug)
-  int: matches observed = expected
+  int: observed := document\schema\libxml2\xmlSchemaSAXUnplug(plug)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

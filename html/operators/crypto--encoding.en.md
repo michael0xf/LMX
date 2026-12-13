@@ -302,8 +302,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   Check whether `mbedtls_asn1_get_len` succeeded.
 
   ```lm2
-  int: status crypto\mbedtls\mbedtls_asn1_get_len(p end len)
-  int: succeeded status = 0
+  int: status := crypto\mbedtls\mbedtls_asn1_get_len(p end len)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -792,8 +792,8 @@ The result is the byte count written or a negative error code. The next call con
   Compare the result of `mbedtls_asn1_write_len` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed crypto\mbedtls\mbedtls_asn1_write_len(p start len)
-  int: matches observed = expected
+  int: observed := crypto\mbedtls\mbedtls_asn1_write_len(p start len)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1188,18 +1188,18 @@ Conversions change the byte representation; the output buffer must hold the enco
   MoreSystemsMbedtlsBase64:
       return: int
       run:
-          []uchar: binary [0 255 65]
+          []uchar: binary := [0 255 65]
           [5]uchar: encoded
           [3]uchar: restored
-          size_t: required 0
-          size_t: written 0
+          size_t: required := 0
+          size_t: written := 0
           Standard\assert(crypto\mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = MbedtlsNative\MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
           Standard\assert(required = 5)
           Standard\assert(crypto\mbedtls\mbedtls_base64_encode(@encoded[0] 5 @written @binary[0] 3) = 0)
           Standard\assert(written = 4 && Standard\memcmp(@encoded[0] "AP9B" 5) = 0)
           Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @encoded[0] 4) = 0)
           Standard\assert(written = 3 && Standard\memcmp(@restored[0] @binary[0] 3) = 0)
-          []uchar: invalid [65 36 57 66]
+          []uchar: invalid := [65 36 57 66]
           Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = MbedtlsNative\MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
           Standard\puts("Base64: 00 FF 41 -> AP9B -> 00 FF 41")
           return: 0
@@ -1379,8 +1379,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Compare the result of `mbedtls_oid_get_numeric_string` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed crypto\mbedtls\mbedtls_oid_get_numeric_string(buf size oid)
-  int: matches observed = expected
+  int: observed := crypto\mbedtls\mbedtls_oid_get_numeric_string(buf size oid)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

@@ -25,7 +25,7 @@ The common `math\sqrt` and `math\atan` references currently select SDL. [binding
 
 ## Arguments and binding
 
-In `sqrt(81.0)`, the value 81 goes into field `x`. Methods sharing the active DATA can read this field. Supplying another argument updates the corresponding field.
+In `sqrt(81.0)` the value 81 fills this call’s own formal `x`. A call to `atan` has its own `x` under the same header. Explicit supply and lexical autofill both preserve this separation. The actual adapter bodies have full paths `math\sdl\double\x\sqrt` and `math\sdl\float\x\sqrtf`. The teaching example with identically named methods uses `choose(T)` to select a branch before selecting its method.
 
 A receiver uses `dynamic` to allow a value from another caller namespace. Marking a field `required` means the argument must be explicitly supplied on that call, even when the field already has a value. See [argument binding](../spec/LMX_semantics.en.md#required-receiver).
 

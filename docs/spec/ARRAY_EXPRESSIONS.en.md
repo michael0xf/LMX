@@ -41,13 +41,13 @@ A result is assembled under its complete declared/evaluated requirement. A dense
 Iterated Array shapes/frames match exactly. Scalars contribute no axes and can be supplied to each application when the selected method admits them. An Array of length one is still an Array and does not silently stretch to another extent. Scalar division, overflow, result admission, comparison and short-circuit contracts are not replaced by generic machine-double arithmetic.
 
 ```lmx
-[2][2]int: A [1 2; 3 4]
-[2][2]int: B [5 6; 7 8]
-@: components A * B
+[2][2]int: A := [1 2; 3 4]
+[2][2]int: B := [5 6; 7 8]
+@: components := A * B
 # [5 12; 21 32]
-@: matrices A [*] B
+@: matrices := A [*] B
 # [19 22; 43 50]
-@: mask A > 2
+@: mask := A > 2
 # [0 0; 1 1]
 ```
 
@@ -66,16 +66,16 @@ element requirement directly. Empty and singleton Arrays remain Array values;
 there is no special sole-argument or sole-Structure expansion rule.
 
 ```lmx
-int: a 1
-int: b 2
-int: d 4
-@: result a + b + [10 20] + d
+int: a := 1
+int: b := 2
+int: d := 4
+@: result := a + b + [10 20] + d
 # [17 27], with grouping ((a + b) + [10 20]) + d.
 
-@: arr0 [1 2]
-@: arr1 [10 20]
-@: arr2 [100 200]
-@: totals arr0 + arr1 + arr2
+@: arr0 := [1 2]
+@: arr1 := [10 20]
+@: arr2 := [100 200]
+@: totals := arr0 + arr1 + arr2
 # [111 222]
 ```
 
@@ -94,24 +94,21 @@ A custom operand receives the declared int depth and may define its own meaning.
 Absent depth remains absent and selects the method's default. Ordinary arithmetic defaults to maximum pointwise application. A whole matrix method without a modifier gets its whole inputs; explicit zero instead requests maximum depth. The two cases must not be globally conflated.
 
 ```lmx
-@: cells A .(0)* B
+@: cells := A .(0)* B
 # [5 12; 21 32]
-@: explicitCells A .(2)* B
+@: explicitCells := A .(2)* B
 # [5 12; 21 32]
-@: rowDots A .(1)[*] B
+@: rowDots := A .(1)[*] B
 # [17 53]
-@: wholeProduct A [*] B
+@: wholeProduct := A [*] B
 # [19 22; 43 50]
 ```
 
 These examples use the rank-two A and B above. After selecting cells, the wrapper calls the **base handler without re-entering automatic Map**. `A .(1)* B` therefore does not silently map the row inputs again or reinterpret them as dot products: a scalar base `*` diagnoses them unless it has a separately admitted whole-cell contract. `A .(3)* B` fails because three outer axes do not exist. `A .(0)[*] B` likewise needs a base-product contract accepting scalar cells; absence of the modifier is the normal whole-product form.
 
-The explicit depth expression is obtained once on demand in its original
-context, not during grouping or priority calculation. Operator transport is
-infix `(left, depth, right)`, prefix `(depth, right)`, or suffix `(left, depth)`.
-The bilateral template is checked before either unilateral template. `right`
-is one argument, possibly an operator-free group or an Array. Missing sides
-remain absent; a method establishes its own admitted forms.
+The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`.
+
+Only an explicit modifier supplies `depth` as the last named argument. Its expression is obtained once on demand in its original context. Each omitted declared side receives `nil` afresh and stays unsupplied for `required`.
 
 `$x` or `$(expression)` holds an actual whole for the current traversal, obtaining it once without copying. For Z `(rows,cols)` and bias `(cols)`, `Z .(1)rowAdd $bias` passes a row and the whole bias. A declared rowAdd can explicitly write ordinary `+` in its body; the wrapper does not introduce that second Map automatically. With depth 0 it passes one Z element and the whole bias, never hidden bias[j].
 
@@ -132,10 +129,10 @@ Frames of iterated Arrays agree exactly. Zero frame extents call no kernels. An 
 An input axis appears in at most one relation. Canonical output order is retained `=` axes in rule order, composite `*` axes in rule order, free A axes, then free B axes. Every output position appears exactly once in a permutation. Explicit rules disable automatic batch inference. Options alone do not create a rule list.
 
 ```lmx
-@: matrix A [*] B
-@: outer A [*: ()] B
-@: sums A [+: ()] B
-@: shortest A [+: 1:0; reduce := min] B
+@: matrix := A [*] B
+@: outer := A [*: ()] B
+@: sums := A [+: ()] B
+@: shortest := A [+: 1:0; reduce := min] B
 # [6 7; 8 9]
 ```
 
@@ -144,18 +141,18 @@ Absent rules select the named method's default; present empty rules select no li
 Unary arithmetic is distinct from the geometry-only `[*]` forms:
 
 ```lmx
-[2][3]int: M [1 2 3; 4 5 6]
-@: rowSums [+: 1:] M
+[2][3]int: M := [1 2 3; 4 5 6]
+@: rowSums := [+: 1:] M
 # [6 15]
-@: rowProducts [*: 1:] M
+@: rowProducts := [*: 1:] M
 # [6 120]
-@: traceValue [+: 0:1] A
+@: traceValue := [+: 0:1] A
 # 5
-@: diagonalProduct [*: 0:1] A
+@: diagonalProduct := [*: 0:1] A
 # 4
-@: diagonal [*: 0=1] A
+@: diagonal := [*: 0=1] A
 # [1 4]
-@: transposed [*: -> 1, 0] M
+@: transposed := [*: -> 1, 0] M
 # [1 4; 2 5; 3 6]
 ```
 
@@ -203,9 +200,9 @@ Matrix preparation uses the source Array's shared type description. For a pointe
 `destination := source` retains ordinary pointwise assignment. The destination is resolved once. Array shapes match exactly; an admitted scalar may fill its selected places. RHS values and all target admissions are established before stores. A group of places is not copied into unrelated variables:
 
 ```lmx
-int: a 1
-int: b 2
-int: c 3
+int: a := 1
+int: b := 2
+int: c := 3
 (a b c) := (b c a)
 # a=2, b=3, c=1
 ```
@@ -219,9 +216,9 @@ elements does not become several outer actuals; Expression evaluation removes ou
 `slice .: source` broadcasts the RHS to the already selected destination shape. Align source axes to the right, pad missing leading axes with one, and require each source extent to equal its target extent or be one. Extent 1 may expand to zero; extent zero cannot expand to a positive length. The destination is not resized.
 
 ```lmx
-[2][3]int: matrix [0 0 0; 0 0 0]
-[3]int: row [10 20 30]
-[2][1]int: column [100; 200]
+[2][3]int: matrix := [0 0 0; 0 0 0]
+[3]int: row := [10 20 30]
+[2][1]int: column := [100; 200]
 
 matrix[:][:] .: row
 # [10 20 30; 10 20 30]
@@ -242,8 +239,8 @@ A VALUE slice retains its ordinary fresh-selection contract unless a View is exp
 ## 6. Minimal fusion and implementation boundary
 
 ```lmx
-@: scores fuse(2 * left + right * right)
-@: mask scores >= limit
+@: scores := fuse(2 * left + right * right)
+@: mask := scores >= limit
 return: compress(scores mask)
 ```
 

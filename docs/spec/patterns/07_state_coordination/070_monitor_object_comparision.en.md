@@ -15,15 +15,15 @@ Integer overflow, durability, and transfers involving multiple accounts are outs
 ```lmx
 AccountMessage:
     int: amount
-    int: balance 10
+    int: balance := 10
     return: int
     withdraw:
         if: amount < 0 || read() < amount
             return: 0
-        node\balance -= amount
+        node\int\balance -= amount
         return: 1
     read:
-        return: node\balance
+        return: node\int\balance
 ```
 
 In LMX a single owner receives [messages](../MESSAGE_HTTP_PROFILE.md) and processes them one at a time. Only that owner can change the data.

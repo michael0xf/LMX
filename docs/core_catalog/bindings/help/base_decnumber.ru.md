@@ -11,8 +11,8 @@
 SavedFlag:
     return: uint32_t
     run:
-        uint32_t: status 5
-        uint32_t: mask 1
+        uint32_t: status := 5
+        uint32_t: mask := 1
         return: number\decimal\decnumber\decContextTestSavedStatus(status mask)
 ```
 
@@ -447,8 +447,8 @@ number\decimal\decnumber\decContextTestEndian(input_arg1)
 Сверим ответ `decContextTestEndian` с контрольным значением `expected` того же типа.
 
 ```lm2
-int32_t: observed number\decimal\decnumber\decContextTestEndian(inputUint8T1)
-int: matches observed = expected
+int32_t: observed := number\decimal\decnumber\decContextTestEndian(inputUint8T1)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -521,8 +521,8 @@ number\decimal\decnumber\decContextTestStatus(input_arg1 input_arg2)
 Сверим ответ `decContextTestStatus` с контрольным значением `expected` того же типа.
 
 ```lm2
-uint32_t: observed number\decimal\decnumber\decContextTestStatus(inputDecContext1 inputUint32T2)
-int: matches observed = expected
+uint32_t: observed := number\decimal\decnumber\decContextTestStatus(inputDecContext1 inputUint32T2)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -728,8 +728,8 @@ number\decimal\decnumber\decDoubleCanonical(input_arg1 input_arg2)
 Сохраним адрес, возвращённый `decDoubleCanonical`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\decnumber\decDouble: address number\decimal\decnumber\decDoubleCanonical(inputDecDouble1 inputDecDouble2)
-int: hasAddress address != 0
+@number\decimal\decnumber\decDouble: address := number\decimal\decnumber\decDoubleCanonical(inputDecDouble1 inputDecDouble2)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2301,8 +2301,8 @@ number\decimal\decnumber\decDoubleOr(input_arg1 input_arg2 input_arg3 input_arg4
 Сохраним адрес, возвращённый `decDoubleOr`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\decnumber\decDouble: address number\decimal\decnumber\decDoubleOr(inputDecDouble1 inputDecDouble2 inputDecDouble3 inputDecContext4)
-int: hasAddress address != 0
+@number\decimal\decnumber\decDouble: address := number\decimal\decnumber\decDoubleOr(inputDecDouble1 inputDecDouble2 inputDecDouble3 inputDecContext4)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3140,8 +3140,8 @@ number\decimal\decnumber\decDoubleVersion()
 Сохраним адрес, возвращённый `decDoubleVersion`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address number\decimal\decnumber\decDoubleVersion()
-int: hasAddress address != 0
+const: @char: address := number\decimal\decnumber\decDoubleVersion()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3215,8 +3215,8 @@ number\decimal\decnumber\decDoubleZero(input_arg1)
 Сохраним адрес, возвращённый `decDoubleZero`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\decnumber\decDouble: address number\decimal\decnumber\decDoubleZero(inputDecDouble1)
-int: hasAddress address != 0
+@number\decimal\decnumber\decDouble: address := number\decimal\decnumber\decDoubleZero(inputDecDouble1)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -4607,8 +4607,8 @@ number\decimal\decnumber\decNumberReduce(input_arg1 input_arg2 input_arg3)
 Сохраним адрес, возвращённый `decNumberReduce`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\decnumber\decNumber: address number\decimal\decnumber\decNumberReduce(inputDecNumber1 inputDecNumber2 inputDecContext3)
-int: hasAddress address != 0
+@number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decNumberReduce(inputDecNumber1 inputDecNumber2 inputDecContext3)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5164,8 +5164,8 @@ number\decimal\decnumber\decNumberTrim(input_arg1)
 Сохраним адрес, возвращённый `decNumberTrim`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\decnumber\decNumber: address number\decimal\decnumber\decNumberTrim(inputDecNumber1)
-int: hasAddress address != 0
+@number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decNumberTrim(inputDecNumber1)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5269,8 +5269,8 @@ number\decimal\decnumber\decNumberZero(input_arg1)
 Сохраним адрес, возвращённый `decNumberZero`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\decnumber\decNumber: address number\decimal\decnumber\decNumberZero(inputDecNumber1)
-int: hasAddress address != 0
+@number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decNumberZero(inputDecNumber1)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5482,8 +5482,8 @@ number\decimal\decnumber\decQuadCanonical(input_arg1 input_arg2)
 Сохраним адрес, возвращённый `decQuadCanonical`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\decnumber\decQuad: address number\decimal\decnumber\decQuadCanonical(inputDecQuad1 inputDecQuad2)
-int: hasAddress address != 0
+@number\decimal\decnumber\decQuad: address := number\decimal\decnumber\decQuadCanonical(inputDecQuad1 inputDecQuad2)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -7023,8 +7023,8 @@ number\decimal\decnumber\decQuadOr(input_arg1 input_arg2 input_arg3 input_arg4)
 Сохраним адрес, возвращённый `decQuadOr`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\decnumber\decQuad: address number\decimal\decnumber\decQuadOr(inputDecQuad1 inputDecQuad2 inputDecQuad3 inputDecContext4)
-int: hasAddress address != 0
+@number\decimal\decnumber\decQuad: address := number\decimal\decnumber\decQuadOr(inputDecQuad1 inputDecQuad2 inputDecQuad3 inputDecContext4)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -7831,8 +7831,8 @@ number\decimal\decnumber\decQuadVersion()
 Сохраним адрес, возвращённый `decQuadVersion`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address number\decimal\decnumber\decQuadVersion()
-int: hasAddress address != 0
+const: @char: address := number\decimal\decnumber\decQuadVersion()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -7906,8 +7906,8 @@ number\decimal\decnumber\decQuadZero(input_arg1)
 Сохраним адрес, возвращённый `decQuadZero`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\decnumber\decQuad: address number\decimal\decnumber\decQuadZero(inputDecQuad1)
-int: hasAddress address != 0
+@number\decimal\decnumber\decQuad: address := number\decimal\decnumber\decQuadZero(inputDecQuad1)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -8483,8 +8483,8 @@ number\decimal\decnumber\decSingleVersion()
 Сохраним адрес, возвращённый `decSingleVersion`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address number\decimal\decnumber\decSingleVersion()
-int: hasAddress address != 0
+const: @char: address := number\decimal\decnumber\decSingleVersion()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -8525,8 +8525,8 @@ number\decimal\decnumber\decSingleZero(input_arg1)
 Сохраним адрес, возвращённый `decSingleZero`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\decnumber\decSingle: address number\decimal\decnumber\decSingleZero(inputDecSingle1)
-int: hasAddress address != 0
+@number\decimal\decnumber\decSingle: address := number\decimal\decnumber\decSingleZero(inputDecSingle1)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -8730,8 +8730,8 @@ number\decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
 Сохраним адрес, возвращённый `decimal128ToNumber`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\decnumber\decNumber: address number\decimal\decnumber\decimal128ToNumber(inputDecimal1281 inputDecNumber2)
-int: hasAddress address != 0
+@number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decimal128ToNumber(inputDecimal1281 inputDecNumber2)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -8804,8 +8804,8 @@ number\decimal\decnumber\decimal32Canonical(input_arg1 input_arg2)
 Сохраним адрес, возвращённый `decimal32Canonical`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\decnumber\decimal32: address number\decimal\decnumber\decimal32Canonical(inputDecimal321 inputDecimal322)
-int: hasAddress address != 0
+@number\decimal\decnumber\decimal32: address := number\decimal\decnumber\decimal32Canonical(inputDecimal321 inputDecimal322)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -8916,8 +8916,8 @@ number\decimal\decnumber\decimal32IsCanonical(input_arg1)
 Сохраним ответ `decimal32IsCanonical` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-uint32_t: flag number\decimal\decnumber\decimal32IsCanonical(inputDecimal321)
+int: matches := 0
+uint32_t: flag := number\decimal\decnumber\decimal32IsCanonical(inputDecimal321)
 if: flag
     matches += 1
 ```
@@ -8992,8 +8992,8 @@ number\decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
 Сохраним адрес, возвращённый `decimal32ToNumber`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\decnumber\decNumber: address number\decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
-int: hasAddress address != 0
+@number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -9228,8 +9228,8 @@ number\decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
 Сохраним адрес, возвращённый `decimal64ToNumber`, и проверим его перед обращением к данным.
 
 ```lm2
-@number\decimal\decnumber\decNumber: address number\decimal\decnumber\decimal64ToNumber(inputDecimal641 inputDecNumber2)
-int: hasAddress address != 0
+@number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decimal64ToNumber(inputDecimal641 inputDecNumber2)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

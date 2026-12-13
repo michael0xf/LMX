@@ -11,8 +11,8 @@ The signal contains 17 samples. Ask KissFFT for the next length whose prime fact
 PaddingForTransform:
     return: int
     run:
-        int: samples 17
-        int: length math\transform\kissfft\kiss_fft_next_fast_size(samples)
+        int: samples := 17
+        int: length := math\transform\kissfft\kiss_fft_next_fast_size(samples)
         return: length - samples
 ```
 
@@ -181,24 +181,24 @@ include: "../bindings/math.lm2"
 KissfftLinearConvolution:
     return: int
     run:
-        [4]float: values [1.0, 2.0, 3.0, 0.0]
-        [4]float: taps [1.0, -1.0, 0.0, 0.0]
-        [4]float: expected [1.0, 1.0, 1.0, -3.0]
+        [4]float: values := [1.0, 2.0, 3.0, 0.0]
+        [4]float: taps := [1.0, -1.0, 0.0, 0.0]
+        [4]float: expected := [1.0, 1.0, 1.0, -3.0]
         [4]math\transform\kissfft\kiss_fft_cpx: input
         [4]math\transform\kissfft\kiss_fft_cpx: filter
         [4]math\transform\kissfft\kiss_fft_cpx: a
         [4]math\transform\kissfft\kiss_fft_cpx: b
         [4]math\transform\kissfft\kiss_fft_cpx: product
         [4]math\transform\kissfft\kiss_fft_cpx: output
-        int: i 0
+        int: i := 0
         while: i < 4
             input[i]\r := values[i]
             input[i]\i := 0.0
             filter[i]\r := taps[i]
             filter[i]\i := 0.0
             i := i + 1
-        math\transform\kissfft\kiss_fft_cfg: forward math\transform\kiss_fft_alloc(4 0 0 0)
-        math\transform\kissfft\kiss_fft_cfg: inverse math\transform\kiss_fft_alloc(4 1 0 0)
+        math\transform\kissfft\kiss_fft_cfg: forward := math\transform\kiss_fft_alloc(4 0 0 0)
+        math\transform\kissfft\kiss_fft_cfg: inverse := math\transform\kiss_fft_alloc(4 1 0 0)
         Standard\assert(forward != 0)
         Standard\assert(inverse != 0)
         math\transform\kiss_fft(forward @input[0] @a[0])
@@ -401,16 +401,16 @@ include: "../bindings/math.lm2"
 KissfftInterleavedChannels:
     return: int
     run:
-        [8]float: values [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
+        [8]float: values := [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
         [8]math\transform\kissfft\kiss_fft_cpx: interleaved
         [4]math\transform\kissfft\kiss_fft_cpx: left
         [4]math\transform\kissfft\kiss_fft_cpx: right
-        int: i 0
+        int: i := 0
         while: i < 8
             interleaved[i]\r := values[i]
             interleaved[i]\i := 0.0
             i := i + 1
-        math\transform\kissfft\kiss_fft_cfg: plan math\transform\kiss_fft_alloc(4 0 0 0)
+        math\transform\kissfft\kiss_fft_cfg: plan := math\transform\kiss_fft_alloc(4 0 0 0)
         Standard\assert(plan != 0)
         math\transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
         math\transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
@@ -716,24 +716,24 @@ include: "../bindings/math.lm2"
 KissfftRealTone:
     return: int
     run:
-        [8]math\transform\kissfft\kiss_fft_scalar: input [1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0]
+        [8]math\transform\kissfft\kiss_fft_scalar: input := [1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0]
         [8]math\transform\kissfft\kiss_fft_scalar: restored
         [5]math\transform\kissfft\kiss_fft_cpx: spectrum
-        math\transform\kissfft\kiss_fftr_cfg: forward math\transform\kiss_fftr_alloc(8 0 0 0)
-        math\transform\kissfft\kiss_fftr_cfg: inverse math\transform\kiss_fftr_alloc(8 1 0 0)
+        math\transform\kissfft\kiss_fftr_cfg: forward := math\transform\kiss_fftr_alloc(8 0 0 0)
+        math\transform\kissfft\kiss_fftr_cfg: inverse := math\transform\kiss_fftr_alloc(8 1 0 0)
         Standard\assert(forward != 0)
         Standard\assert(inverse != 0)
         math\transform\kiss_fftr(forward @input[0] @spectrum[0])
-        int: k 0
+        int: k := 0
         while: k < 5
-            float: expected 0.0
+            float: expected := 0.0
             if: k = 2
                 expected := 4.0
             Standard\assert(math\fabs(spectrum[k]\r - expected) < 1e-5)
             Standard\assert(math\fabs(spectrum[k]\i) < 1e-5)
             k := k + 1
         math\transform\kiss_fftri(inverse @spectrum[0] @restored[0])
-        int: i 0
+        int: i := 0
         while: i < 8
             Standard\assert(math\fabs(restored[i] / 8.0 - input[i]) < 1e-5)
             i := i + 1

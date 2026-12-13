@@ -5,8 +5,8 @@ include: "../bindings/extensions/embeddings_static_embeddings.lm2"
 MeanTokenVector:
     return: int
     run:
-        [4]float: values [3, 0, 0, 3]
-        [2]uint32_t: ids [0, 1]
+        [4]float: values := [3, 0, 0, 3]
+        [2]uint32_t: ids := [0, 1]
         # Vocabulary table with two vectors, each containing two coordinates.
         StaticEmbeddingsNative\Table: table
         table\values := @values[0]

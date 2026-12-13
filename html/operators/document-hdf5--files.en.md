@@ -1815,8 +1815,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Check the HDF5 status after `H5Freset_mdc_hit_rate_stats`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -2891,8 +2891,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Check the HDF5 status after `H5FDonion_get_revision_count`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -3845,8 +3845,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Check the HDF5 status after `H5VLblob_optional`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -4630,8 +4630,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Save the address returned by `H5VLobject` and check it before accessing the data.
 
   ```lm2
-  @: address document\hdf5\hdf5\H5VLobject(obj_id)
-  int: hasAddress address != 0
+  @: address := document\hdf5\hdf5\H5VLobject(obj_id)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

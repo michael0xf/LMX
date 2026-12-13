@@ -20,7 +20,7 @@ Silent:
 
 Client:
     int: value
-    @: log @Silent\write
+    @: log := @Silent\write
     return: int
     execute:
         log(value := value)

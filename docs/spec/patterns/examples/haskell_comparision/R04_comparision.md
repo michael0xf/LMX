@@ -12,29 +12,29 @@
 
 ```lmx
 ReadSource:
-    int: calls 0
+    int: calls := 0
     return: int
     next:
-        node\calls += 1
-        return: 40 + node\calls
+        node\int\calls += 1
+        return: 40 + node\int\calls
 
 ComputedInput:
-    int: value ReadSource\next()
+    int: value := ReadSource\next()
     return: int
     changeLocal:
-        int: seen value
+        int: seen := value
         value := 99
         return: seen
 
 LocalProbe:
     return: int
     run:
-        ReadSource\calls := 0
-        int: first ComputedInput\changeLocal()
-        int: second ComputedInput\changeLocal()
+        ReadSource\int\calls := 0
+        int: first := ComputedInput\changeLocal()
+        int: second := ComputedInput\changeLocal()
         return: first * 100 + second
     explicitInitialization:
-        ReadSource\calls := 0
+        ReadSource\int\calls := 0
         int: i
         i := ReadSource\next()
         i += 3

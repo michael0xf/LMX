@@ -402,8 +402,8 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   Save the address returned by `xmlCatalogGetPublic` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\XML_DEPRECATED_const_xmlChar: address document\xml\libxml2\xmlCatalogGetPublic(pubID)
-  int: hasAddress address != 0
+  @document\xml\libxml2\XML_DEPRECATED_const_xmlChar: address := document\xml\libxml2\xmlCatalogGetPublic(pubID)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1358,8 +1358,8 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   Save the address returned by `xmlGetPredefinedEntity` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\xmlEntity: address document\xml\libxml2\xmlGetPredefinedEntity(name)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlEntity: address := document\xml\libxml2\xmlGetPredefinedEntity(name)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

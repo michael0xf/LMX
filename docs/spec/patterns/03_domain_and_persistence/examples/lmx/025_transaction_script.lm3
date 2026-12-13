@@ -5,8 +5,8 @@ Transfer:
     int: amount
     body:
         throws: Funds
-        int: a db\readLocked(fromId)
-        int: b db\readLocked(toId)
+        int: a := db\readLocked(fromId)
+        int: b := db\readLocked(toId)
         if: amount < 0 || fromId = toId || a < amount
             throw: Funds()
         db\write(fromId, a - amount)

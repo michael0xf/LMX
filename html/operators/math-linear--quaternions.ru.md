@@ -1285,8 +1285,8 @@
   Измерим отклонение результата `quat_imaglen` от опорного значения `reference`.
 
   ```lm2
-  float: observed math\linear\cglm\quat_imaglen(q)
-  float: difference observed - reference
+  float: observed := math\linear\cglm\quat_imaglen(q)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2330,8 +2330,8 @@
   Кватернион q задаёт поворот камеры на четверть оборота. Выразим угол в градусах.
 
   ```lm2
-  float: radians math\linear\cglm\quat_angle(q)
-  float: degrees radians * 57.29578
+  float: radians := math\linear\cglm\quat_angle(q)
+  float: degrees := radians * 57.29578
   ```
 
   Из 1,57 радиана получим примерно 90°.
@@ -2899,10 +2899,10 @@
   LinmathQuaternionTurn:
       return: int
       run:
-          math\linear\linmath\vec3: axis [0.0, 0.0, 1.0]
-          math\linear\linmath\vec3: direction [1.0, 0.0, 0.0]
-          math\linear\linmath\vec3: turned [0.0, 0.0, 0.0]
-          math\linear\linmath\quat: rotation [0.0, 0.0, 0.0, 1.0]
+          math\linear\linmath\vec3: axis := [0.0, 0.0, 1.0]
+          math\linear\linmath\vec3: direction := [1.0, 0.0, 0.0]
+          math\linear\linmath\vec3: turned := [0.0, 0.0, 0.0]
+          math\linear\linmath\quat: rotation := [0.0, 0.0, 0.0, 1.0]
           math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
           math\linear\quat_mul_vec3(turned rotation direction)
           Standard\assert(math\fabs(turned[0]) < 1e-6)

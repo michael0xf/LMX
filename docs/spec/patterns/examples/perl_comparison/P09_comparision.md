@@ -50,10 +50,10 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []int: out []
-        int: i 0
+        []int: out := []
+        int: i := 0
         while: i < length(items)
-            int: j 0
+            int: j := 0
             while: j < length(out) && out[j] != items[i]
                 j += 1
             if: j = length(out)
@@ -72,7 +72,7 @@ Example:
     return: @
     run:
         throws: copy(@unique\throws)
-        @: selected unique(items)
+        @: selected := unique(items)
         return: (selected; length(items) - length(selected))
 ```
 

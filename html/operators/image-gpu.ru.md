@@ -169,8 +169,8 @@
   Сохраним ответ `sfetch_handle_valid` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sokol\sfetch_handle_valid(h)
+  int: matches := 0
+  native_bool: flag := image\gpu\sokol\sfetch_handle_valid(h)
   if: flag
       matches += 1
   ```
@@ -753,8 +753,8 @@
   Сравним результат `sshape_vertex_size` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured image\gpu\sokol\sshape_vertex_size(components)
-  int: atLeast16 measured >= 16
+  size_t: measured := image\gpu\sokol\sshape_vertex_size(components)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3590,8 +3590,8 @@ Transform feedback записывает выходы обработки верш
   Сравним результат `stm_round_to_common_refresh_rate` с порогом 16, включая саму границу.
 
   ```lm2
-  uint64_t: measured image\gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks)
-  int: atLeast16 measured >= 16
+  uint64_t: measured := image\gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3768,8 +3768,8 @@ Transform feedback записывает выходы обработки верш
   Сохраним ответ `sargs_isvalid` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sokol\sargs_isvalid()
+  int: matches := 0
+  native_bool: flag := image\gpu\sokol\sargs_isvalid()
   if: flag
       matches += 1
   ```
@@ -3851,10 +3851,10 @@ Transform feedback записывает выходы обработки верш
   MoreSystemsSokolArguments:
       return: int
       run:
-          []char: program "viewer"
-          []char: width "width=640"
-          []char: sync "vsync=true"
-          []@char: args [@program[0] @width[0] @sync[0]]
+          []char: program := "viewer"
+          []char: width := "width=640"
+          []char: sync := "vsync=true"
+          []@char: args := [@program[0] @width[0] @sync[0]]
           SokolNative\Arguments: config
           Standard\memset(@config 0 sizeof(config))
           config\argc := 3

@@ -13,7 +13,7 @@ TopoVisit:
         throws: copy(@foldl\throws) copy(@partial\throws) Stop ReceiverIndex
         if: state\head = state\tail
             throw: Stop()
-        int: vertex state\queue[state\head]
+        int: vertex := state\queue[state\head]
         state\head += 1
         state\tail := \foldl(state\graph[vertex], (state\tail record), partial(@TopoRemove\run, (state)))
         return: vertex

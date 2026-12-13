@@ -2084,8 +2084,8 @@ Branches are bound to labels or addresses; return completes a generated call.
   Save the address returned by `sljit_emit_label` and check it before accessing the data.
 
   ```lm2
-  @code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label: address code\jit\sljit\sljit_emit_label(compiler)
-  int: hasAddress address != 0
+  @code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label: address := code\jit\sljit\sljit_emit_label(compiler)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2843,12 +2843,12 @@ After emitting instructions, obtain an executable block. Retain its memory durin
   MoreSystemsSljitSum:
       return: int
       run:
-          @code\jit\sljit\struct_sljit_compiler: compiler code\jit\sljit\sljit_create_compiler(0)
+          @code\jit\sljit\struct_sljit_compiler: compiler := code\jit\sljit\sljit_create_compiler(0)
           Standard\assert(compiler != 0)
           Standard\assert(code\jit\sljit\sljit_emit_enter(compiler 0 SljitNative\MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0) = SljitNative\SLJIT_SUCCESS())
           Standard\assert(code\jit\sljit\sljit_emit_op2(compiler SljitNative\SLJIT_ADD() SljitNative\SLJIT_R0() 0 SljitNative\SLJIT_S0() 0 SljitNative\SLJIT_S1() 0) = SljitNative\SLJIT_SUCCESS())
           Standard\assert(code\jit\sljit\sljit_emit_return(compiler SljitNative\SLJIT_MOV() SljitNative\SLJIT_R0() 0) = SljitNative\SLJIT_SUCCESS())
-          @: machineCode code\jit\sljit\sljit_generate_code(compiler 0 0)
+          @: machineCode := code\jit\sljit\sljit_generate_code(compiler 0 0)
           Standard\assert(machineCode != 0)
           code\jit\sljit\sljit_free_compiler(compiler)
           Standard\assert(SljitNative\callSum(machineCode 20 22) = 42)
@@ -3149,7 +3149,7 @@ ReadyToCompile:
     @code\jit\sljit\struct_sljit_compiler: compiler
     return: int
     run:
-        code\jit\sljit\sljit_s32: status code\jit\sljit\sljit_get_compiler_error(compiler)
+        code\jit\sljit\sljit_s32: status := code\jit\sljit\sljit_get_compiler_error(compiler)
         return: status = 0
 ```
 

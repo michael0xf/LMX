@@ -139,8 +139,8 @@ Prepare the context before calculating: choose precision, exponent limits, round
   Compare the result of `decContextTestStatus` with a reference value `expected` of the same type.
 
   ```lm2
-  uint32_t: observed number\decimal\decnumber\decContextTestStatus(inputDecContext1 inputUint32T2)
-  int: matches observed = expected
+  uint32_t: observed := number\decimal\decnumber\decContextTestStatus(inputDecContext1 inputUint32T2)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -162,8 +162,8 @@ Bits 0 and 2 are set in a saved decimal status word, giving the value 5. Mask 1 
 SavedFlag:
     return: uint32_t
     run:
-        uint32_t: status 5
-        uint32_t: mask 1
+        uint32_t: status := 5
+        uint32_t: mask := 1
         return: number\decimal\decnumber\decContextTestSavedStatus(status mask)
 ```
 
@@ -274,8 +274,8 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
   Save the address returned by `decDoubleVersion` and check it before accessing the data.
 
   ```lm2
-  const: @char: address number\decimal\decnumber\decDoubleVersion()
-  int: hasAddress address != 0
+  const: @char: address := number\decimal\decnumber\decDoubleVersion()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -847,8 +847,8 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
   Save the address returned by `qnew_size` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\mpdecimal\mpd_t: address number\decimal\mpdecimal\qnew_size(nwords)
-  int: hasAddress address != 0
+  @number\decimal\mpdecimal\mpd_t: address := number\decimal\mpdecimal\qnew_size(nwords)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1102,7 +1102,7 @@ How much does a digit 1 contribute two places to the left of the units place? As
 HundredsPlace:
     return: long
     run:
-        long: base number\decimal\mpdecimal\radix()
+        long: base := number\decimal\mpdecimal\radix()
         return: base * base
 ```
 
@@ -1213,8 +1213,8 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
   Save the address returned by `decQuadVersion` and check it before accessing the data.
 
   ```lm2
-  const: @char: address number\decimal\decnumber\decQuadVersion()
-  int: hasAddress address != 0
+  const: @char: address := number\decimal\decnumber\decQuadVersion()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1264,8 +1264,8 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
   Save the address returned by `decSingleVersion` and check it before accessing the data.
 
   ```lm2
-  const: @char: address number\decimal\decnumber\decSingleVersion()
-  int: hasAddress address != 0
+  const: @char: address := number\decimal\decnumber\decSingleVersion()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

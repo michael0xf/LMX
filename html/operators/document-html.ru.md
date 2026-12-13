@@ -683,8 +683,8 @@ HTML разбирают целиком или порциями через кон
   Сохраним адрес, возвращённый `htmlParseFile`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\html\libxml2\xmlDoc: address document\html\libxml2\htmlParseFile(filename encoding)
-  int: hasAddress address != 0
+  @document\html\libxml2\xmlDoc: address := document\html\libxml2\htmlParseFile(filename encoding)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1182,8 +1182,8 @@ FinishParagraph:
   Сохраним адрес, возвращённый `htmlEntityValueLookup`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\html\libxml2\XML_DEPRECATED_const_htmlEntityDesc: address document\html\libxml2\htmlEntityValueLookup(givenValue)
-  int: hasAddress address != 0
+  @document\html\libxml2\XML_DEPRECATED_const_htmlEntityDesc: address := document\html\libxml2\htmlEntityValueLookup(givenValue)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1635,8 +1635,8 @@ FinishParagraph:
   Сверим ответ `htmlSaveFile` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed document\html\libxml2\htmlSaveFile(filename cur)
-  int: matches observed = expected
+  int: observed := document\html\libxml2\htmlSaveFile(filename cur)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1768,8 +1768,8 @@ FinishParagraph:
   Сохраним адрес, возвращённый `htmlGetMetaEncoding`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @document\html\libxml2\xmlChar: address document\html\libxml2\htmlGetMetaEncoding(doc)
-  int: hasAddress address != 0
+  const: @document\html\libxml2\xmlChar: address := document\html\libxml2\htmlGetMetaEncoding(doc)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

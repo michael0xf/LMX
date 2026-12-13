@@ -8,6 +8,6 @@ LocalReader:
 RunComputedLocal:
     return: int
     run:
-        int: x 5
-        int: received LocalReader\read()
+        int: x := 5
+        int: received := LocalReader\read()
         return: received * 10 + x

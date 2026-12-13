@@ -8,7 +8,7 @@ PnetcdfCollective:
         int: file
         int: dimension
         int: variable
-        [3]int: input [3, 6, 9]
+        [3]int: input := [3, 6, 9]
         [3]int: output
         Standard\assert(PnetcdfNative\initialize() = PnetcdfNative\MPI_SUCCESS())
         Standard\assert(document\netcdf\ncmpi_create(PnetcdfNative\MPI_COMM_SELF(), "parallel.nc", PnetcdfNative\NC_CLOBBER(), PnetcdfNative\MPI_INFO_NULL(), @file) = PnetcdfNative\NC_NOERR())

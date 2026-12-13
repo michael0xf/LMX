@@ -56,6 +56,15 @@ def main():
         if match:
             forms.append({'id': match[1], 'spelling': match[2], 'source_format_issues': issues(match[2])})
     assert len(forms) == 8 and not any(row['source_format_issues'] for row in forms)
+    # Only these four acceptance rows fix the role of the square initializer.
+    # Do not infer the meaning of arbitrary user heads from their spelling.
+    for row in forms:
+        if row['id'] in ('T05', 'T07'):
+            if not re.fullmatch(r'\[\]\w+: \w+ := \[.+\]', row['spelling']):
+                errors.append({'form': row['id'], 'issue': 'named Array initializer requires :='})
+        if row['id'] in ('T06', 'T08'):
+            if not re.fullmatch(r'\[\]\w+: \[.+\]', row['spelling']):
+                errors.append({'form': row['id'], 'issue': 'anonymous Array requires a direct square initializer'})
     report = {'schema_version': 2, 'status': 'SOURCE_FORMAT_CHECK_PASS' if not errors else 'SOURCE_FORMAT_CHECK_FAIL',
               'generated_at_utc': datetime.now(timezone.utc).isoformat(),
               'checker': str(Path(__file__).relative_to(SPEC)),

@@ -224,7 +224,7 @@
 DecodeFixed:
     return: float
     run:
-        number\fixed\libfixmath\fix16_t: encoded 98304
+        number\fixed\libfixmath\fix16_t: encoded := 98304
         return: number\fixed\libfixmath\fix16_to_float(encoded)
 ```
 
@@ -700,8 +700,8 @@ DecodeFixed:
   Сверим ответ `uint32_log2` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint32_t: observed number\fixed\libfixmath\uint32_log2(inVal)
-  int: matches observed = expected
+  uint32_t: observed := number\fixed\libfixmath\uint32_log2(inVal)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1086,10 +1086,10 @@ DecodeFixed:
   FixedPointDistance:
       return: int
       run:
-          number\fixed\libfixmath\fix16_t: x number\fixed\fix16_from_int(3)
-          number\fixed\libfixmath\fix16_t: y number\fixed\fix16_from_int(4)
-          number\fixed\libfixmath\fix16_t: squared number\fixed\fix16_add(number\fixed\fix16_mul(x x) number\fixed\fix16_mul(y y))
-          number\fixed\libfixmath\fix16_t: length number\fixed\fix16_sqrt(squared)
+          number\fixed\libfixmath\fix16_t: x := number\fixed\fix16_from_int(3)
+          number\fixed\libfixmath\fix16_t: y := number\fixed\fix16_from_int(4)
+          number\fixed\libfixmath\fix16_t: squared := number\fixed\fix16_add(number\fixed\fix16_mul(x x) number\fixed\fix16_mul(y y))
+          number\fixed\libfixmath\fix16_t: length := number\fixed\fix16_sqrt(squared)
           Standard\assert(number\fixed\fix16_to_float(length) = 5.0)
           Standard\puts("Q16.16 vector length = 5")
           return: 0

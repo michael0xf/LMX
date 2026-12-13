@@ -11,9 +11,9 @@
 PositiveRemainder:
     return: int
     run:
-        int: dividend -7
-        int: divisor 3
-        int: quotient image\stb\stb_div_eucl(dividend divisor)
+        int: dividend := -7
+        int: divisor := 3
+        int: quotient := image\stb\stb_div_eucl(dividend divisor)
         return: dividend - quotient * divisor
 ```
 
@@ -646,8 +646,8 @@ image\stb\stb_include_string(input_str input_inject input_path_to_includes input
 Сохраним адрес, возвращённый `stb_include_string`, и проверим его перед обращением к данным.
 
 ```lm2
-@char: address image\stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
-int: hasAddress address != 0
+@char: address := image\stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -878,8 +878,8 @@ image\stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
 Сверим ответ `stb_mod_eucl` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed image\stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
-int: matches observed = expected
+int: observed := image\stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1204,8 +1204,8 @@ math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity i
 Измерим отклонение результата `stb_perlin_turbulence_noise3` от опорного значения `reference`.
 
 ```lm2
-float: observed math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
-float: difference observed - reference
+float: observed := math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1280,8 +1280,8 @@ image\stb\stbcc_grid_sizeof()
 Сравним результат `stbcc_grid_sizeof` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured image\stb\stbcc_grid_sizeof()
-int: atLeast16 measured >= 16
+size_t: measured := image\stb\stbcc_grid_sizeof()
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2882,8 +2882,8 @@ image\stb\stbi_is_hdr(input_filename)
 Сохраним ответ `stbi_is_hdr` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-int: flag image\stb\stbi_is_hdr(filename)
+int: matches := 0
+int: flag := image\stb\stbi_is_hdr(filename)
 if: flag
     matches += 1
 ```
@@ -4373,8 +4373,8 @@ image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial
 Сохраним адрес, возвращённый `stbi_zlib_decode_malloc_guesssize`, и проверим его перед обращением к данным.
 
 ```lm2
-@char: address image\stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
-int: hasAddress address != 0
+@char: address := image\stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -4514,8 +4514,8 @@ image\stb\stbir_build_samplers(input_resize)
 Сверим ответ `stbir_build_samplers` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed image\stb\stbir_build_samplers(resize)
-int: matches observed = expected
+int: observed := image\stb\stbir_build_samplers(resize)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4715,8 +4715,8 @@ image\stb\stbir_resize_extended(input_resize)
 Сверим ответ `stbir_resize_extended` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed image\stb\stbir_resize_extended(resize)
-int: matches observed = expected
+int: observed := image\stb\stbir_resize_extended(resize)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5460,8 +5460,8 @@ image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 Сверим ответ `stbiw_convert_wchar_to_utf8` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed image\stb\stbiw_convert_wchar_to_utf8(buffer bufferlen input)
-int: matches observed = expected
+int: observed := image\stb\stbiw_convert_wchar_to_utf8(buffer bufferlen input)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5553,7 +5553,7 @@ StbPackAtlas:
         image\stb\stbrp_context: context
         [8]image\stb\stbrp_node: nodes
         [4]image\stb\stbrp_rect: items
-        int: i 0
+        int: i := 0
         while: i < 4
             items[i]\id := i
             items[i]\w := 4
@@ -5569,9 +5569,9 @@ StbPackAtlas:
         while: i < 4
             if: items[i]\was_packed = 0 || items[i]\x + items[i]\w > 8 || items[i]\y + items[i]\h > 8
                 return: 1
-            int: j 0
+            int: j := 0
             while: j < i
-                int: separate items[i]\x + items[i]\w <= items[j]\x || items[j]\x + items[j]\w <= items[i]\x || items[i]\y + items[i]\h <= items[j]\y || items[j]\y + items[j]\h <= items[i]\y
+                int: separate := items[i]\x + items[i]\w <= items[j]\x || items[j]\x + items[j]\w <= items[i]\x || items[i]\y + items[i]\h <= items[j]\y || items[j]\y + items[j]\h <= items[i]\y
                 if: separate = 0
                     return: 1
                 j += 1
@@ -8164,8 +8164,8 @@ text\font\stb\stbtt_GetKerningTableLength(input_info)
 Сравним результат `stbtt_GetKerningTableLength` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured text\font\stb\stbtt_GetKerningTableLength(info)
-int: atLeast16 measured >= 16
+int: measured := text\font\stb\stbtt_GetKerningTableLength(info)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -8208,8 +8208,8 @@ text\font\stb\stbtt_GetNumberOfFonts(input_data)
 Сравним результат `stbtt_GetNumberOfFonts` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured text\font\stb\stbtt_GetNumberOfFonts(data)
-int: atLeast16 measured >= 16
+int: measured := text\font\stb\stbtt_GetNumberOfFonts(data)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -9864,8 +9864,8 @@ image\stb\strkey(input_n)
 Сохраним адрес, возвращённый `strkey`, и проверим его перед обращением к данным.
 
 ```lm2
-@char: address image\stb\strkey(n)
-int: hasAddress address != 0
+@char: address := image\stb\strkey(n)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

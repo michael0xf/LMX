@@ -15,12 +15,12 @@
 ```lmx
 ValueMessage:
     int: newValue
-    int: value 10
+    int: value := 10
     return: int
     read:
-        return: node\value
+        return: node\int\value
     write:
-        node\value := newValue
+        node\int\value := newValue
         return: read()
 ```
 

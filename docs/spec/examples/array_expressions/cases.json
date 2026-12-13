@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-30",
+  "revision": "2026-12-13",
   "production_execution": "NOT_RUN",
   "cases": [
     {
@@ -356,7 +356,7 @@
       "source": "matrix_bridge_models.lm3",
       "title": "Как читать массив в обратном порядке",
       "negative": false,
-      "note": "Чтобы получить независимые изменяемые поля, модель создают через `merge(@Model, ())`. Обычная копия сохранила бы ссылки на те же данные. Поле `Tensor.array` получает ссылку `@values`, а размеры берутся из описания типа. При `Tensor.access = 0` элементы читаются в исходном порядке. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` удерживает ссылку на массив и обращает порядок вдоль оси 1.",
+      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` два вхождения `@`, поэтому `view\\[0]@\\array` получает адрес массива `@values`, а `view\\[1]@\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
       "entries": [
         {
           "call": "ReverseMatrixView\\make(reverseAxisAccess := @ProvidedReverseAxis)",

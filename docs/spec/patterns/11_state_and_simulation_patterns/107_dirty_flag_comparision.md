@@ -26,16 +26,16 @@ C++ характерен для кэшей производных данных �
 
 ```lmx
 CachedMaximum:
-    @: values 0
-    int: dirty 1
-    int: cached 0
-    int: rebuilds 0
+    @: values := 0
+    int: dirty := 1
+    int: cached := 0
+    int: rebuilds := 0
 
 CacheMake:
     []int: values
     return: @
     make:
-        @: state (@: values 0; int: dirty 1; int: cached 0; int: rebuilds 0)
+        @: state := (@: values := 0; int: dirty := 1; int: cached := 0; int: rebuilds := 0)
         return: CacheWrite\reset(state values)
 
 CacheWrite:
@@ -45,16 +45,16 @@ CacheWrite:
     int: value
     return: @
     reset:
-        []int: owned [copy(values)]
+        []int: owned := [copy(values)]
         state\values := @owned
-        state\dirty := 1
+        state\int\dirty := 1
         return: state
     set:
         throws: InvalidIndex
         if: index < 0 || index >= length(state\values)
             throw: InvalidIndex()
         state\values[index] := value
-        state\dirty := 1
+        state\int\dirty := 1
         return: state
 
 CacheRead:
@@ -62,11 +62,11 @@ CacheRead:
     return: int
     get:
         throws: copy(@Maximum\calculate\throws)
-        if: state\dirty != 0
-            state\cached := Maximum\calculate(state\values)
-            state\dirty := 0
-            state\rebuilds += 1
-        return: state\cached
+        if: state\int\dirty != 0
+            state\int\cached := Maximum\calculate(state\values)
+            state\int\dirty := 0
+            state\int\rebuilds += 1
+        return: state\int\cached
 ```
 
 [Общий исходник](examples/lmx/shared/107_dirty_flag.lm3).
@@ -81,8 +81,8 @@ Maximum:
         throws:
         if: length(values) = 0
             return: 0
-        int: result values[0]
-        int: i 1
+        int: result := values[0]
+        int: i := 1
         while: i < length(values)
             if: values[i] > result
                 result := values[i]
@@ -113,7 +113,7 @@ Maximum:
 
 `CacheRead\get` копирует Throws из выбранного вычисления. Если вычисление завершится ошибкой, присваивание `cached`, сброс флага и увеличение счётчика не выполняются; следующая попытка остаётся необходимой. Отдельная перехватывающая оболочка для сравнения ошибки не нужна.
 
-Операционные вызовы: `@: cache CacheMake\make([3 1 5])`, затем `CacheRead\get(cache)`. Для записи используются именованные аргументы: `CacheWrite\set(state := cache, index := 0, value := 9)`. Это важно: `CacheWrite` также объявляет `values` для `reset`, поэтому позиционные три аргумента для `set` здесь не показаны. `CacheWrite\reset(cache, [-4 -7])` меняет первичный массив и откладывает расчёт до чтения.
+Операционные вызовы: `@: cache := CacheMake\make([3 1 5])`, затем `CacheRead\get(cache)`. Для записи используются именованные аргументы: `CacheWrite\set(state := cache, index := 0, value := 9)`. Это важно: `CacheWrite` также объявляет `values` для `reset`, поэтому позиционные три аргумента для `set` здесь не показаны. `CacheWrite\reset(cache, [-4 -7])` меняет первичный массив и откладывает расчёт до чтения.
 
 ## C++
 

@@ -1,5 +1,5 @@
 Outer:
-    int: count 0
+    int: count := 0
     return: int
     LevelOne:
         LevelTwo:

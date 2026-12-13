@@ -61,8 +61,8 @@ SDL_GetNumAllocations takes no arguments and returns the number of outstanding S
   Compare the result of `GetNumAllocations` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured os\memory\sdl\GetNumAllocations()
-  int: atLeast16 measured >= 16
+  int: measured := os\memory\sdl\GetNumAllocations()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -152,8 +152,8 @@ Tlsf_alloc_overhead and tlsf_pool_overhead take no arguments and return per-bloc
   Save the address returned by `aligned_alloc` and check it before accessing the data.
 
   ```lm2
-  @os\memory\sdl\SDL_MALLOC_void: address os\memory\sdl\aligned_alloc(alignment size)
-  int: hasAddress address != 0
+  @os\memory\sdl\SDL_MALLOC_void: address := os\memory\sdl\aligned_alloc(alignment size)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -393,8 +393,8 @@ Allocation specifies block size; resizing follows the supported content-preserva
   Save the address returned by `malloc` and check it before accessing the data.
 
   ```lm2
-  @os\memory\sdl\SDL_MALLOC_void: address os\memory\sdl\malloc(size)
-  int: hasAddress address != 0
+  @os\memory\sdl\SDL_MALLOC_void: address := os\memory\sdl\malloc(size)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2073,14 +2073,14 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
   MoreSystemsTlsfResize:
       return: int
       run:
-          @: storage Standard\malloc(8192)
+          @: storage := Standard\malloc(8192)
           Standard\assert(storage != 0)
-          os\memory\tlsf\tlsf_t: pool os\memory\tlsf\tlsf_create_with_pool(storage 8192)
+          os\memory\tlsf\tlsf_t: pool := os\memory\tlsf\tlsf_create_with_pool(storage 8192)
           Standard\assert(pool != 0)
-          @char: text os\memory\tlsf\tlsf_malloc(pool 16)
+          @char: text := os\memory\tlsf\tlsf_malloc(pool 16)
           Standard\assert(text != 0)
           Standard\memcpy(text "saved message" 14)
-          @char: larger os\memory\tlsf\tlsf_realloc(pool text 128)
+          @char: larger := os\memory\tlsf\tlsf_realloc(pool text 128)
           Standard\assert(larger != 0 && Standard\strcmp(larger "saved message") = 0)
           Standard\assert(os\memory\tlsf\tlsf_block_size(larger) >= 128)
           os\memory\tlsf\tlsf_free(pool larger)
@@ -2553,8 +2553,8 @@ Operations use specified regions with explicitly supplied lengths.
   Record the answer from `SetMemoryFunctions` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\memory\sdl\SetMemoryFunctions(malloc_func calloc_func realloc_func free_func)
+  int: matches := 0
+  native_bool: flag := os\memory\sdl\SetMemoryFunctions(malloc_func calloc_func realloc_func free_func)
   if: flag
       matches += 1
   ```
@@ -3014,8 +3014,8 @@ Operations use an explicitly supplied memory range and size.
   Save the address returned by `rmm_addr_get` and check it before accessing the data.
 
   ```lm2
-  @: address os\memory\apr_util\rmm_addr_get(rmm entity)
-  int: hasAddress address != 0
+  @: address := os\memory\apr_util\rmm_addr_get(rmm entity)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3259,8 +3259,8 @@ Completion operations close an exchange or release resources owned by an object.
   Call `rmm_destroy` once and compare the status with the one expected for this case.
 
   ```lm2
-  os\memory\apr_util\apr_status_t: observed os\memory\apr_util\rmm_destroy(rmm)
-  int: matched observed = expectedStatus
+  os\memory\apr_util\apr_status_t: observed := os\memory\apr_util\rmm_destroy(rmm)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3441,8 +3441,8 @@ Tlsf_align_size and tlsf_size take no arguments and return TLSF’s base alignme
   Compare the result of `tlsf_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured os\memory\tlsf\tlsf_size()
-  int: atLeast16 measured >= 16
+  size_t: measured := os\memory\tlsf\tlsf_size()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -3508,8 +3508,8 @@ A pool gives memory a shared lifetime or allocates blocks from a supplied region
   Compare the result of `tlsf_check` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed os\memory\tlsf\tlsf_check(tlsf)
-  int: matches observed = expected
+  int: observed := os\memory\tlsf\tlsf_check(tlsf)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

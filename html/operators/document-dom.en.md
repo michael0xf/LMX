@@ -1158,8 +1158,8 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   Compare the result of `dom_string_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint32_t: measured document\dom\libdom\dom_string_length(str)
-  int: atLeast16 measured >= 16
+  uint32_t: measured := document\dom\libdom\dom_string_length(str)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

@@ -41,10 +41,10 @@ Example:
     []int: right
     return: int
     run:
-        int: total 0
-        int: i 0
+        int: total := 0
+        int: i := 0
         while: i < length(left) && i < length(right)
-            int: gap left[i] - right[i]
+            int: gap := left[i] - right[i]
             if: gap > 0
                 total += gap
             i += 1
@@ -61,7 +61,7 @@ Shortage:
     int: available
     return: int
     value:
-        int: gap required - available
+        int: gap := required - available
         if: gap > 0
             return: gap
         return: 0

@@ -205,8 +205,8 @@
   Сравним результат `lodepng_chunk_length` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured image\lodepng\lodepng_chunk_length(chunk)
-  int: atLeast16 measured >= 16
+  uint: measured := image\lodepng\lodepng_chunk_length(chunk)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -561,8 +561,8 @@
   Сохраним адрес, возвращённый `lodepng_error_text`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address image\lodepng\lodepng_error_text(code)
-  int: hasAddress address != 0
+  const: @char: address := image\lodepng\lodepng_error_text(code)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -683,8 +683,8 @@
   Сверим ответ `spng_get_bkgd` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed image\libspng\spng_get_bkgd(ctx bkgd)
-  int: matches observed = expected
+  int: observed := image\libspng\spng_get_bkgd(ctx bkgd)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

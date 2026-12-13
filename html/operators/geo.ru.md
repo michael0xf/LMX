@@ -79,8 +79,8 @@
   Широта точки на карте задана в радианах. Переведём её в градусы для подписи.
 
   ```lm2
-  double: latitude 0.785398163397
-  double: degrees geo\h3\radsToDegs(latitude)
+  double: latitude := 0.785398163397
+  double: degrees := geo\h3\radsToDegs(latitude)
   ```
 
   Получим примерно 45° северной широты.
@@ -461,11 +461,11 @@
       return: int
       run:
           geo\geodesic\struct_geod_geodesic: earth
-          double: distance 0.0
-          double: bearing 0.0
-          double: endBearing 0.0
-          double: latitude 0.0
-          double: longitude 0.0
+          double: distance := 0.0
+          double: bearing := 0.0
+          double: endBearing := 0.0
+          double: latitude := 0.0
+          double: longitude := 0.0
           geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
           geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
           Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
@@ -695,18 +695,18 @@
   GeodesicSphericalTriangle:
       return: int
       run:
-          double: radius 6371000.0
-          double: pi 3.14159265358979323846
+          double: radius := 6371000.0
+          double: pi := 3.14159265358979323846
           geo\geodesic\struct_geod_geodesic: sphere
           geo\geodesic\struct_geod_polygon: triangle
-          double: area 0.0
-          double: perimeter 0.0
+          double: area := 0.0
+          double: perimeter := 0.0
           geo\geod_init(@sphere radius 0.0)
           geo\geod_polygon_init(@triangle 0)
           geo\geod_polygon_addpoint(@sphere @triangle 0.0 0.0)
           geo\geod_polygon_addpoint(@sphere @triangle 0.0 90.0)
           geo\geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
-          geo\geodesic\unsigned_GEOD_DLL: vertices geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
+          geo\geodesic\unsigned_GEOD_DLL: vertices := geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
           Standard\assert(vertices = 3)
           Standard\assert(math\fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
           Standard\assert(math\fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
@@ -1011,7 +1011,7 @@
 EquatorLatitude:
     return: double
     run:
-        double: degrees 0.0
+        double: degrees := 0.0
         return: geo\h3\degsToRads(degrees)
 ```
 
@@ -1040,10 +1040,10 @@ SamePlace:
     @double: area
     return: geo\geodesic\double_GEOD_DLL
     run:
-        double: latA 0.0
-        double: lonA 0.0
-        double: latB 0.0
-        double: lonB 0.0
+        double: latA := 0.0
+        double: lonA := 0.0
+        double: latB := 0.0
+        double: lonB := 0.0
         return: geo\geodesic\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)
 ```
 
@@ -1165,17 +1165,17 @@ R-tree отбирает объекты по пересечению их прям
   RectangleSearch:
       return: int
       run:
-          @geo\rtree\struct_rtree: tree geo\rtree_new()
+          @geo\rtree\struct_rtree: tree := geo\rtree_new()
           Standard\assert(tree != 0)
-          [2]double: amin [0, 0]
-          [2]double: amax [1, 1]
-          [2]double: bmin [3, 3]
-          [2]double: bmax [4, 4]
-          [2]double: qmin [0.5, 0.5]
-          [2]double: qmax [1.5, 1.5]
-          int: first 7
-          int: second 9
-          [2]int: result [0, 0]
+          [2]double: amin := [0, 0]
+          [2]double: amax := [1, 1]
+          [2]double: bmin := [3, 3]
+          [2]double: bmax := [4, 4]
+          [2]double: qmin := [0.5, 0.5]
+          [2]double: qmax := [1.5, 1.5]
+          int: first := 7
+          int: second := 9
+          [2]int: result := [0, 0]
           Standard\assert(geo\rtree_insert(tree @amin[0] @amax[0] @first))
           Standard\assert(geo\rtree_insert(tree @bmin[0] @bmax[0] @second))
           Standard\assert(geo\rtree_count(tree) = 2)
@@ -1204,8 +1204,8 @@ R-tree отбирает объекты по пересечению их прям
   Сверим ответ `SHPCheckBoundsOverlap` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed geo\shapelib\SHPCheckBoundsOverlap(inputDoublePtr1 inputDoublePtr2 inputDoublePtr3 inputDoublePtr4 inputInt5)
-  int: matches observed = expected
+  int: observed := geo\shapelib\SHPCheckBoundsOverlap(inputDoublePtr1 inputDoublePtr2 inputDoublePtr3 inputDoublePtr4 inputInt5)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1685,8 +1685,8 @@ R-tree отбирает объекты по пересечению их прям
   Сверим ответ `isValidVertex` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed geo\h3\isValidVertex(vertex)
-  int: matches observed = expected
+  int: observed := geo\h3\isValidVertex(vertex)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2044,8 +2044,8 @@ R-tree отбирает объекты по пересечению их прям
   Сохраним ответ `rtree_delete` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag geo\rtree\rtree_delete(tr min max data)
+  int: matches := 0
+  native_bool: flag := geo\rtree\rtree_delete(tr min max data)
   if: flag
       matches += 1
   ```
@@ -2708,8 +2708,8 @@ IndexedObjects:
   Сравним результат `DBFGetRecordCount` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured geo\shapelib\DBFGetRecordCount(psDBF)
-  int: atLeast16 measured >= 16
+  int: measured := geo\shapelib\DBFGetRecordCount(psDBF)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3175,7 +3175,7 @@ IndexedObjects:
   AttributeTableRoundtrip:
       return: int
       run:
-          geo\shapelib\DBFHandle: table geo\DBFCreate("attributes.dbf")
+          geo\shapelib\DBFHandle: table := geo\DBFCreate("attributes.dbf")
           Standard\assert(table != 0)
           Standard\assert(geo\DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
           Standard\assert(geo\DBFWriteDoubleAttribute(table 0 0 31.25))
@@ -4344,8 +4344,8 @@ ColumnCount:
   Сравним результат `getBaseCellNumber` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured geo\h3\getBaseCellNumber(h)
-  int: atLeast16 measured >= 16
+  int: measured := geo\h3\getBaseCellNumber(h)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4917,8 +4917,8 @@ ColumnCount:
   Сохраним ответ `minmea_check` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag geo\minmea\minmea_check(sentence strict)
+  int: matches := 0
+  native_bool: flag := geo\minmea\minmea_check(sentence strict)
   if: flag
       matches += 1
   ```
@@ -5212,7 +5212,7 @@ ColumnCount:
   GpsPosition:
       return: int
       run:
-          const: @char: sentence "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
+          const: @char: sentence := "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
           geo\minmea\struct_minmea_sentence_rmc: fix
           Standard\assert(geo\minmea_check(sentence 1))
           Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)

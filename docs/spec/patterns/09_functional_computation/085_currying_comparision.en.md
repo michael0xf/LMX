@@ -18,23 +18,23 @@ The procedural variant shows its own environments and a direct call in full. The
 
 ```lmx
 CapturePrototype:
-    int: saved 0
-    @: binary 0
+    int: saved := 0
+    @: binary := 0
     inputs:
         int: second
         return: int
         apply:
-            return: node\binary(node\saved second)
+            return: node\binary(node\int\saved second)
 
 Curry:
     @: binary
     int: first
     return: @
     capture:
-        @: instance (merge(@CapturePrototype, ()))
-        @: owner parent(@instance\inputs)
-        owner\saved := first
-        owner\binary := binary
+        @: instance := (merge(@CapturePrototype, ()))
+        @: owner := parent(@instance\inputs)
+        owner\int\saved := first
+        owner\@\binary := binary
         return: @instance\inputs\apply
 
 Addition:
@@ -47,9 +47,9 @@ Addition:
 Demo:
     return: int
     run:
-        @: add5 Curry\capture(@Addition\apply, 5)
-        @: add100 Curry\capture(@Addition\apply, 100)
-        int: saved 1000
+        @: add5 := Curry\capture(@Addition\apply, 5)
+        @: add100 := Curry\capture(@Addition\apply, 100)
+        int: saved := 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
@@ -69,8 +69,8 @@ Demo:
     return: int
     run:
         throws: copy(@curry\throws) FxRecordArity
-        @: add curry(@Addition\apply)
-        @: add5 add(5)
+        @: add := curry(@Addition\apply)
+        @: add5 := add(5)
         return: add5(1) * 1000000 + add(100)(1) * 1000 + add5(1)
 ```
 

@@ -283,8 +283,8 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   Сохраним адрес, возвращённый `ip4_reass`, и проверим его перед обращением к данным.
 
   ```lm2
-  @net\lwip\struct_pbuf: address net\lwip\ip4_reass(p)
-  int: hasAddress address != 0
+  @net\lwip\struct_pbuf: address := net\lwip\ip4_reass(p)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -760,8 +760,8 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   MoreSystemsEnetPacketResize:
       return: int
       run:
-          []uchar: first [1 2 3 4]
-          @net\enet\ENetPacket: packet net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
+          []uchar: first := [1 2 3 4]
+          @net\enet\ENetPacket: packet := net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
           Standard\assert(packet != 0 && packet\dataLength = 4)
           Standard\assert(net\enet\enet_packet_resize(packet 6) = 0)
           Standard\assert(packet\dataLength = 6 && Standard\memcmp(packet\data @first[0] 4) = 0)
@@ -814,8 +814,8 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   Проверим, успешно ли завершился вызов `enet_packet_resize`.
 
   ```lm2
-  int: status net\enet\enet_packet_resize(inputENetPacket1 inputSizeT2)
-  int: succeeded status = 0
+  int: status := net\enet\enet_packet_resize(inputENetPacket1 inputSizeT2)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1652,8 +1652,8 @@ ICMP обрабатывает служебные ответы и сообщен�
   Сравним имена узлов Example.ORG и example.org без учёта регистра латинских букв.
 
   ```lm2
-  int: order net\lwip\lwip_stricmp(host canonical)
-  int: sameHost order = 0
+  int: order := net\lwip\lwip_stricmp(host canonical)
+  int: sameHost := order = 0
   ```
 
   При разном регистре букв имена всё равно совпадают.

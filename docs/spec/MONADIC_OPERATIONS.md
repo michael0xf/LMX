@@ -28,7 +28,7 @@ return: some(x) bind @half bind @half
 | Построение обычного callable | `FxSignatures`, `FxBuild` и `FxKernel\signatureData` | Создавать обычный узел DATA → CODE с точным входным типом. |
 | Исторический операнд `bind` | Альтернативный вариант 091 в 22-Nov: `MaybeOps`, `copy: sys\OPERANDS_TEMPLATE`, `bind` | Обобщить уже существовавшую форму и связать её с общими реализациями. |
 | Pattern-операнд `then` | [regex/operands.lmx](patterns/LMX_Fn_Receivers/src/regex/operands.lmx) | Сохранить его значение; обобщение источников — в разделе общих операций. |
-| Общий шаблон операнда | [семантика операндов](LMX_semantics.en.md#operand-receiver) | Использовать infix left/depth/right, один right, PRIORITY и роли потребления без флага режима. |
+| Общий шаблон операнда | [семантика операндов](LMX_semantics.en.md#operand-receiver) | Первым идёт `lmx`, а `operatorPriority` разделяет стороны. Только при явной глубине последним идёт `depth := val`. |
 | Контекст преобразований | [контекст Message](LMX_semantics.en.md#conversion-context) | Подключить адаптивный вход публичных конструкторов к доступному контексту актора. |
 
 Это библиотечный механизм. Новое ключевое слово, специальный парсер монад или отдельная машина исполнения не нужны. Исходный граф, динамическое связывание, `copy`/`merge`, обычное принятие аргументов и текущий Message остаются действующими механизмами.
@@ -60,36 +60,36 @@ return: some(x) bind @half bind @half
 FxRecordConstructor :: (@: value; return: @)
 
 FxRecordAdapterState:
-    @: record 0
-    @FxRecordConstructor: constructor 0
+    @: record := 0
+    @FxRecordConstructor: constructor := 0
 
 FxRecordAdapter:
     @: typeToken
-    @FxRecordConstructor: constructor 0
+    @FxRecordConstructor: constructor := 0
     return: @
     make:
         throws: copy(@FxThrows\selection)
-        @: inputType FxKernel\normalizeType(typeToken)
-        @: noResult FxKernel\normalizeType(void)
-        @: inputs FxKernel\signatureData(
+        @: inputType := FxKernel\normalizeType(typeToken)
+        @: noResult := FxKernel\normalizeType(void)
+        @: inputs := FxKernel\signatureData(
             FxOne\make(inputType),
             noResult,
             FxLabels\labels(1)
         )
-        @: state (@: record 0; @FxRecordConstructor: constructor 0)
+        @: state := (@: record := 0; @FxRecordConstructor: constructor := 0)
         state\record := @FxRecordOperands\record
-        @: resultType FxKernel\normalizeType(FxTypeTokens\reference[0])
-        @: failures FxCaptureFailures\names()
-        []char: plainBody "return: (p0 node\\state\\record)\n"
-        []char: constructorBody "return: node\\state\\constructor((p0 node\\state\\record))\n"
-        @[]char: body @plainBody
+        @: resultType := FxKernel\normalizeType(FxTypeTokens\reference[0])
+        @: failures := FxCaptureFailures\names()
+        []char: plainBody := "return: (p0 node\\state\\record)\n"
+        []char: constructorBody := "return: node\\state\\constructor((p0 node\\state\\record))\n"
+        @[]char: body := @plainBody
         if: constructor != 0
             state\constructor := constructor
-            @: shape FxKernel\signature(constructor)
+            @: shape := FxKernel\signature(constructor)
             resultType := shape\resultType
             failures := FxFailures\union(failures shape\throws)
             body := @constructorBody
-        @: outputs FxKernel\signatureData((), resultType, ())
+        @: outputs := FxKernel\signatureData((), resultType, ())
         Captured :: (
             copy(inputs)
             copy(outputs)
@@ -102,7 +102,7 @@ FxCaptureOne:
     return: @
     capture:
         throws: copy(@FxThrows\selection) FxRecordArity
-        @: receiver FxRecordAdapter\make(requirement)
+        @: receiver := FxRecordAdapter\make(requirement)
         return: receiver(p0 := \sourceRecord)
 ```
 
@@ -152,7 +152,7 @@ FxCaptureOne:
 | `FxSome`, `FxNone`, `FxBind` | `return: @FxMaybe` |
 | `FxOk`, `FxErr`, `FxBindResult` | `return: @FxResult` |
 
-При приёме типизированной записи результата `FxApply` в этих двух bind-телах использовать соответственно `@FxMaybe: result \record` и `@FxResult: result \record`. Это одна обычная загрузка настоящего результата `R`: для ссылочного `R` получается ссылочное значение, для структурного `R` — целая Structure, принимаемая по её дескриптору. Ни рекурсивного раскрытия, ни нового `unwrap` не требуется. Такой же приём применён в существующем [FxWrap](patterns/LMX_Fn_Receivers/src/generic_runtime.lmx), формирующем `return: \fx_answer` для точного результата.
+При приёме типизированной записи результата `FxApply` в этих двух bind-телах использовать соответственно `@FxMaybe: result := \record` и `@FxResult: result := \record`. Это одна обычная загрузка настоящего результата `R`: для ссылочного `R` получается ссылочное значение, для структурного `R` — целая Structure, принимаемая по её дескриптору. Ни рекурсивного раскрытия, ни нового `unwrap` не требуется. Такой же приём применён в существующем [FxWrap](patterns/LMX_Fn_Receivers/src/generic_runtime.lmx), формирующем `return: \fx_answer` для точного результата.
 
 ### 4.2. Бинарные операторные формы
 
@@ -262,7 +262,7 @@ Example:
 | Контракты | Продолжение получает фактический payload; несовместимый аргумент или результат другого семейства отвергается обычным принятием. |
 | Динамическое связывание | Только принимающие имена с видимым dynamic-объявлением используют действующую цепочку вызовов; остальные остаются лексическими. Служебные зависимости библиотеки задаются обычными лексическими объявлениями и явными аргументами/путями; модификатор источника не требуется для чтения/заполнения; прямую динамическую запись в source-place разрешает его dynamic при обычных лексических условиях. |
 | Ошибки | Callback-ошибка не становится None/Err; исходное имя и payload не теряются; декларации адаптера и построенного узла соответствуют действительным путям. |
-| Операнд | Два бинарных применения цепочки, один right, готовый PRIORITY и договоры потребления без PASS_ARGS_AS_IS. |
+| Операнд | Два бинарных применения цепочки, один right, `operatorPriority` и договоры потребления без PASS_ARGS_AS_IS. |
 | Выбор метода | Семейство и конкретное объявление заданы явно; одноимённые структуры выбираются индексом, повторное объявление переменной одного уровня в DATA или CODE вызова запрещено. Нет W/E/overload-подбора по actual; then остаётся Pattern-операцией. |
 | Стандартные законы | На допустимых чистых продолжениях проверены левая и правая единица и ассоциативность по наблюдаемому содержимому контейнера. Упаковка исключений рассматривается отдельно по объявленному контракту. |
 

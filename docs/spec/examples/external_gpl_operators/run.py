@@ -131,7 +131,11 @@ class UserOperand:
     binding: expr.Binding
     function: Callable
 
-    def invoke(self, left, depth, right, namespace, evaluate):
+    def operation_type(self, left, right, namespace):
+        # Both declared operands use the generic pointer profile.
+        return object
+
+    def invoke(self, common, left, right, namespace, evaluate, *, depth=expr.ABSENT):
         if left is expr.ABSENT or depth is not expr.ABSENT:
             raise ValueError("these whole-object methods require left and omit depth")
         # ONE selected right group is consumed by this domain adapter. The
@@ -185,8 +189,8 @@ def apply_example(*items):
 
 
 def main():
-    mip = UserOperand(expr.Binding("mipMax", 70), mip_max)
-    split = UserOperand(expr.Binding("cutBetween", 70), cut_between)
+    mip = UserOperand(expr.Binding("mipMax", 70, required=frozenset(("left", "right"))), mip_max)
+    split = UserOperand(expr.Binding("cutBetween", 70, required=frozenset(("left", "right"))), cut_between)
     margin = [12.0, 9.0, 2.0]
     usage = [[4.0, 3.0, 1.0], [2.0, 3.0, 0.0]]
     stock = [10.5, 6.0]

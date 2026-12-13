@@ -2,27 +2,27 @@ FxRetryValue:
     @: operation
     @: retryOn
     int: limit
-    @: delay 0
-    @: arguments ()
+    @: delay := 0
+    @: arguments := ()
     return: @
     retry:
         throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
-        int: heldLimit limit
+        int: heldLimit := limit
         if: heldLimit < 1
             throw: FxArity()
-        @: heldOperation operation
-        @: heldArguments arguments
-        @: heldRetryOn 0
-        @: heldDelay 0
+        @: heldOperation := operation
+        @: heldArguments := arguments
+        @: heldRetryOn := 0
+        @: heldDelay := 0
         if: heldLimit > 1
             heldRetryOn := retryOn
             heldDelay := delay
-        int: attempt 1
+        int: attempt := 1
         while: 1
-            @: result FxApply\apply(heldOperation heldArguments)
+            @: result := FxApply\apply(heldOperation heldArguments)
             if: attempt = heldLimit
                 return: result
-            @: retryArgs FxTwo\make(result, (attempt FxRecordOperands\record))
+            @: retryArgs := FxTwo\make(result, (attempt FxRecordOperands\record))
             if: FxSeqPredicate\truth(FxApply\apply(heldRetryOn retryArgs)) = 0
                 return: result
             if: heldDelay != 0

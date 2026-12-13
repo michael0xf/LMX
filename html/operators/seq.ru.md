@@ -591,8 +591,8 @@ Order:
   Сохраним ответ `HasProperty` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag seq\sdl\HasProperty(props name)
+  int: matches := 0
+  native_bool: flag := seq\sdl\HasProperty(props name)
   if: flag
       matches += 1
   ```
@@ -2461,8 +2461,8 @@ DictionarySize:
   Сравним результат `queue_size` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured seq\apr_util\queue_size(queue)
-  int: atLeast16 measured >= 16
+  uint: measured := seq\apr_util\queue_size(queue)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3457,8 +3457,8 @@ DictionarySize:
   Сохраним адрес, возвращённый `kson_parse`, и проверим его перед обращением к данным.
 
   ```lm2
-  @seq\klib\kson_t: address seq\klib\kson_parse(json)
-  int: hasAddress address != 0
+  @seq\klib\kson_t: address := seq\klib\kson_parse(json)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3606,8 +3606,8 @@ DictionarySize:
   Сравним результат `kbi_popcount64` с порогом 16, включая саму границу.
 
   ```lm2
-  uint64_t: measured seq\klib\kbi_popcount64(y)
-  int: atLeast16 measured >= 16
+  uint64_t: measured := seq\klib\kbi_popcount64(y)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4063,8 +4063,8 @@ DictionarySize:
   Измерим отклонение результата `crand32_real` от опорного значения `reference`.
 
   ```lm2
-  double: observed seq\stc\crand32_real()
-  double: difference observed - reference
+  double: observed := seq\stc\crand32_real()
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

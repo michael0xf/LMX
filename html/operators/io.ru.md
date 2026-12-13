@@ -332,8 +332,8 @@
   Сохраним ответ `ReadS8` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\sdl\ReadS8(src givenValue)
+  int: matches := 0
+  native_bool: flag := io\sdl\ReadS8(src givenValue)
   if: flag
       matches += 1
   ```
@@ -620,8 +620,8 @@
   Сохраним ответ `FlushIO` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\sdl\FlushIO(context)
+  int: matches := 0
+  native_bool: flag := io\sdl\FlushIO(context)
   if: flag
       matches += 1
   ```
@@ -1309,7 +1309,7 @@
       @io\sdl\SDL_IOStream: stream
       return: int
       run:
-          io\sdl\Sint64: bytes io\sdl\GetIOSize(stream)
+          io\sdl\Sint64: bytes := io\sdl\GetIOSize(stream)
           return: bytes >= 12
   ```
 
@@ -1920,8 +1920,8 @@
   Сохраним ответ `SaveFile` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\sdl\SaveFile(file data datasize)
+  int: matches := 0
+  native_bool: flag := io\sdl\SaveFile(file data datasize)
   if: flag
       matches += 1
   ```
@@ -2082,8 +2082,8 @@
   Сохраним адрес, возвращённый `CreateAsyncIOQueue`, и проверим его перед обращением к данным.
 
   ```lm2
-  @io\sdl\SDL_AsyncIOQueue: address io\sdl\CreateAsyncIOQueue()
-  int: hasAddress address != 0
+  @io\sdl\SDL_AsyncIOQueue: address := io\sdl\CreateAsyncIOQueue()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2192,8 +2192,8 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
   Сохраним ответ `GetAsyncIOResult` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\sdl\GetAsyncIOResult(queue outcome)
+  int: matches := 0
+  native_bool: flag := io\sdl\GetAsyncIOResult(queue outcome)
   if: flag
       matches += 1
   ```

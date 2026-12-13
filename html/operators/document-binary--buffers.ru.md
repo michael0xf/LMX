@@ -291,8 +291,8 @@
   Сверим ответ `UsefulBuf_FindBytes` с контрольным значением `expected` того же типа.
 
   ```lm2
-  size_t: observed document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
-  int: matches observed = expected
+  size_t: observed := document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -546,8 +546,8 @@
   Сравним результат `UsefulInputBuf_BytesUnconsumed` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

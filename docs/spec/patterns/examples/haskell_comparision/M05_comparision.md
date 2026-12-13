@@ -12,10 +12,10 @@
 
 ```lmx
 Lamp:
-    int: state 0
+    int: state := 0
     int: command
     set:
-        node\state := command
+        node\int\state := command
 ```
 
 [Общий исходник](source/lmx/M05.lm3). Обе формы используют этот текст. 49 непробельных символов; 5 непустых строк. Все объявления и Throws включены.

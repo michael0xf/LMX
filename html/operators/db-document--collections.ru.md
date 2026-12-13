@@ -466,8 +466,8 @@
   Сохраним ответ `mongoc_database_has_collection` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_database_has_collection(database name givenError)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_database_has_collection(database name givenError)
   if: flag
       matches += 1
   ```
@@ -568,8 +568,8 @@
   Сохраним адрес, возвращённый `mongoc_collection_find_with_opts`, и проверим его перед обращением к данным.
 
   ```lm2
-  @db\document\mongo_c_driver\mongoc_cursor_t: address db\document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
-  int: hasAddress address != 0
+  @db\document\mongo_c_driver\mongoc_cursor_t: address := db\document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -808,8 +808,8 @@
   Сохраним ответ `mongoc_collection_insert_one` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_collection_insert_one(collection document opts reply givenError)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_collection_insert_one(collection document opts reply givenError)
   if: flag
       matches += 1
   ```
@@ -1420,8 +1420,8 @@
   Сравним результат `mcd_rpc_op_query_get_number_to_skip` с порогом 16, включая саму границу.
 
   ```lm2
-  int32_t: measured db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(rpc)
-  int: atLeast16 measured >= 16
+  int32_t: measured := db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(rpc)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

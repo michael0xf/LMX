@@ -928,8 +928,8 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
   Compare the result of `pcg32_random` with a reference value `expected` of the same type.
 
   ```lm2
-  uint32_t: observed random\pcg_c\pcg32_random()
-  int: matches observed = expected
+  uint32_t: observed := random\pcg_c\pcg32_random()
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1039,8 +1039,8 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
   Compare the result of `pcg_mcg_16_rxs_m_8_random_r` with a reference value `expected` of the same type.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1314,8 +1314,8 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
   Compare the result of `pcg_oneseq_16_rxs_m_8_random_r` with a reference value `expected` of the same type.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1677,8 +1677,8 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
   Compare the result of `pcg_setseq_16_rxs_m_8_random_r` with a reference value `expected` of the same type.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1868,7 +1868,7 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
           [6]uint32_t: sequence
           random\pcg_setseq_64_srandom_r(@first 42 54)
           random\pcg_setseq_64_srandom_r(@second 42 54)
-          int: i 0
+          int: i := 0
           while: i < 6
               sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
               Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
@@ -2062,8 +2062,8 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
   Compare the result of `pcg_unique_16_rxs_m_8_random_r` with a reference value `expected` of the same type.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_unique_16_rxs_m_8_random_r(rng)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_unique_16_rxs_m_8_random_r(rng)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2316,8 +2316,8 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   Measure how far the result of `randf` lies from `reference`.
 
   ```lm2
-  float: observed random\sdl\randf()
-  float: difference observed - reference
+  float: observed := random\sdl\randf()
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2494,11 +2494,11 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
           random\xoshiro\lmx_rng: b
           random\lmx_rng_seed(@a 2026)
           random\lmx_rng_seed(@b 2026)
-          double: first 0
-          int: i 0
+          double: first := 0
+          int: i := 0
           while: i < 8
-              double: x random\lmx_rng_uniform(@a)
-              double: y random\lmx_rng_uniform(@b)
+              double: x := random\lmx_rng_uniform(@a)
+              double: y := random\lmx_rng_uniform(@b)
               Standard\assert(x = y && x >= 0 && x < 1)
               if: i = 0
                   first := x
@@ -2531,8 +2531,8 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   Roll a six-sided die.
 
   ```lm2
-  uint32_t: sides 6
-  uint32_t: face random\pcg_c\pcg32_boundedrand(sides) + 1
+  uint32_t: sides := 6
+  uint32_t: face := random\pcg_c\pcg32_boundedrand(sides) + 1
   ```
 
   The call yields 0 through 5. Adding one produces 1 through 6.
@@ -2645,8 +2645,8 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   Compare the result of `pcg_mcg_16_rxs_m_8_boundedrand_r` with a reference value `expected` of the same type.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng bound)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng bound)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2921,8 +2921,8 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   Compare the result of `pcg_oneseq_16_rxs_m_8_boundedrand_r` with a reference value `expected` of the same type.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng bound)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng bound)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3277,8 +3277,8 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   Compare the result of `pcg_setseq_16_rxs_m_8_boundedrand_r` with a reference value `expected` of the same type.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng bound)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng bound)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3464,11 +3464,11 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
       return: int
       run:
           random\pcg_c\struct_pcg_state_setseq_64: generator
-          [6]uint32_t: expected [4, 4, 3, 2, 2, 5]
+          [6]uint32_t: expected := [4, 4, 3, 2, 2, 5]
           random\pcg_setseq_64_srandom_r(@generator 42 54)
-          int: i 0
+          int: i := 0
           while: i < 6
-              uint32_t: face 1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6)
+              uint32_t: face := 1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6)
               Standard\assert(face >= 1)
               Standard\assert(face <= 6)
               Standard\assert(face = expected[i])
@@ -3663,8 +3663,8 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   Compare the result of `pcg_unique_16_rxs_m_8_boundedrand_r` with a reference value `expected` of the same type.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4542,10 +4542,10 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
   SobolSquareSamples:
       return: int
       run:
-          int: seed 0
+          int: seed := 0
           [2]float: point
-          [8]float: expected [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
-          int: i 0
+          [8]float: expected := [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
+          int: i := 0
           while: i < 4
               random\lmx_sobol_i4_sobol(2 @seed @point[0])
               Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
@@ -4573,8 +4573,8 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
   Save the address returned by `lmx_sobol_i4_sobol_generate` and check it before accessing the data.
 
   ```lm2
-  @float: address random\sobol\lmx_sobol_i4_sobol_generate(m n skip)
-  int: hasAddress address != 0
+  @float: address := random\sobol\lmx_sobol_i4_sobol_generate(m n skip)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4820,7 +4820,7 @@ How many binary digits are needed for 1024? Positions start at 1 for the least s
 BitWidth:
     return: int
     run:
-        int: number 1024
+        int: number := 1024
         return: random\sobol\lmx_sobol_i4_bit_hi1(number)
 ```
 
@@ -5481,9 +5481,9 @@ Since 1024 is two to the tenth power, the highest set bit is in position 11. Zer
   Pick a seat in a row of twelve, with seat numbers starting at one.
 
   ```lm2
-  uint32_t: seats 12
-  uint32_t: index random\libsodium\randombytes_uniform(seats)
-  uint32_t: seat index + 1
+  uint32_t: seats := 12
+  uint32_t: index := random\libsodium\randombytes_uniform(seats)
+  uint32_t: seat := index + 1
   ```
 
   The upper bound is exclusive, so `index` ranges from 0 to 11. Adding one gives a seat number from 1 to 12.
@@ -5740,8 +5740,8 @@ These operations transform a generator's state encoding or output word. A pure o
   Compare the result of `pcg_output_rxs_m_16_8` with a reference value `expected` of the same type.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_output_rxs_m_16_8(state)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_output_rxs_m_16_8(state)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6159,7 +6159,7 @@ Map 32-bit PCG state 42 to an output word.
 OutputWord:
     return: uint32_t
     run:
-        uint32_t: state 42
+        uint32_t: state := 42
         return: random\pcg_c\pcg_output_rxs_m_xs_32_32(state)
 ```
 

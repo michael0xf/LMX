@@ -12,7 +12,7 @@
 
 ```lmx
 Provider:
-    int: value 7
+    int: value := 7
     return: int
     read:
         return: value
@@ -21,11 +21,11 @@ ImportProbe:
     return: int
     run:
         import: Provider
-        int: value 99
-        int: original read()
-        @: copied (merge(@Provider, ()))
-        @: copiedOwner parent(@copied\read)
-        copiedOwner\value := 12
+        int: value := 99
+        int: original := read()
+        @: copied := (merge(@Provider, ()))
+        @: copiedOwner := parent(@copied\read)
+        copiedOwner\int\value := 12
         return: original * 100 + copied\read()
 ```
 

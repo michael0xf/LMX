@@ -1,8 +1,6 @@
-# Bootstrap probe, rung 12: the place of a frame and the place of the graph are different places.
-# Rule: a bare write `x := 5` changes the place of the active frame and is not published into the graph; a write
-# by an explicit path `S\x := 8` writes the value of the graph field.
-# Entry: probe\run. Expected by the rule: Seen\frame 5, Seen\graph 1 (the graph field read by its path after the
-# call), Seen\written 8 (after the write by the path); the run answers 0.
+# Legacy bootstrap probe, syntax and observed behavior of 6 December 2026.
+# New target: 5, 1, 8, using box\int\x and explicit type steps in Seen.
+# See REPORT.md for the version comparison.
 probe:
     box:
         int: x 1

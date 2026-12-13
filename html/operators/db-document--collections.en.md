@@ -466,8 +466,8 @@ Obtain a collection from a client or database. Queries select documents, update 
   Record the answer from `mongoc_database_has_collection` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_database_has_collection(database name givenError)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_database_has_collection(database name givenError)
   if: flag
       matches += 1
   ```
@@ -570,8 +570,8 @@ Obtain a collection from a client or database. Queries select documents, update 
   Save the address returned by `mongoc_collection_find_with_opts` and check it before accessing the data.
 
   ```lm2
-  @db\document\mongo_c_driver\mongoc_cursor_t: address db\document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
-  int: hasAddress address != 0
+  @db\document\mongo_c_driver\mongoc_cursor_t: address := db\document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -814,8 +814,8 @@ Obtain a collection from a client or database. Queries select documents, update 
   Record the answer from `mongoc_collection_insert_one` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_collection_insert_one(collection document opts reply givenError)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_collection_insert_one(collection document opts reply givenError)
   if: flag
       matches += 1
   ```
@@ -1426,8 +1426,8 @@ Obtain a collection from a client or database. Queries select documents, update 
   Compare the result of `mcd_rpc_op_query_get_number_to_skip` with a threshold of 16, including the boundary.
 
   ```lm2
-  int32_t: measured db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(rpc)
-  int: atLeast16 measured >= 16
+  int32_t: measured := db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(rpc)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

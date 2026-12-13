@@ -11,8 +11,8 @@
 QuarterTurn:
     return: float
     run:
-        const: float: degrees 180.0
-        float: halfTurn sensor\fusion\FusionDegreesToRadians(degrees)
+        const: float: degrees := 180.0
+        float: halfTurn := sensor\fusion\FusionDegreesToRadians(degrees)
         return: halfTurn / 2.0
 ```
 
@@ -807,8 +807,8 @@ sensor\fusion\FusionConventionToString(input_convention)
 Сохраним адрес, возвращённый `FusionConventionToString`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address sensor\fusion\FusionConventionToString(convention)
-int: hasAddress address != 0
+const: @char: address := sensor\fusion\FusionConventionToString(convention)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1344,7 +1344,7 @@ QuaternionHeading:
         q\element\x := 0
         q\element\y := 0
         q\element\z := 0.7071067811865475
-        sensor\fusion\FusionEuler: angles sensor\FusionQuaternionToEuler(q)
+        sensor\fusion\FusionEuler: angles := sensor\FusionQuaternionToEuler(q)
         Standard\assert(math\fabsf(angles\angle\roll) < 0.001)
         Standard\assert(math\fabsf(angles\angle\pitch) < 0.001)
         Standard\assert(math\fabsf(angles\angle\yaw - 90.0) < 0.001)
@@ -1723,8 +1723,8 @@ sensor\fusion\FusionVectorIsZero(input_v)
 Сохраним ответ `FusionVectorIsZero` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag sensor\fusion\FusionVectorIsZero(v)
+int: matches := 0
+native_bool: flag := sensor\fusion\FusionVectorIsZero(v)
 if: flag
     matches += 1
 ```

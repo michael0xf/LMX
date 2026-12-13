@@ -468,8 +468,8 @@
   Сохраним адрес, возвращённый `udp_new`, и проверим его перед обращением к данным.
 
   ```lm2
-  @net\lwip\struct_udp_pcb: address net\lwip\udp_new()
-  int: hasAddress address != 0
+  @net\lwip\struct_udp_pcb: address := net\lwip\udp_new()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -582,8 +582,8 @@
   Вызовем `mcast_loopback` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  net\apr\apr_status_t: observed net\apr\mcast_loopback(sock opt)
-  int: matched observed = expectedStatus
+  net\apr\apr_status_t: observed := net\apr\mcast_loopback(sock opt)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -864,8 +864,8 @@
   Проверим, успешно ли завершился вызов `mbedtls_net_set_block`.
 
   ```lm2
-  int: status net\mbedtls\mbedtls_net_set_block(ctx)
-  int: succeeded status = 0
+  int: status := net\mbedtls\mbedtls_net_set_block(ctx)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1085,8 +1085,8 @@
   Сверим ответ `mbedtls_net_poll` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed net\mbedtls\mbedtls_net_poll(ctx rw timeout)
-  int: matches observed = expected
+  int: observed := net\mbedtls\mbedtls_net_poll(ctx rw timeout)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1433,8 +1433,8 @@
   Сравним результат `enet_protocol_command_size` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured net\enet\enet_protocol_command_size(inputEnetUint81)
-  int: atLeast16 measured >= 16
+  size_t: measured := net\enet\enet_protocol_command_size(inputEnetUint81)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

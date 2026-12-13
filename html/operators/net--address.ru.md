@@ -234,8 +234,8 @@
   Сохраним ответ `sockaddr_is_wildcard` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  int: flag net\apr\sockaddr_is_wildcard(addr)
+  int: matches := 0
+  int: flag := net\apr\sockaddr_is_wildcard(addr)
   if: flag
       matches += 1
   ```
@@ -1372,8 +1372,8 @@ SameEndpoint:
   Сохраним адрес, возвращённый `dns_getserver`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @net\lwip\ip_addr_t: address net\lwip\dns_getserver(numdns)
-  int: hasAddress address != 0
+  const: @net\lwip\ip_addr_t: address := net\lwip\dns_getserver(numdns)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1554,8 +1554,8 @@ SameEndpoint:
   Сохраним адрес, возвращённый `ip4addr_ntoa`, и проверим его перед обращением к данным.
 
   ```lm2
-  @char: address net\lwip\ip4addr_ntoa(addr)
-  int: hasAddress address != 0
+  @char: address := net\lwip\ip4addr_ntoa(addr)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1605,7 +1605,7 @@ SameEndpoint:
 SingleAddressMask:
     return: net\lwip\u8_t
     run:
-        net\lwip\u32_t: mask 0xFFFFFFFF
+        net\lwip\u32_t: mask := 0xFFFFFFFF
         return: net\lwip\ip4_addr_netmask_valid(mask)
 ```
 
@@ -1724,8 +1724,8 @@ SingleAddressMask:
   Сохраним адрес, возвращённый `ip6addr_ntoa`, и проверим его перед обращением к данным.
 
   ```lm2
-  @char: address net\lwip\ip6addr_ntoa(addr)
-  int: hasAddress address != 0
+  @char: address := net\lwip\ip6addr_ntoa(addr)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

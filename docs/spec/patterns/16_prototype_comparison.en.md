@@ -13,15 +13,15 @@ The call `Point\demo()` returns **153**.
 <!-- counted-lmx: primary -->
 ```lmx
 Point:
-    int: x 3
-    int: y 4
+    int: x := 3
+    int: y := 4
     return: int
     score:
         return: x * 10 + y
     demo:
         throws: ReceiverParent
-        @: original bindFields(@Point\score, (int: x 7))
-        @: replica bindFields(original, (int: y 9))
+        @: original := bindFields(@Point\score, (int: x := 7))
+        @: replica := bindFields(original, (int: y := 9))
         return: original() + replica()
 ```
 
@@ -30,18 +30,18 @@ Point:
 <!-- uncounted-lmx: procedural -->
 ```lmx
 Point:
-    int: x 3
-    int: y 4
+    int: x := 3
+    int: y := 4
     return: int
     score:
         return: x * 10 + y
     demo:
-        @: original (merge(@Point, ()))
+        @: original := (merge(@Point, ()))
         original := parent(original\score)
-        original\x := 7
-        @: replica (merge(original, ()))
+        original\int\x := 7
+        @: replica := (merge(original, ()))
         replica := parent(replica\score)
-        replica\y := 9
+        replica\int\y := 9
         return: original\score() + replica\score()
 ```
 
@@ -57,11 +57,11 @@ RxComposeData:
     return: @
     composeData:
         throws: ReceiverParent
-        @: data parent(code)
+        @: data := parent(code)
         if: data = 0
             throw: ReceiverParent()
-        int: bodyIndex sys\indexof(code data)
-        @: composed (merge(data overlay))
+        int: bodyIndex := sys\indexof(code data)
+        @: composed := (merge(data overlay))
         return: composed[bodyIndex]
 
 RxBindFields:

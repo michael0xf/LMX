@@ -4,10 +4,10 @@ include: "../bindings/extensions/acoustic_liquid_dsp.lm2"
 ThreeTapSmoothing:
     return: int
     run:
-        [3]float: weights [0.25, 0.5, 0.25]
-        [3]float: samples [2, 4, 6]
+        [3]float: weights := [0.25, 0.5, 0.25]
+        [3]float: samples := [2, 4, 6]
         float: result
-        audio\dsp\liquid_dsp\dotprod_rrrf: filter audio\dsp\dotprod_rrrf_create(@weights[0] 3)
+        audio\dsp\liquid_dsp\dotprod_rrrf: filter := audio\dsp\dotprod_rrrf_create(@weights[0] 3)
         Standard\assert(filter != 0)
         Standard\assert(audio\dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
         Standard\assert(result = 4)

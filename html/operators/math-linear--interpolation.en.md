@@ -45,8 +45,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Measure how far the result of `bezier` lies from `reference`.
 
   ```lm2
-  float: observed math\linear\cglm\bezier(s p0 c0 c1 p1)
-  float: difference observed - reference
+  float: observed := math\linear\cglm\bezier(s p0 c0 c1 p1)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -433,8 +433,8 @@ Interpolation computes a value between specified points or states. Linear varian
   An animation travels 320 pixels. How far does exponential easing move the object by the midpoint?
 
   ```lm2
-  float: elapsed 0.5
-  float: pixels 320.0 * math\linear\cglm\ease_exp_in(elapsed)
+  float: elapsed := 0.5
+  float: pixels := 320.0 * math\linear\cglm\ease_exp_in(elapsed)
   ```
 
   It covers 1/32 of the distance, or 10 pixels. Most movement happens in the second half.
@@ -1200,8 +1200,8 @@ A point travels 100 pixels with quadratic easing. Find its position halfway thro
 AnimatedPosition:
     return: float
     run:
-        float: time 0.5
-        float: progress math\linear\cglm\glmc_ease_quad_in(time)
+        float: time := 0.5
+        float: progress := math\linear\cglm\glmc_ease_quad_in(time)
         return: progress * 100.0
 ```
 
@@ -1322,8 +1322,8 @@ At half the time it has covered a quarter of the distance, so its position is 25
   Find the midpoint of a smooth transition.
 
   ```lm2
-  float: t 0.5
-  float: weight math\linear\cglm\smooth(t)
+  float: t := 0.5
+  float: weight := math\linear\cglm\smooth(t)
   ```
 
   At `t = 0.5` the weight is 0.5.
@@ -1430,10 +1430,10 @@ At half the time it has covered a quarter of the distance, so its position is 25
   SmoothMotion:
       return: int
       run:
-          float: elapsed 1.0
-          float: duration 4.0
-          float: fraction math\linear\smoothstep(0.0 1.0 elapsed / duration)
-          float: position math\linear\lerp(10.0 30.0 fraction)
+          float: elapsed := 1.0
+          float: duration := 4.0
+          float: fraction := math\linear\smoothstep(0.0 1.0 elapsed / duration)
+          float: position := math\linear\lerp(10.0 30.0 fraction)
           Standard\assert(fraction = 0.15625)
           Standard\assert(position = 13.125)
           Standard\assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)

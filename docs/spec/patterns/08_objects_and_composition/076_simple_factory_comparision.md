@@ -14,10 +14,10 @@ kind ограничен 0 и 1; иной kind в этом fixture использ
 
 ```lmx
 Small:
-    int: cost 5
+    int: cost := 5
 
 Large:
-    int: cost 9
+    int: cost := 9
 
 Factory:
     int: kind
@@ -30,9 +30,9 @@ Factory:
 Demo:
     return: int
     run:
-        @: a Factory\create(kind := 0)
-        @: b Factory\create(kind := 1)
-        return: a\cost + b\cost
+        @: a := Factory\create(kind := 0)
+        @: b := Factory\create(kind := 1)
+        return: a\int\cost + b\int\cost
 ```
 
 Вызов `Demo\run()`. Явная группа собирает поля copy в один новый продукт. У продукта нет метода, поэтому отдельные слоты группирующего контейнера не создают неоднозначности владельца состояния.

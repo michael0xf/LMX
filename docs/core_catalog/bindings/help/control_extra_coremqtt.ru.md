@@ -71,8 +71,8 @@ net\mqtt\coremqtt\MQTTPropAdd_AuthData(input_pPropertyBuilder input_authData inp
 Вызовем `MQTTPropAdd_AuthData` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder authData authDataLength pOptionalMqttPacketType)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder authData authDataLength pOptionalMqttPacketType)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -222,8 +222,8 @@ net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(input_pPropertyBuilder input_maxPack
 Вызовем `MQTTPropAdd_MaxPacketSize` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder maxPacketSize pOptionalMqttPacketType)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder maxPacketSize pOptionalMqttPacketType)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1537,8 +1537,8 @@ net\mqtt\coremqtt\MQTTPropertyBuilder_Init(input_pPropertyBuilder input_buffer i
 Вызовем `MQTTPropertyBuilder_Init` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder buffer length)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder buffer length)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1649,8 +1649,8 @@ net\mqtt\coremqtt\MQTT_CancelCallback(input_pContext input_packetId)
 Вызовем `MQTT_CancelCallback` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_CancelCallback(pContext packetId)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_CancelCallback(pContext packetId)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1693,8 +1693,8 @@ net\mqtt\coremqtt\MQTT_CheckConnectStatus(input_pContext)
 Вызовем `MQTT_CheckConnectStatus` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_CheckConnectStatus(pContext)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_CheckConnectStatus(pContext)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2061,8 +2061,8 @@ net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(input_pDisconnectProperties input
 Вызовем `MQTT_GetDisconnectPacketSize` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties pRemainingLength pPacketSize maxPacketSize pReasonCode)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties pRemainingLength pPacketSize maxPacketSize pReasonCode)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2268,8 +2268,8 @@ net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(input_pPacketSize)
 Вызовем `MQTT_GetPingreqPacketSize` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2316,8 +2316,8 @@ net\mqtt\coremqtt\MQTT_GetPublishPacketSize(input_pPublishInfo input_pPublishPro
 Вызовем `MQTT_GetPublishPacketSize` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo pPublishProperties pRemainingLength pPacketSize maxPacketSize)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo pPublishProperties pRemainingLength pPacketSize maxPacketSize)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2538,8 +2538,8 @@ net\mqtt\coremqtt\MQTT_InitConnect(input_pConnectProperties)
 Вызовем `MQTT_InitConnect` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_InitConnect(pConnectProperties)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_InitConnect(pConnectProperties)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2709,7 +2709,7 @@ include: "../bindings/extensions/control_extra_coremqtt.lm2"
 MoreSystemsMqttTopicFilter:
     return: int
     run:
-        native_bool: matches 0
+        native_bool: matches := 0
         Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
         Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
         Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
@@ -3806,8 +3806,8 @@ net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(input_pPropertyBuilder)
 Вызовем `MQTT_ValidatePublishAckProperties` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -3953,8 +3953,8 @@ net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(input_pPropertyBuilder)
 Вызовем `MQTT_ValidateUnsubscribeProperties` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.

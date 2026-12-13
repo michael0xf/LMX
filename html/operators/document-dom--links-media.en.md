@@ -45,8 +45,8 @@ HTML links and embedded objects expose specialized properties such as addresses,
   Call `dom_html_anchor_element_blur` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_anchor_element_blur(ele)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_anchor_element_blur(ele)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1235,8 +1235,8 @@ HTML links and embedded objects expose specialized properties such as addresses,
   Call `dom_html_image_element_get_width` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_image_element_get_width(image width)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_image_element_get_width(image width)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1753,8 +1753,8 @@ HTML links and embedded objects expose specialized properties such as addresses,
   Call `dom_html_frame_element_set_no_resize` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_frame_element_set_no_resize(ele no_resize)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_frame_element_set_no_resize(ele no_resize)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2387,8 +2387,8 @@ HTML links and embedded objects expose specialized properties such as addresses,
   Call `dom_html_applet_element_get_width` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_applet_element_get_width(applet width)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_applet_element_get_width(applet width)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.

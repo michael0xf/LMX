@@ -48,10 +48,10 @@ Example:
     return: @
     run:
         throws: copy(@sys\resize\throws)
-        []int: out []
+        []int: out := []
         sys\resize(out, length(items))
-        int: total 0
-        int: i 0
+        int: total := 0
+        int: i := 0
         while: i < length(items)
             out[i] := items[i] * 3
             total += out[i]
@@ -68,7 +68,7 @@ Example:
     []int: items
     return: @
     run:
-        @: calibrated items * 3
+        @: calibrated := items * 3
         return: (calibrated; (+ 0 copy(calibrated)))
 ```
 

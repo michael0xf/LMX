@@ -226,8 +226,8 @@ ml\nnom\Concat(input_axis)
 Сохраним адрес, возвращённый `Concat`, и проверим его перед обращением к данным.
 
 ```lm2
-@ml\nnom\nnom_layer_t: address ml\nnom\Concat(axis)
-int: hasAddress address != 0
+@ml\nnom\nnom_layer_t: address := ml\nnom\Concat(axis)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1088,8 +1088,8 @@ ml\nnom\act_get_dec_bit(input_type input_dec_bit)
 Сверим ответ `act_get_dec_bit` с контрольным значением `expected` того же типа.
 
 ```lm2
-int32_t: observed ml\nnom\act_get_dec_bit(givenType dec_bit)
-int: matches observed = expected
+int32_t: observed := ml\nnom\act_get_dec_bit(givenType dec_bit)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1359,8 +1359,8 @@ ml\nnom\activation_free(input_layer)
 Вызовем `activation_free` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-ml\nnom\nnom_status_t: observed ml\nnom\activation_free(layer)
-int: matched observed = expectedStatus
+ml\nnom\nnom_status_t: observed := ml\nnom\activation_free(layer)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1465,8 +1465,8 @@ ml\nnom\add_s(input_config)
 Сохраним адрес, возвращённый `add_s`, и проверим его перед обращением к данным.
 
 ```lm2
-@ml\nnom\nnom_layer_t: address ml\nnom\add_s(config)
-int: hasAddress address != 0
+@ml\nnom\nnom_layer_t: address := ml\nnom\add_s(config)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1699,8 +1699,8 @@ ml\nnom\check_model_version(input_model_version)
 Вызовем `check_model_version` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-ml\nnom\nnom_status_t: observed ml\nnom\check_model_version(model_version)
-int: matched observed = expectedStatus
+ml\nnom\nnom_status_t: observed := ml\nnom\check_model_version(model_version)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1897,8 +1897,8 @@ ml\nnom\conv2d_free(input_layer)
 Вызовем `conv2d_free` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-ml\nnom\nnom_status_t: observed ml\nnom\conv2d_free(layer)
-int: matched observed = expectedStatus
+ml\nnom\nnom_status_t: observed := ml\nnom\conv2d_free(layer)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1973,8 +1973,8 @@ ml\nnom\conv2d_s(input_config)
 Сохраним адрес, возвращённый `conv2d_s`, и проверим его перед обращением к данным.
 
 ```lm2
-@ml\nnom\nnom_layer_t: address ml\nnom\conv2d_s(config)
-int: hasAddress address != 0
+@ml\nnom\nnom_layer_t: address := ml\nnom\conv2d_s(config)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2122,8 +2122,8 @@ ml\nnom\conv_output_length(input_input_length input_filter_size input_padding in
 Сравним результат `conv_output_length` с порогом 16, включая саму границу.
 
 ```lm2
-uint32_t: measured ml\nnom\conv_output_length(input_length filter_size padding stride dilation)
-int: atLeast16 measured >= 16
+uint32_t: measured := ml\nnom\conv_output_length(input_length filter_size padding stride dilation)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2442,8 +2442,8 @@ ml\nnom\dense_free(input_layer)
 Вызовем `dense_free` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-ml\nnom\nnom_status_t: observed ml\nnom\dense_free(layer)
-int: matched observed = expectedStatus
+ml\nnom\nnom_status_t: observed := ml\nnom\dense_free(layer)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2983,8 +2983,8 @@ ml\nnom\gru_cell_s(input_config)
 Сохраним адрес, возвращённый `gru_cell_s`, и проверим его перед обращением к данным.
 
 ```lm2
-@ml\nnom\nnom_rnn_cell_t: address ml\nnom\gru_cell_s(config)
-int: hasAddress address != 0
+@ml\nnom\nnom_rnn_cell_t: address := ml\nnom\gru_cell_s(config)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -4471,9 +4471,9 @@ include: "../bindings/ml.lm2"
 QuantizedDenseRelu:
     return: int
     run:
-        [2]int8_t: input [2, 4]
-        [4]int8_t: weights [3, 1, -3, -1]
-        [2]int8_t: bias [0, 0]
+        [2]int8_t: input := [2, 4]
+        [4]int8_t: weights := [3, 1, -3, -1]
+        [2]int8_t: bias := [0, 0]
         [2]int8_t: output
         ml\local_fully_connected_q7(@input[0] @weights[0] 2 2 0 1 @bias[0] @output[0] 0)
         Standard\assert(output[0] = 5 && output[1] = -5)
@@ -6772,8 +6772,8 @@ ml\nnom\nnom_io_length(input_io)
 Сравним результат `nnom_io_length` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured ml\nnom\nnom_io_length(io)
-int: atLeast16 measured >= 16
+size_t: measured := ml\nnom\nnom_io_length(io)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -7875,8 +7875,8 @@ ml\nnom\softmax_s(input_config)
 Сохраним адрес, возвращённый `softmax_s`, и проверим его перед обращением к данным.
 
 ```lm2
-@ml\nnom\nnom_layer_t: address ml\nnom\softmax_s(config)
-int: hasAddress address != 0
+@ml\nnom\nnom_layer_t: address := ml\nnom\softmax_s(config)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -8335,8 +8335,8 @@ ml\nnom\tensor_size(input_t)
 Сравним результат `tensor_size` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured ml\nnom\tensor_size(t)
-int: atLeast16 measured >= 16
+size_t: measured := ml\nnom\tensor_size(t)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

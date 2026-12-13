@@ -616,8 +616,8 @@ Creation selects file format and mode. Define dimensions, types and variables in
   Check whether `ncabort` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\ncabort(ncid)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\ncabort(ncid)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -769,8 +769,8 @@ Creation selects file format and mode. Define dimensions, types and variables in
   Compare the result of `NC_RO_sync` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed document\netcdf\netcdf\NC_RO_sync(ncid)
-  int: matches observed = expected
+  int: observed := document\netcdf\netcdf\NC_RO_sync(ncid)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1246,8 +1246,8 @@ Creation selects file format and mode. Define dimensions, types and variables in
   Save the address returned by `nc_inq_libvers` and check it before accessing the data.
 
   ```lm2
-  const: @char: address document\netcdf\netcdf\nc_inq_libvers()
-  int: hasAddress address != 0
+  const: @char: address := document\netcdf\netcdf\nc_inq_libvers()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1586,8 +1586,8 @@ Creation selects file format and mode. Define dimensions, types and variables in
   Save the address returned by `nc_rc_get` and check it before accessing the data.
 
   ```lm2
-  @char: address document\netcdf\netcdf\nc_rc_get(key)
-  int: hasAddress address != 0
+  @char: address := document\netcdf\netcdf\nc_rc_get(key)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

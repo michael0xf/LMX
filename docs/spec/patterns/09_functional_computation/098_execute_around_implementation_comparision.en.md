@@ -17,15 +17,15 @@ FxAround:
     @: acquire
     @: release
     @: action
-    @: arguments ()
+    @: arguments := ()
     return: @
     around:
         throws: copy(@FxThrows\traversal)
-        @: openResource acquire
-        @: closeResource release
-        @: useResource action
-        @: callArguments arguments
-        @: resourceArgs (copy(()))
+        @: openResource := acquire
+        @: closeResource := release
+        @: useResource := action
+        @: callArguments := arguments
+        @: resourceArgs := (copy(()))
         sys\resize(resourceArgs 1)
         resourceArgs[0] := FxApply\apply(openResource, ())
         finally:

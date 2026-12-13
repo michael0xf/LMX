@@ -1569,8 +1569,8 @@ document\pdf\pdfio\pdfioContentSave(input_st)
 Сохраним ответ `pdfioContentSave` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag document\pdf\pdfio\pdfioContentSave(st)
+int: matches := 0
+native_bool: flag := document\pdf\pdfio\pdfioContentSave(st)
 if: flag
     matches += 1
 ```
@@ -2436,8 +2436,8 @@ document\pdf\pdfio\pdfioContentStroke(input_st)
 Сохраним ответ `pdfioContentStroke` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag document\pdf\pdfio\pdfioContentStroke(st)
+int: matches := 0
+native_bool: flag := document\pdf\pdfio\pdfioContentStroke(st)
 if: flag
     matches += 1
 ```
@@ -3170,8 +3170,8 @@ document\pdf\pdfio\pdfioDictGetNumPairs(input_dict)
 Сравним результат `pdfioDictGetNumPairs` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured document\pdf\pdfio\pdfioDictGetNumPairs(dict)
-int: atLeast16 measured >= 16
+size_t: measured := document\pdf\pdfio\pdfioDictGetNumPairs(dict)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4292,12 +4292,12 @@ PdfioMetadata:
         box\y1 := 0
         box\x2 := 200
         box\y2 := 100
-        @document\pdf\pdfio\pdfio_file_t: file document\pdf\pdfioFileCreate("notes.pdf", "1.7", @box, @box, 0, 0)
+        @document\pdf\pdfio\pdfio_file_t: file := document\pdf\pdfioFileCreate("notes.pdf", "1.7", @box, @box, 0, 0)
         Standard\assert(file != 0)
         document\pdf\pdfioFileSetTitle(file, "Field notes")
-        @document\pdf\pdfio\pdfio_dict_t: page document\pdf\pdfioDictCreate(file)
+        @document\pdf\pdfio\pdfio_dict_t: page := document\pdf\pdfioDictCreate(file)
         Standard\assert(page != 0)
-        @document\pdf\pdfio\pdfio_stream_t: stream document\pdf\pdfioFileCreatePage(file, page)
+        @document\pdf\pdfio\pdfio_stream_t: stream := document\pdf\pdfioFileCreatePage(file, page)
         Standard\assert(stream != 0)
         Standard\assert(document\pdf\pdfioStreamClose(stream))
         Standard\assert(document\pdf\pdfioFileClose(file))
@@ -5287,8 +5287,8 @@ document\pdf\pdfio\pdfioImageGetBytesPerLine(input_obj)
 Сравним результат `pdfioImageGetBytesPerLine` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured document\pdf\pdfio\pdfioImageGetBytesPerLine(obj)
-int: atLeast16 measured >= 16
+size_t: measured := document\pdf\pdfio\pdfioImageGetBytesPerLine(obj)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -5571,8 +5571,8 @@ document\pdf\pdfio\pdfioObjGetLength(input_obj)
 Сравним результат `pdfioObjGetLength` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured document\pdf\pdfio\pdfioObjGetLength(obj)
-int: atLeast16 measured >= 16
+size_t: measured := document\pdf\pdfio\pdfioObjGetLength(obj)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -5955,8 +5955,8 @@ document\pdf\pdfio\pdfioStreamClose(input_st)
 Сохраним ответ `pdfioStreamClose` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag document\pdf\pdfio\pdfioStreamClose(st)
+int: matches := 0
+native_bool: flag := document\pdf\pdfio\pdfioStreamClose(st)
 if: flag
     matches += 1
 ```
@@ -6743,8 +6743,8 @@ document\pdf\pdfio\ttfGetNumFonts(input_font)
 Сравним результат `ttfGetNumFonts` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured document\pdf\pdfio\ttfGetNumFonts(font)
-int: atLeast16 measured >= 16
+size_t: measured := document\pdf\pdfio\ttfGetNumFonts(font)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -6875,8 +6875,8 @@ document\pdf\pdfio\ttfGetVersion(input_font)
 Сохраним адрес, возвращённый `ttfGetVersion`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address document\pdf\pdfio\ttfGetVersion(font)
-int: hasAddress address != 0
+const: @char: address := document\pdf\pdfio\ttfGetVersion(font)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

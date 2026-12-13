@@ -173,8 +173,8 @@ CRC добавляет проверку целостности, FEC — избы
   Посчитаем активные флаги в байте 0x35.
 
   ```lm2
-  uint: mask 0x35
-  uint: active audio\dsp\liquid_dsp\liquid_count_ones(mask)
+  uint: mask := 0x35
+  uint: active := audio\dsp\liquid_dsp\liquid_count_ones(mask)
   ```
 
   В двоичной записи 00110101 четыре единицы.
@@ -914,8 +914,8 @@ CRC добавляет проверку целостности, FEC — избы
   Сравним результат `crc_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\crc_get_length(_scheme)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\crc_get_length(_scheme)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1165,8 +1165,8 @@ CRC добавляет проверку целостности, FEC — избы
   Измерим отклонение результата `fec_get_rate` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\fec_get_rate(_scheme)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\fec_get_rate(_scheme)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1477,8 +1477,8 @@ CRC добавляет проверку целостности, FEC — избы
   Сверим ответ `interleaver_set_depth` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\interleaver_set_depth(_q _depth)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\interleaver_set_depth(_q _depth)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

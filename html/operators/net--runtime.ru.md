@@ -643,8 +643,8 @@
   Вызовем `sys_mutex_new` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  net\lwip\err_t: observed net\lwip\sys_mutex_new(mutex)
-  int: matched observed = expectedStatus
+  net\lwip\err_t: observed := net\lwip\sys_mutex_new(mutex)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -838,8 +838,8 @@
   Сохраним адрес, возвращённый `mem_calloc`, и проверим его перед обращением к данным.
 
   ```lm2
-  @: address net\lwip\mem_calloc(count size)
-  int: hasAddress address != 0
+  @: address := net\lwip\mem_calloc(count size)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1337,8 +1337,8 @@
   Сверим ответ `sys_mbox_valid` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed net\lwip\sys_mbox_valid(mbox)
-  int: matches observed = expected
+  int: observed := net\lwip\sys_mbox_valid(mbox)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

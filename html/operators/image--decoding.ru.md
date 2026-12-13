@@ -867,8 +867,8 @@
   Сохраним адрес, возвращённый `LoadBMP`, и проверим его перед обращением к данным.
 
   ```lm2
-  @image\sdl\SDL_Surface: address image\sdl\LoadBMP(file)
-  int: hasAddress address != 0
+  @image\sdl\SDL_Surface: address := image\sdl\LoadBMP(file)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1367,7 +1367,7 @@ ReadJpegHeader:
     @: source
     return: image\tjpgdec\JRESULT
     run:
-        size_t: capacity 4096
+        size_t: capacity := 4096
         return: image\tjpgdec\jd_prepare(decoder readBytes pool capacity source)
 ```
 
@@ -1861,13 +1861,13 @@ ReadJpegHeader:
   NsbmpPixel:
       return: int
       run:
-          image\libnsbmp\bmp_bitmap_callback_vt: callbacks NsBmpNative\bitmapCallbacks()
+          image\libnsbmp\bmp_bitmap_callback_vt: callbacks := NsBmpNative\bitmapCallbacks()
           image\libnsbmp\bmp_image: bitmapImage
           Standard\assert(image\bmp_create(@bitmapImage, @callbacks) = NsBmpNative\BMP_OK())
           Standard\assert(image\bmp_analyse(@bitmapImage, 58, @BmpPixelFixture\bytes[0]) = NsBmpNative\BMP_OK())
           Standard\assert(bitmapImage\width = 1 && bitmapImage\height = 1)
           Standard\assert(image\bmp_decode(@bitmapImage) = NsBmpNative\BMP_OK())
-          @uint8_t: pixel NsBmpNative\pixelBuffer(bitmapImage\bitmap)
+          @uint8_t: pixel := NsBmpNative\pixelBuffer(bitmapImage\bitmap)
           Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
           image\bmp_finalise(@bitmapImage)
           Standard\puts("BMP 1 x 1: RGBA 255, 0, 0, 255")
@@ -2024,14 +2024,14 @@ ReadJpegHeader:
   MoreSystemsCutePngAlpha:
       return: int
       run:
-          image\cute_png\cp_image_t: pixels image\cute_png\cp_load_png_mem(@SystemsFixtures\png[0] length(SystemsFixtures\png))
+          image\cute_png\cp_image_t: pixels := image\cute_png\cp_load_png_mem(@SystemsFixtures\png[0] length(SystemsFixtures\png))
           Standard\assert(pixels\pix != 0 && pixels\w = 2 && pixels\h = 1)
           image\cute_png\cp_premultiply(@pixels)
           Standard\assert(pixels\pix[0]\r = 255 && pixels\pix[0]\a = 255)
           Standard\assert(pixels\pix[1]\g = 128 && pixels\pix[1]\a = 128)
-          image\cute_png\cp_saved_png_t: encoded image\cute_png\cp_save_png_to_memory(@pixels)
+          image\cute_png\cp_saved_png_t: encoded := image\cute_png\cp_save_png_to_memory(@pixels)
           Standard\assert(encoded\data != 0 && encoded\size > 0)
-          image\cute_png\cp_image_t: restored image\cute_png\cp_load_png_mem(encoded\data encoded\size)
+          image\cute_png\cp_image_t: restored := image\cute_png\cp_load_png_mem(encoded\data encoded\size)
           Standard\assert(restored\pix != 0 && restored\w = 2 && restored\h = 1)
           Standard\assert(Standard\memcmp(restored\pix pixels\pix 8) = 0)
           image\cute_png\cp_free_png(@restored)
@@ -2288,16 +2288,16 @@ ReadJpegHeader:
   NsgifFrame:
       return: int
       run:
-          NsGifNative\BitmapCallbacks: callbacks NsGifNative\bitmapCallbacks()
+          NsGifNative\BitmapCallbacks: callbacks := NsGifNative\bitmapCallbacks()
           @image\libnsgif\nsgif_t: decoder
           @image\libnsgif\nsgif_bitmap_t: bitmap
           Standard\assert(image\nsgif_create(@callbacks, NsGifNative\NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative\NSGIF_OK())
           Standard\assert(image\nsgif_data_scan(decoder, 35, @GifFrameFixture\bytes[0]) = NsGifNative\NSGIF_OK())
           image\nsgif_data_complete(decoder)
-          const: @image\libnsgif\nsgif_info_t: info image\nsgif_get_info(decoder)
+          const: @image\libnsgif\nsgif_info_t: info := image\nsgif_get_info(decoder)
           Standard\assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
           Standard\assert(image\nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative\NSGIF_OK())
-          @uint8_t: pixel NsGifNative\pixelBuffer(bitmap)
+          @uint8_t: pixel := NsGifNative\pixelBuffer(bitmap)
           Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
           image\nsgif_destroy(decoder)
           Standard\puts("GIF frame 0: RGBA 255, 0, 0, 255")
@@ -2662,8 +2662,8 @@ ReadJpegHeader:
   Сохраним адрес, возвращённый `stbi_zlib_decode_malloc_guesssize`, и проверим его перед обращением к данным.
 
   ```lm2
-  @char: address image\stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
-  int: hasAddress address != 0
+  @char: address := image\stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2685,7 +2685,7 @@ ReadJpegHeader:
 WebpMajorVersion:
     return: int
     run:
-        int: version image\libwebp\WebPGetDecoderVersion()
+        int: version := image\libwebp\WebPGetDecoderVersion()
         return: version >> 16
 ```
 
@@ -2708,8 +2708,8 @@ UnpackLetters:
     @: letters
     return: int
     run:
-        int: packedBytes 8
-        int: capacity 3
+        int: packedBytes := 8
+        int: capacity := 3
         return: image\cute_png\cp_inflate(block packedBytes letters capacity)
 ```
 
@@ -2732,8 +2732,8 @@ DecodeInvalidHeader:
     @image\qoi\qoi_desc: descriptor
     return: @
     run:
-        int: size 22
-        int: channels 4
+        int: size := 22
+        int: channels := 4
         return: image\qoi\qoi_decode(data size descriptor channels)
 ```
 
@@ -2756,7 +2756,7 @@ PixelStorage:
     @size_t: byteCount
     return: int
     run:
-        int: format 1
+        int: format := 1
         return: image\libspng\spng_decoded_image_size(decoder format byteCount)
 ```
 
@@ -2885,10 +2885,10 @@ PixelStorage:
   MoreSystemsGifSingleFrame:
       return: int
       run:
-          @Standard\File: file Standard\fopen("pixel.gif" "wb")
+          @Standard\File: file := Standard\fopen("pixel.gif" "wb")
           Standard\assert(file != 0 && Standard\fwrite(@SystemsFixtures\gif[0] 1 length(SystemsFixtures\gif) file) = length(SystemsFixtures\gif))
           Standard\assert(Standard\fclose(file) = 0)
-          @image\gifdec\gd_GIF: gif image\gifdec\gd_open_gif("pixel.gif")
+          @image\gifdec\gd_GIF: gif := image\gifdec\gd_open_gif("pixel.gif")
           Standard\assert(gif != 0 && gif\width = 1 && gif\height = 1)
           [3]uchar: rgb
           Standard\assert(image\gifdec\gd_get_frame(gif) = 1)

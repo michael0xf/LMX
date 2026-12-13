@@ -21,19 +21,19 @@ Reducer:
         return: state + delta
 
 Store:
-    int: state 0
+    int: state := 0
     int: delta
     dispatch:
-        node\state := Reducer\reduce(node\state delta)
+        node\int\state := Reducer\reduce(node\int\state delta)
 
 Demo:
     return: int
     run:
-        Store\state := 0
+        Store\int\state := 0
         Store\dispatch(delta := 2)
-        int: previous Store\state
+        int: previous := Store\int\state
         Store\dispatch(delta := 3)
-        return: previous * 10 + Store\state
+        return: previous * 10 + Store\int\state
 ```
 
 Call `Demo\run()`. The reducer is pure in this example; only the store's reference/value changes. The state is a scalar, so ordinary copying retains the old value.

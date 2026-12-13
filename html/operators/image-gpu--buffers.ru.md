@@ -57,8 +57,8 @@ Triangle:
   Сохраним адрес, возвращённый `CreateGPUBuffer`, и проверим его перед обращением к данным.
 
   ```lm2
-  @image\gpu\sdl\SDL_GPUBuffer: address image\gpu\sdl\CreateGPUBuffer(device createinfo)
-  int: hasAddress address != 0
+  @image\gpu\sdl\SDL_GPUBuffer: address := image\gpu\sdl\CreateGPUBuffer(device createinfo)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

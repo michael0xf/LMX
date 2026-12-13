@@ -12,7 +12,7 @@ DetectWebm:
     const: @uchar: header
     return: int
     run:
-        size_t: length 4
+        size_t: length := 4
         return: video\nestegg\nestegg_sniff_webm(header length)
 ```
 
@@ -822,8 +822,8 @@ video\nestegg\nestegg_read_reset(input_context)
 Сверим ответ `nestegg_read_reset` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed video\nestegg\nestegg_read_reset(context)
-int: matches observed = expected
+int: observed := video\nestegg\nestegg_read_reset(context)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -948,7 +948,7 @@ include: "../bindings/standard.lm2"
 MoreSystemsWebmSignature:
     return: int
     run:
-        []uchar: header [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]
+        []uchar: header := [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]
         Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 12) = 1)
         Standard\assert(video\nestegg\nestegg_sniff_mkv(@header[0] 12) = 0)
         Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 4) = 0)

@@ -179,8 +179,8 @@
   Сохраним ответ `bgzf_is_bgzf` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  int: flag seq\klib\bgzf_is_bgzf(fn)
+  int: matches := 0
+  int: flag := seq\klib\bgzf_is_bgzf(fn)
   if: flag
       matches += 1
   ```
@@ -332,8 +332,8 @@
   Сравним результат `c_popcount` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured seq\stc\c_popcount(x)
-  int: atLeast16 measured >= 16
+  int: measured := seq\stc\c_popcount(x)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -881,8 +881,8 @@
   Измерим отклонение результата `cco_time` от опорного значения `reference`.
 
   ```lm2
-  double: observed seq\stc\cco_time()
-  double: difference observed - reference
+  double: observed := seq\stc\cco_time()
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1264,8 +1264,8 @@
   Измерим отклонение результата `kf_lgamma` от опорного значения `reference`.
 
   ```lm2
-  double: observed seq\klib\kf_lgamma(z)
-  double: difference observed - reference
+  double: observed := seq\klib\kf_lgamma(z)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1760,8 +1760,8 @@
 UpperHalf:
     return: double
     run:
-        double: offset 0.0
-        double: tail seq\klib\kf_erfc(offset)
+        double: offset := 0.0
+        double: tail := seq\klib\kf_erfc(offset)
         return: tail / 2.0
 ```
 

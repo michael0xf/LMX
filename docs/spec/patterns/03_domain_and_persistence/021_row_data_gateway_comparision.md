@@ -15,11 +15,11 @@
 ```lmx
 Row:
     @: db
-    int: id 7
-    int: cents 150
+    int: id := 7
+    int: cents := 150
     return: int
     update:
-        return: node\db\execute("UPDATE account SET cents = ? WHERE id = ?" node\cents node\id)
+        return: node\@\db\execute("UPDATE account SET cents = ? WHERE id = ?" node\int\cents node\int\id)
 ```
 
 node выбирает хранимые id/cents шлюза. Внешний код может явным присваиванием изменить поле перед update.

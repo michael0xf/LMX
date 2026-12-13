@@ -136,8 +136,8 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   Call `brigade_length` once and compare the status with the one expected for this case.
 
   ```lm2
-  seq\apr_util\apr_status_t: observed seq\apr_util\brigade_length(bb read_all length)
-  int: matched observed = expectedStatus
+  seq\apr_util\apr_status_t: observed := seq\apr_util\brigade_length(bb read_all length)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -641,8 +641,8 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   Save the address returned by `bucket_eos_make` and check it before accessing the data.
 
   ```lm2
-  @seq\apr_util\apr_bucket: address seq\apr_util\bucket_eos_make(b)
-  int: hasAddress address != 0
+  @seq\apr_util\apr_bucket: address := seq\apr_util\bucket_eos_make(b)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1181,8 +1181,8 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   Measure how far the result of `kf_gammap` lies from `reference`.
 
   ```lm2
-  double: observed seq\klib\kf_gammap(s z)
-  double: difference observed - reference
+  double: observed := seq\klib\kf_gammap(s z)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

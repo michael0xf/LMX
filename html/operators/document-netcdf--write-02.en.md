@@ -954,8 +954,8 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
   Check whether `ncmpi_put_vard` succeeded.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_put_vard(ncid varid filetype ip bufcount buftype)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_put_vard(ncid varid filetype ip bufcount buftype)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1629,8 +1629,8 @@ The index contains one coordinate for each variable dimension.
   Check whether `ncmpi_put_var1_uchar` succeeded.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_put_var1_uchar(ncid varid start op)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_put_var1_uchar(ncid varid start op)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -2020,8 +2020,8 @@ start specifies the origin; count gives the number of elements along each axis.
   Check whether `ncmpi_put_vara_uchar` succeeded.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_put_vara_uchar(ncid varid start count op)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_put_vara_uchar(ncid varid start count op)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -2412,8 +2412,8 @@ stride selects the distance between adjacent elements along each file dimension.
   Check whether `ncmpi_put_vars_uchar` succeeded.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_put_vars_uchar(ncid varid start count stride op)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_put_vars_uchar(ncid varid start count stride op)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -2804,8 +2804,8 @@ imap specifies per-axis element spacing in memory, separately from file strides.
   Check whether `ncmpi_put_varm_uchar` succeeded.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_put_varm_uchar(ncid varid start count stride imap op)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_put_varm_uchar(ncid varid start count stride imap op)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -3054,7 +3054,7 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
           int: file
           int: dimension
           int: variable
-          [3]int: input [3, 6, 9]
+          [3]int: input := [3, 6, 9]
           [3]int: output
           Standard\assert(PnetcdfNative\initialize() = PnetcdfNative\MPI_SUCCESS())
           Standard\assert(document\netcdf\ncmpi_create(PnetcdfNative\MPI_COMM_SELF(), "parallel.nc", PnetcdfNative\NC_CLOBBER(), PnetcdfNative\MPI_INFO_NULL(), @file) = PnetcdfNative\NC_NOERR())
@@ -3233,8 +3233,8 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
   Check whether `ncmpi_put_var_uchar` succeeded.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_put_var_uchar(ncid varid op)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_put_var_uchar(ncid varid op)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -3368,8 +3368,8 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
   Check whether `ncrecput` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\ncrecput(ncid recnum datap)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\ncrecput(ncid recnum datap)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

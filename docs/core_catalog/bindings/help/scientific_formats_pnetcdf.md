@@ -6505,8 +6505,8 @@ document\netcdf\pnetcdf\ncmpi_get_vard(input_ncid input_varid input_filetype inp
 Check whether `ncmpi_get_vard` succeeded.
 
 ```lm2
-int: status document\netcdf\pnetcdf\ncmpi_get_vard(ncid varid filetype ip bufcount buftype)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_get_vard(ncid varid filetype ip bufcount buftype)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -11463,8 +11463,8 @@ document\netcdf\pnetcdf\ncmpi_iget_vars_int(input_ncid input_varid input_start i
 Check whether `ncmpi_iget_vars_int` succeeded.
 
 ```lm2
-int: status document\netcdf\pnetcdf\ncmpi_iget_vars_int(ncid varid start count stride ip req)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_iget_vars_int(ncid varid start count stride ip req)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -12016,8 +12016,8 @@ document\netcdf\pnetcdf\ncmpi_inq_buffer_size(input_ncid input_buf_size)
 Check whether `ncmpi_inq_buffer_size` succeeded.
 
 ```lm2
-int: status document\netcdf\pnetcdf\ncmpi_inq_buffer_size(ncid buf_size)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_inq_buffer_size(ncid buf_size)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -12580,8 +12580,8 @@ document\netcdf\pnetcdf\ncmpi_inq_malloc_size(input_size)
 Check whether `ncmpi_inq_malloc_size` succeeded.
 
 ```lm2
-int: status document\netcdf\pnetcdf\ncmpi_inq_malloc_size(size)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_inq_malloc_size(size)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -12722,8 +12722,8 @@ document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(input_ncid input_nvarsp)
 Check whether `ncmpi_inq_num_fix_vars` succeeded.
 
 ```lm2
-int: status document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(ncid nvarsp)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(ncid nvarsp)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -16973,8 +16973,8 @@ document\netcdf\pnetcdf\ncmpi_mget_var_int(input_ncid input_num input_varids inp
 Check whether `ncmpi_mget_var_int` succeeded.
 
 ```lm2
-int: status document\netcdf\pnetcdf\ncmpi_mget_var_int(ncid num varids bufs)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_mget_var_int(ncid num varids bufs)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -21297,8 +21297,8 @@ document\netcdf\pnetcdf\ncmpi_mput_var_int(input_ncid input_num input_varids inp
 Check whether `ncmpi_mput_var_int` succeeded.
 
 ```lm2
-int: status document\netcdf\pnetcdf\ncmpi_mput_var_int(ncid num varids buf)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_mput_var_int(ncid num varids buf)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -25690,8 +25690,8 @@ document\netcdf\pnetcdf\ncmpi_put_var1_uchar(input_ncid input_varid input_start 
 Check whether `ncmpi_put_var1_uchar` succeeded.
 
 ```lm2
-int: status document\netcdf\pnetcdf\ncmpi_put_var1_uchar(ncid varid start op)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_put_var1_uchar(ncid varid start op)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -26145,7 +26145,7 @@ PnetcdfCollective:
         int: file
         int: dimension
         int: variable
-        [3]int: input [3, 6, 9]
+        [3]int: input := [3, 6, 9]
         [3]int: output
         Standard\assert(PnetcdfNative\initialize() = PnetcdfNative\MPI_SUCCESS())
         Standard\assert(document\netcdf\ncmpi_create(PnetcdfNative\MPI_COMM_SELF(), "parallel.nc", PnetcdfNative\NC_CLOBBER(), PnetcdfNative\MPI_INFO_NULL(), @file) = PnetcdfNative\NC_NOERR())
@@ -26502,8 +26502,8 @@ document\netcdf\pnetcdf\ncmpi_put_var_uchar(input_ncid input_varid input_op)
 Check whether `ncmpi_put_var_uchar` succeeded.
 
 ```lm2
-int: status document\netcdf\pnetcdf\ncmpi_put_var_uchar(ncid varid op)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_put_var_uchar(ncid varid op)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -27340,8 +27340,8 @@ document\netcdf\pnetcdf\ncmpi_put_vara_uchar(input_ncid input_varid input_start 
 Check whether `ncmpi_put_vara_uchar` succeeded.
 
 ```lm2
-int: status document\netcdf\pnetcdf\ncmpi_put_vara_uchar(ncid varid start count op)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_put_vara_uchar(ncid varid start count op)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -27609,8 +27609,8 @@ document\netcdf\pnetcdf\ncmpi_put_vard(input_ncid input_varid input_filetype inp
 Check whether `ncmpi_put_vard` succeeded.
 
 ```lm2
-int: status document\netcdf\pnetcdf\ncmpi_put_vard(ncid varid filetype ip bufcount buftype)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_put_vard(ncid varid filetype ip bufcount buftype)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -28308,8 +28308,8 @@ document\netcdf\pnetcdf\ncmpi_put_varm_uchar(input_ncid input_varid input_start 
 Check whether `ncmpi_put_varm_uchar` succeeded.
 
 ```lm2
-int: status document\netcdf\pnetcdf\ncmpi_put_varm_uchar(ncid varid start count stride imap op)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_put_varm_uchar(ncid varid start count stride imap op)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -30059,8 +30059,8 @@ document\netcdf\pnetcdf\ncmpi_put_vars_uchar(input_ncid input_varid input_start 
 Check whether `ncmpi_put_vars_uchar` succeeded.
 
 ```lm2
-int: status document\netcdf\pnetcdf\ncmpi_put_vars_uchar(ncid varid start count stride op)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_put_vars_uchar(ncid varid start count stride op)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -30624,8 +30624,8 @@ document\netcdf\pnetcdf\ncmpi_sync_numrecs(input_ncid)
 Check whether `ncmpi_sync_numrecs` succeeded.
 
 ```lm2
-int: status document\netcdf\pnetcdf\ncmpi_sync_numrecs(ncid)
-int: succeeded status = 0
+int: status := document\netcdf\pnetcdf\ncmpi_sync_numrecs(ncid)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.

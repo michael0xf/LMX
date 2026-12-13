@@ -21,7 +21,7 @@ BufferMessage:
         queue\push(job)
     tick:
         if: queue\size() > 0
-            int: next queue\pop()
+            int: next := queue\pop()
             process(next)
 ```
 

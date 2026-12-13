@@ -1269,8 +1269,8 @@
   HalfPrecisionStorage:
       return: int
       run:
-          uint16_t: stored number\float\fp16_ieee_from_fp32_value(1.5)
-          float: restored number\float\fp16_ieee_to_fp32_value(stored)
+          uint16_t: stored := number\float\fp16_ieee_from_fp32_value(1.5)
+          float: restored := number\float\fp16_ieee_to_fp32_value(stored)
           Standard\assert(stored = 0x3E00)
           Standard\assert(restored = 1.5)
           Standard\puts("binary16 = 0x3E00; restored = 1.5")
@@ -1322,8 +1322,8 @@
   Значение пикселя хранится в 16-битном формате IEEE 754. Прочитаем его как обычное число float.
 
   ```lm2
-  uint16_t: bits 0x3800
-  float: intensity number\float\fp16\fp16_ieee_to_fp32_value(bits)
+  uint16_t: bits := 0x3800
+  float: intensity := number\float\fp16\fp16_ieee_to_fp32_value(bits)
   ```
 
   Код 0x3800 обозначает 0,5. Это половина единичной интенсивности.
@@ -1418,7 +1418,7 @@
 DecodeHalf:
     return: float
     run:
-        uint16_t: bits 0x3E00
+        uint16_t: bits := 0x3E00
         return: number\float\fp16\lmx_fp16_ieee_to_float(bits)
 ```
 
@@ -2596,8 +2596,8 @@ DecodeHalf:
   Сохраним ответ `extF80_isSignalingNaN` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag number\float\softfloat\extF80_isSignalingNaN(inputExtFloat80T1)
+  int: matches := 0
+  native_bool: flag := number\float\softfloat\extF80_isSignalingNaN(inputExtFloat80T1)
   if: flag
       matches += 1
   ```
@@ -2839,8 +2839,8 @@ DecodeHalf:
   Сохраним ответ `f128_isSignalingNaN` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag number\float\softfloat\f128_isSignalingNaN(inputFloat128T1)
+  int: matches := 0
+  native_bool: flag := number\float\softfloat\f128_isSignalingNaN(inputFloat128T1)
   if: flag
       matches += 1
   ```
@@ -2970,8 +2970,8 @@ DecodeHalf:
   Сохраним ответ `f16_isSignalingNaN` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag number\float\softfloat\f16_isSignalingNaN(inputFloat16T1)
+  int: matches := 0
+  native_bool: flag := number\float\softfloat\f16_isSignalingNaN(inputFloat16T1)
   if: flag
       matches += 1
   ```
@@ -3101,8 +3101,8 @@ DecodeHalf:
   Сохраним ответ `f32_isSignalingNaN` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag number\float\softfloat\f32_isSignalingNaN(inputFloat32T1)
+  int: matches := 0
+  native_bool: flag := number\float\softfloat\f32_isSignalingNaN(inputFloat32T1)
   if: flag
       matches += 1
   ```
@@ -3254,8 +3254,8 @@ SignedZeros:
   Сохраним ответ `f64_isSignalingNaN` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag number\float\softfloat\f64_isSignalingNaN(inputFloat64T1)
+  int: matches := 0
+  native_bool: flag := number\float\softfloat\f64_isSignalingNaN(inputFloat64T1)
   if: flag
       matches += 1
   ```
@@ -4032,15 +4032,15 @@ SignedZeros:
   IeeeAdditionFlags:
       return: int
       run:
-          uint_fast8_t: old_mode SoftFloatNative\roundingMode()
-          uint_fast8_t: old_flags SoftFloatNative\exceptionFlags()
+          uint_fast8_t: old_mode := SoftFloatNative\roundingMode()
+          uint_fast8_t: old_flags := SoftFloatNative\exceptionFlags()
           SoftFloatNative\setRoundingMode(SoftFloatNative\roundToNearestEven())
           SoftFloatNative\setExceptionFlags(0)
           number\float\softfloat\float64_t: a
           number\float\softfloat\float64_t: b
           a\v := 0x3ff8000000000000
           b\v := 0x4002000000000000
-          number\float\softfloat\float64_t: sum number\float\f64_add(a b)
+          number\float\softfloat\float64_t: sum := number\float\f64_add(a b)
           Standard\assert(sum\v = 0x400e000000000000 && SoftFloatNative\exceptionFlags() = 0)
           a\v := 0x3ff0000000000000
           b\v := 0x3ca0000000000000

@@ -79,8 +79,8 @@
       const: @audio\miniaudio\ma_biquad_config: stereo
       return: int
       run:
-          size_t: bytes 0
-          audio\miniaudio\ma_result: status audio\miniaudio\ma_biquad_get_heap_size(stereo, @bytes)
+          size_t: bytes := 0
+          audio\miniaudio\ma_result: status := audio\miniaudio\ma_biquad_get_heap_size(stereo, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 32
@@ -430,8 +430,8 @@
       const: @audio\miniaudio\ma_bpf_config: speech
       return: int
       run:
-          size_t: bytes 0
-          audio\miniaudio\ma_result: status audio\miniaudio\ma_bpf_get_heap_size(speech, @bytes)
+          size_t: bytes := 0
+          audio\miniaudio\ma_result: status := audio\miniaudio\ma_bpf_get_heap_size(speech, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 256
@@ -668,7 +668,7 @@
       const: @audio\miniaudio\ma_delay: delay
       return: float
       run:
-          float: dry audio\miniaudio\ma_delay_get_dry(delay)
+          float: dry := audio\miniaudio\ma_delay_get_dry(delay)
           return: dry * 0.8
   ```
 
@@ -1427,8 +1427,8 @@
       const: @audio\miniaudio\ma_peak2_config: band
       return: int
       run:
-          size_t: bytes 0
-          audio\miniaudio\ma_result: status audio\miniaudio\ma_peak2_get_heap_size(band, @bytes)
+          size_t: bytes := 0
+          audio\miniaudio\ma_result: status := audio\miniaudio\ma_peak2_get_heap_size(band, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 64
@@ -1906,8 +1906,8 @@
       const: @audio\miniaudio\ma_hpf_config: highPass
       return: int
       run:
-          size_t: bytes 0
-          audio\miniaudio\ma_result: status audio\miniaudio\ma_hpf_get_heap_size(highPass, @bytes)
+          size_t: bytes := 0
+          audio\miniaudio\ma_result: status := audio\miniaudio\ma_hpf_get_heap_size(highPass, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 512
@@ -2433,8 +2433,8 @@
       const: @audio\miniaudio\ma_lpf_config: lowPass
       return: int
       run:
-          size_t: bytes 0
-          audio\miniaudio\ma_result: status audio\miniaudio\ma_lpf_get_heap_size(lowPass, @bytes)
+          size_t: bytes := 0
+          audio\miniaudio\ma_result: status := audio\miniaudio\ma_lpf_get_heap_size(lowPass, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 512
@@ -2715,8 +2715,8 @@
       const: @audio\miniaudio\ma_notch2_config: notch
       return: int
       run:
-          size_t: bytes 0
-          audio\miniaudio\ma_result: status audio\miniaudio\ma_notch2_get_heap_size(notch, @bytes)
+          size_t: bytes := 0
+          audio\miniaudio\ma_result: status := audio\miniaudio\ma_notch2_get_heap_size(notch, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 64

@@ -20,24 +20,24 @@ FxArrayExpressionFill:
     @: target
     @: cell
     int: count
-    int: store 1
-    @: writer @FxSeqStore\write
-    int: validate 1
+    int: store := 1
+    @: writer := @FxSeqStore\write
+    int: validate := 1
     return: @
     fill:
         throws: copy(@FxThrows\sequencefixture)
-        @: heldContext context
-        @: heldTarget target
-        @: heldCell cell
-        int: heldCount count
-        int: heldStore store
-        @: heldWriter writer
-        int: heldValidate validate
+        @: heldContext := context
+        @: heldTarget := target
+        @: heldCell := cell
+        int: heldCount := count
+        int: heldStore := store
+        @: heldWriter := writer
+        int: heldValidate := validate
         if: heldStore != 0 && heldValidate != 0
             FxSeqInfo\get(heldTarget)
-        int: i 0
+        int: i := 0
         while: i < heldCount
-            @: value FxApply\apply(heldCell, FxTwo\make(heldContext, (i record)))
+            @: value := FxApply\apply(heldCell, FxTwo\make(heldContext, (i record)))
             if: heldStore != 0
                 FxApply\apply(operation := heldWriter, args := (heldTarget; (i record); value))
             i += 1
@@ -62,9 +62,9 @@ FxArrayBuild:
     return: @
     build:
         throws: copy(@FxArrayResultTree\make\throws)
-        @: heldContext context
-        @: heldCell cell
-        @: out FxArrayResultTree\make(heldContext heldContext\layout)
+        @: heldContext := context
+        @: heldCell := cell
+        @: out := FxArrayResultTree\make(heldContext heldContext\layout)
         return: FxArrayExpressionFill\fill(context := heldContext, target := out, cell := heldCell, count := heldContext\count, writer := heldContext\write, validate := 0)
 
 # Each input describes iterated Array access or one original scalar/held value.
@@ -73,18 +73,18 @@ FxArrayBuild:
 FxArrayInputsAt:
     @: context
     int: index
-    @: reader @FxSeqRead\read
+    @: reader := @FxSeqRead\read
     return: @
     at:
         throws: copy(@FxThrows\sequencefixture)
-        @: heldContext context
-        int: heldIndex index
-        @: heldReader reader
-        @: values FxSeqAllocate\make([]@, length(heldContext\inputs))
-        int: j 0
+        @: heldContext := context
+        int: heldIndex := index
+        @: heldReader := reader
+        @: values := FxSeqAllocate\make([]@, length(heldContext\inputs))
+        int: j := 0
         while: j < length(heldContext\inputs)
-            @: input heldContext\inputs[j]
-            @: value input\value
+            @: input := heldContext\inputs[j]
+            @: value := input\value
             if: input\iterate != 0
                 value := FxApply\apply(heldReader, FxTwo\make(input\value, (heldIndex record)))
             values[j] := value
@@ -120,8 +120,8 @@ FxArrayDepthBase:
     return: @
     apply:
         throws: copy(@FxThrows\sequencefixture)
-        @: heldContext context
-        @: heldInputs inputs
+        @: heldContext := context
+        @: heldInputs := inputs
         if: heldContext\hasResult = 0
             FxApply\apply(heldContext\base heldInputs)
             return: heldContext
@@ -133,9 +133,9 @@ FxArrayDepthCell:
     return: @
     at:
         throws: copy(@FxThrows\sequencefixture)
-        @: heldContext context
-        int: heldIndex index
-        @: inputs FxArrayInputsAt\at(heldContext, heldIndex, reader := heldContext\read)
+        @: heldContext := context
+        int: heldIndex := index
+        @: inputs := FxArrayInputsAt\at(heldContext, heldIndex, reader := heldContext\read)
         return: FxArrayDepthBase\apply(heldContext\root inputs)
 
 FxArrayDepth:
@@ -145,10 +145,10 @@ FxArrayDepth:
     return: @
     apply:
         throws: copy(@FxThrows\sequencefixture)
-        @: heldContext context
-        int: heldDepth depth
-        @: heldInputs inputs
-        @: frame FxApply\apply(operation := heldContext\frame, args := (heldContext; (heldDepth record); heldInputs))
+        @: heldContext := context
+        int: heldDepth := depth
+        @: heldInputs := inputs
+        @: frame := FxApply\apply(operation := heldContext\frame, args := (heldContext; (heldDepth record); heldInputs))
         if: frame\singleResult != 0
             return: FxArrayDepthBase\apply(heldContext, FxArrayInputsAt\at(frame, 0, reader := frame\read))
         frame\root := heldContext
@@ -165,8 +165,8 @@ FxArrayDepth:
 # A missing axisRules chooses a whole profile; present empty rules are outer.
 # No reduced axes means one term and no reducer, seed or fake one-element fold.
 FxArrayFoldState:
-    int: present 0
-    @: value 0
+    int: present := 0
+    @: value := 0
 
 FxArrayIndexedCell:
     @: context
@@ -174,19 +174,19 @@ FxArrayIndexedCell:
     return: @
     at:
         throws: copy(@FxThrows\sequencefixture)
-        @: heldContext context
-        int: heldIndex index
+        @: heldContext := context
+        int: heldIndex := index
         if: heldContext\hasReduction = 0
             return: FxApply\apply(operation := heldContext\term, args := (heldContext; (heldIndex record); (0 record)))
-        @: state FxApply\apply(operation := heldContext\start, args := (heldContext; (heldIndex record)))
-        int: k 0
+        @: state := FxApply\apply(operation := heldContext\start, args := (heldContext; (heldIndex record)))
+        int: k := 0
         while: k < heldContext\reductionCount
             if: heldContext\hasStop != 0
-                @: stopped FxApply\apply(heldContext\stop, FxOne\make(state))
+                @: stopped := FxApply\apply(heldContext\stop, FxOne\make(state))
                 if: \stopped != 0
                     break
             ---
-            @: term FxApply\apply(operation := heldContext\term, args := (heldContext; (heldIndex record); (k record)))
+            @: term := FxApply\apply(operation := heldContext\term, args := (heldContext; (heldIndex record); (k record)))
             if: state\present = 0
                 state\value := FxApply\apply(heldContext\mapToState, FxOne\make(term))
                 state\present := 1
@@ -224,7 +224,7 @@ FxArrayFirstStart:
     int: index
     return: @
     make:
-        return: (int: present 0; @: value 0)
+        return: (int: present := 0; @: value := 0)
 
 FxArrayInitialStart:
     @: context
@@ -232,48 +232,48 @@ FxArrayInitialStart:
     return: @
     make:
         throws: copy(@FxThrows\sequencefixture)
-        @: state (int: present 0; @: value 0)
-        state\value := FxApply\apply(context\cloneInitial, FxOne\make(context\initial))
-        state\present := 1
+        @: state := (int: present := 0; @: value := 0)
+        state\@\value := FxApply\apply(context\cloneInitial, FxOne\make(context\initial))
+        state\int\present := 1
         return: state
 
 # Ordinary declarations copied into operation contexts; names are library DATA,
 # not new primitives or string-dispatched operators. Concrete contexts select
 # their start/empty/finish/numeric laws and retain source owner/dynamic binding.
 FxArrayIndexDefaults:
-    int: hasReduction 0
-    int: hasStop 0
+    int: hasReduction := 0
+    int: hasStop := 0
     numeric:
-        int: reassociate 0
-        int: contractFma 0
-        int: changePrecision 0
+        int: reassociate := 0
+        int: contractFma := 0
+        int: changePrecision := 0
     effects:
-        int: repeatEvaluation 0
-        int: skipEvaluation 0
+        int: repeatEvaluation := 0
+        int: skipEvaluation := 0
 
 FxArrayProductProfile:
     copy(@FxArrayIndexDefaults)
-    @: start @FxArrayInitialStart\make
-    @: kernel `*`
-    @: reduce `+`
+    @: start := @FxArrayInitialStart\make
+    @: kernel := `*`
+    @: reduce := `+`
 
 FxArrayMinPlusProfile:
     copy(@FxArrayIndexDefaults)
-    @: start @FxArrayFirstStart\make
-    @: kernel `+`
-    @: reduce min
+    @: start := @FxArrayFirstStart\make
+    @: kernel := `+`
+    @: reduce := min
 
 FxArrayBooleanProductProfile:
     copy(@FxArrayIndexDefaults)
-    @: start @FxArrayInitialStart\make
-    @: kernel `&`
-    @: reduce `|`
+    @: start := @FxArrayInitialStart\make
+    @: kernel := `&`
+    @: reduce := `|`
 
 FxArrayGf2ProductProfile:
     copy(@FxArrayIndexDefaults)
-    @: start @FxArrayInitialStart\make
-    @: kernel `&`
-    @: reduce `^`
+    @: start := @FxArrayInitialStart\make
+    @: kernel := `&`
+    @: reduce := `^`
 
 # Capture values, not aliases to changing primitive places. Reference values
 # preserve targets. A prepared RHS occurrence is not reevaluated per target.
@@ -283,11 +283,11 @@ FxArraySnapshot:
     capture:
         throws: copy(@FxThrows\sequencefixture)
         FxSeqInfo\get(source)
-        @: out FxSeqAllocate\make([]@, length(source))
-        int: i 0
+        @: out := FxSeqAllocate\make([]@, length(source))
+        int: i := 0
         while: i < length(source)
-            @: value FxSeqRead\read(source i)
-            out[i] := FxCaptureOne\capture((sys\typeof(value) record), value)
+            @: value := FxSeqRead\read(source i)
+            out[i] := FxCaptureOne\capture((type(value) record), value)
             i += 1
         return: out
 
@@ -303,13 +303,13 @@ FxArrayAssignPrepared:
     return: @
     assign:
         throws: copy(@FxArraySnapshot\capture\throws)
-        @: heldContext context
-        @: heldSource source
-        @: captured FxArraySnapshot\capture(heldSource)
-        @: accepted FxSeqAllocate\make([]@, heldContext\count)
-        int: i 0
+        @: heldContext := context
+        @: heldSource := source
+        @: captured := FxArraySnapshot\capture(heldSource)
+        @: accepted := FxSeqAllocate\make([]@, heldContext\count)
+        int: i := 0
         while: i < heldContext\count
-            @: value FxApply\apply(operation := heldContext\readRhs, args := (heldContext; captured; (i record)))
+            @: value := FxApply\apply(operation := heldContext\readRhs, args := (heldContext; captured; (i record)))
             accepted[i] := FxApply\apply(operation := heldContext\admit, args := (heldContext; (i record); value))
             i += 1
         i := 0
@@ -357,19 +357,19 @@ FxMatrixPower:
     return: @
     power:
         throws: copy(@FxApply\apply\throws)
-        @: heldContext context
-        @: heldMatrix matrix
-        int: heldExponent exponent
+        @: heldContext := context
+        @: heldMatrix := matrix
+        int: heldExponent := exponent
         if: heldExponent = 0
             return: FxApply\apply(operation := heldContext\identity, args := (heldContext; heldMatrix))
         if: heldExponent = 1
             return: FxApply\apply(operation := heldContext\copyValue, args := (heldContext; heldMatrix))
-        @: base heldMatrix
+        @: base := heldMatrix
         if: heldExponent < 0
-            @: unit FxApply\apply(operation := heldContext\identity, args := (heldContext; heldMatrix))
+            @: unit := FxApply\apply(operation := heldContext\identity, args := (heldContext; heldMatrix))
             base := FxApply\apply(operation := heldContext\solve, args := (heldContext; heldMatrix; unit))
-        int: q heldExponent
-        int: present 0
+        int: q := heldExponent
+        int: present := 0
         @: result
         while: q != 0
             if: q % 2 != 0

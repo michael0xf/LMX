@@ -14,17 +14,17 @@ Debit and save are separate calls. The example promises neither an automatic tra
 
 ```lmx
 Account:
-    int: id 7
-    int: cents 100
+    int: id := 7
+    int: cents := 100
     @: db
     int: amount
     debit:
         throws: Funds
-        if: amount < 0 || amount > node\cents
+        if: amount < 0 || amount > node\int\cents
             throw: Funds()
-        node\cents -= amount
+        node\int\cents -= amount
     save:
-        node\db\upsert(node\id node\cents)
+        node\@\db\upsert(node\int\id node\int\cents)
 ```
 
 State is updated through node\cents. db is an explicitly specified upsert(id,cents) port. Debit and Save belong to the same actual DATA.

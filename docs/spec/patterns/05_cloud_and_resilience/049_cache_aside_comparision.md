@@ -16,17 +16,17 @@ TTL, внешние писатели, cache stampede между разными �
 CacheMessage:
     @: store
     int: value
-    int: ready 0
-    int: cached 0
+    int: ready := 0
+    int: cached := 0
     return: int
     get:
-        if: node\ready = 0
-            node\cached := store\read()
-            node\ready := 1
-        return: node\cached
+        if: node\int\ready = 0
+            node\int\cached := store\read()
+            node\int\ready := 1
+        return: node\int\cached
     put:
         store\write(value)
-        node\ready := 0
+        node\int\ready := 0
         return: value
 ```
 

@@ -780,8 +780,8 @@ document\dom\libdom\dom_characterdata_get_length(input_cdata input_length)
 Call `dom_characterdata_get_length` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_characterdata_get_length(cdata length)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_characterdata_get_length(cdata length)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1113,8 +1113,8 @@ document\dom\libdom\dom_document_create_document_fragment(input_doc input_result
 Call `dom_document_create_document_fragment` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_document_create_document_fragment(doc givenResult)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_document_create_document_fragment(doc givenResult)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1725,8 +1725,8 @@ document\dom\libdom\dom_document_get_xml_version(input_doc input_result)
 Call `dom_document_get_xml_version` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_document_get_xml_version(doc givenResult)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_document_get_xml_version(doc givenResult)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1800,8 +1800,8 @@ document\dom\libdom\dom_document_normalize(input_doc)
 Call `dom_document_normalize` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_document_normalize(doc)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_document_normalize(doc)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3323,8 +3323,8 @@ document\dom\libdom\dom_html_anchor_element_blur(input_ele)
 Call `dom_html_anchor_element_blur` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_anchor_element_blur(ele)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_anchor_element_blur(ele)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -4452,8 +4452,8 @@ document\dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
 Call `dom_html_applet_element_get_width` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_applet_element_get_width(applet width)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_applet_element_get_width(applet width)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -5623,8 +5623,8 @@ document\dom\libdom\dom_html_base_font_element_set_size(input_element input_size
 Call `dom_html_base_font_element_set_size` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_base_font_element_set_size(element size)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_base_font_element_set_size(element size)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -8233,8 +8233,8 @@ document\dom\libdom\dom_html_form_element_get_length(input_ele input_len)
 Call `dom_html_form_element_get_length` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_form_element_get_length(ele len)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_form_element_get_length(ele len)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -8995,8 +8995,8 @@ document\dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resi
 Call `dom_html_frame_element_set_no_resize` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_frame_element_set_no_resize(ele no_resize)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_frame_element_set_no_resize(ele no_resize)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -9600,8 +9600,8 @@ document\dom\libdom\dom_html_html_element_get_version(input_element input_versio
 Call `dom_html_html_element_get_version` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_html_element_get_version(element version)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_html_element_get_version(element version)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -10670,8 +10670,8 @@ document\dom\libdom\dom_html_image_element_get_width(input_image input_width)
 Call `dom_html_image_element_get_width` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_image_element_get_width(image width)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_image_element_get_width(image width)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -12134,8 +12134,8 @@ document\dom\libdom\dom_html_input_element_set_size(input_input input_size)
 Call `dom_html_input_element_set_size` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_input_element_set_size(input size)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_input_element_set_size(input size)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -12429,8 +12429,8 @@ document\dom\libdom\dom_html_label_element_get_form(input_ele input_form)
 Call `dom_html_label_element_get_form` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_label_element_get_form(ele form)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_label_element_get_form(ele form)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -17651,8 +17651,8 @@ document\dom\libdom\dom_html_select_element_set_size(input_ele input_size)
 Call `dom_html_select_element_set_size` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_select_element_set_size(ele size)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_select_element_set_size(ele size)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -18454,8 +18454,8 @@ document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input
 Call `dom_html_table_cell_element_get_width` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_table_cell_element_get_width(table_cell width)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_table_cell_element_get_width(table_cell width)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -19094,8 +19094,8 @@ document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_w
 Call `dom_html_table_col_element_get_width` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_table_col_element_get_width(table_col width)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_table_col_element_get_width(table_col width)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -19774,8 +19774,8 @@ document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
 Call `dom_html_table_element_get_rows` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_table_element_get_rows(element rows)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_table_element_get_rows(element rows)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -20518,8 +20518,8 @@ document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cel
 Call `dom_html_table_row_element_get_cells` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_table_row_element_get_cells(element cells)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_table_row_element_get_cells(element cells)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -21544,8 +21544,8 @@ document\dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_ro
 Call `dom_html_text_area_element_get_rows` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -22666,8 +22666,8 @@ document\dom\libdom\dom_namednodemap_get_length(input_map input_length)
 Call `dom_namednodemap_get_length` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_namednodemap_get_length(map length)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_namednodemap_get_length(map length)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -24061,8 +24061,8 @@ document\dom\libdom\dom_nodelist_get_length(input_list input_length)
 Call `dom_nodelist_get_length` once and compare the status with the one expected for this case.
 
 ```lm2
-document\dom\libdom\dom_exception: observed document\dom\libdom\dom_nodelist_get_length(list length)
-int: matched observed = expectedStatus
+document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_nodelist_get_length(list length)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -24698,8 +24698,8 @@ document\dom\libdom\dom_string_length(input_str)
 Compare the result of `dom_string_length` with a threshold of 16, including the boundary.
 
 ```lm2
-uint32_t: measured document\dom\libdom\dom_string_length(str)
-int: atLeast16 measured >= 16
+uint32_t: measured := document\dom\libdom\dom_string_length(str)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

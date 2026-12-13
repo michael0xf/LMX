@@ -1055,8 +1055,8 @@ document\html\libxml2\htmlEntityValueLookup(input_value)
 Save the address returned by `htmlEntityValueLookup` and check it before accessing the data.
 
 ```lm2
-@document\html\libxml2\XML_DEPRECATED_const_htmlEntityDesc: address document\html\libxml2\htmlEntityValueLookup(givenValue)
-int: hasAddress address != 0
+@document\html\libxml2\XML_DEPRECATED_const_htmlEntityDesc: address := document\html\libxml2\htmlEntityValueLookup(givenValue)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1138,8 +1138,8 @@ document\html\libxml2\htmlGetMetaEncoding(input_doc)
 Save the address returned by `htmlGetMetaEncoding` and check it before accessing the data.
 
 ```lm2
-const: @document\html\libxml2\xmlChar: address document\html\libxml2\htmlGetMetaEncoding(doc)
-int: hasAddress address != 0
+const: @document\html\libxml2\xmlChar: address := document\html\libxml2\htmlGetMetaEncoding(doc)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1962,8 +1962,8 @@ document\html\libxml2\htmlParseFile(input_filename input_encoding)
 Save the address returned by `htmlParseFile` and check it before accessing the data.
 
 ```lm2
-@document\html\libxml2\xmlDoc: address document\html\libxml2\htmlParseFile(filename encoding)
-int: hasAddress address != 0
+@document\html\libxml2\xmlDoc: address := document\html\libxml2\htmlParseFile(filename encoding)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2308,8 +2308,8 @@ document\html\libxml2\htmlSaveFile(input_filename input_cur)
 Compare the result of `htmlSaveFile` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed document\html\libxml2\htmlSaveFile(filename cur)
-int: matches observed = expected
+int: observed := document\html\libxml2\htmlSaveFile(filename cur)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3133,8 +3133,8 @@ document\xml\libxml2\xmlAddChild(input_parent input_cur)
 Save the address returned by `xmlAddChild` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\xmlNode: address document\xml\libxml2\xmlAddChild(parent cur)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlNode: address := document\xml\libxml2\xmlAddChild(parent cur)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5092,8 +5092,8 @@ document\xml\libxml2\xmlBufferCreateSize(input_size)
 Save the address returned by `xmlBufferCreateSize` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\xmlBuffer: address document\xml\libxml2\xmlBufferCreateSize(size)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlBuffer: address := document\xml\libxml2\xmlBufferCreateSize(size)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5941,8 +5941,8 @@ document\xml\libxml2\xmlC14NDocSaveTo(input_doc input_nodes input_mode input_inc
 Compare the result of `xmlC14NDocSaveTo` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed document\xml\libxml2\xmlC14NDocSaveTo(doc nodes mode inclusive_ns_prefixes with_comments buf)
-int: matches observed = expected
+int: observed := document\xml\libxml2\xmlC14NDocSaveTo(doc nodes mode inclusive_ns_prefixes with_comments buf)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6331,8 +6331,8 @@ document\xml\libxml2\xmlCatalogGetPublic(input_pubID)
 Save the address returned by `xmlCatalogGetPublic` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\XML_DEPRECATED_const_xmlChar: address document\xml\libxml2\xmlCatalogGetPublic(pubID)
-int: hasAddress address != 0
+@document\xml\libxml2\XML_DEPRECATED_const_xmlChar: address := document\xml\libxml2\xmlCatalogGetPublic(pubID)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7037,8 +7037,8 @@ document\xml\libxml2\xmlCharStrdup(input_cur)
 Save the address returned by `xmlCharStrdup` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\xmlChar: address document\xml\libxml2\xmlCharStrdup(cur)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlChar: address := document\xml\libxml2\xmlCharStrdup(cur)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -8211,8 +8211,8 @@ document\xml\libxml2\xmlCopyEnumeration(input_cur)
 Save the address returned by `xmlCopyEnumeration` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\XML_DEPRECATED_xmlEnumeration: address document\xml\libxml2\xmlCopyEnumeration(cur)
-int: hasAddress address != 0
+@document\xml\libxml2\XML_DEPRECATED_xmlEnumeration: address := document\xml\libxml2\xmlCopyEnumeration(cur)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -12123,8 +12123,8 @@ document\xml\libxml2\xmlDictSize(input_dict)
 Compare the result of `xmlDictSize` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured document\xml\libxml2\xmlDictSize(dict)
-int: atLeast16 measured >= 16
+int: measured := document\xml\libxml2\xmlDictSize(dict)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -14889,8 +14889,8 @@ document\xml\libxml2\xmlGetEncodingAlias(input_alias)
 Save the address returned by `xmlGetEncodingAlias` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\XML_DEPRECATED_const_char: address document\xml\libxml2\xmlGetEncodingAlias(alias)
-int: hasAddress address != 0
+@document\xml\libxml2\XML_DEPRECATED_const_char: address := document\xml\libxml2\xmlGetEncodingAlias(alias)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -15072,8 +15072,8 @@ document\xml\libxml2\xmlGetLastError()
 Save the address returned by `xmlGetLastError` and check it before accessing the data.
 
 ```lm2
-const: @document\xml\libxml2\xmlError: address document\xml\libxml2\xmlGetLastError()
-int: hasAddress address != 0
+const: @document\xml\libxml2\xmlError: address := document\xml\libxml2\xmlGetLastError()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -15407,8 +15407,8 @@ document\xml\libxml2\xmlGetPredefinedEntity(input_name)
 Save the address returned by `xmlGetPredefinedEntity` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\xmlEntity: address document\xml\libxml2\xmlGetPredefinedEntity(name)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlEntity: address := document\xml\libxml2\xmlGetPredefinedEntity(name)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -15578,8 +15578,8 @@ document\xml\libxml2\xmlHasFeature(input_feature)
 Compare the result of `xmlHasFeature` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed document\xml\libxml2\xmlHasFeature(feature)
-int: matches observed = expected
+int: observed := document\xml\libxml2\xmlHasFeature(feature)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -16667,8 +16667,8 @@ document\xml\libxml2\xmlHashSize(input_hash)
 Compare the result of `xmlHashSize` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured document\xml\libxml2\xmlHashSize(hash)
-int: atLeast16 measured >= 16
+int: measured := document\xml\libxml2\xmlHashSize(hash)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -19587,8 +19587,8 @@ document\xml\libxml2\xmlMemSize(input_ptr)
 Compare the result of `xmlMemSize` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured document\xml\libxml2\xmlMemSize(ptr)
-int: atLeast16 measured >= 16
+size_t: measured := document\xml\libxml2\xmlMemSize(ptr)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -22417,8 +22417,8 @@ document\xml\libxml2\xmlNewTextLen(input_content input_len)
 Save the address returned by `xmlNewTextLen` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\xmlNode: address document\xml\libxml2\xmlNewTextLen(content len)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlNode: address := document\xml\libxml2\xmlNewTextLen(content len)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -22508,8 +22508,8 @@ document\xml\libxml2\xmlNewTextReaderFilename(input_URI)
 Save the address returned by `xmlNewTextReaderFilename` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\xmlTextReader: address document\xml\libxml2\xmlNewTextReaderFilename(URI)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlTextReader: address := document\xml\libxml2\xmlNewTextReaderFilename(URI)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -22627,8 +22627,8 @@ document\xml\libxml2\xmlNewTextWriterFilename(input_uri input_compression)
 Save the address returned by `xmlNewTextWriterFilename` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\xmlTextWriter: address document\xml\libxml2\xmlNewTextWriterFilename(uri compression)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlTextWriter: address := document\xml\libxml2\xmlNewTextWriterFilename(uri compression)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -22970,8 +22970,8 @@ document\xml\libxml2\xmlNodeAddContentLen(input_cur input_content input_len)
 Check whether `xmlNodeAddContentLen` succeeded.
 
 ```lm2
-int: status document\xml\libxml2\xmlNodeAddContentLen(cur content len)
-int: succeeded status = 0
+int: status := document\xml\libxml2\xmlNodeAddContentLen(cur content len)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -24197,8 +24197,8 @@ document\xml\libxml2\xmlOutputBufferGetSize(input_out)
 Compare the result of `xmlOutputBufferGetSize` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured document\xml\libxml2\xmlOutputBufferGetSize(givenOut)
-int: atLeast16 measured >= 16
+size_t: measured := document\xml\libxml2\xmlOutputBufferGetSize(givenOut)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -26126,8 +26126,8 @@ document\xml\libxml2\xmlParseFile(input_filename)
 Save the address returned by `xmlParseFile` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\xmlDoc: address document\xml\libxml2\xmlParseFile(filename)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlDoc: address := document\xml\libxml2\xmlParseFile(filename)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -27170,8 +27170,8 @@ document\xml\libxml2\xmlParseVersionNum(input_ctxt)
 Save the address returned by `xmlParseVersionNum` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\XML_DEPRECATED_xmlChar: address document\xml\libxml2\xmlParseVersionNum(ctxt)
-int: hasAddress address != 0
+@document\xml\libxml2\XML_DEPRECATED_xmlChar: address := document\xml\libxml2\xmlParseVersionNum(ctxt)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -28416,8 +28416,8 @@ document\xml\libxml2\xmlPatternMaxDepth(input_comp)
 Compare the result of `xmlPatternMaxDepth` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured document\xml\libxml2\xmlPatternMaxDepth(comp)
-int: atLeast16 measured >= 16
+int: measured := document\xml\libxml2\xmlPatternMaxDepth(comp)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -29063,12 +29063,12 @@ include: "../bindings/extensions/scientific_formats_libxml2.lm2"
 LibxmlAttribute:
     return: int
     run:
-        []char: input "<sensor rate='42'/>\0"
-        @document\xml\libxml2\xmlDoc: xmlDocument document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
+        []char: input := "<sensor rate='42'/>\0"
+        @document\xml\libxml2\xmlDoc: xmlDocument := document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
         Standard\assert(xmlDocument != 0)
-        @document\xml\libxml2\xmlNode: root document\xml\xmlDocGetRootElement(xmlDocument)
+        @document\xml\libxml2\xmlNode: root := document\xml\xmlDocGetRootElement(xmlDocument)
         Standard\assert(root != 0 && document\xml\xmlStrEqual(root\name, (cast: (const: @document\xml\libxml2\xmlChar) "sensor")))
-        @document\xml\libxml2\xmlChar: rate document\xml\xmlGetProp(root, (cast: (const: @document\xml\libxml2\xmlChar) "rate"))
+        @document\xml\libxml2\xmlChar: rate := document\xml\xmlGetProp(root, (cast: (const: @document\xml\libxml2\xmlChar) "rate"))
         Standard\assert(rate != 0 && document\xml\xmlStrEqual(rate, (cast: (const: @document\xml\libxml2\xmlChar) "42")))
         LibxmlNative\freeString(rate)
         document\xml\xmlFreeDoc(xmlDocument)
@@ -30037,8 +30037,8 @@ document\xml\libxml2\xmlRegexpCompile(input_regexp)
 Save the address returned by `xmlRegexpCompile` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\xmlRegexp: address document\xml\libxml2\xmlRegexpCompile(regexp)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlRegexp: address := document\xml\libxml2\xmlRegexpCompile(regexp)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -31974,8 +31974,8 @@ document\xml\libxml2\xmlSAX2GetLineNumber(input_ctx)
 Compare the result of `xmlSAX2GetLineNumber` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured document\xml\libxml2\xmlSAX2GetLineNumber(ctx)
-int: atLeast16 measured >= 16
+int: measured := document\xml\libxml2\xmlSAX2GetLineNumber(ctx)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -33703,8 +33703,8 @@ document\xml\libxml2\xmlSaveToFilename(input_filename input_encoding input_optio
 Save the address returned by `xmlSaveToFilename` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\xmlSaveCtxt: address document\xml\libxml2\xmlSaveToFilename(filename encoding options)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlSaveCtxt: address := document\xml\libxml2\xmlSaveToFilename(filename encoding options)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -34358,8 +34358,8 @@ document\schema\libxml2\xmlSchemaGetBuiltInType(input_type)
 Save the address returned by `xmlSchemaGetBuiltInType` and check it before accessing the data.
 
 ```lm2
-@document\schema\libxml2\xmlSchemaType: address document\schema\libxml2\xmlSchemaGetBuiltInType(givenType)
-int: hasAddress address != 0
+@document\schema\libxml2\xmlSchemaType: address := document\schema\libxml2\xmlSchemaGetBuiltInType(givenType)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -35081,8 +35081,8 @@ document\schema\libxml2\xmlSchemaSAXUnplug(input_plug)
 Compare the result of `xmlSchemaSAXUnplug` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed document\schema\libxml2\xmlSchemaSAXUnplug(plug)
-int: matches observed = expected
+int: observed := document\schema\libxml2\xmlSchemaSAXUnplug(plug)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -35449,8 +35449,8 @@ document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(input_ctxt)
 Save the address returned by `xmlSchemaValidCtxtGetParserCtxt` and check it before accessing the data.
 
 ```lm2
-@document\schema\libxml2\xmlParserCtxt: address document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(ctxt)
-int: hasAddress address != 0
+@document\schema\libxml2\xmlParserCtxt: address := document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(ctxt)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -39227,8 +39227,8 @@ document\xml\libxml2\xmlTextReaderGetAttributeNo(input_reader input_no)
 Save the address returned by `xmlTextReaderGetAttributeNo` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\xmlChar: address document\xml\libxml2\xmlTextReaderGetAttributeNo(reader no)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlChar: address := document\xml\libxml2\xmlTextReaderGetAttributeNo(reader no)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -39407,8 +39407,8 @@ document\xml\libxml2\xmlTextReaderGetParserLineNumber(input_reader)
 Compare the result of `xmlTextReaderGetParserLineNumber` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured document\xml\libxml2\xmlTextReaderGetParserLineNumber(reader)
-int: atLeast16 measured >= 16
+int: measured := document\xml\libxml2\xmlTextReaderGetParserLineNumber(reader)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -41257,8 +41257,8 @@ document\xml\libxml2\xmlTextWriterEndDTD(input_writer)
 Compare the result of `xmlTextWriterEndDTD` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed document\xml\libxml2\xmlTextWriterEndDTD(writer)
-int: matches observed = expected
+int: observed := document\xml\libxml2\xmlTextWriterEndDTD(writer)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -44495,8 +44495,8 @@ document\xml\libxml2\xmlUTF8Size(input_utf)
 Buffer `utf` starts with the Cyrillic letter “я” in UTF-8. Find the byte length of its first character.
 
 ```lm2
-int: bytes document\xml\libxml2\xmlUTF8Size(utf)
-int: twoBytes bytes = 2
+int: bytes := document\xml\libxml2\xmlUTF8Size(utf)
+int: twoBytes := bytes = 2
 ```
 
 The letter “я” occupies two bytes. A result of −1 is an error and cannot be used as a length.
@@ -45633,8 +45633,8 @@ document\xml\libxml2\xmlValidateNameValue(input_value)
 Compare the result of `xmlValidateNameValue` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed document\xml\libxml2\xmlValidateNameValue(givenValue)
-int: matches observed = expected
+int: observed := document\xml\libxml2\xmlValidateNameValue(givenValue)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -46894,8 +46894,8 @@ document\xpath\libxml2\xmlXPathCastNodeToNumber(input_node)
 Measure how far the result of `xmlXPathCastNodeToNumber` lies from `reference`.
 
 ```lm2
-double: observed document\xpath\libxml2\xmlXPathCastNodeToNumber(givenNode)
-double: difference observed - reference
+double: observed := document\xpath\libxml2\xmlXPathCastNodeToNumber(givenNode)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -47009,8 +47009,8 @@ document\xpath\libxml2\xmlXPathCastNumberToString(input_val)
 Save the address returned by `xmlXPathCastNumberToString` and check it before accessing the data.
 
 ```lm2
-@document\xpath\libxml2\xmlChar: address document\xpath\libxml2\xmlXPathCastNumberToString(val)
-int: hasAddress address != 0
+@document\xpath\libxml2\xmlChar: address := document\xpath\libxml2\xmlXPathCastNumberToString(val)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -48589,8 +48589,8 @@ document\xpath\libxml2\xmlXPathIsInf(input_val)
 Record the answer from `xmlXPathIsInf` and count true results.
 
 ```lm2
-int: matches 0
-int: flag document\xpath\libxml2\xmlXPathIsInf(val)
+int: matches := 0
+int: flag := document\xpath\libxml2\xmlXPathIsInf(val)
 if: flag
     matches += 1
 ```
@@ -50650,8 +50650,8 @@ document\xpath\libxml2\xmlXPathPopNumber(input_ctxt)
 Measure how far the result of `xmlXPathPopNumber` lies from `reference`.
 
 ```lm2
-double: observed document\xpath\libxml2\xmlXPathPopNumber(ctxt)
-double: difference observed - reference
+double: observed := document\xpath\libxml2\xmlXPathPopNumber(ctxt)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -50694,8 +50694,8 @@ document\xpath\libxml2\xmlXPathPopString(input_ctxt)
 Save the address returned by `xmlXPathPopString` and check it before accessing the data.
 
 ```lm2
-@document\xpath\libxml2\xmlChar: address document\xpath\libxml2\xmlXPathPopString(ctxt)
-int: hasAddress address != 0
+@document\xpath\libxml2\xmlChar: address := document\xpath\libxml2\xmlXPathPopString(ctxt)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -51309,8 +51309,8 @@ document\xpath\libxml2\xmlXPathStringEvalNumber(input_str)
 Measure how far the result of `xmlXPathStringEvalNumber` lies from `reference`.
 
 ```lm2
-double: observed document\xpath\libxml2\xmlXPathStringEvalNumber(str)
-double: difference observed - reference
+double: observed := document\xpath\libxml2\xmlXPathStringEvalNumber(str)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -52098,8 +52098,8 @@ document\xml\libxml2\xmlXPtrEval(input_str input_ctx)
 Save the address returned by `xmlXPtrEval` and check it before accessing the data.
 
 ```lm2
-@document\xml\libxml2\xmlXPathObject: address document\xml\libxml2\xmlXPtrEval(str ctx)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlXPathObject: address := document\xml\libxml2\xmlXPtrEval(str ctx)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

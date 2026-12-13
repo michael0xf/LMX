@@ -74,8 +74,8 @@
 
 ```lmx
 MemoState:
-    []@: cache []
-    int: calls 0
+    []@: cache := []
+    int: calls := 0
 
 Memo:
     @: state
@@ -83,16 +83,16 @@ Memo:
     return: int
     get:
         throws: copy(@sys\resize\throws)
-        int: i 0
-        while: i < length(state\cache)
-            @: row state\cache[i]
+        int: i := 0
+        while: i < length(state\[]@\cache)
+            @: row := state\[]@\cache[i]
             if: \row[0] = value
                 return: \row[1]
             i += 1
-        int: square value * value
-        state\calls += 1
-        sys\resize(state\cache, i + 1)
-        state\cache[i] := (value; square)
+        int: square := value * value
+        state\int\calls += 1
+        sys\resize(state\[]@\cache, i + 1)
+        state\[]@\cache[i] := (value; square)
         return: square
 
 Example:
@@ -100,14 +100,14 @@ Example:
     return: @
     run:
         throws: copy(@sys\resize\throws) copy(@Memo\get\throws)
-        @: state ([]@: cache []; int: calls 0)
-        []int: result []
+        @: state := ([]@: cache := []; int: calls := 0)
+        []int: result := []
         sys\resize(result, length(items))
-        int: i 0
+        int: i := 0
         while: i < length(items)
             result[i] := Memo\get(state, items[i])
             i += 1
-        return: (result; state\calls)
+        return: (result; state\int\calls)
 ```
 
 [Полный исходник](source/lmx/procedural/S23.lm3). 542 непробельных символов; 33 непустых строк. Все объявления и Throws включены.
@@ -116,13 +116,13 @@ Example:
 
 ```lmx
 State:
-    int: calls 0
+    int: calls := 0
 
 Square:
     int: value
     return: int
     run:
-        State\calls += 1
+        State\int\calls += 1
         return: value * value
 
 Example:
@@ -130,9 +130,9 @@ Example:
     return: @
     run:
         throws: copy(@memoize\throws) copy(@map\throws)
-        State\calls := 0
-        @: result (map items (memoize Square\run))
-        return: (result; State\calls)
+        State\int\calls := 0
+        @: result := (map items (memoize Square\run))
+        return: (result; State\int\calls)
 ```
 
 [Полный исходник](source/lmx/S23.lm3). 232 непробельных символов; 16 непустых строк. Все объявления и Throws включены.

@@ -12,27 +12,27 @@ The call `add1\demo()` returns **32**.
 
 ```lmx
 Product:
-    int: payload 0
+    int: payload := 0
     return: int
     read:
         return: payload
     create:
         return: Product
         small:
-            Product\payload := 10
+            Product\int\payload := 10
             return: (merge(@Product, ()))
         large:
-            Product\payload := 20
+            Product\int\payload := 20
             return: (merge(@Product, ()))
 
 add1:
-    @: product @Product
+    @: product := @Product
     return: int
     execute:
         return: product\read() + 1
     demo:
         import: Product
-        int: first execute(create\small())
+        int: first := execute(create\small())
         return: first + execute(create\large())
 ```
 

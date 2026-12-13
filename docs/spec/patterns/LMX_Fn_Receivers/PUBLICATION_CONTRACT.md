@@ -60,17 +60,14 @@ The library uses the ordinary shared DATA fragment
 
 ```lmx
 FxPreparedOperands:
+    lmx: T
     @: left
-    int: depth
+    operatorPriority: "+"
     @: right
+    required: left right
 ```
 
-An explicit `copy: FxPreparedOperands` supplies these actual fields. Each
-consumer separately declares a ready constant `PRIORITY` and its own
-input and result policy. No blanket `required` is added. The fragment alone is not a complete operand;
-structural checking supplies neither a missing field nor a default priority.
-The transport inputs are explicit service inputs, not a rule that all inputs
-of a generated user callable must be dynamic or required.
+`copy: FxPreparedOperands` supplies the common binary contract for consumers that require both positions at the priority of addition. Each consumer declares its result. Other operators choose their own priority and requirements.
 
 | Prepared representation | Explicit priority |
 | --- | --- |
@@ -82,11 +79,11 @@ of a generated user callable must be dynamic or required.
 | Pattern `times`, `atLeast`, `atMost`, `optional` | `sys\priority("*")` |
 | `asOperand(operation priority)` | Its explicit ready `priority` argument; the standard VALUE publication passes `sys\priority("+")` |
 
-The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../../EXPRESSION_GROUPING.md).
+The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`.
 
 ## Depth is an optional operand service input
 
-The transport is **left, depth, right** for infix, **depth, right** for prefix, and **left, depth** for suffix. Bilateral template matching precedes unilateral matching. There is one right actual when the chosen shape has that side. The actual `depth` is optional: The adapter observes the form-specific depth slot without demanding its value; only a supplied modifier is subsequently read.
+When a method accepts depth, only an explicit modifier supplies the final named `depth` after the available sides. The adapter first tests its presence without demanding the value.
 `op` leaves it absent; `.(expression)op` supplies an integer. The
 expression is obtained once, when demanded, in its original dynamic context.
 There is no `.op`, `..op` or `...op` shorthand. In ordinary tokenization `.(`
@@ -97,10 +94,10 @@ Absence is decided by the prepared occurrence, like absence of `left`. A distant
 dynamic field also named depth does not make the modifier present. A method may
 explicitly obtain its own default from its usual context; this is different from
 unconditionally supplying zero. No extra presence field or numeric sentinel is
-introduced. A present empty right group remains one present argument; a suffix has no right formal.
+introduced. A supplied empty right group remains present. A missing declared side receives `nil` each time and stays unsupplied.
 
 These Array traversal rules belong to the selected common Map profile, not to
-generic operand transport. The common middle formal remains int; transport
+generic operand transport. The final named formal remains int; transport
 admits that type and passes the optional named depth actual. A custom method
 may interpret it according to its own contract, including a negative integer.
 Unless it selects common Map, transport imposes no Array traversal, maximum
@@ -225,7 +222,7 @@ The actor context has explicit input routes for:
 | `ok(x)` | `FxRecordAdapter\make(T FxOk\ok)` | exact `@FxResult` |
 | `err(x)` | `FxRecordAdapter\make(T FxErr\err)` | exact `@FxResult` |
 | `done(x)` | `FxRecordAdapter\make(T FxDone\done)` | exact `@FxBounce` |
-| `type(x)` | shared value capture, then `FxValueType\type` | canonical TypeRef (`@`), direct type description |
+| `type(x)` | ordinary `type` projection in `FxValueType\type` | declared type as `lmx` |
 | `literal(x)` / `element(x)` | shared whole-value capture, then their existing constructors | Pattern reference |
 | `arrayView(xs)` | whole Array record, then `RxArrayView\arrayView` | Array view |
 
@@ -242,11 +239,7 @@ that same implementation. Internal constructors already receiving a record
 continue to receive it directly and do not apply a second capture. For example,
 `FxSome\some(value := readyRecord)` is deliberately an internal protocol.
 
-The `FxRecordConstructor` interface has a reference result. `type` uses the
-shared capture route and returns the canonical TypeRef from `FxValueType`.
-The standalone source still has its previous int result and requires migration;
-that old result is not the current contract. Ownership follows the ordinary
-arena/native lifetime rules, with type descriptions kept alive while referenced.
+`FxRecordConstructor` has a reference result. `type(x)` returns the declared type stored in `{type value}` as a `lmx` value. Primitives, pointers and arrays use shared descriptions. A user structure represents its own type. `type@(ptr)` follows the whole pointer chain and yields `nil` if any link is null. Ordinary expansion applies to arguments.
 
 ## Exact public results for value pipelines and retries
 
@@ -287,12 +280,9 @@ For `(a b c) := (a c b)`, the method receives one left group and one right group
 
 The ordinary constructor `` `->`(tokens := (A0 A1 R)) `` takes one token array, with input types first and result type last. `` `->`(tokens := (R)) `` constructs a nullary signature; an empty tokens array fails with `FxArity`. `A0 -> (A1 R)` uses one right group whose members are consumed under the arrow's TYPE contract. `A0 -> (A1 -> R)` retains the nested complete callable TYPE as one result token. An empty right group is an arity error, not a nullary shortcut.
 
-`Name :: DATA` receives one DATA description. For `f :: int -> (int int)`, the common expression mechanism prepares the two-input/one-result profile; `::` extracts frame variable requirements without running initializers. Names and initializer expressions do not define signature identity. Ordinary substructure definitions add no input, but `int: x f()` still contributes int. The constructor creates no executable body or implicit currying.
+`Name :: DATA` receives one DATA description. For `f :: int -> (int int)`, the common expression mechanism prepares the two-input/one-result profile; `::` extracts frame variable requirements without running initializers. Names and initializer expressions do not define signature identity. Ordinary substructure definitions add no input, but `int: x := f()` still contributes int. The constructor creates no executable body or implicit currying.
 
-`type(x)` obtains the canonical TypeRef of the actual typed value. Mere admission
-to another model does not replace that descriptor or record all past semantic
-checks. `types(source)` returns []@ TypeRef references for the physical fields.
-These operations and `return` remain distinct contracts.
+`types(source)` returns `[]lmx` with one entry per physical field. It is distinct from `type(x)` and the DATA declaration `return: T`.
 
 The four attached update forms have canonical variant names `++var`,
 `var++`, `--var` and `var--`, each with one PLACE. Existing `@` needs no quote.

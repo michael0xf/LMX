@@ -148,7 +148,7 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   MoreSystemsAsepritePixel:
       return: int
       run:
-          @image\sprite\cute_aseprite\ase_t: sprite image\sprite\cute_aseprite\cute_aseprite_load_from_memory(@SystemsFixtures\aseprite[0] length(SystemsFixtures\aseprite) 0)
+          @image\sprite\cute_aseprite\ase_t: sprite := image\sprite\cute_aseprite\cute_aseprite_load_from_memory(@SystemsFixtures\aseprite[0] length(SystemsFixtures\aseprite) 0)
           Standard\assert(sprite != 0 && sprite\w = 1 && sprite\h = 1)
           Standard\assert(sprite\frame_count = 1 && sprite\layer_count = 1)
           Standard\assert(sprite\frames[0]\duration_milliseconds = 100)
@@ -373,7 +373,7 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
           sprite\image_id := 7
           sprite\w := 2
           sprite\h := 2
-          int: i 0
+          int: i := 0
           while: i < 3
               image\sprite\cute_spritebatch\spritebatch_push(@batch sprite)
               i += 1

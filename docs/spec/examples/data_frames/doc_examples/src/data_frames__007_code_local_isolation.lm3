@@ -5,28 +5,28 @@ ReadArgument:
         return: value
 
 Object:
-    int: value 0
+    int: value := 0
 
 WriteObject:
     @: state
     return: int
     write:
-        state\value := 7
-        return: state\value
+        state\int\value := 7
+        return: state\int\value
 
 Positive:
     return: @
     run:
-        int: local 9
-        int: received ReadArgument\read(local)
-        @: object (merge(@Object, ()))
+        int: local := 9
+        int: received := ReadArgument\read(local)
+        @: object := (merge(@Object, ()))
         WriteObject\write(object)
-        return: (local received object\value)
+        return: (local received object\int\value)
 
 MissingLocal:
     return: int
     helper:
         return: hidden
     run:
-        int: hidden 9
+        int: hidden := 9
         return: helper()

@@ -11,8 +11,8 @@ A point travels 100 pixels with quadratic easing. Find its position halfway thro
 AnimatedPosition:
     return: float
     run:
-        float: time 0.5
-        float: progress math\linear\cglm\glmc_ease_quad_in(time)
+        float: time := 0.5
+        float: progress := math\linear\cglm\glmc_ease_quad_in(time)
         return: progress * 100.0
 ```
 
@@ -1058,8 +1058,8 @@ math\linear\cglm\aabb_size(input_box)
 A box measures 3 by 4 by 12. Find the radius of the sphere through its corners.
 
 ```lm2
-float: diagonal math\linear\cglm\aabb_size(box)
-float: radius diagonal / 2.0
+float: diagonal := math\linear\cglm\aabb_size(box)
+float: radius := diagonal / 2.0
 ```
 
 The diagonal is 13 and the radius is 6.5.
@@ -1241,8 +1241,8 @@ math\linear\cglm\bezier(input_s input_p0 input_c0 input_c1 input_p1)
 Measure how far the result of `bezier` lies from `reference`.
 
 ```lm2
-float: observed math\linear\cglm\bezier(s p0 c0 c1 p1)
-float: difference observed - reference
+float: observed := math\linear\cglm\bezier(s p0 c0 c1 p1)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2055,8 +2055,8 @@ math\linear\cglm\ease_exp_in(input_t)
 An animation travels 320 pixels. How far does exponential easing move the object by the midpoint?
 
 ```lm2
-float: elapsed 0.5
-float: pixels 320.0 * math\linear\cglm\ease_exp_in(elapsed)
+float: elapsed := 0.5
+float: pixels := 320.0 * math\linear\cglm\ease_exp_in(elapsed)
 ```
 
 It covers 1/32 of the distance, or 10 pixels. Most movement happens in the second half.
@@ -4531,8 +4531,8 @@ math\linear\cglm\ivec2_dot(input_a input_b)
 Test whether the nonzero grid vectors (2, 1) and (−1, 2) are perpendicular.
 
 ```lm2
-int: product math\linear\cglm\ivec2_dot(first second)
-int: perpendicular product = 0
+int: product := math\linear\cglm\ivec2_dot(first second)
+int: perpendicular := product = 0
 ```
 
 Their dot product is −2 + 2 = 0. They form a right angle.
@@ -6505,8 +6505,8 @@ math\linear\cglm\ivec3_norm(input_v)
 Compare the result of `ivec3_norm` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed math\linear\cglm\ivec3_norm(v)
-int: matches observed = expected
+int: observed := math\linear\cglm\ivec3_norm(v)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -7278,8 +7278,8 @@ math\linear\cglm\ivec4_distance(input_a input_b)
 Measure how far the result of `ivec4_distance` lies from `reference`.
 
 ```lm2
-float: observed math\linear\cglm\ivec4_distance(a b)
-float: difference observed - reference
+float: observed := math\linear\cglm\ivec4_distance(a b)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -9061,8 +9061,8 @@ math\linear\cglm\luminance(input_rgb)
 Compare pure green with half the luminance of white. Use rgb components 0, 1 and 0.
 
 ```lm2
-float: brightness math\linear\cglm\luminance(rgb)
-int: bright brightness > 0.5
+float: brightness := math\linear\cglm\luminance(rgb)
+int: bright := brightness > 0.5
 ```
 
 The green channel contributes about 0.715, so the test passes.
@@ -9196,8 +9196,8 @@ math\linear\cglm\mat2_det(input_m)
 Measure how far the result of `mat2_det` lies from `reference`.
 
 ```lm2
-float: observed math\linear\cglm\mat2_det(m)
-float: difference observed - reference
+float: observed := math\linear\cglm\mat2_det(m)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -10269,8 +10269,8 @@ math\linear\cglm\mat3_det(input_mat)
 Measure how far the result of `mat3_det` lies from `reference`.
 
 ```lm2
-float: observed math\linear\cglm\mat3_det(mat)
-float: difference observed - reference
+float: observed := math\linear\cglm\mat3_det(mat)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -11412,8 +11412,8 @@ math\linear\cglm\mat4_det(input_mat)
 Check whether transform can be inverted after flattening points onto a plane.
 
 ```lm2
-float: determinant math\linear\cglm\mat4_det(transform)
-int: singular determinant = 0.0
+float: determinant := math\linear\cglm\mat4_det(transform)
+int: singular := determinant = 0.0
 ```
 
 A zero scale along one axis gives a zero determinant. The original height cannot be recovered.
@@ -14219,12 +14219,12 @@ include: "../bindings/math.lm2"
 CglmBoundedProgress:
     return: int
     run:
-        [3]float: readings [10.0, 35.0, 90.0]
-        [3]float: expected [0.0, 50.0, 200.0]
-        int: i 0
+        [3]float: readings := [10.0, 35.0, 90.0]
+        [3]float: expected := [0.0, 50.0, 200.0]
+        int: i := 0
         while: i < 3
-            float: fraction math\linear\percentc(20.0 80.0 readings[i])
-            float: pixels math\linear\lerpc(0.0 200.0 fraction)
+            float: fraction := math\linear\percentc(20.0 80.0 readings[i])
+            float: pixels := math\linear\lerpc(0.0 200.0 fraction)
             Standard\assert(pixels = expected[i])
             i := i + 1
         Standard\puts("progress bars = 0, 50, 200 pixels")
@@ -14331,8 +14331,8 @@ math\linear\cglm\perlin_vec4(input_point)
 Measure how far the result of `perlin_vec4` lies from `reference`.
 
 ```lm2
-float: observed math\linear\cglm\perlin_vec4(point)
-float: difference observed - reference
+float: observed := math\linear\cglm\perlin_vec4(point)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -17216,8 +17216,8 @@ math\linear\cglm\project_z(input_v input_m)
 Measure how far the result of `project_z` lies from `reference`.
 
 ```lm2
-float: observed math\linear\cglm\project_z(v m)
-float: difference observed - reference
+float: observed := math\linear\cglm\project_z(v m)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -17461,8 +17461,8 @@ math\linear\cglm\quat_angle(input_q)
 The quaternion q turns a camera by a quarter turn. Express the angle in degrees.
 
 ```lm2
-float: radians math\linear\cglm\quat_angle(q)
-float: degrees radians * 57.29578
+float: radians := math\linear\cglm\quat_angle(q)
+float: degrees := radians * 57.29578
 ```
 
 About 1.57 radians converts to 90°.
@@ -17833,8 +17833,8 @@ math\linear\cglm\quat_imaglen(input_q)
 Measure how far the result of `quat_imaglen` lies from `reference`.
 
 ```lm2
-float: observed math\linear\cglm\quat_imaglen(q)
-float: difference observed - reference
+float: observed := math\linear\cglm\quat_imaglen(q)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -19936,8 +19936,8 @@ math\linear\cglm\smooth(input_t)
 Find the midpoint of a smooth transition.
 
 ```lm2
-float: t 0.5
-float: weight math\linear\cglm\smooth(t)
+float: t := 0.5
+float: weight := math\linear\cglm\smooth(t)
 ```
 
 At `t = 0.5` the weight is 0.5.
@@ -20090,10 +20090,10 @@ include: "../bindings/math.lm2"
 SmoothMotion:
     return: int
     run:
-        float: elapsed 1.0
-        float: duration 4.0
-        float: fraction math\linear\smoothstep(0.0 1.0 elapsed / duration)
-        float: position math\linear\lerp(10.0 30.0 fraction)
+        float: elapsed := 1.0
+        float: duration := 4.0
+        float: fraction := math\linear\smoothstep(0.0 1.0 elapsed / duration)
+        float: position := math\linear\lerp(10.0 30.0 fraction)
         Standard\assert(fraction = 0.15625)
         Standard\assert(position = 13.125)
         Standard\assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
@@ -20380,9 +20380,9 @@ math\linear\cglm\step(input_edge input_x)
 Compare a signal with a threshold of 0.6.
 
 ```lm2
-float: threshold 0.6
-float: level 0.8
-float: high math\linear\cglm\step(threshold level)
+float: threshold := 0.6
+float: level := 0.8
+float: high := math\linear\cglm\step(threshold level)
 ```
 
 The signal exceeds the threshold, so `high` is 1.
@@ -22956,8 +22956,8 @@ math\linear\cglm\vec2_norm(input_vec)
 The pointer moves six pixels across and eight down. Check a five-pixel drag threshold.
 
 ```lm2
-float: pixels math\linear\cglm\vec2_norm(delta)
-int: dragging pixels >= 5.0
+float: pixels := math\linear\cglm\vec2_norm(delta)
+int: dragging := pixels >= 5.0
 ```
 
 The length of delta is ten pixels, so dragging may begin.
@@ -24661,8 +24661,8 @@ math\linear\cglm\vec3_hadd(input_v)
 Measure how far the result of `vec3_hadd` lies from `reference`.
 
 ```lm2
-float: observed math\linear\cglm\vec3_hadd(v)
-float: difference observed - reference
+float: observed := math\linear\cglm\vec3_hadd(v)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -27513,8 +27513,8 @@ math\linear\cglm\vec4_hadd(input_v)
 The vector readings holds four temperatures of 18, 20, 21 and 21 degrees. Find their mean.
 
 ```lm2
-float: total math\linear\cglm\vec4_hadd(readings)
-float: mean total / 4.0
+float: total := math\linear\cglm\vec4_hadd(readings)
+float: mean := total / 4.0
 ```
 
 They sum to 80 and average 20 degrees.
@@ -32748,8 +32748,8 @@ math\linear\cglm\glmc_ivec2_eq(input_v input_val)
 Record the answer from `glmc_ivec2_eq` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glmc_ivec2_eq(v val)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glmc_ivec2_eq(v val)
 if: flag
     matches += 1
 ```
@@ -33929,8 +33929,8 @@ math\linear\cglm\glmc_ivec3_eq(input_v input_val)
 Record the answer from `glmc_ivec3_eq` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glmc_ivec3_eq(v val)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glmc_ivec3_eq(v val)
 if: flag
     matches += 1
 ```
@@ -44625,8 +44625,8 @@ math\linear\cglm\glmc_sphere_point(input_s input_point)
 Record the answer from `glmc_sphere_point` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glmc_sphere_point(s point)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glmc_sphere_point(s point)
 if: flag
     matches += 1
 ```
@@ -45289,8 +45289,8 @@ math\linear\cglm\glmc_uniscaled(input_m)
 Record the answer from `glmc_uniscaled` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glmc_uniscaled(m)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glmc_uniscaled(m)
 if: flag
     matches += 1
 ```
@@ -45998,8 +45998,8 @@ math\linear\cglm\glmc_vec2_eq(input_v input_val)
 Record the answer from `glmc_vec2_eq` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glmc_vec2_eq(v val)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glmc_vec2_eq(v val)
 if: flag
     matches += 1
 ```
@@ -48136,8 +48136,8 @@ math\linear\cglm\glmc_vec3_isvalid(input_v)
 Record the answer from `glmc_vec3_isvalid` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glmc_vec3_isvalid(v)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glmc_vec3_isvalid(v)
 if: flag
     matches += 1
 ```
@@ -50638,8 +50638,8 @@ math\linear\cglm\glmc_vec4_isvalid(input_v)
 Record the answer from `glmc_vec4_isvalid` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glmc_vec4_isvalid(v)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glmc_vec4_isvalid(v)
 if: flag
     matches += 1
 ```
@@ -66264,8 +66264,8 @@ math\linear\cglm\glms_project_z(input_v input_m)
 Measure how far the result of `glms_project_z` lies from `reference`.
 
 ```lm2
-float: observed math\linear\cglm\glms_project_z(v m)
-float: difference observed - reference
+float: observed := math\linear\cglm\glms_project_z(v m)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -67615,8 +67615,8 @@ math\linear\cglm\glms_ray_(input_arg1)
 Record the answer from `glms_ray_` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag math\linear\cglm\glms_ray_(inputTriangle1)
+int: matches := 0
+native_bool: flag := math\linear\cglm\glms_ray_(inputTriangle1)
 if: flag
     matches += 1
 ```

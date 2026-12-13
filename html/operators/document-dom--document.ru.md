@@ -102,8 +102,8 @@
   Вызовем `dom_document_create_document_fragment` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_document_create_document_fragment(doc givenResult)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_document_create_document_fragment(doc givenResult)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -298,8 +298,8 @@
   Вызовем `dom_document_normalize` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_document_normalize(doc)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_document_normalize(doc)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -494,8 +494,8 @@
   Вызовем `dom_document_get_xml_version` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_document_get_xml_version(doc givenResult)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_document_get_xml_version(doc givenResult)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1410,8 +1410,8 @@
   Вызовем `dom_html_html_element_get_version` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_html_element_get_version(element version)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_html_element_get_version(element version)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.

@@ -37,7 +37,7 @@ Mask:
     int: begin
     int: end
     apply:
-        int: i begin
+        int: i := begin
         while: i < end
             target[i] := '*'
             i += 1
@@ -48,16 +48,16 @@ Example:
     return: []char
     run:
         throws: copy(@sys\resize\throws)
-        []char: out []
+        []char: out := []
         sys\resize(out, length(text))
-        int: i 0
+        int: i := 0
         while: i < length(text)
             out[i] := text[i]
             i += 1
         i := 0
         while: i < length(text)
             if: text[i] >= '0' && text[i] <= '9'
-                int: begin i
+                int: begin := i
                 while: i < length(text) && text[i] >= '0' && text[i] <= '9'
                     i += 1
                 Mask\apply(out begin i)

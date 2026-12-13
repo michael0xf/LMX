@@ -74,8 +74,8 @@
   Сохраним ответ `crypto_core_ristretto255_is_valid_point` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  int: flag crypto\libsodium\crypto_core_ristretto255_is_valid_point(p)
+  int: matches := 0
+  int: flag := crypto\libsodium\crypto_core_ristretto255_is_valid_point(p)
   if: flag
       matches += 1
   ```
@@ -1068,8 +1068,8 @@
   Сверим ответ `mbedtls_ecp_is_zero` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed crypto\mbedtls\mbedtls_ecp_is_zero(pt)
-  int: matches observed = expected
+  int: observed := crypto\mbedtls\mbedtls_ecp_is_zero(pt)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

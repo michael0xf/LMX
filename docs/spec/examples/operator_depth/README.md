@@ -10,6 +10,7 @@
 
 В записи `a .(1)+ b` значение глубины задают перед знаком операции. У операции между двумя значениями
 есть левый и правый аргументы, у префиксной операции только правый, у суффиксной только левый.
+Сначала передаётся общий тип операции. Явная глубина передаётся последней как `depth := значение`.
 Если глубина опущена, её определяют правила [выбранной операции](../../OPERATOR_DEPTH.ru.md).
 Одноимённая переменная вызывающего на выбор не влияет.
 
@@ -26,7 +27,7 @@ Example:
     return: @
     run:
         throws: copy(@`+`\throws)
-        [2][2]int: rows [1 2; 3 4]
+        [2][2]int: rows := [1 2; 3 4]
         return: rows + 10
 ```
 
@@ -39,9 +40,9 @@ Example:
     return: @
     run:
         throws: copy(@`:=`\throws)
-        int: a 1
-        int: b 2
-        int: c 3
+        int: a := 1
+        int: b := 2
+        int: c := 3
         (a b c) := (b c a)
         a := 9
         return: (a b c)
@@ -49,41 +50,36 @@ Example:
 
 ### 003_custom_dynamic_depth.lm3
 
-Раздельные infix left/depth/right и prefix depth/right; один right, явное выражение depth получается один раз.
+Два применения одного метода и обычный вызов с явным типом. Выражение глубины вычисляется один раз, depth подаётся последним по имени.
 
 ```lmx
 DepthProbe:
-    @: left
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    T: right
     int: depth
-    @: right
-    const: int: PRIORITY sys\priority("+")
-    return: int
-    apply:
-        return: depth
-
-PrefixDepthProbe:
-    int: depth
-    @: right
-    const: int: PRIORITY sys\priority("+")
+    required: right depth
     return: int
     apply:
         return: depth
 
 DepthSource:
-    int: calls 0
+    int: calls := 0
     return: int
     get:
-        DepthSource\calls += 1
+        DepthSource\int\calls += 1
         return: 1 + 9
 
 Example:
     return: @
     run:
-        DepthSource\calls := 0
-        int: infix 5 .(DepthSource\get())DepthProbe\apply 6
-        int: prefix (.(1 + 9)PrefixDepthProbe\apply 5)
-        int: receiver DepthProbe\apply(left := 5, depth := 10, right := 6)
-        return: (infix prefix receiver DepthSource\calls)
+        DepthSource\int\calls := 0
+        int: infix := 5 .(DepthSource\get())DepthProbe\apply 6
+        int: prefix := (.(1 + 9)DepthProbe\apply 5)
+        int: x := 5
+        int: receiver := DepthProbe\apply(type(x), x, 6, depth := 10)
+        return: (infix prefix receiver DepthSource\int\calls)
 ```
 
 ### 004_receiver_depth.lm3
@@ -95,7 +91,7 @@ Example:
     return: @
     run:
         throws: copy(@`+`\throws)
-        [2][2]int: rows [1 2; 3 4]
+        [2][2]int: rows := [1 2; 3 4]
         return: `+`(rows, 10, depth := 0)
 ```
 
@@ -105,21 +101,21 @@ Example:
 
 ```lmx
 DepthSource:
-    int: calls 0
+    int: calls := 0
     return: int
     get:
-        DepthSource\calls += 1
+        DepthSource\int\calls += 1
         return: 1
 
 Example:
     return: @
     run:
         throws: copy(@`+`\throws)
-        DepthSource\calls := 0
-        int: conjunction 0 && (5 .(DepthSource\get())+ 6)
-        int: disjunction 1 || (5 .(DepthSource\get())+ 6)
-        int: chosen 1 ? 42 : (5 .(DepthSource\get())+ 6)
-        return: (conjunction disjunction chosen DepthSource\calls)
+        DepthSource\int\calls := 0
+        int: conjunction := 0 && (5 .(DepthSource\get())+ 6)
+        int: disjunction := 1 || (5 .(DepthSource\get())+ 6)
+        int: chosen := 1 ? 42 : (5 .(DepthSource\get())+ 6)
+        return: (conjunction disjunction chosen DepthSource\int\calls)
 ```
 
 <!-- generated-source-blocks:end -->

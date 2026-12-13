@@ -51,12 +51,12 @@ class Contracts(unittest.TestCase):
         self.owner = object()
         self.context = ref.Context(self.owner, object())
         self.ops = {
-            "+": ref.Binding("+", 100),
-            "*": ref.Binding("*", 110),
-            "**": ref.Binding("**", 131, True),
-            "neg": ref.Binding("neg", 130, prefix_priority=130, form="prefix"),
-            "++": ref.Binding("++", 150, form="suffix"),
-            ":=": ref.Binding(":=", 10, True),
+            "+": ref.Binding("+", 100, required=frozenset(("left", "right"))),
+            "*": ref.Binding("*", 110, required=frozenset(("left", "right"))),
+            "**": ref.Binding("**", 131, True, required=frozenset(("left", "right"))),
+            "neg": ref.Binding("neg", 130, prefix_priority=130, left_name=None),
+            "++": ref.Binding("++", 150, right_name=None),
+            ":=": ref.Binding(":=", 10, True, required=frozenset(("left", "right"))),
             "op": ref.Binding("op", 70),
         }
         self.view = View(self.ops)
@@ -89,12 +89,49 @@ class Contracts(unittest.TestCase):
         for items in [(1, "+"), ("neg",), ("++", 1)]:
             with self.assertRaises(ValueError): self.plan(*items)
 
-    def test_bilateral_template_is_checked_first(self):
-        prefix = ref.Binding("ambiguousPrefix", 80, form="prefix")
-        binary = ref.Binding("binary", 80)
-        self.ops["both"] = (prefix, binary)
-        self.assertEqual(self.plan(1, "both", 2)[0].operation, binary)
-        with self.assertRaises(ValueError): self.plan("both", 1)
+    def test_one_binding_supports_three_uses_and_resets_missing_sides(self):
+        self.ops["acceleration"] = ref.Binding("acceleration", 110,
+                                                left_name="a", right_name="b")
+        seen = []
+
+        class Method:
+            def operation_type(method, left, right, namespace):
+                # Numeric admission fixture. Inspect ready types only.
+                types = {type(shape(side)) for side in (left, right) if side is not ABSENT}
+                return float if float in types else int
+
+            def invoke(method, common, a, b, namespace, evaluate, **named):
+                seen.append((common, tuple(named.items())))
+                if a is None:
+                    return ref.MethodOutcome(shape(b) / 2)
+                return ref.MethodOutcome(shape(a) * 2, a.region)
+
+        op = "acceleration"
+        for inputs, expected in [((8, op), 16), ((op, 8), 4), ((8, op, 3), 16),
+                                 ((0, op, 8), 0), ((8, op, 3.5), 16),
+                                 ((3.5, ref.DecoratedOperation(op, 0), 8), 7)]:
+            plan = self.plan(*inputs)
+            self.assertEqual(len(plan), 1)
+            self.assertIs(plan[0].operation, self.ops[op])
+            self.assertEqual(ref.receive_application(plan[0], Method(), {}, None), expected)
+        self.assertEqual(seen, [(int, ())] * 4 + [(float, ()), (float, (("depth", 0),))])
+
+    def test_required_limits_uses_with_arbitrary_parameter_names(self):
+        for needed in ((), ("x",), ("y",), ("x", "y")):
+            self.ops["f"] = ref.Binding("f", 80, left_name="x", right_name="y",
+                                        required=frozenset(needed))
+            self.assertEqual(shape(self.plan(1, "f", 2)), (("f", 1, 2),))
+            for inputs, absent in [(("f", 2), "x"), ((1, "f"), "y")]:
+                if absent in needed:
+                    with self.assertRaises(ValueError):
+                        self.plan(*inputs)
+                else:
+                    self.assertEqual(len(self.plan(*inputs)), 1)
+
+    def test_binding_does_not_rank_candidates_by_side_count(self):
+        self.ops["both"] = (ref.Binding("a", 80, left_name=None), ref.Binding("b", 80))
+        with self.assertRaisesRegex(ValueError, "resolved"):
+            self.plan(1, "both", 2)
 
     def test_priority_and_right_associative_power(self):
         self.assertEqual(shape(self.plan(1, "+", 2, "*", 3)), (("+", 1, ("*", 2, 3)),))
@@ -293,7 +330,10 @@ class Contracts(unittest.TestCase):
         group = self.group(2, 3)
         app = self.plan(1, ref.DecoratedOperation("op", source), group)[0]
         class Method:
-            def invoke(method, left, depth, right, namespace, evaluate):
+            def operation_type(method, left, right, namespace):
+                return object
+
+            def invoke(method, common, left, right, namespace, evaluate, *, depth=ABSENT):
                 self.assertEqual(depth, 2)
                 self.assertIs(right.node, group)
                 return ref.MethodOutcome(8, left.region)
@@ -316,7 +356,10 @@ class Contracts(unittest.TestCase):
         app = self.plan(1, "+", "v", ":=", 2, "+", 3)[0]
         stores = []
         class Assignment:
-            def invoke(method, left, depth, right, namespace, evaluate):
+            def operation_type(method, left, right, namespace):
+                return object
+
+            def invoke(method, common, left, right, namespace, evaluate, *, depth=ABSENT):
                 if left.occurrence is None:
                     raise ValueError("assignment: the left group has no PLACE occurrence")
                 stores.append(left.occurrence)

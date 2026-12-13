@@ -308,8 +308,8 @@ Pipeline объединяет настройки прохода, а команд
   Сохраним ответ `CancelGPUCommandBuffer` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\CancelGPUCommandBuffer(command_buffer)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\CancelGPUCommandBuffer(command_buffer)
   if: flag
       matches += 1
   ```
@@ -1887,8 +1887,8 @@ Pipeline объединяет настройки прохода, а команд
   Сохраним адрес, возвращённый `sg_wgpu_queue`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @: address image\gpu\sokol\sg_wgpu_queue()
-  int: hasAddress address != 0
+  const: @: address := image\gpu\sokol\sg_wgpu_queue()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1976,8 +1976,8 @@ Pipeline объединяет настройки прохода, а команд
   Сравним результат `sgl_num_vertices` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured image\gpu\sokol\sgl_num_vertices()
-  int: atLeast16 measured >= 16
+  int: measured := image\gpu\sokol\sgl_num_vertices()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

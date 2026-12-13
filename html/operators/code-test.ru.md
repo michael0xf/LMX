@@ -91,8 +91,8 @@
   Сверим ответ `SDLTest_AssertSummaryToTestResult` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed code\test\sdl\SDLTest_AssertSummaryToTestResult()
-  int: matches observed = expected
+  int: observed := code\test\sdl\SDLTest_AssertSummaryToTestResult()
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -245,8 +245,8 @@ Runner связывает подготовку, отдельные провер�
   Сохраним ответ `SDLTest_DrawString` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag code\test\sdl\SDLTest_DrawString(renderer x y s)
+  int: matches := 0
+  native_bool: flag := code\test\sdl\SDLTest_DrawString(renderer x y s)
   if: flag
       matches += 1
   ```
@@ -807,8 +807,8 @@ Runner задаёт начало, выполнение и завершение �
   Сохраним ответ `SDLTest_Crc32Done` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag code\test\sdl\SDLTest_Crc32Done(crcContext)
+  int: matches := 0
+  native_bool: flag := code\test\sdl\SDLTest_Crc32Done(crcContext)
   if: flag
       matches += 1
   ```
@@ -1278,8 +1278,8 @@ Runner задаёт начало, выполнение и завершение �
   Сохраним адрес, возвращённый `SDLTest_RandomAsciiStringOfSize`, и проверим его перед обращением к данным.
 
   ```lm2
-  @char: address code\test\sdl\SDLTest_RandomAsciiStringOfSize(size)
-  int: hasAddress address != 0
+  @char: address := code\test\sdl\SDLTest_RandomAsciiStringOfSize(size)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

@@ -2320,8 +2320,8 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   Save the address returned by `xmlParseFile` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\xmlDoc: address document\xml\libxml2\xmlParseFile(filename)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlDoc: address := document\xml\libxml2\xmlParseFile(filename)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2529,12 +2529,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   LibxmlAttribute:
       return: int
       run:
-          []char: input "<sensor rate='42'/>\0"
-          @document\xml\libxml2\xmlDoc: xmlDocument document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
+          []char: input := "<sensor rate='42'/>\0"
+          @document\xml\libxml2\xmlDoc: xmlDocument := document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
           Standard\assert(xmlDocument != 0)
-          @document\xml\libxml2\xmlNode: root document\xml\xmlDocGetRootElement(xmlDocument)
+          @document\xml\libxml2\xmlNode: root := document\xml\xmlDocGetRootElement(xmlDocument)
           Standard\assert(root != 0 && document\xml\xmlStrEqual(root\name, (cast: (const: @document\xml\libxml2\xmlChar) "sensor")))
-          @document\xml\libxml2\xmlChar: rate document\xml\xmlGetProp(root, (cast: (const: @document\xml\libxml2\xmlChar) "rate"))
+          @document\xml\libxml2\xmlChar: rate := document\xml\xmlGetProp(root, (cast: (const: @document\xml\libxml2\xmlChar) "rate"))
           Standard\assert(rate != 0 && document\xml\xmlStrEqual(rate, (cast: (const: @document\xml\libxml2\xmlChar) "42")))
           LibxmlNative\freeString(rate)
           document\xml\xmlFreeDoc(xmlDocument)
@@ -2777,8 +2777,8 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   Compare the result of `xmlSAX2GetLineNumber` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured document\xml\libxml2\xmlSAX2GetLineNumber(ctx)
-  int: atLeast16 measured >= 16
+  int: measured := document\xml\libxml2\xmlSAX2GetLineNumber(ctx)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4853,8 +4853,8 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   Save the address returned by `xmlParseVersionNum` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\XML_DEPRECATED_xmlChar: address document\xml\libxml2\xmlParseVersionNum(ctxt)
-  int: hasAddress address != 0
+  @document\xml\libxml2\XML_DEPRECATED_xmlChar: address := document\xml\libxml2\xmlParseVersionNum(ctxt)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5676,8 +5676,8 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   Compare the result of `xmlHasFeature` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed document\xml\libxml2\xmlHasFeature(feature)
-  int: matches observed = expected
+  int: observed := document\xml\libxml2\xmlHasFeature(feature)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

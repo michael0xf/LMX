@@ -11,7 +11,7 @@
 FixedCssValue:
     return: document\css\libcss\css_fixed
     run:
-        const: int: whole 2
+        const: int: whole := 2
         return: document\css\libcss\css_int_to_fixed(whole)
 ```
 
@@ -3404,8 +3404,8 @@ document\css\libcss\css_computed_visibility(input_style)
 Сверим ответ `css_computed_visibility` с контрольным значением `expected` того же типа.
 
 ```lm2
-uint8_t: observed document\css\libcss\css_computed_visibility(style)
-int: matches observed = expected
+uint8_t: observed := document\css\libcss\css_computed_visibility(style)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3544,8 +3544,8 @@ document\css\libcss\css_computed_width_px(input_style input_unit_ctx input_avail
 Сравним результат `css_computed_width_px` с порогом 16, включая саму границу.
 
 ```lm2
-uint8_t: measured document\css\libcss\css_computed_width_px(style unit_ctx available_px px_out)
-int: atLeast16 measured >= 16
+uint8_t: measured := document\css\libcss\css_computed_width_px(style unit_ctx available_px px_out)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3791,8 +3791,8 @@ document\css\libcss\css_font_face_count_srcs(input_font_face input_count)
 Вызовем `css_font_face_count_srcs` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\css\libcss\css_error: observed document\css\libcss\css_font_face_count_srcs(font_face count)
-int: matched observed = expectedStatus
+document\css\libcss\css_error: observed := document\css\libcss\css_font_face_count_srcs(font_face count)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -4306,8 +4306,8 @@ document\css\libcss\css_select_ctx_create(input_result)
 Вызовем `css_select_ctx_create` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\css\libcss\css_error: observed document\css\libcss\css_select_ctx_create(givenResult)
-int: matched observed = expectedStatus
+document\css\libcss\css_error: observed := document\css\libcss\css_select_ctx_create(givenResult)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -4556,8 +4556,8 @@ document\css\libcss\css_select_font_faces_results_destroy(input_results)
 Вызовем `css_select_font_faces_results_destroy` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\css\libcss\css_error: observed document\css\libcss\css_select_font_faces_results_destroy(results)
-int: matched observed = expectedStatus
+document\css\libcss\css_error: observed := document\css\libcss\css_select_font_faces_results_destroy(results)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -4691,7 +4691,7 @@ include: "../bindings/extensions/netsurf_extra_libcss.lm2"
 CssStylesheet:
     return: int
     run:
-        []char: text "h1 { color: red; font-size: 20px; }\0"
+        []char: text := "h1 { color: red; font-size: 20px; }\0"
         CssNative\Parameters: options
         Standard\memset(@options, 0, sizeof(options))
         @document\css\libcss\css_stylesheet: sheet
@@ -4706,7 +4706,7 @@ CssStylesheet:
         options\resolve := CssNative\resolveUrlCallback()
         Standard\assert(document\css\css_stylesheet_create(@options, @sheet) = CssNative\CSS_OK())
         Standard\assert(document\css\css_stylesheet_size(sheet, @before) = CssNative\CSS_OK())
-        document\css\libcss\css_error: status document\css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), Standard\strlen(@text[0]))
+        document\css\libcss\css_error: status := document\css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), Standard\strlen(@text[0]))
         Standard\assert(status = CssNative\CSS_OK() || status = CssNative\CSS_NEEDDATA())
         Standard\assert(document\css\css_stylesheet_data_done(sheet) = CssNative\CSS_OK())
         Standard\assert(document\css\css_stylesheet_size(sheet, @after) = CssNative\CSS_OK() && after > before)
@@ -5127,8 +5127,8 @@ document\css\libcss\css_stylesheet_size(input_sheet input_size)
 Вызовем `css_stylesheet_size` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-document\css\libcss\css_error: observed document\css\libcss\css_stylesheet_size(sheet size)
-int: matched observed = expectedStatus
+document\css\libcss\css_error: observed := document\css\libcss\css_stylesheet_size(sheet size)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.

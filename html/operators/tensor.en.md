@@ -177,8 +177,8 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
   Save the address returned by `ut_clone` and check it before accessing the data.
 
   ```lm2
-  @tensor\utensil\ut_tensor: address tensor\utensil\ut_clone(t)
-  int: hasAddress address != 0
+  @tensor\utensil\ut_tensor: address := tensor\utensil\ut_clone(t)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -394,8 +394,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Save the address returned by `mt_image_resize` and check it before accessing the data.
 
   ```lm2
-  @tensor\mint\mt_tensor: address tensor\mint\mt_image_resize(t target_height target_width)
-  int: hasAddress address != 0
+  @tensor\mint\mt_tensor: address := tensor\mint\mt_image_resize(t target_height target_width)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -861,8 +861,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Save the address returned by `mt_exp` and check it before accessing the data.
 
   ```lm2
-  @tensor\mint\mt_tensor: address tensor\mint\mt_exp(a)
-  int: hasAddress address != 0
+  @tensor\mint\mt_tensor: address := tensor\mint\mt_exp(a)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1310,8 +1310,8 @@ There are 24 elements, with linear indices 0 through 23.
   Save the address returned by `mt_matmul` and check it before accessing the data.
 
   ```lm2
-  @tensor\mint\mt_tensor: address tensor\mint\mt_matmul(a b)
-  int: hasAddress address != 0
+  @tensor\mint\mt_tensor: address := tensor\mint\mt_matmul(a b)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1336,17 +1336,17 @@ There are 24 elements, with linear indices 0 through 23.
   MintMatrixProduct:
       return: int
       run:
-          [2]int: shape [2, 2]
-          [4]float: av [1, 2, 3, 4]
-          [4]float: bv [2, 0, 1, 2]
-          [4]float: expected [4, 4, 10, 8]
-          @tensor\mint\mt_tensor: a tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
-          @tensor\mint\mt_tensor: b tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
+          [2]int: shape := [2, 2]
+          [4]float: av := [1, 2, 3, 4]
+          [4]float: bv := [2, 0, 1, 2]
+          [4]float: expected := [4, 4, 10, 8]
+          @tensor\mint\mt_tensor: a := tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
+          @tensor\mint\mt_tensor: b := tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
           Standard\assert(a != 0 && b != 0)
-          @tensor\mint\mt_tensor: out tensor\mt_matmul(a b)
+          @tensor\mint\mt_tensor: out := tensor\mt_matmul(a b)
           Standard\assert(out != 0)
           Standard\assert(out\ndim = 2 && out\shape[0] = 2 && out\shape[1] = 2)
-          int: i 0
+          int: i := 0
           while: i < 4
               Standard\assert(out\data[i] = expected[i])
               i := i + 1
@@ -1394,17 +1394,17 @@ There are 24 elements, with linear indices 0 through 23.
   UtensilMatrixProduct:
       return: int
       run:
-          [2]int: shape [2, 2]
-          [4]float: av [1, 2, 3, 4]
-          [4]float: bv [2, 0, 1, 2]
-          [4]float: expected [4, 4, 10, 8]
-          @tensor\utensil\ut_tensor: a tensor\ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
-          @tensor\utensil\ut_tensor: b tensor\ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
+          [2]int: shape := [2, 2]
+          [4]float: av := [1, 2, 3, 4]
+          [4]float: bv := [2, 0, 1, 2]
+          [4]float: expected := [4, 4, 10, 8]
+          @tensor\utensil\ut_tensor: a := tensor\ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
+          @tensor\utensil\ut_tensor: b := tensor\ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
           Standard\assert(a != 0 && b != 0)
-          @tensor\utensil\ut_tensor: out tensor\ut_matmul(a b)
+          @tensor\utensil\ut_tensor: out := tensor\ut_matmul(a b)
           Standard\assert(out != 0)
           Standard\assert(out\shape\ndim = 2 && out\shape\shape[0] = 2 && out\shape\shape[1] = 2)
-          int: i 0
+          int: i := 0
           while: i < 4
               Standard\assert(out\data[i] = expected[i])
               i := i + 1
@@ -1503,8 +1503,8 @@ There are 24 elements, with linear indices 0 through 23.
   Save the address returned by `mt_layer_kind_to_string` and check it before accessing the data.
 
   ```lm2
-  const: @char: address tensor\mint\mt_layer_kind_to_string(kind)
-  int: hasAddress address != 0
+  const: @char: address := tensor\mint\mt_layer_kind_to_string(kind)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1618,8 +1618,8 @@ There are 24 elements, with linear indices 0 through 23.
   Save the address returned by `mt_max` and check it before accessing the data.
 
   ```lm2
-  @tensor\mint\mt_tensor: address tensor\mint\mt_max(input axis keep_dims)
-  int: hasAddress address != 0
+  @tensor\mint\mt_tensor: address := tensor\mint\mt_max(input axis keep_dims)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1983,8 +1983,8 @@ There are 24 elements, with linear indices 0 through 23.
   Save the address returned by `mt_tensor_load_image` and check it before accessing the data.
 
   ```lm2
-  @tensor\mint\mt_tensor: address tensor\mint\mt_tensor_load_image(filename)
-  int: hasAddress address != 0
+  @tensor\mint\mt_tensor: address := tensor\mint\mt_tensor_load_image(filename)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2942,8 +2942,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Save the address returned by `ut_global_avgpool2d` and check it before accessing the data.
 
   ```lm2
-  @tensor\utensil\ut_tensor: address tensor\utensil\ut_global_avgpool2d(x)
-  int: hasAddress address != 0
+  @tensor\utensil\ut_tensor: address := tensor\utensil\ut_global_avgpool2d(x)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3210,8 +3210,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Save the address returned by `ut_linear_forward` and check it before accessing the data.
 
   ```lm2
-  @tensor\utensil\ut_tensor: address tensor\utensil\ut_linear_forward(l x)
-  int: hasAddress address != 0
+  @tensor\utensil\ut_tensor: address := tensor\utensil\ut_linear_forward(l x)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3790,8 +3790,8 @@ The squared differences are 0 and 4. Their mean is 2.
   Save the address returned by `ut_randn` and check it before accessing the data.
 
   ```lm2
-  @tensor\utensil\ut_tensor: address tensor\utensil\ut_randn(ndim dim mean stddev dev)
-  int: hasAddress address != 0
+  @tensor\utensil\ut_tensor: address := tensor\utensil\ut_randn(ndim dim mean stddev dev)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

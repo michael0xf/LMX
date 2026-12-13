@@ -17,39 +17,39 @@ FxSort:
     return: @
     sort:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize
-        @: info FxSeqInfo\get(items)
-        int: count length(items)
-        @: current FxSeqSlice\slice(items 0 count)
+        @: info := FxSeqInfo\get(items)
+        int: count := length(items)
+        @: current := FxSeqSlice\slice(items 0 count)
         if: count < 2
             return: current
-        @: heldCompare compare
-        @: scratch FxSeqAllocate\make(info\arrayType count)
-        int: width 1
+        @: heldCompare := compare
+        @: scratch := FxSeqAllocate\make(info\arrayType count)
+        int: width := 1
         while: width < count
-            int: start 0
+            int: start := 0
             while: start < count
-                int: middle count
+                int: middle := count
                 if: width < count - start
                     middle := start + width
-                int: end count
+                int: end := count
                 if: width < count - middle
                     end := middle + width
-                int: left start
-                int: right middle
-                int: at start
+                int: left := start
+                int: right := middle
+                int: at := start
                 while: at < end
-                    int: takeLeft 0
+                    int: takeLeft := 0
                     if: right = end
                         takeLeft := 1
                     else:
                         if: left < middle
-                            @: a FxSeqRead\read(current left)
-                            @: b FxSeqRead\read(current right)
-                            @: answer FxApply\apply(heldCompare, FxTwo\make(a b))
-                            int: order FxSeqInteger\read(answer)
+                            @: a := FxSeqRead\read(current left)
+                            @: b := FxSeqRead\read(current right)
+                            @: answer := FxApply\apply(heldCompare, FxTwo\make(a b))
+                            int: order := FxSeqInteger\read(answer)
                             takeLeft := order <= 0
                     ---
-                    @: selected 0
+                    @: selected := 0
                     if: takeLeft != 0
                         selected := FxSeqRead\read(current left)
                         left += 1
@@ -59,7 +59,7 @@ FxSort:
                     FxSeqStore\write(scratch at selected)
                     at += 1
                 start := end
-            @: previous current
+            @: previous := current
             current := scratch
             scratch := previous
             # Guard before doubling: count bounds the array length and bytes.
@@ -72,25 +72,25 @@ FxSort:
 
 FxUnique:
     @: items
-    @: same 0
+    @: same := 0
     return: @
     unique:
         throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
-        @: heldItems items
-        @: info FxSeqInfo\get(heldItems)
-        int: count length(heldItems)
-        @: result FxSeqAllocate\make(info\arrayType count)
-        @: heldSame 0
+        @: heldItems := items
+        @: info := FxSeqInfo\get(heldItems)
+        int: count := length(heldItems)
+        @: result := FxSeqAllocate\make(info\arrayType count)
+        @: heldSame := 0
         if: count > 1
             heldSame := same
-        int: used 0
-        int: i 0
+        int: used := 0
+        int: i := 0
         while: i < count
-            @: item FxSeqRead\read(heldItems i)
-            int: duplicate 0
-            int: j 0
+            @: item := FxSeqRead\read(heldItems i)
+            int: duplicate := 0
+            int: j := 0
             while: j < used
-                @: previous FxSeqRead\read(result j)
+                @: previous := FxSeqRead\read(result j)
                 if: FxValueSame\test(previous item heldSame) != 0
                     duplicate := 1
                     break
@@ -103,46 +103,46 @@ FxUnique:
         return: result
 
 FxGroup:
-    @: key 0
-    @: items 0
+    @: key := 0
+    @: items := 0
 
 FxGroupBy:
     @: items
-    @: keyOf 0
-    @: sameKey 0
+    @: keyOf := 0
+    @: sameKey := 0
     return: @
     groupBy:
         throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
-        @: sourceItems items
+        @: sourceItems := items
         FxSeqInfo\get(sourceItems)
-        int: count length(sourceItems)
-        @: result FxSeqAllocate\make([]@, 0)
+        int: count := length(sourceItems)
+        @: result := FxSeqAllocate\make([]@, 0)
         if: count = 0
             return: result
-        @: projectKey keyOf
-        @: equalKey 0
+        @: projectKey := keyOf
+        @: equalKey := 0
         if: count > 1
             equalKey := sameKey
-        int: i 0
+        int: i := 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems i)
-            @: key FxProjectValue\get(item projectKey)
-            @: group 0
-            int: j 0
+            @: item := FxSeqRead\read(sourceItems i)
+            @: key := FxProjectValue\get(item projectKey)
+            @: group := 0
+            int: j := 0
             while: j < length(result)
-                @FxGroup: candidate result[j]
-                int: flag FxValueSame\test(candidate\key key equalKey)
+                @FxGroup: candidate := result[j]
+                int: flag := FxValueSame\test(candidate\@\key key equalKey)
                 if: flag != 0
                     group := candidate
                     break
                 j += 1
             if: group = 0
-                @: freshGroup (@: key 0; @: items 0)
+                @: freshGroup := (@: key := 0; @: items := 0)
                 group := freshGroup
-                group\key := key
-                group\items := FxSeqAllocate\make([]@, 0)
+                group\@\key := key
+                group\@\items := FxSeqAllocate\make([]@, 0)
                 FxSeqPush\append(result group)
-            FxSeqPush\append(group\items item)
+            FxSeqPush\append(group\@\items item)
             i += 1
         return: result
 ```

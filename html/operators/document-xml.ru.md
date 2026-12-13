@@ -202,8 +202,8 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   Сравним результат `xmlPatternMaxDepth` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured document\xml\libxml2\xmlPatternMaxDepth(comp)
-  int: atLeast16 measured >= 16
+  int: measured := document\xml\libxml2\xmlPatternMaxDepth(comp)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1148,8 +1148,8 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   Сохраним адрес, возвращённый `xmlRegexpCompile`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\xmlRegexp: address document\xml\libxml2\xmlRegexpCompile(regexp)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlRegexp: address := document\xml\libxml2\xmlRegexpCompile(regexp)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1261,8 +1261,8 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   Сохраним адрес, возвращённый `xmlXPtrEval`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\xmlXPathObject: address document\xml\libxml2\xmlXPtrEval(str ctx)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlXPathObject: address := document\xml\libxml2\xmlXPtrEval(str ctx)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

@@ -15,9 +15,9 @@ CountOccurrences:
     @text\search\libdivsufsort\saidx_t: firstMatch
     return: text\search\libdivsufsort\saidx_t
     run:
-        text\search\libdivsufsort\saidx_t: textSize 6
-        text\search\libdivsufsort\saidx_t: patternSize 3
-        text\search\libdivsufsort\saidx_t: count 6
+        text\search\libdivsufsort\saidx_t: textSize := 6
+        text\search\libdivsufsort\saidx_t: patternSize := 3
+        text\search\libdivsufsort\saidx_t: count := 6
         return: text\search\libdivsufsort\sa_search(original textSize pattern patternSize suffixes count firstMatch)
 ```
 
@@ -242,10 +242,10 @@ include: "../bindings/standard.lm2"
 DivsufsortSearch:
     return: int
     run:
-        []char: sourceText "banana\0"
-        [6]int32_t: expected [5, 3, 1, 0, 4, 2]
+        []char: sourceText := "banana\0"
+        [6]int32_t: expected := [5, 3, 1, 0, 4, 2]
         [6]int32_t: suffixes
-        int32_t: first -1
+        int32_t: first := -1
         Standard\assert(text\search\divsufsort((cast: (const: @text\search\libdivsufsort\sauchar_t) @sourceText[0]), @suffixes[0], 6) = 0)
         Standard\assert(text\search\sufcheck((cast: (const: @text\search\libdivsufsort\sauchar_t) @sourceText[0]), @suffixes[0], 6, 0) = 0)
         Standard\assert(Standard\memcmp(@suffixes[0], @expected[0], 6 * sizeof(expected[0])) = 0)
@@ -353,8 +353,8 @@ text\search\libdivsufsort\divsufsort_version()
 Сохраним адрес, возвращённый `divsufsort_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address text\search\libdivsufsort\divsufsort_version()
-int: hasAddress address != 0
+const: @char: address := text\search\libdivsufsort\divsufsort_version()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

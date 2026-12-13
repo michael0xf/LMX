@@ -3,7 +3,7 @@ BudgetStep:
     int: amount
     return: int
     apply:
-        int: next balance - amount
+        int: next := balance - amount
         if: next < 0
             return: 0
         return: next

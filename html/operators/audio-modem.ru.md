@@ -480,8 +480,8 @@
   Сохраним адрес, возвращённый `quiet_encoder_profile_filename`, и проверим его перед обращением к данным.
 
   ```lm2
-  @audio\modem\quiet\quiet_encoder_options: address audio\modem\quiet\quiet_encoder_profile_filename(fname profilename)
-  int: hasAddress address != 0
+  @audio\modem\quiet\quiet_encoder_options: address := audio\modem\quiet\quiet_encoder_profile_filename(fname profilename)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -563,32 +563,32 @@
   PcmMessageRoundtrip:
       return: int
       run:
-          const: @char: profile QuietProfiles\audible
-          @audio\modem\quiet\quiet_encoder_options: eo audio\modem\quiet_encoder_profile_str(profile "audible")
-          @audio\modem\quiet\quiet_decoder_options: decoder_options audio\modem\quiet_decoder_profile_str(profile "audible")
+          const: @char: profile := QuietProfiles\audible
+          @audio\modem\quiet\quiet_encoder_options: eo := audio\modem\quiet_encoder_profile_str(profile "audible")
+          @audio\modem\quiet\quiet_decoder_options: decoder_options := audio\modem\quiet_decoder_profile_str(profile "audible")
           Standard\assert(eo != 0 && decoder_options != 0)
-          @audio\modem\quiet\quiet_encoder: encoder audio\modem\quiet_encoder_create(eo 44100)
-          @audio\modem\quiet\quiet_decoder: decoder audio\modem\quiet_decoder_create(decoder_options 44100)
+          @audio\modem\quiet\quiet_encoder: encoder := audio\modem\quiet_encoder_create(eo 44100)
+          @audio\modem\quiet\quiet_decoder: decoder := audio\modem\quiet_decoder_create(decoder_options 44100)
           Standard\assert(encoder != 0 && decoder != 0)
           audio\modem\quiet_decoder_set_nonblocking(decoder)
           Standard\assert(audio\modem\quiet_encoder_send(encoder "LMX" 3) = 3)
           audio\modem\quiet_encoder_close(encoder)
           [1024]float: samples
-          int: blocks 0
-          int: emitting 1
+          int: blocks := 0
+          int: emitting := 1
           while: emitting
-              ssize_t: count audio\modem\quiet_encoder_emit(encoder @samples[0] 1024)
+              ssize_t: count := audio\modem\quiet_encoder_emit(encoder @samples[0] 1024)
               blocks := blocks + 1
               Standard\assert(count >= 0 && blocks < 1000)
               if: count = 0
                   emitting := 0
               else:
                   Standard\assert(audio\modem\quiet_decoder_consume(decoder @samples[0] count) = count)
-          size_t: sample 0
+          size_t: sample := 0
           while: sample < length(@samples)
               samples[sample] := 0
               sample := sample + 1
-          int: i 0
+          int: i := 0
           while: i < 4
               Standard\assert(audio\modem\quiet_decoder_consume(decoder @samples[0] 1024) = 1024)
               i := i + 1
@@ -816,7 +816,7 @@ FitsOneFrame:
     const: @audio\modem\quiet\quiet_encoder: encoder
     return: int
     run:
-        size_t: capacity audio\modem\quiet\quiet_encoder_get_frame_len(encoder)
+        size_t: capacity := audio\modem\quiet\quiet_encoder_get_frame_len(encoder)
         return: capacity >= 60
 ```
 
@@ -1093,8 +1093,8 @@ FitsOneFrame:
   Сохраним ответ `quiet_decoder_frame_in_progress` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag audio\modem\quiet\quiet_decoder_frame_in_progress(d)
+  int: matches := 0
+  native_bool: flag := audio\modem\quiet\quiet_decoder_frame_in_progress(d)
   if: flag
       matches += 1
   ```
@@ -1499,8 +1499,8 @@ FitsOneFrame:
   Сохраним адрес, возвращённый `quiet_profile_keys_filename`, и проверим его перед обращением к данным.
 
   ```lm2
-  @@char: address audio\modem\quiet\quiet_profile_keys_filename(fname numkeys)
-  int: hasAddress address != 0
+  @@char: address := audio\modem\quiet\quiet_profile_keys_filename(fname numkeys)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

@@ -393,14 +393,14 @@ The weight is part of the integral's definition. Use a rule and region designed 
       run:
           [8]double: nodes
           [4]double: weights
-          double: integral 0
-          double: mass 0
+          double: integral := 0
+          double: mass := 0
           Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
           math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
-          int: i 0
+          int: i := 0
           while: i < 4
-              double: x nodes[2 * i]
-              double: y nodes[2 * i + 1]
+              double: x := nodes[2 * i]
+              double: y := nodes[2 * i + 1]
               integral := integral + weights[i] * (x * x + y * y)
               mass := mass + weights[i]
               i := i + 1
@@ -1324,8 +1324,8 @@ The weight is part of the integral's definition. Use a rule and region designed 
   Compare the result of `lmx_stroud_gw_02_xiu_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(n)
-  int: atLeast16 measured >= 16
+  int: measured := math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(n)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1364,8 +1364,8 @@ The weight is part of the integral's definition. Use a rule and region designed 
   Measure how far the result of `lmx_stroud_hexagon_area_2d` lies from `reference`.
 
   ```lm2
-  double: observed math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(r)
-  double: difference observed - reference
+  double: observed := math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(r)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1900,8 +1900,8 @@ The weight is part of the integral's definition. Use a rule and region designed 
   Save the address returned by `lmx_stroud_tvec_even` and check it before accessing the data.
 
   ```lm2
-  @double: address math\integrate\stroud_rule\lmx_stroud_tvec_even(nt)
-  int: hasAddress address != 0
+  @double: address := math\integrate\stroud_rule\lmx_stroud_tvec_even(nt)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2186,8 +2186,8 @@ The weight is part of the integral's definition. Use a rule and region designed 
   Measure how far the result of `lmx_stroud_ball_volume_3d` lies from `reference`.
 
   ```lm2
-  double: observed math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(r)
-  double: difference observed - reference
+  double: observed := math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(r)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2785,7 +2785,7 @@ Stroud supplies the volume of a unit ball. Find the volume of a ball of radius 2
 BallOfRadiusTwo:
     return: double
     run:
-        double: unitVolume math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
+        double: unitVolume := math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
         return: unitVolume * 8.0
 ```
 
@@ -3016,8 +3016,8 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
   Compare the result of `lmx_stroud_tetra_unit_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(rule)
-  int: atLeast16 measured >= 16
+  int: measured := math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(rule)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -3392,8 +3392,8 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
   Compare the result of `lmx_stroud_square_unit_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured math\integrate\stroud_rule\lmx_stroud_square_unit_size(rule)
-  int: atLeast16 measured >= 16
+  int: measured := math\integrate\stroud_rule\lmx_stroud_square_unit_size(rule)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -3577,8 +3577,8 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
   Find the area of a round table 1.2 metres across. The function takes a radius.
 
   ```lm2
-  double: diameter 1.2
-  double: area math\integrate\stroud_rule\lmx_stroud_circle_area_2d(diameter / 2.0)
+  double: diameter := 1.2
+  double: area := math\integrate\stroud_rule\lmx_stroud_circle_area_2d(diameter / 2.0)
   ```
 
   The tabletop covers about 1.131 square metres.
@@ -4080,8 +4080,8 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
   Compare the result of `lmx_sparse_ccl_order` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(l)
-  int: matches observed = expected
+  int: observed := math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(l)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4188,10 +4188,10 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
       run:
           [3]double: x
           [3]double: w
-          double: value 0
-          double: mass 0
+          double: value := 0
+          double: mass := 0
           math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
-          int: i 0
+          int: i := 0
           while: i < 3
               value := value + w[i] * x[i] * x[i] * x[i] * x[i]
               mass := mass + w[i]
@@ -4359,8 +4359,8 @@ Use a level-three Clenshaw–Curtis rule for two-dimensional integration. First 
 GridPoints:
     return: int
     run:
-        int: level 3
-        int: nodes math\integrate\sparse_grid_hw\lmx_sparse_cce_order(level)
+        int: level := 3
+        int: nodes := math\integrate\sparse_grid_hw\lmx_sparse_cce_order(level)
         return: nodes * nodes
 ```
 
@@ -4719,8 +4719,8 @@ Dimension and level define a sparse grid. Determine the output size before obtai
   Compare the result of `lmx_sparse_nwspgr_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(rule_order dim k)
-  int: atLeast16 measured >= 16
+  int: measured := math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(rule_order dim k)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -5169,8 +5169,8 @@ The integrand method synchronously returns a value at the requested point. Bound
   Measure how far the result of `c99_quad_qmc_sobol` lies from `reference`.
 
   ```lm2
-  double: observed math\integrate\cquadpack\c99_quad_qmc_sobol(func dim num_samples userdata)
-  double: difference observed - reference
+  double: observed := math\integrate\cquadpack\c99_quad_qmc_sobol(func dim num_samples userdata)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -5246,7 +5246,7 @@ The integrand method synchronously returns a value at the requested point. Bound
           double: error
           int: evaluations
           int: status
-          double: integral math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+          double: integral := math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
           Standard\assert(status = 0 && evaluations > 0)
           Standard\assert(math\fabs(integral - 1) < 1e-9 && error < 1e-9)
           Standard\puts("integral exp(-x) on [0,+infinity) = 1 within 1e-9")
@@ -5610,13 +5610,13 @@ Find the Cauchy weight at 3 with centre 1. The weight is the reciprocal of the d
 WeightedValue:
     return: double
     run:
-        double: point 3.0
-        double: centre 1.0
-        double: unused2 0.0
-        double: unused3 0.0
-        double: unused4 0.0
-        int: rule 0
-        double: weight math\integrate\cquadpack\lmx_quadpack_dqwgtc(point centre unused2 unused3 unused4 rule)
+        double: point := 3.0
+        double: centre := 1.0
+        double: unused2 := 0.0
+        double: unused3 := 0.0
+        double: unused4 := 0.0
+        int: rule := 0
+        double: weight := math\integrate\cquadpack\lmx_quadpack_dqwgtc(point centre unused2 unused3 unused4 rule)
         return: weight * 8.0
 ```
 
@@ -5765,8 +5765,8 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
   Measure how far the result of `lmx_stroud_lens_half_h_area_2d` lies from `reference`.
 
   ```lm2
-  double: observed math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(r h)
-  double: difference observed - reference
+  double: observed := math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(r h)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -6171,8 +6171,8 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
   Compute Euler’s constant using the digamma function. Its value at 1 is the negative of this constant.
 
   ```lm2
-  double: x 1.0
-  double: gamma 0.0 - math\integrate\stroud_rule\lmx_stroud_r8_psi(x)
+  double: x := 1.0
+  double: gamma := 0.0 - math\integrate\stroud_rule\lmx_stroud_r8_psi(x)
   ```
 
   The result is approximately 0.577216.

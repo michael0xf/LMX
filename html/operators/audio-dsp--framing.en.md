@@ -108,8 +108,8 @@ Construct and recognize transmission frames and packets.
   Compare the result of `bpacketgen_get_packet_len` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\bpacketgen_get_packet_len(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\bpacketgen_get_packet_len(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1547,8 +1547,8 @@ Construct and recognize transmission frames and packets.
   Compare the result of `flexframegen_getframelen` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\flexframegen_getframelen(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\flexframegen_getframelen(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2808,8 +2808,8 @@ Construct and recognize transmission frames and packets.
   Compare the result of `ofdmflexframegen_getframelen` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\ofdmflexframegen_getframelen(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\ofdmflexframegen_getframelen(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4000,8 +4000,8 @@ Construct and recognize transmission frames and packets.
   Compare the result of `qpilotgen_get_frame_len` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\qpilotgen_get_frame_len(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\qpilotgen_get_frame_len(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

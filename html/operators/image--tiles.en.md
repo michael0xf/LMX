@@ -111,8 +111,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Compare the result of `stbcc_grid_sizeof` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured image\stb\stbcc_grid_sizeof()
-  int: atLeast16 measured >= 16
+  size_t: measured := image\stb\stbcc_grid_sizeof()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

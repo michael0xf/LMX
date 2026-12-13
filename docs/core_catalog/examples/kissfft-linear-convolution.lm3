@@ -4,24 +4,24 @@ include: "../bindings/math.lm2"
 KissfftLinearConvolution:
     return: int
     run:
-        [4]float: values [1.0, 2.0, 3.0, 0.0]
-        [4]float: taps [1.0, -1.0, 0.0, 0.0]
-        [4]float: expected [1.0, 1.0, 1.0, -3.0]
+        [4]float: values := [1.0, 2.0, 3.0, 0.0]
+        [4]float: taps := [1.0, -1.0, 0.0, 0.0]
+        [4]float: expected := [1.0, 1.0, 1.0, -3.0]
         [4]math\transform\kissfft\kiss_fft_cpx: input
         [4]math\transform\kissfft\kiss_fft_cpx: filter
         [4]math\transform\kissfft\kiss_fft_cpx: a
         [4]math\transform\kissfft\kiss_fft_cpx: b
         [4]math\transform\kissfft\kiss_fft_cpx: product
         [4]math\transform\kissfft\kiss_fft_cpx: output
-        int: i 0
+        int: i := 0
         while: i < 4
             input[i]\r := values[i]
             input[i]\i := 0.0
             filter[i]\r := taps[i]
             filter[i]\i := 0.0
             i := i + 1
-        math\transform\kissfft\kiss_fft_cfg: forward math\transform\kiss_fft_alloc(4 0 0 0)
-        math\transform\kissfft\kiss_fft_cfg: inverse math\transform\kiss_fft_alloc(4 1 0 0)
+        math\transform\kissfft\kiss_fft_cfg: forward := math\transform\kiss_fft_alloc(4 0 0 0)
+        math\transform\kissfft\kiss_fft_cfg: inverse := math\transform\kiss_fft_alloc(4 1 0 0)
         Standard\assert(forward != 0)
         Standard\assert(inverse != 0)
         math\transform\kiss_fft(forward @input[0] @a[0])

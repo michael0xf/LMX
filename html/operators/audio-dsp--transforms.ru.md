@@ -553,8 +553,8 @@ FFT переводит блок между временным и частотн�
   Сверим ответ `fft_execute` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\fft_execute(_p)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\fft_execute(_p)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -798,8 +798,8 @@ FFT переводит блок между временным и частотн�
   Сравним результат `fftfilt_cccf_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\fftfilt_cccf_get_length(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\fftfilt_cccf_get_length(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1982,8 +1982,8 @@ FFT переводит блок между временным и частотн�
   Сравним результат `spgramf_get_window_len` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\spgramf_get_window_len(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\spgramf_get_window_len(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2678,8 +2678,8 @@ FFT переводит блок между временным и частотн�
   Сравним результат `spwaterfallf_get_num_freq` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

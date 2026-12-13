@@ -571,8 +571,8 @@
   Проверим, успешно ли завершился вызов `ncabort`.
 
   ```lm2
-  int: status document\netcdf\netcdf\ncabort(ncid)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\ncabort(ncid)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -724,8 +724,8 @@
   Сверим ответ `NC_RO_sync` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed document\netcdf\netcdf\NC_RO_sync(ncid)
-  int: matches observed = expected
+  int: observed := document\netcdf\netcdf\NC_RO_sync(ncid)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1192,8 +1192,8 @@
   Сохраним адрес, возвращённый `nc_inq_libvers`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address document\netcdf\netcdf\nc_inq_libvers()
-  int: hasAddress address != 0
+  const: @char: address := document\netcdf\netcdf\nc_inq_libvers()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1512,8 +1512,8 @@
   Сохраним адрес, возвращённый `nc_rc_get`, и проверим его перед обращением к данным.
 
   ```lm2
-  @char: address document\netcdf\netcdf\nc_rc_get(key)
-  int: hasAddress address != 0
+  @char: address := document\netcdf\netcdf\nc_rc_get(key)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

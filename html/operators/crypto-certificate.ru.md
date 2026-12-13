@@ -117,8 +117,8 @@
   Проверим, успешно ли завершился вызов `mbedtls_x509_crl_parse_file`.
 
   ```lm2
-  int: status crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
-  int: succeeded status = 0
+  int: status := crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -615,8 +615,8 @@
   Проверим, успешно ли завершился вызов `mbedtls_x509_parse_subject_alt_name`.
 
   ```lm2
-  int: status crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
-  int: succeeded status = 0
+  int: status := crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -800,8 +800,8 @@
   Сохраним ответ `mbedtls_x509_crt_is_revoked` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  int: flag crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
+  int: matches := 0
+  int: flag := crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
   if: flag
       matches += 1
   ```
@@ -1082,8 +1082,8 @@
   Сверим ответ `mbedtls_x509_csr_info` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed crypto\certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
-  int: matches observed = expected
+  int: observed := crypto\certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1449,8 +1449,8 @@
   Проверим, успешно ли завершился вызов `mbedtls_x509write_crt_set_subject_key_identifier`.
 
   ```lm2
-  int: status crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
-  int: succeeded status = 0
+  int: status := crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -2120,8 +2120,8 @@
   Сохраним ответ `mbedtls_x509_time_is_past` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  int: flag crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to)
+  int: matches := 0
+  int: flag := crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to)
   if: flag
       matches += 1
   ```

@@ -21,21 +21,21 @@
 <a id="data-frames"></a>
 ## DATA и кадры вызовов
 
-Два вызова могут пользоваться общими данными родителя. Сравните их с локальными переменными, которые каждый вызов получает заново. Набор рабочих мест вызова называется кадром.
+У методов может быть одна шапка. Каждый вызов получает собственные места объявленных входов и локальных переменных CODE. Свободное имя может обращаться к месту активного лексического владельца. Сравните [два примера с `change`](LMX_semantics.ru.md#retained-data-frame).
 
 [Описание и ожидаемые результаты](../docs/spec/examples/data_frames/README.md).
 
-- [001_own_and_retained_outer.lm3](../docs/spec/examples/data_frames/001_own_and_retained_outer.lm3) — Общий DATA и чтение или изменение сохранённого внешнего места. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__001_own_and_retained_outer.lm3).
-- [002_multiple_depths.lm3](../docs/spec/examples/data_frames/002_multiple_depths.lm3) — Доступ к сохранённому DATA через несколько уровней вложенности. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__002_multiple_depths.lm3).
-- [003_sibling_branches.lm3](../docs/spec/examples/data_frames/003_sibling_branches.lm3) — Соседние вложенные методы используют места общего владельца DATA. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__003_sibling_branches.lm3).
-- [004_recursive_own_data.lm3](../docs/spec/examples/data_frames/004_recursive_own_data.lm3) — Рекурсивные вызовы разделяют DATA и сохраняют отдельные локальные переменные CODE. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__004_recursive_own_data.lm3).
+- [001_own_and_retained_outer.lm3](../docs/spec/examples/data_frames/001_own_and_retained_outer.lm3) — Собственный вход и доступ к внешней переменной по лексической связи. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__001_own_and_retained_outer.lm3).
+- [002_multiple_depths.lm3](../docs/spec/examples/data_frames/002_multiple_depths.lm3) — Лексический доступ к внешнему месту через несколько уровней. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__002_multiple_depths.lm3).
+- [003_sibling_branches.lm3](../docs/spec/examples/data_frames/003_sibling_branches.lm3) — Соседние методы и доступ к внешней переменной без собственного объявления. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__003_sibling_branches.lm3).
+- [004_recursive_own_data.lm3](../docs/spec/examples/data_frames/004_recursive_own_data.lm3) — Рекурсивные вызовы сохраняют собственные входы и локальные переменные CODE. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__004_recursive_own_data.lm3).
 - [005_independent_activations.lm3](../docs/spec/examples/data_frames/005_independent_activations.lm3) — Раздельные внешние активации сохраняют собственные значения. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__005_independent_activations.lm3).
 - [006_inactive_intermediate.lm3](../docs/spec/examples/data_frames/006_inactive_intermediate.lm3) — Поиск внешнего места проходит мимо неактивного промежуточного DATA. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__006_inactive_intermediate.lm3).
 - [007_code_local_isolation.lm3](../docs/spec/examples/data_frames/007_code_local_isolation.lm3) — Явная передача локального значения и объекта; ожидаемый отказ при неявном захвате локала CODE. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__007_code_local_isolation.lm3).
 - [008_raw_graph_modifiers.lm3](../docs/spec/examples/data_frames/008_raw_graph_modifiers.lm3) — Различие между исходным графом, модификатором и значением активного кадра. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__008_raw_graph_modifiers.lm3).
 - [009_primitive_graph_records.lm3](../docs/spec/examples/data_frames/009_primitive_graph_records.lm3) — Примитивные записи значений в арене графа. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__009_primitive_graph_records.lm3).
 - [010_root_without_data.lm3](../docs/spec/examples/data_frames/010_root_without_data.lm3) — Выполнение корня R0 с локальными переменными CODE и без DATA. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__010_root_without_data.lm3).
-- [011_repeated_argument_binding.lm3](../docs/spec/examples/data_frames/011_repeated_argument_binding.lm3) — Повторный приём аргументов в общий DATA, включая ожидаемый отказ неподходящего типа. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__011_repeated_argument_binding.lm3).
+- [011_repeated_argument_binding.lm3](../docs/spec/examples/data_frames/011_repeated_argument_binding.lm3) — Подстановка аргументов в отдельные кадры и ожидаемый отказ при нарушении типа. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__011_repeated_argument_binding.lm3).
 - [012_code_local_and_raw_record.lm3](../docs/spec/examples/data_frames/012_code_local_and_raw_record.lm3) — Явный путь читает исходную запись CODE независимо от локального значения кадра. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__012_code_local_and_raw_record.lm3).
 
 <a id="dynamic-binding"></a>
@@ -52,7 +52,7 @@
 - [005_lexical_and_default.lm3](../docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3) — Лексическое связывание, собственное начальное значение и приоритет явного аргумента. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__005_lexical_and_default.lm3).
 - [006_unmarked_missing.lm3](../docs/spec/examples/dynamic_binding/006_unmarked_missing.lm3) — Ожидается ошибка: локальная переменная вызывающего не заполняет обычный вход без dynamic. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__006_unmarked_missing.lm3).
 - [007_source_write_permission.lm3](../docs/spec/examples/dynamic_binding/007_source_write_permission.lm3) — Чтение обычного источника разрешено; попытка прямой динамической записи в него должна отказать. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__007_source_write_permission.lm3).
-- [008_frame_value_binding.lm3](../docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3) — Неявная и явная передача читают значение кадра; общий DATA допускает вызов без аргумента. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__008_frame_value_binding.lm3).
+- [008_frame_value_binding.lm3](../docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3) — Пропущенный вход может получить значение из активного лексического кадра. Явная передача заполняет своё место. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__008_frame_value_binding.lm3).
 - [009_uninit_graph_write_rejected.lm3](../docs/spec/examples/dynamic_binding/009_uninit_graph_write_rejected.lm3) — Ожидается ошибка: присваивание в кадре не создаёт значение в неинициализированной записи исходного графа. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__009_uninit_graph_write_rejected.lm3).
 
 <a id="assignment-forms"></a>
@@ -169,31 +169,31 @@
 <a id="lmx-expression-revision"></a>
 ## Границы групп и формы операторов
 
-Как определить, какие поля составят один аргумент? Сравните явно записанную группу со ссылкой на неё, а затем с вызовом, который возвращает эту ссылку.
+Как определить, какие поля составят один аргумент? Сравните явно записанную группу со ссылкой на неё, а затем с вызовом, который возвращает эту ссылку. [Один шаблон](LMX_semantics.ru.md#operand-receiver) с `operatorPriority` допускает по одному операнду с каждой стороны.
 
 [Описание и ожидаемые результаты](../docs/spec/examples/lmx_expression_revision/README.md).
 
 - [001_static_expansion.lm3](../docs/spec/examples/lmx_expression_revision/001_static_expansion.lm3) — Именованная группа данных сохраняет границу правого операнда умножения.
 - [002_computed_expansion.lm3](../docs/spec/examples/lmx_expression_revision/002_computed_expansion.lm3) — Группа, возвращённая вызовом, сохраняет границу; производитель вызывается один раз.
-- [003_operator_sides.lm3](../docs/spec/examples/lmx_expression_revision/003_operator_sides.lm3) — Инфиксная, префиксная и суффиксная формы принимают объявленные стороны.
+- [003_operator_sides.lm3](../docs/spec/examples/lmx_expression_revision/003_operator_sides.lm3) — Применение оператора в инфиксной, префиксной и суффиксной форме.
 
 <a id="operator-depth"></a>
 ## Глубина поэлементного обхода
 
-Глубина `depth` задаёт, сколько внешних осей массива перебрать. Сопоставьте именованный аргумент метода с модификатором у знака операции.
+Глубина `depth` задаёт, сколько внешних осей массива перебрать. Сопоставьте именованный аргумент метода с модификатором у знака операции. При наличии модификатора `depth := n` передаётся последним.
 
 [Описание и ожидаемые результаты](../docs/spec/examples/operator_depth/README.md).
 
 - [001_nested_values.lm3](../docs/spec/examples/operator_depth/001_nested_values.lm3) — Максимальная глубина обхода матрицы со скалярным правым аргументом. [Копия](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__001_nested_values.lm3).
 - [002_assignment_levels.lm3](../docs/spec/examples/operator_depth/002_assignment_levels.lm3) — Групповая перестановка и последующее изменение одной переменной. [Копия](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__002_assignment_levels.lm3).
-- [003_custom_dynamic_depth.lm3](../docs/spec/examples/operator_depth/003_custom_dynamic_depth.lm3) — Пользовательские infix и prefix получают вычисленную глубину один раз. [Копия](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__003_custom_dynamic_depth.lm3).
+- [003_custom_dynamic_depth.lm3](../docs/spec/examples/operator_depth/003_custom_dynamic_depth.lm3) — При инфиксном и префиксном применении глубина вычисляется один раз. [Копия](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__003_custom_dynamic_depth.lm3).
 - [004_receiver_depth.lm3](../docs/spec/examples/operator_depth/004_receiver_depth.lm3) — Явный вызов `+` получает именованный аргумент depth. [Копия](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__004_receiver_depth.lm3).
 - [005_lazy_depth.lm3](../docs/spec/examples/operator_depth/005_lazy_depth.lm3) — Невостребованная ветвь не вычисляет выражение глубины. [Копия](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__005_lazy_depth.lm3).
 
 <a id="catch"></a>
 ## Обработка отказов
 
-- [catch_shared_handlers.lmx](../docs/spec/examples/catch_shared_handlers.lmx) — общий DATA обработчиков `catch`, обычные вызовы вложенных методов и доставка разных отказов.
+- [catch_shared_handlers.lmx](../docs/spec/examples/catch_shared_handlers.lmx) — Общая шапка обработчиков `catch`, вызовы вложенных методов и доставка разных отказов.
 
 <a id="external-operators"></a>
 ## Операторы с внешними библиотеками

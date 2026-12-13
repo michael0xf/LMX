@@ -65,16 +65,16 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@sys\resize\throws)
-        @: info FxSeqInfo\get(items)
-        @: out FxSeqAllocate\make(info\arrayType, length(items))
-        int: i 0
+        @: info := FxSeqInfo\get(items)
+        @: out := FxSeqAllocate\make(info\arrayType, length(items))
+        int: i := 0
         while: i < length(items)
-            @: held FxSeqRead\read(items i)
-            @: value \held
-            int: j i
+            @: held := FxSeqRead\read(items i)
+            @: value := \held
+            int: j := i
             while: j > 0
-                @: previous FxSeqRead\read(out, j - 1)
-                @: item \previous
+                @: previous := FxSeqRead\read(out, j - 1)
+                @: item := \previous
                 if: (item\key > value\key) - (item\key < value\key) <= 0
                     break
                 FxSeqStore\write(out j previous)
@@ -104,8 +104,8 @@ Example:
     return: @
     run:
         throws: copy(@sort\throws) copy(@slice\throws)
-        @: ordered sort(items, @Order\compare)
-        int: count length(ordered)
+        @: ordered := sort(items, @Order\compare)
+        int: count := length(ordered)
         if: capacity < count
             count := capacity
         return: slice(ordered 0 count)

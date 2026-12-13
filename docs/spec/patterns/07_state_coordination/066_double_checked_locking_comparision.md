@@ -15,14 +15,14 @@
 ```lmx
 LazyMessage:
     @: build
-    int: ready 0
-    int: value 0
+    int: ready := 0
+    int: value := 0
     return: int
     get:
-        if: node\ready = 0
-            node\value := build()
-            node\ready := 1
-        return: node\value
+        if: node\int\ready = 0
+            node\int\value := build()
+            node\int\ready := 1
+        return: node\int\value
 ```
 
 В LMX изменять данные может только их владелец. Он принимает [сообщения](../MESSAGE_HTTP_PROFILE.md) с запросами и обрабатывает их по очереди.

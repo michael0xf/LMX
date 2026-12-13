@@ -1040,8 +1040,8 @@ document\html\libxml2\htmlEntityValueLookup(input_value)
 Сохраним адрес, возвращённый `htmlEntityValueLookup`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\html\libxml2\XML_DEPRECATED_const_htmlEntityDesc: address document\html\libxml2\htmlEntityValueLookup(givenValue)
-int: hasAddress address != 0
+@document\html\libxml2\XML_DEPRECATED_const_htmlEntityDesc: address := document\html\libxml2\htmlEntityValueLookup(givenValue)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1123,8 +1123,8 @@ document\html\libxml2\htmlGetMetaEncoding(input_doc)
 Сохраним адрес, возвращённый `htmlGetMetaEncoding`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @document\html\libxml2\xmlChar: address document\html\libxml2\htmlGetMetaEncoding(doc)
-int: hasAddress address != 0
+const: @document\html\libxml2\xmlChar: address := document\html\libxml2\htmlGetMetaEncoding(doc)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1940,8 +1940,8 @@ document\html\libxml2\htmlParseFile(input_filename input_encoding)
 Сохраним адрес, возвращённый `htmlParseFile`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\html\libxml2\xmlDoc: address document\html\libxml2\htmlParseFile(filename encoding)
-int: hasAddress address != 0
+@document\html\libxml2\xmlDoc: address := document\html\libxml2\htmlParseFile(filename encoding)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2283,8 +2283,8 @@ document\html\libxml2\htmlSaveFile(input_filename input_cur)
 Сверим ответ `htmlSaveFile` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed document\html\libxml2\htmlSaveFile(filename cur)
-int: matches observed = expected
+int: observed := document\html\libxml2\htmlSaveFile(filename cur)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3090,8 +3090,8 @@ document\xml\libxml2\xmlAddChild(input_parent input_cur)
 Сохраним адрес, возвращённый `xmlAddChild`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\xmlNode: address document\xml\libxml2\xmlAddChild(parent cur)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlNode: address := document\xml\libxml2\xmlAddChild(parent cur)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5006,8 +5006,8 @@ document\xml\libxml2\xmlBufferCreateSize(input_size)
 Сохраним адрес, возвращённый `xmlBufferCreateSize`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\xmlBuffer: address document\xml\libxml2\xmlBufferCreateSize(size)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlBuffer: address := document\xml\libxml2\xmlBufferCreateSize(size)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5837,8 +5837,8 @@ document\xml\libxml2\xmlC14NDocSaveTo(input_doc input_nodes input_mode input_inc
 Сверим ответ `xmlC14NDocSaveTo` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed document\xml\libxml2\xmlC14NDocSaveTo(doc nodes mode inclusive_ns_prefixes with_comments buf)
-int: matches observed = expected
+int: observed := document\xml\libxml2\xmlC14NDocSaveTo(doc nodes mode inclusive_ns_prefixes with_comments buf)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -6221,8 +6221,8 @@ document\xml\libxml2\xmlCatalogGetPublic(input_pubID)
 Сохраним адрес, возвращённый `xmlCatalogGetPublic`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\XML_DEPRECATED_const_xmlChar: address document\xml\libxml2\xmlCatalogGetPublic(pubID)
-int: hasAddress address != 0
+@document\xml\libxml2\XML_DEPRECATED_const_xmlChar: address := document\xml\libxml2\xmlCatalogGetPublic(pubID)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -6916,8 +6916,8 @@ document\xml\libxml2\xmlCharStrdup(input_cur)
 Сохраним адрес, возвращённый `xmlCharStrdup`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\xmlChar: address document\xml\libxml2\xmlCharStrdup(cur)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlChar: address := document\xml\libxml2\xmlCharStrdup(cur)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -8053,8 +8053,8 @@ document\xml\libxml2\xmlCopyEnumeration(input_cur)
 Сохраним адрес, возвращённый `xmlCopyEnumeration`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\XML_DEPRECATED_xmlEnumeration: address document\xml\libxml2\xmlCopyEnumeration(cur)
-int: hasAddress address != 0
+@document\xml\libxml2\XML_DEPRECATED_xmlEnumeration: address := document\xml\libxml2\xmlCopyEnumeration(cur)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -11890,8 +11890,8 @@ document\xml\libxml2\xmlDictSize(input_dict)
 Сравним результат `xmlDictSize` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured document\xml\libxml2\xmlDictSize(dict)
-int: atLeast16 measured >= 16
+int: measured := document\xml\libxml2\xmlDictSize(dict)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -14630,8 +14630,8 @@ document\xml\libxml2\xmlGetEncodingAlias(input_alias)
 Сохраним адрес, возвращённый `xmlGetEncodingAlias`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\XML_DEPRECATED_const_char: address document\xml\libxml2\xmlGetEncodingAlias(alias)
-int: hasAddress address != 0
+@document\xml\libxml2\XML_DEPRECATED_const_char: address := document\xml\libxml2\xmlGetEncodingAlias(alias)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -14813,8 +14813,8 @@ document\xml\libxml2\xmlGetLastError()
 Сохраним адрес, возвращённый `xmlGetLastError`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @document\xml\libxml2\xmlError: address document\xml\libxml2\xmlGetLastError()
-int: hasAddress address != 0
+const: @document\xml\libxml2\xmlError: address := document\xml\libxml2\xmlGetLastError()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -15134,8 +15134,8 @@ document\xml\libxml2\xmlGetPredefinedEntity(input_name)
 Сохраним адрес, возвращённый `xmlGetPredefinedEntity`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\xmlEntity: address document\xml\libxml2\xmlGetPredefinedEntity(name)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlEntity: address := document\xml\libxml2\xmlGetPredefinedEntity(name)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -15298,8 +15298,8 @@ document\xml\libxml2\xmlHasFeature(input_feature)
 Сверим ответ `xmlHasFeature` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed document\xml\libxml2\xmlHasFeature(feature)
-int: matches observed = expected
+int: observed := document\xml\libxml2\xmlHasFeature(feature)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -16374,8 +16374,8 @@ document\xml\libxml2\xmlHashSize(input_hash)
 Сравним результат `xmlHashSize` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured document\xml\libxml2\xmlHashSize(hash)
-int: atLeast16 measured >= 16
+int: measured := document\xml\libxml2\xmlHashSize(hash)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -19277,8 +19277,8 @@ document\xml\libxml2\xmlMemSize(input_ptr)
 Сравним результат `xmlMemSize` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured document\xml\libxml2\xmlMemSize(ptr)
-int: atLeast16 measured >= 16
+size_t: measured := document\xml\libxml2\xmlMemSize(ptr)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -22026,8 +22026,8 @@ document\xml\libxml2\xmlNewTextLen(input_content input_len)
 Сохраним адрес, возвращённый `xmlNewTextLen`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\xmlNode: address document\xml\libxml2\xmlNewTextLen(content len)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlNode: address := document\xml\libxml2\xmlNewTextLen(content len)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -22117,8 +22117,8 @@ document\xml\libxml2\xmlNewTextReaderFilename(input_URI)
 Сохраним адрес, возвращённый `xmlNewTextReaderFilename`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\xmlTextReader: address document\xml\libxml2\xmlNewTextReaderFilename(URI)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlTextReader: address := document\xml\libxml2\xmlNewTextReaderFilename(URI)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -22235,8 +22235,8 @@ document\xml\libxml2\xmlNewTextWriterFilename(input_uri input_compression)
 Сохраним адрес, возвращённый `xmlNewTextWriterFilename`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\xmlTextWriter: address document\xml\libxml2\xmlNewTextWriterFilename(uri compression)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlTextWriter: address := document\xml\libxml2\xmlNewTextWriterFilename(uri compression)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -22575,8 +22575,8 @@ document\xml\libxml2\xmlNodeAddContentLen(input_cur input_content input_len)
 Проверим, успешно ли завершился вызов `xmlNodeAddContentLen`.
 
 ```lm2
-int: status document\xml\libxml2\xmlNodeAddContentLen(cur content len)
-int: succeeded status = 0
+int: status := document\xml\libxml2\xmlNodeAddContentLen(cur content len)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -23769,8 +23769,8 @@ document\xml\libxml2\xmlOutputBufferGetSize(input_out)
 Сравним результат `xmlOutputBufferGetSize` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured document\xml\libxml2\xmlOutputBufferGetSize(givenOut)
-int: atLeast16 measured >= 16
+size_t: measured := document\xml\libxml2\xmlOutputBufferGetSize(givenOut)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -25603,8 +25603,8 @@ document\xml\libxml2\xmlParseFile(input_filename)
 Сохраним адрес, возвращённый `xmlParseFile`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\xmlDoc: address document\xml\libxml2\xmlParseFile(filename)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlDoc: address := document\xml\libxml2\xmlParseFile(filename)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -26613,8 +26613,8 @@ document\xml\libxml2\xmlParseVersionNum(input_ctxt)
 Сохраним адрес, возвращённый `xmlParseVersionNum`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\XML_DEPRECATED_xmlChar: address document\xml\libxml2\xmlParseVersionNum(ctxt)
-int: hasAddress address != 0
+@document\xml\libxml2\XML_DEPRECATED_xmlChar: address := document\xml\libxml2\xmlParseVersionNum(ctxt)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -27830,8 +27830,8 @@ document\xml\libxml2\xmlPatternMaxDepth(input_comp)
 Сравним результат `xmlPatternMaxDepth` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured document\xml\libxml2\xmlPatternMaxDepth(comp)
-int: atLeast16 measured >= 16
+int: measured := document\xml\libxml2\xmlPatternMaxDepth(comp)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -28475,12 +28475,12 @@ include: "../bindings/extensions/scientific_formats_libxml2.lm2"
 LibxmlAttribute:
     return: int
     run:
-        []char: input "<sensor rate='42'/>\0"
-        @document\xml\libxml2\xmlDoc: xmlDocument document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
+        []char: input := "<sensor rate='42'/>\0"
+        @document\xml\libxml2\xmlDoc: xmlDocument := document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
         Standard\assert(xmlDocument != 0)
-        @document\xml\libxml2\xmlNode: root document\xml\xmlDocGetRootElement(xmlDocument)
+        @document\xml\libxml2\xmlNode: root := document\xml\xmlDocGetRootElement(xmlDocument)
         Standard\assert(root != 0 && document\xml\xmlStrEqual(root\name, (cast: (const: @document\xml\libxml2\xmlChar) "sensor")))
-        @document\xml\libxml2\xmlChar: rate document\xml\xmlGetProp(root, (cast: (const: @document\xml\libxml2\xmlChar) "rate"))
+        @document\xml\libxml2\xmlChar: rate := document\xml\xmlGetProp(root, (cast: (const: @document\xml\libxml2\xmlChar) "rate"))
         Standard\assert(rate != 0 && document\xml\xmlStrEqual(rate, (cast: (const: @document\xml\libxml2\xmlChar) "42")))
         LibxmlNative\freeString(rate)
         document\xml\xmlFreeDoc(xmlDocument)
@@ -29437,8 +29437,8 @@ document\xml\libxml2\xmlRegexpCompile(input_regexp)
 Сохраним адрес, возвращённый `xmlRegexpCompile`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\xmlRegexp: address document\xml\libxml2\xmlRegexpCompile(regexp)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlRegexp: address := document\xml\libxml2\xmlRegexpCompile(regexp)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -31349,8 +31349,8 @@ document\xml\libxml2\xmlSAX2GetLineNumber(input_ctx)
 Сравним результат `xmlSAX2GetLineNumber` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured document\xml\libxml2\xmlSAX2GetLineNumber(ctx)
-int: atLeast16 measured >= 16
+int: measured := document\xml\libxml2\xmlSAX2GetLineNumber(ctx)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -33055,8 +33055,8 @@ document\xml\libxml2\xmlSaveToFilename(input_filename input_encoding input_optio
 Сохраним адрес, возвращённый `xmlSaveToFilename`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\xmlSaveCtxt: address document\xml\libxml2\xmlSaveToFilename(filename encoding options)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlSaveCtxt: address := document\xml\libxml2\xmlSaveToFilename(filename encoding options)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -33700,8 +33700,8 @@ document\schema\libxml2\xmlSchemaGetBuiltInType(input_type)
 Сохраним адрес, возвращённый `xmlSchemaGetBuiltInType`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\schema\libxml2\xmlSchemaType: address document\schema\libxml2\xmlSchemaGetBuiltInType(givenType)
-int: hasAddress address != 0
+@document\schema\libxml2\xmlSchemaType: address := document\schema\libxml2\xmlSchemaGetBuiltInType(givenType)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -34415,8 +34415,8 @@ document\schema\libxml2\xmlSchemaSAXUnplug(input_plug)
 Сверим ответ `xmlSchemaSAXUnplug` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed document\schema\libxml2\xmlSchemaSAXUnplug(plug)
-int: matches observed = expected
+int: observed := document\schema\libxml2\xmlSchemaSAXUnplug(plug)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -34779,8 +34779,8 @@ document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(input_ctxt)
 Сохраним адрес, возвращённый `xmlSchemaValidCtxtGetParserCtxt`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\schema\libxml2\xmlParserCtxt: address document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(ctxt)
-int: hasAddress address != 0
+@document\schema\libxml2\xmlParserCtxt: address := document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(ctxt)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -38478,8 +38478,8 @@ document\xml\libxml2\xmlTextReaderGetAttributeNo(input_reader input_no)
 Сохраним адрес, возвращённый `xmlTextReaderGetAttributeNo`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\xmlChar: address document\xml\libxml2\xmlTextReaderGetAttributeNo(reader no)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlChar: address := document\xml\libxml2\xmlTextReaderGetAttributeNo(reader no)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -38657,8 +38657,8 @@ document\xml\libxml2\xmlTextReaderGetParserLineNumber(input_reader)
 Сравним результат `xmlTextReaderGetParserLineNumber` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured document\xml\libxml2\xmlTextReaderGetParserLineNumber(reader)
-int: atLeast16 measured >= 16
+int: measured := document\xml\libxml2\xmlTextReaderGetParserLineNumber(reader)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -40473,8 +40473,8 @@ document\xml\libxml2\xmlTextWriterEndDTD(input_writer)
 Сверим ответ `xmlTextWriterEndDTD` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed document\xml\libxml2\xmlTextWriterEndDTD(writer)
-int: matches observed = expected
+int: observed := document\xml\libxml2\xmlTextWriterEndDTD(writer)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -43702,8 +43702,8 @@ document\xml\libxml2\xmlUTF8Size(input_utf)
 В начале буфера `utf` находится буква «я» в UTF-8. Проверим, сколько байтов занимает первый знак.
 
 ```lm2
-int: bytes document\xml\libxml2\xmlUTF8Size(utf)
-int: twoBytes bytes = 2
+int: bytes := document\xml\libxml2\xmlUTF8Size(utf)
+int: twoBytes := bytes = 2
 ```
 
 Для «я» получим 2. Если функция вернёт −1, использовать результат как длину нельзя.
@@ -44804,8 +44804,8 @@ document\xml\libxml2\xmlValidateNameValue(input_value)
 Сверим ответ `xmlValidateNameValue` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed document\xml\libxml2\xmlValidateNameValue(givenValue)
-int: matches observed = expected
+int: observed := document\xml\libxml2\xmlValidateNameValue(givenValue)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -46057,8 +46057,8 @@ document\xpath\libxml2\xmlXPathCastNodeToNumber(input_node)
 Измерим отклонение результата `xmlXPathCastNodeToNumber` от опорного значения `reference`.
 
 ```lm2
-double: observed document\xpath\libxml2\xmlXPathCastNodeToNumber(givenNode)
-double: difference observed - reference
+double: observed := document\xpath\libxml2\xmlXPathCastNodeToNumber(givenNode)
+double: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -46172,8 +46172,8 @@ document\xpath\libxml2\xmlXPathCastNumberToString(input_val)
 Сохраним адрес, возвращённый `xmlXPathCastNumberToString`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xpath\libxml2\xmlChar: address document\xpath\libxml2\xmlXPathCastNumberToString(val)
-int: hasAddress address != 0
+@document\xpath\libxml2\xmlChar: address := document\xpath\libxml2\xmlXPathCastNumberToString(val)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -47734,8 +47734,8 @@ document\xpath\libxml2\xmlXPathIsInf(input_val)
 Сохраним ответ `xmlXPathIsInf` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-int: flag document\xpath\libxml2\xmlXPathIsInf(val)
+int: matches := 0
+int: flag := document\xpath\libxml2\xmlXPathIsInf(val)
 if: flag
     matches += 1
 ```
@@ -49774,8 +49774,8 @@ document\xpath\libxml2\xmlXPathPopNumber(input_ctxt)
 Измерим отклонение результата `xmlXPathPopNumber` от опорного значения `reference`.
 
 ```lm2
-double: observed document\xpath\libxml2\xmlXPathPopNumber(ctxt)
-double: difference observed - reference
+double: observed := document\xpath\libxml2\xmlXPathPopNumber(ctxt)
+double: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -49818,8 +49818,8 @@ document\xpath\libxml2\xmlXPathPopString(input_ctxt)
 Сохраним адрес, возвращённый `xmlXPathPopString`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xpath\libxml2\xmlChar: address document\xpath\libxml2\xmlXPathPopString(ctxt)
-int: hasAddress address != 0
+@document\xpath\libxml2\xmlChar: address := document\xpath\libxml2\xmlXPathPopString(ctxt)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -50432,8 +50432,8 @@ document\xpath\libxml2\xmlXPathStringEvalNumber(input_str)
 Измерим отклонение результата `xmlXPathStringEvalNumber` от опорного значения `reference`.
 
 ```lm2
-double: observed document\xpath\libxml2\xmlXPathStringEvalNumber(str)
-double: difference observed - reference
+double: observed := document\xpath\libxml2\xmlXPathStringEvalNumber(str)
+double: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -51208,8 +51208,8 @@ document\xml\libxml2\xmlXPtrEval(input_str input_ctx)
 Сохраним адрес, возвращённый `xmlXPtrEval`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\xml\libxml2\xmlXPathObject: address document\xml\libxml2\xmlXPtrEval(str ctx)
-int: hasAddress address != 0
+@document\xml\libxml2\xmlXPathObject: address := document\xml\libxml2\xmlXPtrEval(str ctx)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

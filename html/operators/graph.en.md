@@ -33,7 +33,7 @@ A graph consists of structures, fields and links. These methods locate and compa
 
 | Method | Form | Action |
 | --- | --- | --- |
-| `graph\type` | `type(value)` | Obtain the canonical TypeRef of one whole value. |
+| `graph\type` | `type(x)` | Obtain the `lmx` value from the `type` field of `{type value}`. For a frame variable this is the declared type. |
 
 ### Field types
 
@@ -74,7 +74,7 @@ A graph consists of structures, fields and links. These methods locate and compa
 
 | Form | Action |
 | --- | --- |
-| `object\field` | Select a graph field by name. |
+| `object\field` | Select a field by name. For `int: x := 5` in `S` the full path is `S\int\x`. |
 | `object\[n]field` | Select zero-based occurrence `n` of the name `field`. |
 
 [Paths](../LMX_semantics.en.md#references)
@@ -89,18 +89,23 @@ A graph consists of structures, fields and links. These methods locate and compa
 | `import(@Source)` | Open the source's root constant declarations while retaining the original objects and their parents. |
 | `parent(value)` | Obtain the structural parent, or 0 for a root. |
 | `length(value)` | Obtain the number of immediate Structure fields or Array elements. |
-| `typeof(value)` | Obtain a TypeRef to the canonical system description of the actual type. |
+| `type(var)` | Read the declared type of a frame variable as an `lmx` reference. |
+| `type@(p)` | Follow the entire pointer chain and return the final target type. A null pointer gives `nil`. |
+| `choose(T)` | Select the owner’s branch by the exact full type of its head. `choose(T)(args)` invokes it. |
 | `moveField` | Move an existing field, updating placement and parent while retaining its name. |
 
-Without an explicit argument, `parent()` and `length()` use the current call's DATA. The explicit path `S\length` selects a user field with that name.
+Without an argument, `parent()` and `length()` use the current call’s DATA. The path `S\int\length` selects the field `length` inside `int`.
+
+Primitives, Arrays and pointers have shared descriptors. A user Structure is its own type. `type(@double)` gives `@double` while `type@(@double)` gives `double`. `math\T` names the literal field `T`. `math\choose(T)` selects a branch by the value of `T`. Write `math\choose(type(x))\sqrt(x)` to call a method.
 
 ```lmx
 Original:
-    int: x 5
-    int: y 8
+    int:
+        x := 5
+        y := 8
 
 Copied:
-    copy(@Original)
+    copy(@Original\int)
 ```
 
 `Copied` has new slots containing the addresses of `Original`'s records. Their target objects remain shared.

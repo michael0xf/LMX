@@ -76,8 +76,8 @@
   Проверим, успешно ли завершился вызов `nc_get_att`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_get_att(ncid varid name ip)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_get_att(ncid varid name ip)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1071,8 +1071,8 @@
   Проверим, успешно ли завершился вызов `nc_put_att_text`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_put_att_text(ncid varid name len op)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_put_att_text(ncid varid name len op)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1737,8 +1737,8 @@
   Проверим, успешно ли завершился вызов `nc_inq_attlen`.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_inq_attlen(ncid varid name lenp)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_inq_attlen(ncid varid name lenp)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

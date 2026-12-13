@@ -652,8 +652,8 @@ A node links parents, children and siblings. Insertion and removal change the tr
   Call `dom_nodelist_get_length` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_nodelist_get_length(list length)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_nodelist_get_length(list length)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1171,8 +1171,8 @@ A node links parents, children and siblings. Insertion and removal change the tr
   Call `dom_namednodemap_get_length` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_namednodemap_get_length(map length)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_namednodemap_get_length(map length)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1287,8 +1287,8 @@ A node links parents, children and siblings. Insertion and removal change the tr
   Call `dom_characterdata_get_length` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_characterdata_get_length(cdata length)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_characterdata_get_length(cdata length)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1535,8 +1535,8 @@ A node links parents, children and siblings. Insertion and removal change the tr
   Call `dom_html_base_font_element_set_size` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_base_font_element_set_size(element size)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_base_font_element_set_size(element size)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.

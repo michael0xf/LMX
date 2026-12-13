@@ -189,8 +189,8 @@ A URI specifies addresses and connection options. Create a client or client pool
   Record the answer from `mongoc_uri_get_option_as_bool` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(uri option fallback)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(uri option fallback)
   if: flag
       matches += 1
   ```
@@ -1268,8 +1268,8 @@ A URI specifies addresses and connection options. Create a client or client pool
   Save the address returned by `mongoc_client_get_uri` and check it before accessing the data.
 
   ```lm2
-  const: @db\document\mongo_c_driver\mongoc_uri_t: address db\document\mongo_c_driver\mongoc_client_get_uri(client)
-  int: hasAddress address != 0
+  const: @db\document\mongo_c_driver\mongoc_uri_t: address := db\document\mongo_c_driver\mongoc_client_get_uri(client)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

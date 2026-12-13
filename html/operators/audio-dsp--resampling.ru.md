@@ -62,8 +62,8 @@ Resampling меняет частоту дискретизации. Интерп�
   Измерим отклонение результата `dds_cccf_get_delay_decim` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\dds_cccf_get_delay_decim(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\dds_cccf_get_delay_decim(_q)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -136,8 +136,8 @@ Resampling меняет частоту дискретизации. Интерп�
   Сверим ответ `eqlms_cccf_decim_execute` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\eqlms_cccf_decim_execute(_q _x _y _k)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\eqlms_cccf_decim_execute(_q _x _y _k)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -843,8 +843,8 @@ Resampling меняет частоту дискретизации. Интерп�
   Измерим отклонение результата `msresamp_cccf_get_rate` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\msresamp_cccf_get_rate(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\msresamp_cccf_get_rate(_q)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1241,8 +1241,8 @@ Resampling меняет частоту дискретизации. Интерп�
   Измерим отклонение результата `poly_interp_lagrange` от опорного значения `reference`.
 
   ```lm2
-  double: observed audio\dsp\liquid_dsp\poly_interp_lagrange(_x _y _n _x0)
-  double: difference observed - reference
+  double: observed := audio\dsp\liquid_dsp\poly_interp_lagrange(_x _y _n _x0)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1425,8 +1425,8 @@ Resampling меняет частоту дискретизации. Интерп�
   Сверим ответ `resamp2_cccf_get_delay` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint: observed audio\dsp\liquid_dsp\resamp2_cccf_get_delay(_q)
-  int: matches observed = expected
+  uint: observed := audio\dsp\liquid_dsp\resamp2_cccf_get_delay(_q)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2242,8 +2242,8 @@ Resampling меняет частоту дискретизации. Интерп�
   Измерим отклонение результата `resamp_cccf_get_rate` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\resamp_cccf_get_rate(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\resamp_cccf_get_rate(_q)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -3261,8 +3261,8 @@ Resampling меняет частоту дискретизации. Интерп�
   Измерим отклонение результата `rresamp_cccf_get_rate` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\rresamp_cccf_get_rate(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\rresamp_cccf_get_rate(_q)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

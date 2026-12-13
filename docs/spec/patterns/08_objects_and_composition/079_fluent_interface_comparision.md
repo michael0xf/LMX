@@ -15,24 +15,24 @@
 ```lmx
 Options:
     copy: sys\OPERANDS_TEMPLATE
-    int: count 0
-    int: price 0
+    int: count := 0
+    int: price := 0
     return: @
     withCount:
-        @: target \left
-        target\count := \right
+        @: target := \left
+        target\int\count := \right
         return: target
     withPrice:
-        @: target \left
-        target\price := \right
+        @: target := \left
+        target\int\price := \right
         return: target
 
 Demo:
     return: int
     run:
         import: Options
-        @: options (@Options withCount 3) withPrice 7
-        return: options\count * options\price
+        @: options := (@Options withCount 3) withPrice 7
+        return: options\int\count * options\int\price
 ```
 
 Вызов `Demo\run()`. sys\OPERANDS_TEMPLATE — предоставленный DATA-фрагмент из примера Interpreter; строка copy учитывается. Режим 0 передаёт подготовленные target и число. Каждый setter использует ровно один правый аргумент и возвращает ту же ссылку; скобки явно задают левую группировку.

@@ -1237,8 +1237,8 @@ A button reports activation, while a toggle edits selection state.
   Record the answer from `nk_check_label` and count true results.
 
   ```lm2
-  int: matches 0
-  ui\nuklear\nk_bool: flag ui\nuklear\nk_check_label(inputStructNkContext1 inputCharPtr2 active)
+  int: matches := 0
+  ui\nuklear\nk_bool: flag := ui\nuklear\nk_check_label(inputStructNkContext1 inputCharPtr2 active)
   if: flag
       matches += 1
   ```
@@ -2381,8 +2381,8 @@ A font supplies glyph images and dimensions used to lay out text.
   Save the address returned by `nk_font_default_glyph_ranges` and check it before accessing the data.
 
   ```lm2
-  const: @ui\nuklear\nk_rune: address ui\nuklear\nk_font_default_glyph_ranges()
-  int: hasAddress address != 0
+  const: @ui\nuklear\nk_rune: address := ui\nuklear\nk_font_default_glyph_ranges()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2820,8 +2820,8 @@ Nk_str_len returns the code-point count; nk_str_len_char returns the byte count.
   Compare the result of `nk_str_len` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured ui\nuklear\nk_str_len(inputStructNkStr1)
-  int: atLeast16 measured >= 16
+  int: measured := ui\nuklear\nk_str_len(inputStructNkStr1)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -3024,7 +3024,7 @@ CaptionStorage:
     const: @char: text
     return: int
     run:
-        int: length ui\nuklear\nk_strlen(text)
+        int: length := ui\nuklear\nk_strlen(text)
         return: length + 1
 ```
 
@@ -3320,8 +3320,8 @@ Encoding and decoding connect a byte sequence with a character code point.
   Compare the result of `nk_utf_len` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured ui\nuklear\nk_utf_len(inputCharPtr1 byte_len)
-  int: atLeast16 measured >= 16
+  int: measured := ui\nuklear\nk_utf_len(inputCharPtr1 byte_len)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

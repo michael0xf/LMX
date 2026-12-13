@@ -405,8 +405,8 @@
   Сверим ответ `PQsendClosePortal` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed db\sql\postgresql_libpq\PQsendClosePortal(conn portal)
-  int: matches observed = expected
+  int: observed := db\sql\postgresql_libpq\PQsendClosePortal(conn portal)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -857,12 +857,12 @@
   LibpqConninfo:
       return: int
       run:
-          @char: error 0
-          @db\sql\postgresql_libpq\PQconninfoOption: options db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
-          int: databaseFound 0
-          int: userFound 0
+          @char: error := 0
+          @db\sql\postgresql_libpq\PQconninfoOption: options := db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
+          int: databaseFound := 0
+          int: userFound := 0
           Standard\assert(options != 0 && error = 0)
-          @db\sql\postgresql_libpq\PQconninfoOption: option options
+          @db\sql\postgresql_libpq\PQconninfoOption: option := options
           while: option\keyword != 0
               if: Standard\strcmp(option\keyword, "dbname") = 0
                   databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0
@@ -1103,8 +1103,8 @@
   Сохраним адрес, возвращённый `compileoption_get`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address db\sql\sqlite3\compileoption_get(N)
-  int: hasAddress address != 0
+  const: @char: address := db\sql\sqlite3\compileoption_get(N)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2159,8 +2159,8 @@
   Сохраним адрес, возвращённый `filename_wal`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address db\sql\sqlite3\filename_wal(inputSqlite3Filename1)
-  int: hasAddress address != 0
+  const: @char: address := db\sql\sqlite3\filename_wal(inputSqlite3Filename1)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

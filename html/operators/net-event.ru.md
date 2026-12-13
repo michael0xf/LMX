@@ -76,8 +76,8 @@ Listener следит за входящими подключениями и пе
   Сверим ответ `evconnlistener_enable` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed net\event\libevent\evconnlistener_enable(lev)
-  int: matches observed = expected
+  int: observed := net\event\libevent\evconnlistener_enable(lev)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -168,8 +168,8 @@ Listener следит за входящими подключениями и пе
   Проверим, успешно ли завершился вызов `evutil_closesocket`.
 
   ```lm2
-  int: status net\event\libevent\evutil_closesocket(sock)
-  int: succeeded status = 0
+  int: status := net\event\libevent\evutil_closesocket(sock)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -260,8 +260,8 @@ Listener следит за входящими подключениями и пе
   Сверим ответ `evutil_socket_geterror` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed net\event\libevent\evutil_socket_geterror(sock)
-  int: matches observed = expected
+  int: observed := net\event\libevent\evutil_socket_geterror(sock)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -296,8 +296,8 @@ Listener следит за входящими подключениями и пе
   Сохраним адрес, возвращённый `evconnlistener_new`, и проверим его перед обращением к данным.
 
   ```lm2
-  @net\event\libevent\struct_evconnlistener: address net\event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
-  int: hasAddress address != 0
+  @net\event\libevent\struct_evconnlistener: address := net\event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -440,8 +440,8 @@ Listener следит за входящими подключениями и пе
   Проверим, успешно ли завершился вызов `evutil_make_socket_nonblocking`.
 
   ```lm2
-  int: status net\event\libevent\evutil_make_socket_nonblocking(sock)
-  int: succeeded status = 0
+  int: status := net\event\libevent\evutil_make_socket_nonblocking(sock)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -645,8 +645,8 @@ Listener следит за входящими подключениями и пе
   Проверим, успешно ли завершился вызов `remove_timer`.
 
   ```lm2
-  int: status net\event\libevent\remove_timer(ev)
-  int: succeeded status = 0
+  int: status := net\event\libevent\remove_timer(ev)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -940,8 +940,8 @@ Listener следит за входящими подключениями и пе
   Проверим, успешно ли завершился вызов `evrpc_make_request`.
 
   ```lm2
-  int: status net\event\libevent\evrpc_make_request(ctx)
-  int: succeeded status = 0
+  int: status := net\event\libevent\evrpc_make_request(ctx)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1335,8 +1335,8 @@ Listener следит за входящими подключениями и пе
   Сохраним адрес, возвращённый `evrpc_hook_get_connection`, и проверим его перед обращением к данным.
 
   ```lm2
-  @net\event\libevent\struct_evhttp_connection: address net\event\libevent\evrpc_hook_get_connection(ctx)
-  int: hasAddress address != 0
+  @net\event\libevent\struct_evhttp_connection: address := net\event\libevent\evrpc_hook_get_connection(ctx)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1391,8 +1391,8 @@ Listener следит за входящими подключениями и пе
   Сохраним адрес, возвращённый `evrpc_init`, и проверим его перед обращением к данным.
 
   ```lm2
-  @net\event\libevent\struct_evrpc_base: address net\event\libevent\evrpc_init(server)
-  int: hasAddress address != 0
+  @net\event\libevent\struct_evrpc_base: address := net\event\libevent\evrpc_init(server)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

@@ -329,8 +329,8 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
   Call `dom_html_table_element_get_rows` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_table_element_get_rows(element rows)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_table_element_get_rows(element rows)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -931,8 +931,8 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
   Call `dom_html_table_row_element_get_cells` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_table_row_element_get_cells(element cells)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_table_row_element_get_cells(element cells)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1394,8 +1394,8 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
   Call `dom_html_table_cell_element_get_width` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_table_cell_element_get_width(table_cell width)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_table_cell_element_get_width(table_cell width)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1747,8 +1747,8 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
   Call `dom_html_table_col_element_get_width` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_table_col_element_get_width(table_col width)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_table_col_element_get_width(table_col width)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.

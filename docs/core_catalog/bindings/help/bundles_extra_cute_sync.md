@@ -12,7 +12,7 @@ JobsLeft:
     @os\thread\cute_sync\cute_atomic_int_t: completed
     return: int
     run:
-        int: finished os\thread\cute_sync\cute_atomic_get(completed)
+        int: finished := os\thread\cute_sync\cute_atomic_get(completed)
         return: 50 - finished
 ```
 
@@ -294,8 +294,8 @@ os\thread\cute_sync\cute_cacheline_size()
 Place counters on separate cache lines. Find the fourth counter’s offset from the start of an aligned buffer.
 
 ```lm2
-int: lineBytes os\thread\cute_sync\cute_cacheline_size()
-int: offset lineBytes > 0 ? 3 * lineBytes : 0
+int: lineBytes := os\thread\cute_sync\cute_cacheline_size()
+int: offset := lineBytes > 0 ? 3 * lineBytes : 0
 ```
 
 A 64-byte line yields an offset of 192 bytes. Zero signals that the cache line size was unavailable.
@@ -332,8 +332,8 @@ os\thread\cute_sync\cute_core_count()
 Leave one logical processor for the user interface and use the rest for worker threads.
 
 ```lm2
-int: cores os\thread\cute_sync\cute_core_count()
-int: workers cores > 1 ? cores - 1 : 1
+int: cores := os\thread\cute_sync\cute_core_count()
+int: workers := cores > 1 ? cores - 1 : 1
 ```
 
 Eight processors give seven workers. If only one is available or the count is unknown, use one worker.
@@ -607,8 +607,8 @@ os\thread\cute_sync\cute_ram_size()
 Limit an image cache to one sixteenth of total physical memory.
 
 ```lm2
-int: memoryMB os\thread\cute_sync\cute_ram_size()
-int: cacheMB memoryMB > 0 ? memoryMB / 16 : 0
+int: memoryMB := os\thread\cute_sync\cute_ram_size()
+int: cacheMB := memoryMB > 0 ? memoryMB / 16 : 0
 ```
 
 A report of 8192 MB yields a 512 MB limit. The amount currently free may be smaller.
@@ -777,7 +777,7 @@ include: "../bindings/standard.lm2"
 MoreSystemsCuteSemaphore:
     return: int
     run:
-        os\thread\cute_sync\cute_semaphore_t: slots os\thread\cute_sync\cute_semaphore_create(2)
+        os\thread\cute_sync\cute_semaphore_t: slots := os\thread\cute_sync\cute_semaphore_create(2)
         Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
         Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
         Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)

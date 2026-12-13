@@ -12,8 +12,8 @@ TextHash:
     const: @: bytes
     return: hash\xxhash_modern\XXH_PUREF_XXH32_hash_t
     run:
-        size_t: length 3
-        hash\xxhash_modern\XXH32_hash_t: seed 0
+        size_t: length := 3
+        hash\xxhash_modern\XXH32_hash_t: seed := 0
         return: hash\xxhash_modern\XXH32(bytes length seed)
 ```
 
@@ -142,11 +142,11 @@ include: "../bindings/extensions/xxhash_modern.lm2"
 XxhashCanonical128:
     return: int
     run:
-        []char: name "asset/texture.png"
-        hash\xxhash_modern\XXH128_hash_t: value hash\XXH3_128bits(@name[0] 17)
+        []char: name := "asset/texture.png"
+        hash\xxhash_modern\XXH128_hash_t: value := hash\XXH3_128bits(@name[0] 17)
         XxhashNative\Canonical128: bytes
         hash\XXH128_canonicalFromHash(@bytes value)
-        hash\xxhash_modern\XXH128_hash_t: restored hash\XXH128_hashFromCanonical(@bytes)
+        hash\xxhash_modern\XXH128_hash_t: restored := hash\XXH128_hashFromCanonical(@bytes)
         if: restored\low64 != value\low64 || restored\high64 != value\high64
             return: 1
         if: bytes\digest[0] != ((value\high64 >> 56) & 255)
@@ -373,10 +373,10 @@ include: "../bindings/hash.lm2"
 XxhashBinaryLength:
     return: int
     run:
-        []char: known "abc"
-        []uchar: bytes [97 98 0 99]
-        hash\xxhash_modern\XXH32_hash_t: whole hash\XXH32(@bytes[0] 4 0)
-        hash\xxhash_modern\XXH32_hash_t: prefix hash\XXH32(@bytes[0] 2 0)
+        []char: known := "abc"
+        []uchar: bytes := [97 98 0 99]
+        hash\xxhash_modern\XXH32_hash_t: whole := hash\XXH32(@bytes[0] 4 0)
+        hash\xxhash_modern\XXH32_hash_t: prefix := hash\XXH32(@bytes[0] 2 0)
         if: whole = prefix || hash\XXH32(@known[0] 3 0) != 0x32d153ff
             return: 1
         if: hash\XXH32(@bytes[0] 4 42) = whole
@@ -536,8 +536,8 @@ hash\xxhash_modern\XXH32_createState()
 Save the address returned by `XXH32_createState` and check it before accessing the data.
 
 ```lm2
-@hash\xxhash_modern\XXH_MALLOCF_XXH32_state_t: address hash\xxhash_modern\XXH32_createState()
-int: hasAddress address != 0
+@hash\xxhash_modern\XXH_MALLOCF_XXH32_state_t: address := hash\xxhash_modern\XXH32_createState()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4428,8 +4428,8 @@ hash\xxhash_modern\XXH64_createState()
 Save the address returned by `XXH64_createState` and check it before accessing the data.
 
 ```lm2
-@hash\xxhash_modern\XXH_MALLOCF_XXH64_state_t: address hash\xxhash_modern\XXH64_createState()
-int: hasAddress address != 0
+@hash\xxhash_modern\XXH_MALLOCF_XXH64_state_t: address := hash\xxhash_modern\XXH64_createState()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4522,13 +4522,13 @@ include: "../bindings/hash.lm2"
 XxhashStreamSnapshot:
     return: int
     run:
-        []char: first "first-"
-        []char: second "second"
-        []char: whole "first-second"
-        @hash\xxhash_modern\XXH64_state_t: state hash\XXH64_createState()
+        []char: first := "first-"
+        []char: second := "second"
+        []char: whole := "first-second"
+        @hash\xxhash_modern\XXH64_state_t: state := hash\XXH64_createState()
         if: state = 0
             return: 1
-        int: failed hash\XXH64_reset(state 42) != 0
+        int: failed := hash\XXH64_reset(state 42) != 0
         if: failed = 0
             failed := hash\XXH64_update(state @first[0] 6) != 0
         if: failed = 0

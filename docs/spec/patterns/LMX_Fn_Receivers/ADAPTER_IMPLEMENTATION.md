@@ -64,20 +64,11 @@ The builder must reuse ordinary call preparation, not create a second expanded e
 
 ### DATA activation identity and lexical ancestors
 
-`D = parent(C)` is the actual DATA of the entered CODE, including `D = 0`.
-Graph identity and activation identity are separate. A call reuses an already
-active frame of its exact DATA owner; otherwise it creates a DATA frame. Methods
-with that same DATA and recursive calls share its places. Each CODE entry has
-separate locals, control, cleanup and result.
+The graph identifies a DATA declaration. Each entry creates its own frame places for those formals, even for recursive calls or siblings using the same header. An explicit actual populates the callee's place. An omitted input can obtain a visible previous value under the ordinary autofill rules. Either way, assigning the callee's own input changes its local place. A free lexical name resolves to the live place of the declaring outer frame.
 
-Every entry performs full actual evaluation, expression grouping, binding, admission
-and required checks. Explicit actuals update shared DATA places in the
-namespace/frame, not fields of the raw source graph; an omitted
-actual keeps a ready retained value without replaying its source default.
-Uninitialized or still-unreceived positions follow the ordinary default and
-dynamic rules on demand. Writes remain visible to the suspended caller directly;
-there is no restore/copy-back phase. An old value needed after a nested call must
-be saved explicitly in a CODE local before that call.
+A caller with `x = 5` keeps that value after a sibling assigns `x := 10` to its own formal, with or without an explicit actual. A nested method without an `x` declaration writes the enclosing `x` and the caller observes 10. An explicit pointer can still designate a shared target. The initializer in the graph remains unchanged unless code writes to a graph place.
+
+`required` checks explicit supply to this invocation during DATA admission or when the statement is reached in CODE. Autofill cannot satisfy that check. A declared but omitted operator side receives fresh `nil`.
 
 When a call enters CODE in deeper DATA, it retains the active frames of the
 callee's strict lexical DATA ancestors at any depth. An external lexical field
@@ -97,13 +88,7 @@ frame capability. [Normative DATA-frame rule](../../LMX_semantics.en.md#retained
 
 ### Callback reentry and explicit CODE locals
 
-The common nesting rule reuses the active frame through the current CODE level
-and deeper calls, except the part local to each CODE entry. DATA retention is a
-case of that rule. A callback may enter the same helper with another `state`,
-`frame`, input Array or operation. Those explicit actuals update its shared
-DATA places in the namespace/frame. The suspended helper must therefore keep
-the references and scalar loop controls it needs after that callback in its
-own CODE locals. It must not expect old formals to be restored on return.
+A callback can enter the same helper with another `state`, `frame`, input Array or operation. These arguments are local to its frame. A nested write through a shared pointer can affect the suspended caller through the pointed-to object.
 
 The algorithms now make these reads explicit. For example, `FxLazyEngine`
 retains `activeState` and `activeFrame`, so a nested invocation of another
@@ -170,7 +155,7 @@ A predicate needs to be able to read one accepted target input without forcing i
 
 The kernel provider must support the place entry through its existing preparation mechanism, preserving demanded reads, ordinary receiving admission, selected place ownership, omission and lifetime. This remains [pending integration gate PA01](tests/ADAPTER_ACCEPTANCE.md#place-actual-integration), not a behavior established by these LMX records. No new public operation or lazy Array type is introduced. A source or actual containing a declaration Structure keeps that structural value and the accepted-form/body execution contract; it does not bypass admission to a primitive input by executing its initializer.
 
-Place ownership follows the ordinary exact-DATA-owner rule and admission. Under the required provider contract, a demanded place read may compute the target default once, while an ignored place entry does not compute it. Passing a value to a different DATA owner does not by itself alias the source input. If predicate and source use the same already active DATA owner, they use those same frame places directly; shared reference targets and explicitly chosen transparent bindings likewise retain their ordinary write rules.
+A demanded place read may compute the target default once. Ignoring a place leaves it unevaluated. Even under the same header the predicate receives its own inputs. Explicitly shared reference targets and transparent bindings retain their ordinary write rules.
 
 `guard` and `contract` therefore share one prepared source call with pre/body/post observation. A rejected precondition never enters the source body. A successful precondition can demand an input; the body later sees that same selected input state. Postconditions run after the body and receive its real result as one additional ready actual, if the source has a result. Previously ready primitive actuals retain their received values for pre/post observation, as in the earlier vector implementation; an assignment to F's own formal does not rewrite that input record. Reference targets remain shared. For a newly supported omitted/deferred input, ordinary demand occurs through its selected source declaration; the wrapper does not compute a hypothetical initial value before a body assignment merely to manufacture an old snapshot.
 

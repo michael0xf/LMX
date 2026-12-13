@@ -949,8 +949,8 @@ A path locates a file relative to a current directory, root or selected storage.
   Record the answer from `RemovePath` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag fs\sdl\RemovePath(path)
+  int: matches := 0
+  native_bool: flag := fs\sdl\RemovePath(path)
   if: flag
       matches += 1
   ```
@@ -1243,8 +1243,8 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   Record the answer from `CreateDirectory` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag fs\sdl\CreateDirectory(path)
+  int: matches := 0
+  native_bool: flag := fs\sdl\CreateDirectory(path)
   if: flag
       matches += 1
   ```
@@ -2292,8 +2292,8 @@ Opening associates a path and access mode with a handle. Files, directories and 
   Record the answer from `CloseStorage` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag fs\sdl\CloseStorage(storage)
+  int: matches := 0
+  native_bool: flag := fs\sdl\CloseStorage(storage)
   if: flag
       matches += 1
   ```
@@ -3434,8 +3434,8 @@ Track the actual number of bytes read, which can be less than requested. Seeking
   Record the answer from `StorageReady` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag fs\sdl\StorageReady(storage)
+  int: matches := 0
+  native_bool: flag := fs\sdl\StorageReady(storage)
   if: flag
       matches += 1
   ```
@@ -4019,7 +4019,7 @@ ReadThreeBytes:
     @: buffer
     return: fs\spiffs\s32_t
     run:
-        fs\spiffs\s32_t: count 3
+        fs\spiffs\s32_t: count := 3
         return: fs\spiffs\SPIFFS_read(filesystem file buffer count)
 ```
 
@@ -4043,7 +4043,7 @@ ReadShortFile:
     @fs\fatfs\UINT: bytesRead
     return: fs\fatfs\FRESULT
     run:
-        fs\fatfs\UINT: capacity 4
+        fs\fatfs\UINT: capacity := 4
         return: fs\fatfs\f_read(file buffer capacity bytesRead)
 ```
 
@@ -4086,8 +4086,8 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   Record the answer from `CopyFile` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag fs\sdl\CopyFile(oldpath newpath)
+  int: matches := 0
+  native_bool: flag := fs\sdl\CopyFile(oldpath newpath)
   if: flag
       matches += 1
   ```
@@ -4334,8 +4334,8 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
           [512]uint8_t: work
           [6]char: output
           Standard\memset(@output[0], 0, 6)
-          @: descriptors Standard\malloc(4096)
-          @: cache Standard\malloc(4096)
+          @: descriptors := Standard\malloc(4096)
+          @: cache := Standard\malloc(4096)
           Standard\assert(descriptors != 0 && cache != 0)
           Standard\memset(@filesystem, 0, sizeof(filesystem))
           Standard\memset(@options, 0, sizeof(options))
@@ -4860,7 +4860,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
           [4096]uint8_t: work
           [6]char: output
           Standard\memset(@output[0], 0, 6)
-          uint: transferred 0
+          uint: transferred := 0
           options\fmt := FatfsNative\FM_FAT() | FatfsNative\FM_SFD()
           FatfsNative\resetMemoryDisk()
           Standard\assert(fs\f_mkfs("0:", @options, @work[0], 4096) = FatfsNative\FR_OK())
@@ -5836,9 +5836,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
   A table of 32 page indices is available for a 4,096-byte file region. Check its capacity before filling it.
 
   ```lm2
-  fs\spiffs\u32_t: byteCount 4096
-  fs\spiffs\s32_t: entries fs\spiffs\SPIFFS_bytes_to_ix_map_entries(volume byteCount)
-  int: fits entries > 0 && entries <= 32
+  fs\spiffs\u32_t: byteCount := 4096
+  fs\spiffs\s32_t: entries := fs\spiffs\SPIFFS_bytes_to_ix_map_entries(volume byteCount)
+  int: fits := entries > 0 && entries <= 32
   ```
 
   The calculation accounts for page size and a possible offset within the first page. If `fits` is 1, the table has enough entries.
@@ -6426,8 +6426,8 @@ CrcState:
     const: @: bytes
     return: uint32_t
     run:
-        uint32_t: initial 0xFFFFFFFF
-        size_t: count 9
+        uint32_t: initial := 0xFFFFFFFF
+        size_t: count := 9
         return: fs\littlefs\lfs_crc(initial bytes count)
 ```
 

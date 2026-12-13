@@ -134,7 +134,7 @@ matching(r'^(?:QUOTE|EVAL|DEFMACRO|MACROLET|MACROEXPAND|MACROEXPAND-1|MACRO-FUNC
          'Prepared callable adaptation does not implement arbitrary macroexpansion. Original occurrences retain their source context; raw evaluation and lexical macro environments keep separate contracts. L03.')
 matching(r'^(?:TYPE|TYPEP|TYPE-OF|SUBTYPEP|DEFTYPE|THE|COERCE|SATISFIES|BOOLEAN|T|STRUCTURE|DEFSTRUCT|CONSTANTP|EQ|EQL|EQUAL|EQUALP)$',
          'types equality and structures', 'native_with_limits',
-         'complete requirement / satisfies / sys\\typeof / ordinary Structure / explicit same callback',
+         'complete requirement / satisfies / type / ordinary Structure / explicit same callback',
          'Full LMX types and identity are native. Four CL equality predicates differ; choose an explicit comparator and do not replace deep/case/numeric equality indiscriminately.')
 matching(r'^(?:COMPILE|COMPILE-FILE|COMPILE-FILE-PATHNAME|COMPILED-FUNCTION|COMPILED-FUNCTION-P|COMPILATION-SPEED|EVAL-WHEN|LOAD-TIME-VALUE|DECLAIM|DECLARE|DECLARATION|PROCLAIM|DYNAMIC-EXTENT|INLINE|NOTINLINE|FTYPE|IGNORE|IGNORABLE|OPTIMIZE|DEBUG|SAFETY|SPEED|SPACE|LOCALLY|WITH-COMPILATION-UNIT|MAKE-LOAD-FORM|MAKE-LOAD-FORM-SAVING-SLOTS|LOAD|PROVIDE|REQUIRE)$',
          'compilation and system construction', 'profile_or_metadata',

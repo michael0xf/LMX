@@ -4021,511 +4021,511 @@ astro:
         erfa_none_empty_to_int :: astro\erfa\none\empty_to_int
         erfa_ref_double_dpsibi_depsbi_dra_to_void :: astro\erfa\ref_double\dpsibi_depsbi_dra_to_void
         erfa_ref_ref_eraLEAPSECOND_leapseconds_to_int :: astro\erfa\ref_ref_eraLEAPSECOND\leapseconds_to_int
-        @erfa_mixed_int_double_ref_char_int_array_4_parameter_ndp_angle_sign_idmsf_to_void: eraA2af astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_angle_sign_idmsf_to_void\eraA2af
-        @erfa_mixed_int_double_ref_char_int_array_4_parameter_ndp_angle_sign_ihmsf_to_void: eraA2tf astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_angle_sign_ihmsf_to_void\eraA2tf
-        @erfa_mixed_double_array_3_parameter_double_array_3_parameter_double_d132a216da45: eraAb astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_double_doubl_93aa9497a46f\pnat_v_s_bm1_ppr_to_void\eraAb
-        @erfa_mixed_double_double_double_ref_double_ref_double_az_el_phi_ha_dec_to_void: eraAe2hd astro\erfa\mixed_double_double_double_ref_double_ref_double\az_el_phi_ha_dec_to_void\eraAe2hd
-        @erfa_mixed_char_int_int_double_ref_double_s_ideg_iamin_asec_rad_to_int: eraAf2a astro\erfa\mixed_char_int_int_double_ref_double\s_ideg_iamin_asec_rad_to_int\eraAf2a
-        @erfa_double_a: eraAnp astro\erfa\double\a\eraAnp
-        @erfa_double_a: eraAnpm astro\erfa\double\a\eraAnpm
-        @erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_c0eba7c4582d: eraApcg astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_parameter_ref_eraASTROM\date1_date2_ebpv_ehp_astrom_to_void\eraApcg
-        @erfa_mixed_double_double_ref_eraASTROM_date1_date2_astrom_to_void: eraApcg13 astro\erfa\mixed_double_double_ref_eraASTROM\date1_date2_astrom_to_void\eraApcg13
-        @erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_62bcdcd8e8ec: eraApci astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_8afc87e20d8d\date1_date2_ebpv_ehp_x_y_s_astrom_to_void\eraApci
-        @erfa_mixed_double_double_ref_eraASTROM_ref_double_date1_date2_astrom_eo_to_void: eraApci13 astro\erfa\mixed_double_double_ref_eraASTROM_ref_double\date1_date2_astrom_eo_to_void\eraApci13
-        @erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_1f030492a3e7: eraApco astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_055611415c04\date1_date2_ebpv_ehp_x_y_s_theta_elong_phi_hm_xp_yp_sp_refa_refb_astrom_to_void\eraApco
-        @erfa_mixed_double_double_double_double_double_double_double_double_d_4fa5242deb18: eraApco13 astro\erfa\mixed_double_double_double_double_double_double_double_double_double_a19ab8a73c1d\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_eo_to_int\eraApco13
-        @erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_896cd7256860: eraApcs astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_1de953b4a0bc\date1_date2_pv_ebpv_ehp_astrom_to_void\eraApcs
-        @erfa_mixed_double_double_double_array_2_by_3_parameter_ref_eraASTROM_0b9a30344c2b: eraApcs13 astro\erfa\mixed_double_double_double_array_2_by_3_parameter_ref_eraASTROM\date1_date2_pv_astrom_to_void\eraApcs13
-        @erfa_mixed_double_ref_eraASTROM_theta_astrom_to_void: eraAper astro\erfa\mixed_double_ref_eraASTROM\theta_astrom_to_void\eraAper
-        @erfa_mixed_double_double_ref_eraASTROM_ut11_ut12_astrom_to_void: eraAper13 astro\erfa\mixed_double_double_ref_eraASTROM\ut11_ut12_astrom_to_void\eraAper13
-        @erfa_mixed_double_double_double_double_double_double_double_double_d_dac49c184d8b: eraApio astro\erfa\mixed_double_double_double_double_double_double_double_double_double_ref_eraASTROM\sp_theta_elong_phi_hm_xp_yp_refa_refb_astrom_to_void\eraApio
-        @erfa_mixed_double_double_double_double_double_double_double_double_d_8519766e8983: eraApio13 astro\erfa\mixed_double_double_double_double_double_double_double_double_double_ffa546d500d2\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_to_int\eraApio13
-        @erfa_mixed_double_double_double_double_double_double_double_double_r_5025cab48037: eraAtcc13 astro\erfa\mixed_double_double_double_double_double_double_double_double_ref_double_ref_double\rc_dc_pr_pd_px_rv_date1_date2_ra_da_to_void\eraAtcc13
-        @erfa_mixed_double_double_double_double_double_double_ref_eraASTROM_r_ff2fd2ef59a4: eraAtccq astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ra_da_to_void\eraAtccq
-        @erfa_mixed_double_double_double_double_double_double_double_double_r_f0c56a950428: eraAtci13 astro\erfa\mixed_double_double_double_double_double_double_double_double_ref_do_9fa0ab9f66c6\rc_dc_pr_pd_px_rv_date1_date2_ri_di_eo_to_void\eraAtci13
-        @erfa_mixed_double_double_double_double_double_double_ref_eraASTROM_r_cf8252bcb162: eraAtciq astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ri_di_to_void\eraAtciq
-        @erfa_mixed_double_double_double_double_double_double_ref_eraASTROM_i_da4a75cc237e: eraAtciqn astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_int_er_32a19a58f330\rc_dc_pr_pd_px_rv_astrom_n_b_ri_di_to_void\eraAtciqn
-        @erfa_mixed_double_double_ref_eraASTROM_ref_double_ref_double_rc_dc_astrom_ri_di_to_void: eraAtciqz astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_astrom_ri_di_to_void\eraAtciqz
-        @erfa_mixed_double_double_double_double_double_double_double_double_d_e8621520f7d2: eraAtco13 astro\erfa\mixed_double_double_double_double_double_double_double_double_double_f285975f640e\rc_dc_pr_pd_px_rv_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ao_200e0ed78e2b\eraAtco13
-        @erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_e18cd29ff3af: eraAtic13 astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double\ri_di_date1_date2_rc_dc_eo_to_void\eraAtic13
-        @erfa_mixed_double_double_ref_eraASTROM_ref_double_ref_double_ri_di_astrom_rc_dc_to_void: eraAticq astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double\ri_di_astrom_rc_dc_to_void\eraAticq
-        @erfa_mixed_double_double_ref_eraASTROM_int_eraLDBODY_array_ref_doubl_b13406f03fa5: eraAticqn astro\erfa\mixed_double_double_ref_eraASTROM_int_eraLDBODY_array_ref_double_ref_double\ri_di_astrom_n_b_rc_dc_to_void\eraAticqn
-        @erfa_mixed_double_double_double_double_double_double_double_double_d_70a8d3a8058b: eraAtio13 astro\erfa\mixed_double_double_double_double_double_double_double_double_double_a13186cb1a7d\ri_di_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_aob_zob_hob_dob_rob_to_int\eraAtio13
-        @erfa_mixed_double_double_ref_eraASTROM_ref_double_ref_double_ref_dou_37c23a0466b8: eraAtioq astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double_ref_double_ref_double_ref_double\ri_di_astrom_aob_zob_hob_dob_rob_to_void\eraAtioq
-        @erfa_mixed_const_char_ptr_double_double_double_double_double_double_d66788511fb6: eraAtoc13 astro\erfa\mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_rc_dc_to_int\eraAtoc13
-        @erfa_mixed_const_char_ptr_double_double_double_double_double_double_4e801e4b080c: eraAtoi13 astro\erfa\mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ri_di_to_int\eraAtoi13
-        @erfa_mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_a5256ae7a90f: eraAtoiq astro\erfa\mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_double\type_ob1_ob2_astrom_ri_di_to_void\eraAtoiq
-        @erfa_ref_double_dpsibi_depsbi_dra_to_void: eraBi00 astro\erfa\ref_double\dpsibi_depsbi_dra_to_void\eraBi00
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_0761c0ae2640: eraBp00 astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp00
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_0761c0ae2640: eraBp06 astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp06
-        @erfa_mixed_double_array_3_by_3_parameter_ref_double_ref_double_rbpn_x_y_to_void: eraBpn2xy astro\erfa\mixed_double_array_3_by_3_parameter_ref_double_ref_double\rbpn_x_y_to_void\eraBpn2xy
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i00a astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00a
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i00b astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00b
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i06a astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i06a
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_4c7a9e5ddbef: eraC2ibpn astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_3_parameter\date1_date2_rbpn_rc2i_to_void\eraC2ibpn
-        @erfa_mixed_double_double_double_double_double_array_3_by_3_parameter_20505b5cc0fb: eraC2ixy astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\date1_date2_x_y_rc2i_to_void\eraC2ixy
-        @erfa_mixed_double_double_double_double_array_3_by_3_parameter_x_y_s_rc2i_to_void: eraC2ixys astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\x_y_s_rc2i_to_void\eraC2ixys
-        @erfa_mixed_double_array_3_parameter_ref_double_ref_double_p_theta_phi_to_void: eraC2s astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double\p_theta_phi_to_void\eraC2s
-        @erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t00a astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00a
-        @erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t00b astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00b
-        @erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t06a astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t06a
-        @erfa_mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_b084c2ae6dc1: eraC2tcio astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rc2i_era_rpom_rc2t_to_void\eraC2tcio
-        @erfa_mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_63e21593168d: eraC2teqx astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rbpn_gst_rpom_rc2t_to_void\eraC2teqx
-        @erfa_mixed_double_double_double_double_double_double_double_double_d_f8778359c493: eraC2tpe astro\erfa\mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c\tta_ttb_uta_utb_dpsi_deps_xp_yp_rc2t_to_void\eraC2tpe
-        @erfa_mixed_double_double_double_double_double_double_double_double_d_3fdf860d918c: eraC2txy astro\erfa\mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c\tta_ttb_uta_utb_x_y_xp_yp_rc2t_to_void\eraC2txy
-        @erfa_mixed_int_int_int_ref_double_ref_double_iy_im_id_djm0_djm: eraCal2jd astro\erfa\mixed_int_int_int_ref_double_ref_double\iy_im_id_djm0_djm\eraCal2jd
-        @erfa_double_array_3_parameter_pc_to_void: eraCp astro\erfa\double_array_3_parameter\pc_to_void\eraCp
-        @erfa_double_array_2_by_3_parameter_pv_c_to_void: eraCpv astro\erfa\double_array_2_by_3_parameter\pv_c_to_void\eraCpv
-        @erfa_double_array_3_by_3_parameter_rc_to_void: eraCr astro\erfa\double_array_3_by_3_parameter\rc_to_void\eraCr
-        @erfa_mixed_const_char_ptr_int_double_double_ref_int_ref_int_ref_int_f8bb3e3f0f57: eraD2dtf astro\erfa\mixed_const_char_ptr_int_double_double_ref_int_ref_int_ref_int_int_array_4_parameter\scale_ndp_d1_d2_iy_im_id_ihmsf_to_int\eraD2dtf
-        @erfa_mixed_int_double_ref_char_int_array_4_parameter_ndp_days_sign_ihmsf_to_void: eraD2tf astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_days_sign_ihmsf_to_void\eraD2tf
-        @erfa_mixed_int_int_int_double_ref_double_iy_im_id_fd_deltat: eraDat astro\erfa\mixed_int_int_int_double_ref_double\iy_im_id_fd_deltat\eraDat
-        @erfa_double_date1_date2_ut_elong_u_v: eraDtdb astro\erfa\double\date1_date2_ut_elong_u_v\eraDtdb
-        @erfa_mixed_const_char_ptr_int_int_int_int_int_double_ref_double_ref_9e1d0aa88b74: eraDtf2d astro\erfa\mixed_const_char_ptr_int_int_int_int_int_double_ref_double_ref_double\scale_iy_im_id_ihr_imn_sec_d1_d2_to_int\eraDtf2d
-        @erfa_mixed_double_double_double_double_ref_double_ref_double_date1_d_de9bab920141: eraEceq06 astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dl_db_dr_dd_to_void\eraEceq06
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rm_to_void: eraEcm06 astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rm_to_void\eraEcm06
-        @erfa_double_date1_date2_epsa_dpsi: eraEe00 astro\erfa\double\date1_date2_epsa_dpsi\eraEe00
-        @erfa_double_date1_date2: eraEe00a astro\erfa\double\date1_date2\eraEe00a
-        @erfa_double_date1_date2: eraEe00b astro\erfa\double\date1_date2\eraEe00b
-        @erfa_double_date1_date2: eraEe06a astro\erfa\double\date1_date2\eraEe06a
-        @erfa_double_date1_date2: eraEect00 astro\erfa\double\date1_date2\eraEect00
-        @erfa_mixed_int_ref_double_ref_double_naf: eraEform astro\erfa\mixed_int_ref_double_ref_double\naf\eraEform
-        @erfa_double_date1_date2: eraEo06a astro\erfa\double\date1_date2\eraEo06a
-        @erfa_mixed_double_array_3_by_3_parameter_double_rnpb_s_to_double: eraEors astro\erfa\mixed_double_array_3_by_3_parameter_double\rnpb_s_to_double\eraEors
-        @erfa_double_dj1_dj2: eraEpb astro\erfa\double\dj1_dj2\eraEpb
-        @erfa_mixed_double_ref_double_ref_double_epb_djm0_djm_to_void: eraEpb2jd astro\erfa\mixed_double_ref_double_ref_double\epb_djm0_djm_to_void\eraEpb2jd
-        @erfa_double_dj1_dj2: eraEpj astro\erfa\double\dj1_dj2\eraEpj
-        @erfa_mixed_double_ref_double_ref_double_epj_djm0_djm_to_void: eraEpj2jd astro\erfa\mixed_double_ref_double_ref_double\epj_djm0_djm_to_void\eraEpj2jd
-        @erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_49616c9aa6e3: eraEpv00 astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\date1_date2_pvh_pvb_to_int\eraEpv00
-        @erfa_mixed_double_double_double_double_ref_double_ref_double_date1_d_82e95f54ab35: eraEqec06 astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dr_dd_dl_db_to_void\eraEqec06
-        @erfa_double_date1_date2: eraEqeq94 astro\erfa\double\date1_date2\eraEqeq94
-        @erfa_double_dj1_dj2: eraEra00 astro\erfa\double\dj1_dj2\eraEra00
-        @erfa_double_t: eraFad03 astro\erfa\double\t\eraFad03
-        @erfa_double_t: eraFae03 astro\erfa\double\t\eraFae03
-        @erfa_double_t: eraFaf03 astro\erfa\double\t\eraFaf03
-        @erfa_double_t: eraFaju03 astro\erfa\double\t\eraFaju03
-        @erfa_double_t: eraFal03 astro\erfa\double\t\eraFal03
-        @erfa_double_t: eraFalp03 astro\erfa\double\t\eraFalp03
-        @erfa_double_t: eraFama03 astro\erfa\double\t\eraFama03
-        @erfa_double_t: eraFame03 astro\erfa\double\t\eraFame03
-        @erfa_double_t: eraFane03 astro\erfa\double\t\eraFane03
-        @erfa_double_t: eraFaom03 astro\erfa\double\t\eraFaom03
-        @erfa_double_t: eraFapa03 astro\erfa\double\t\eraFapa03
-        @erfa_double_t: eraFasa03 astro\erfa\double\t\eraFasa03
-        @erfa_double_t: eraFaur03 astro\erfa\double\t\eraFaur03
-        @erfa_double_t: eraFave03 astro\erfa\double\t\eraFave03
-        @erfa_mixed_double_double_double_double_double_double_ref_double_ref_f20a833b872b: eraFk425 astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r1950_d1950_dr1950_dd1950_p1950_v1950_r2000_d2000_dr2000_dd2000_p2000_v2000_to_void\eraFk425
-        @erfa_mixed_double_double_double_ref_double_ref_double_r1950_d1950_be_00241baaf723: eraFk45z astro\erfa\mixed_double_double_double_ref_double_ref_double\r1950_d1950_bepoch_r2000_d2000_to_void\eraFk45z
-        @erfa_mixed_double_double_double_double_double_double_ref_double_ref_eb80404a226d: eraFk524 astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r2000_d2000_dr2000_dd2000_p2000_v2000_r1950_d1950_dr1950_dd1950_p1950_v1950_to_void\eraFk524
-        @erfa_mixed_double_double_double_double_double_double_ref_double_ref_a191815a98f9: eraFk52h astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r5_d5_dr5_dd5_px5_rv5_rh_dh_drh_ddh_pxh_rvh_to_void\eraFk52h
-        @erfa_mixed_double_double_double_ref_double_ref_double_ref_double_ref_a0cf2f796539: eraFk54z astro\erfa\mixed_double_double_double_ref_double_ref_double_ref_double_ref_double\r2000_d2000_bepoch_r1950_d1950_dr1950_dd1950_to_void\eraFk54z
-        @erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_r5h_s5h_to_void: eraFk5hip astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter\r5h_s5h_to_void\eraFk5hip
-        @erfa_mixed_double_double_double_double_ref_double_ref_double_r5_d5_d_0dbc76bc9acf: eraFk5hz astro\erfa\mixed_double_double_double_double_ref_double_ref_double\r5_d5_date1_date2_rh_dh_to_void\eraFk5hz
-        @erfa_mixed_double_double_double_double_double_array_3_by_3_parameter_cfa13b188190: eraFw2m astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\gamb_phib_psi_eps_r_to_void\eraFw2m
-        @erfa_mixed_double_double_double_double_ref_double_ref_double_gamb_ph_0d9c67d006aa: eraFw2xy astro\erfa\mixed_double_double_double_double_ref_double_ref_double\gamb_phib_psi_eps_x_y_to_void\eraFw2xy
-        @erfa_mixed_double_double_ref_double_ref_double_dl_db_dr_dd_to_void: eraG2icrs astro\erfa\mixed_double_double_ref_double_ref_double\dl_db_dr_dd_to_void\eraG2icrs
-        @erfa_mixed_int_double_array_3_parameter_ref_double_ref_double_ref_do_651d9c0912d9: eraGc2gd astro\erfa\mixed_int_double_array_3_parameter_ref_double_ref_double_ref_double\n_xyz_elong_phi_height\eraGc2gd
-        @erfa_mixed_double_double_double_array_3_parameter_ref_double_ref_dou_6caae977672a: eraGc2gde astro\erfa\mixed_double_double_double_array_3_parameter_ref_double_ref_double_ref_double\a_f_xyz_elong_phi_height_to_int\eraGc2gde
-        @erfa_mixed_int_double_double_double_double_array_3_parameter_n_elong_phi_height_xyz: eraGd2gc astro\erfa\mixed_int_double_double_double_double_array_3_parameter\n_elong_phi_height_xyz\eraGd2gc
-        @erfa_mixed_double_double_double_double_double_double_array_3_paramet_e3087e59e69e: eraGd2gce astro\erfa\mixed_double_double_double_double_double_double_array_3_parameter\a_f_elong_phi_height_xyz_to_int\eraGd2gce
-        @erfa_ref_ref_eraLEAPSECOND_leapseconds_to_int: eraGetLeapSeconds astro\erfa\ref_ref_eraLEAPSECOND\leapseconds_to_int\eraGetLeapSeconds
-        @erfa_double_uta_utb_tta_ttb: eraGmst00 astro\erfa\double\uta_utb_tta_ttb\eraGmst00
-        @erfa_double_uta_utb_tta_ttb: eraGmst06 astro\erfa\double\uta_utb_tta_ttb\eraGmst06
-        @erfa_double_dj1_dj2: eraGmst82 astro\erfa\double\dj1_dj2\eraGmst82
-        @erfa_double_uta_utb_tta_ttb: eraGst00a astro\erfa\double\uta_utb_tta_ttb\eraGst00a
-        @erfa_double_uta_utb: eraGst00b astro\erfa\double\uta_utb\eraGst00b
-        @erfa_mixed_double_double_double_double_double_array_3_by_3_parameter_f1a22496f0f9: eraGst06 astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\uta_utb_tta_ttb_rnpb\eraGst06
-        @erfa_double_uta_utb_tta_ttb: eraGst06a astro\erfa\double\uta_utb_tta_ttb\eraGst06a
-        @erfa_double_uta_utb: eraGst94 astro\erfa\double\uta_utb\eraGst94
-        @erfa_mixed_double_double_double_double_double_double_ref_double_ref_f99c7bdf78eb: eraH2fk5 astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\rh_dh_drh_ddh_pxh_rvh_r5_d5_dr5_dd5_px5_rv5_to_void\eraH2fk5
-        @erfa_mixed_double_double_double_ref_double_ref_double_ha_dec_phi_az_el_to_void: eraHd2ae astro\erfa\mixed_double_double_double_ref_double_ref_double\ha_dec_phi_az_el_to_void\eraHd2ae
-        @erfa_double_ha_dec_phi: eraHd2pa astro\erfa\double\ha_dec_phi\eraHd2pa
-        @erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_3da418f1d16e: eraHfk5z astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double_ref_double\rh_dh_date1_date2_r5_d5_dr5_dd5_to_void\eraHfk5z
-        @erfa_mixed_double_double_ref_double_ref_double_dr_dd_dl_db_to_void: eraIcrs2g astro\erfa\mixed_double_double_ref_double_ref_double\dr_dd_dl_db_to_void\eraIcrs2g
-        @erfa_double_array_3_by_3_parameter_r_to_void: eraIr astro\erfa\double_array_3_by_3_parameter\r_to_void\eraIr
-        @erfa_mixed_double_double_ref_int_ref_int_ref_int_ref_double_dj1_dj2_iy_im_id_fd_to_int: eraJd2cal astro\erfa\mixed_double_double_ref_int_ref_int_ref_int_ref_double\dj1_dj2_iy_im_id_fd_to_int\eraJd2cal
-        @erfa_mixed_int_double_double_int_array_4_parameter_ndp_dj1_dj2_iymdf: eraJdcalf astro\erfa\mixed_int_double_double_int_array_4_parameter\ndp_dj1_dj2_iymdf\eraJdcalf
-        @erfa_mixed_double_double_array_3_parameter_double_array_3_parameter_a4da7fa94e9d: eraLd astro\erfa\mixed_double_double_array_3_parameter_double_array_3_parameter_doubl_6cab40351d59\bm_p_q_e_em_dlim_p1_to_void\eraLd
-        @erfa_mixed_int_eraLDBODY_array_double_array_3_parameter_double_array_f69d76c03118: eraLdn astro\erfa\mixed_int_eraLDBODY_array_double_array_3_parameter_double_array_3_pa_0195c76efdab\n_b_ob_sc_sn_to_void\eraLdn
-        @erfa_mixed_double_array_3_parameter_double_array_3_parameter_double_e4a58012fc21: eraLdsun astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_double_double_array_3_parameter\p_e_em_p1_to_void\eraLdsun
-        @erfa_mixed_double_double_double_ref_double_ref_double_epj_dl_db_dr_dd_to_void: eraLteceq astro\erfa\mixed_double_double_double_ref_double_ref_double\epj_dl_db_dr_dd_to_void\eraLteceq
-        @erfa_mixed_double_double_array_3_by_3_parameter_epj_rm_to_void: eraLtecm astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rm_to_void\eraLtecm
-        @erfa_mixed_double_double_double_ref_double_ref_double_epj_dr_dd_dl_db_to_void: eraLteqec astro\erfa\mixed_double_double_double_ref_double_ref_double\epj_dr_dd_dl_db_to_void\eraLteqec
-        @erfa_mixed_double_double_array_3_by_3_parameter_epj_rp_to_void: eraLtp astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rp_to_void\eraLtp
-        @erfa_mixed_double_double_array_3_by_3_parameter_epj_rpb_to_void: eraLtpb astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rpb_to_void\eraLtpb
-        @erfa_mixed_double_double_array_3_parameter_epj_vec_to_void: eraLtpecl astro\erfa\mixed_double_double_array_3_parameter\epj_vec_to_void\eraLtpecl
-        @erfa_mixed_double_double_array_3_parameter_epj_veq_to_void: eraLtpequ astro\erfa\mixed_double_double_array_3_parameter\epj_veq_to_void\eraLtpequ
-        @erfa_mixed_double_double_double_array_2_by_3_parameter_date1_date2_pv_to_void: eraMoon98 astro\erfa\mixed_double_double_double_array_2_by_3_parameter\date1_date2_pv_to_void\eraMoon98
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum00a astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00a
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum00b astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00b
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum06a astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum06a
-        @erfa_mixed_double_double_double_double_array_3_by_3_parameter_epsa_d_624a6fa626b7: eraNumat astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\epsa_dpsi_deps_rmatn_to_void\eraNumat
-        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut00a astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00a
-        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut00b astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00b
-        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut06a astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut06a
-        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut80 astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut80
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNutm80 astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNutm80
-        @erfa_double_date1_date2: eraObl06 astro\erfa\double\date1_date2\eraObl06
-        @erfa_double_date1_date2: eraObl80 astro\erfa\double\date1_date2\eraObl80
-        @erfa_mixed_double_double_ref_double_ref_double_ref_double_ref_double_cab1ab814cb4: eraP06e astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double_ref_86eda2ec95aa\date1_date2_eps0_psia_oma_bpa_bqa_pia_bpia_epsa_chia_za_zetaa_thetaa_b1dc48606826\eraP06e
-        @erfa_mixed_double_array_3_parameter_double_array_2_by_3_parameter_p_pv_to_void: eraP2pv astro\erfa\mixed_double_array_3_parameter_double_array_2_by_3_parameter\p_pv_to_void\eraP2pv
-        @erfa_mixed_double_array_3_parameter_ref_double_ref_double_ref_double_869f51d42dfc: eraP2s astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double_ref_double\p_theta_phi_r_to_void\eraP2s
-        @erfa_double_array_3_parameter_ab_to_double: eraPap astro\erfa\double_array_3_parameter\ab_to_double\eraPap
-        @erfa_double_al_ap_bl_bp: eraPas astro\erfa\double\al_ap_bl_bp\eraPas
-        @erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date_66e370c28998: eraPb06 astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_bzeta_bz_btheta_to_void\eraPb06
-        @erfa_double_array_3_parameter_ab_to_double: eraPdp astro\erfa\double_array_3_parameter\ab_to_double\eraPdp
-        @erfa_mixed_double_double_ref_double_ref_double_ref_double_ref_double_4d355361beb5: eraPfw06 astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double\date1_date2_gamb_phib_psib_epsa_to_void\eraPfw06
-        @erfa_mixed_double_double_int_double_array_2_by_3_parameter_date1_date2_np_pv_to_int: eraPlan94 astro\erfa\mixed_double_double_int_double_array_2_by_3_parameter\date1_date2_np_pv_to_int\eraPlan94
-        @erfa_double_array_3_parameter_p_to_double: eraPm astro\erfa\double_array_3_parameter\p_to_double\eraPm
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbp_to_void: eraPmat00 astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat00
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbp_to_void: eraPmat06 astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat06
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatp_to_void: eraPmat76 astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatp_to_void\eraPmat76
-        @erfa_double_array_3_parameter_a_b_amb_to_void: eraPmp astro\erfa\double_array_3_parameter\a_b_amb_to_void\eraPmp
-        @erfa_mixed_double_double_double_double_double_double_double_double_a_8d9e0ee278ef: eraPmpx astro\erfa\mixed_double_double_double_double_double_double_double_double_array_5e47dad537b1\rc_dc_pr_pd_px_rv_pmt_pob_pco_to_void\eraPmpx
-        @erfa_mixed_double_double_double_double_double_double_double_double_d_47a3823ab73d: eraPmsafe astro\erfa\mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19\ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int\eraPmsafe
-        @erfa_mixed_double_array_3_parameter_ref_double_double_array_3_parameter_pru_to_void: eraPn astro\erfa\mixed_double_array_3_parameter_ref_double_double_array_3_parameter\pru_to_void\eraPn
-        @erfa_mixed_double_double_double_double_ref_double_double_array_3_by_ea0aaf92f935: eraPn00 astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00
-        @erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn00a astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00a
-        @erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn00b astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00b
-        @erfa_mixed_double_double_double_double_ref_double_double_array_3_by_ea0aaf92f935: eraPn06 astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn06
-        @erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn06a astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn06a
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbpn_to_void: eraPnm00a astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00a
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbpn_to_void: eraPnm00b astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00b
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rnpb_to_void: eraPnm06a astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rnpb_to_void\eraPnm06a
-        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatpn_to_void: eraPnm80 astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatpn_to_void\eraPnm80
-        @erfa_mixed_double_double_double_double_array_3_by_3_parameter_xp_yp_sp_rpom_to_void: eraPom00 astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\xp_yp_sp_rpom_to_void\eraPom00
-        @erfa_double_array_3_parameter_a_b_apb_to_void: eraPpp astro\erfa\double_array_3_parameter\a_b_apb_to_void\eraPpp
-        @erfa_mixed_double_array_3_parameter_double_double_array_3_parameter_72f4851aabab: eraPpsp astro\erfa\mixed_double_array_3_parameter_double_double_array_3_parameter_double_array_3_parameter\a_s_b_apsb_to_void\eraPpsp
-        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsipr_depspr_to_void: eraPr00 astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsipr_depspr_to_void\eraPr00
-        @erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_4ff9423f2f7d: eraPrec76 astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double\date01_date02_date11_date12_zeta_z_theta_to_void\eraPrec76
-        @erfa_mixed_double_array_2_by_3_parameter_double_array_3_parameter_pv_p_to_void: eraPv2p astro\erfa\mixed_double_array_2_by_3_parameter_double_array_3_parameter\pv_p_to_void\eraPv2p
-        @erfa_mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_d_beb76ad8754c: eraPv2s astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_double_4bd33b13ff04\pv_theta_phi_r_td_pd_rd_to_void\eraPv2s
-        @erfa_mixed_double_array_2_by_3_parameter_double_array_2_by_3_paramet_483da2f8f3b3: eraPvdpv astro\erfa\mixed_double_array_2_by_3_parameter_double_array_2_by_3_parameter_do_54020430df28\a_b_adb_to_void\eraPvdpv
-        @erfa_mixed_double_array_2_by_3_parameter_ref_double_ref_double_pv_r_s_to_void: eraPvm astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double\pv_r_s_to_void\eraPvm
-        @erfa_double_array_2_by_3_parameter_a_b_amb_to_void: eraPvmpv astro\erfa\double_array_2_by_3_parameter\a_b_amb_to_void\eraPvmpv
-        @erfa_double_array_2_by_3_parameter_a_b_apb_to_void: eraPvppv astro\erfa\double_array_2_by_3_parameter\a_b_apb_to_void\eraPvppv
-        @erfa_mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_d_645c135e59d0: eraPvstar astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_double_4bd33b13ff04\pv_ra_dec_pmr_pmd_px_rv_to_int\eraPvstar
-        @erfa_mixed_double_double_double_double_double_double_double_double_a_6a4848efc0b2: eraPvtob astro\erfa\mixed_double_double_double_double_double_double_double_double_array_2_by_3_parameter\elong_phi_height_xp_yp_sp_theta_pv_to_void\eraPvtob
-        @erfa_mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_bc036aa26a74: eraPvu astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\dt_pv_upv_to_void\eraPvu
-        @erfa_mixed_double_double_array_2_by_3_parameter_double_array_3_parameter_dt_pv_p_to_void: eraPvup astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_3_parameter\dt_pv_p_to_void\eraPvup
-        @erfa_double_array_2_by_3_parameter_a_b_axb_to_void: eraPvxpv astro\erfa\double_array_2_by_3_parameter\a_b_axb_to_void\eraPvxpv
-        @erfa_double_array_3_parameter_a_b_axb_to_void: eraPxp astro\erfa\double_array_3_parameter\a_b_axb_to_void\eraPxp
-        @erfa_mixed_double_double_double_double_ref_double_ref_double_phpa_tc_f4d98bd54dbc: eraRefco astro\erfa\mixed_double_double_double_double_ref_double_ref_double\phpa_tc_rh_wl_refa_refb_to_void\eraRefco
-        @erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_rw_to_void: eraRm2v astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter\rw_to_void\eraRm2v
-        @erfa_mixed_double_array_3_parameter_double_array_3_by_3_parameter_wr_to_void: eraRv2m astro\erfa\mixed_double_array_3_parameter_double_array_3_by_3_parameter\wr_to_void\eraRv2m
-        @erfa_mixed_double_double_array_3_by_3_parameter_phi_r_to_void: eraRx astro\erfa\mixed_double_double_array_3_by_3_parameter\phi_r_to_void\eraRx
-        @erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_do_ff24d5857590: eraRxp astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter_double_array_3_parameter\r_p_rp_to_void\eraRxp
-        @erfa_mixed_double_array_3_by_3_parameter_double_array_2_by_3_paramet_211d29ef07cc: eraRxpv astro\erfa\mixed_double_array_3_by_3_parameter_double_array_2_by_3_parameter_do_cb1170ba3822\r_pv_rpv_to_void\eraRxpv
-        @erfa_double_array_3_by_3_parameter_a_b_atb_to_void: eraRxr astro\erfa\double_array_3_by_3_parameter\a_b_atb_to_void\eraRxr
-        @erfa_mixed_double_double_array_3_by_3_parameter_theta_r_to_void: eraRy astro\erfa\mixed_double_double_array_3_by_3_parameter\theta_r_to_void\eraRy
-        @erfa_mixed_double_double_array_3_by_3_parameter_psi_r_to_void: eraRz astro\erfa\mixed_double_double_array_3_by_3_parameter\psi_r_to_void\eraRz
-        @erfa_double_date1_date2_x_y: eraS00 astro\erfa\double\date1_date2_x_y\eraS00
-        @erfa_double_date1_date2: eraS00a astro\erfa\double\date1_date2\eraS00a
-        @erfa_double_date1_date2: eraS00b astro\erfa\double\date1_date2\eraS00b
-        @erfa_double_date1_date2_x_y: eraS06 astro\erfa\double\date1_date2_x_y\eraS06
-        @erfa_double_date1_date2: eraS06a astro\erfa\double\date1_date2\eraS06a
-        @erfa_mixed_double_double_double_array_3_parameter_theta_phi_c_to_void: eraS2c astro\erfa\mixed_double_double_double_array_3_parameter\theta_phi_c_to_void\eraS2c
-        @erfa_mixed_double_double_double_double_array_3_parameter_theta_phi_r_p_to_void: eraS2p astro\erfa\mixed_double_double_double_double_array_3_parameter\theta_phi_r_p_to_void\eraS2p
-        @erfa_mixed_double_double_double_double_double_double_double_array_2_67f9fda1338c: eraS2pv astro\erfa\mixed_double_double_double_double_double_double_double_array_2_by_3_parameter\theta_phi_r_td_pd_rd_pv_to_void\eraS2pv
-        @erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_8ab91fcfe2f6: eraS2xpv astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\s1_s2_pv_spv_to_void\eraS2xpv
-        @erfa_double_array_3_parameter_ab_to_double: eraSepp astro\erfa\double_array_3_parameter\ab_to_double\eraSepp
-        @erfa_double_al_ap_bl_bp: eraSeps astro\erfa\double\al_ap_bl_bp\eraSeps
-        @erfa_mixed_ref_eraLEAPSECOND_int_leapseconds_count_to_void: eraSetLeapSeconds astro\erfa\mixed_ref_eraLEAPSECOND_int\leapseconds_count_to_void\eraSetLeapSeconds
-        @erfa_none_empty_to_const_char_ptr: eraSofaVersion astro\erfa\none\empty_to_const_char_ptr\eraSofaVersion
-        @erfa_double_date1_date2: eraSp00 astro\erfa\double\date1_date2\eraSp00
-        @erfa_mixed_double_double_double_double_double_double_double_double_d_47a3823ab73d: eraStarpm astro\erfa\mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19\ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int\eraStarpm
-        @erfa_mixed_double_double_double_double_double_double_double_array_2_ee3e4212bb5c: eraStarpv astro\erfa\mixed_double_double_double_double_double_double_double_array_2_by_3_parameter\ra_dec_pmr_pmd_px_rv_pv_to_int\eraStarpv
-        @erfa_mixed_double_double_array_3_parameter_double_array_3_parameter_s_p_sp_to_void: eraSxp astro\erfa\mixed_double_double_array_3_parameter_double_array_3_parameter\s_p_sp_to_void\eraSxp
-        @erfa_mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_e2e6fe1939bc: eraSxpv astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\s_pv_spv_to_void\eraSxpv
-        @erfa_mixed_double_double_ref_double_ref_double_tai1_tai2_tt1_tt2_to_int: eraTaitt astro\erfa\mixed_double_double_ref_double_ref_double\tai1_tai2_tt1_tt2_to_int\eraTaitt
-        @erfa_mixed_double_double_double_ref_double_ref_double_tai1_tai2_dta_ut11_ut12_to_int: eraTaiut1 astro\erfa\mixed_double_double_double_ref_double_ref_double\tai1_tai2_dta_ut11_ut12_to_int\eraTaiut1
-        @erfa_mixed_double_double_ref_double_ref_double_tai1_tai2_utc1_utc2_to_int: eraTaiutc astro\erfa\mixed_double_double_ref_double_ref_double\tai1_tai2_utc1_utc2_to_int\eraTaiutc
-        @erfa_mixed_double_double_ref_double_ref_double_tcb1_tcb2_tdb1_tdb2_to_int: eraTcbtdb astro\erfa\mixed_double_double_ref_double_ref_double\tcb1_tcb2_tdb1_tdb2_to_int\eraTcbtdb
-        @erfa_mixed_double_double_ref_double_ref_double_tcg1_tcg2_tt1_tt2_to_int: eraTcgtt astro\erfa\mixed_double_double_ref_double_ref_double\tcg1_tcg2_tt1_tt2_to_int\eraTcgtt
-        @erfa_mixed_double_double_ref_double_ref_double_tdb1_tdb2_tcb1_tcb2_to_int: eraTdbtcb astro\erfa\mixed_double_double_ref_double_ref_double\tdb1_tdb2_tcb1_tcb2_to_int\eraTdbtcb
-        @erfa_mixed_double_double_double_ref_double_ref_double_tdb1_tdb2_dtr_tt1_tt2_to_int: eraTdbtt astro\erfa\mixed_double_double_double_ref_double_ref_double\tdb1_tdb2_dtr_tt1_tt2_to_int\eraTdbtt
-        @erfa_mixed_char_int_int_double_ref_double_s_ihour_imin_sec_rad_to_int: eraTf2a astro\erfa\mixed_char_int_int_double_ref_double\s_ihour_imin_sec_rad_to_int\eraTf2a
-        @erfa_mixed_char_int_int_double_ref_double_s_ihour_imin_sec_days_to_int: eraTf2d astro\erfa\mixed_char_int_int_double_ref_double\s_ihour_imin_sec_days_to_int\eraTf2d
-        @erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_5d4ffcef2d2e: eraTpors astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double_ref_double\xi_eta_a_b_a01_b01_a02_b02_to_int\eraTpors
-        @erfa_mixed_double_double_double_array_3_parameter_double_array_3_par_6118931f674e: eraTporv astro\erfa\mixed_double_double_double_array_3_parameter_double_array_3_paramete_b10d892096d0\xi_eta_v_v01_v02_to_int\eraTporv
-        @erfa_mixed_double_double_double_double_ref_double_ref_double_xi_eta_a0_b0_a_b_to_void: eraTpsts astro\erfa\mixed_double_double_double_double_ref_double_ref_double\xi_eta_a0_b0_a_b_to_void\eraTpsts
-        @erfa_mixed_double_double_double_array_3_parameter_double_array_3_par_30426b74a813: eraTpstv astro\erfa\mixed_double_double_double_array_3_parameter_double_array_3_parameter\xi_eta_v0_v_to_void\eraTpstv
-        @erfa_mixed_double_double_double_double_ref_double_ref_double_a_b_a0_b0_xi_eta_to_int: eraTpxes astro\erfa\mixed_double_double_double_double_ref_double_ref_double\a_b_a0_b0_xi_eta_to_int\eraTpxes
-        @erfa_mixed_double_array_3_parameter_double_array_3_parameter_ref_dou_0fca2c4df53d: eraTpxev astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_ref_double_ref_double\v_v0_xi_eta_to_int\eraTpxev
-        @erfa_double_array_3_by_3_parameter_r_rt_to_void: eraTr astro\erfa\double_array_3_by_3_parameter\r_rt_to_void\eraTr
-        @erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_do_bdc1288cc848: eraTrxp astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter_double_array_3_parameter\r_p_trp_to_void\eraTrxp
-        @erfa_mixed_double_array_3_by_3_parameter_double_array_2_by_3_paramet_ce13f2d36d54: eraTrxpv astro\erfa\mixed_double_array_3_by_3_parameter_double_array_2_by_3_parameter_do_cb1170ba3822\r_pv_trpv_to_void\eraTrxpv
-        @erfa_mixed_double_double_ref_double_ref_double_tt1_tt2_tai1_tai2_to_int: eraTttai astro\erfa\mixed_double_double_ref_double_ref_double\tt1_tt2_tai1_tai2_to_int\eraTttai
-        @erfa_mixed_double_double_ref_double_ref_double_tt1_tt2_tcg1_tcg2_to_int: eraTttcg astro\erfa\mixed_double_double_ref_double_ref_double\tt1_tt2_tcg1_tcg2_to_int\eraTttcg
-        @erfa_mixed_double_double_double_ref_double_ref_double_tt1_tt2_dtr_tdb1_tdb2_to_int: eraTttdb astro\erfa\mixed_double_double_double_ref_double_ref_double\tt1_tt2_dtr_tdb1_tdb2_to_int\eraTttdb
-        @erfa_mixed_double_double_double_ref_double_ref_double_tt1_tt2_dt_ut11_ut12_to_int: eraTtut1 astro\erfa\mixed_double_double_double_ref_double_ref_double\tt1_tt2_dt_ut11_ut12_to_int\eraTtut1
-        @erfa_mixed_double_double_double_ref_double_ref_double_ut11_ut12_dta_tai1_tai2_to_int: eraUt1tai astro\erfa\mixed_double_double_double_ref_double_ref_double\ut11_ut12_dta_tai1_tai2_to_int\eraUt1tai
-        @erfa_mixed_double_double_double_ref_double_ref_double_ut11_ut12_dt_tt1_tt2_to_int: eraUt1tt astro\erfa\mixed_double_double_double_ref_double_ref_double\ut11_ut12_dt_tt1_tt2_to_int\eraUt1tt
-        @erfa_mixed_double_double_double_ref_double_ref_double_ut11_ut12_dut1_utc1_utc2_to_int: eraUt1utc astro\erfa\mixed_double_double_double_ref_double_ref_double\ut11_ut12_dut1_utc1_utc2_to_int\eraUt1utc
-        @erfa_mixed_double_double_ref_double_ref_double_utc1_utc2_tai1_tai2_to_int: eraUtctai astro\erfa\mixed_double_double_ref_double_ref_double\utc1_utc2_tai1_tai2_to_int\eraUtctai
-        @erfa_mixed_double_double_double_ref_double_ref_double_utc1_utc2_dut1_ut11_ut12_to_int: eraUtcut1 astro\erfa\mixed_double_double_double_ref_double_ref_double\utc1_utc2_dut1_ut11_ut12_to_int\eraUtcut1
-        @erfa_none_empty_to_const_char_ptr: eraVersion astro\erfa\none\empty_to_const_char_ptr\eraVersion
-        @erfa_none_empty_to_int: eraVersionMajor astro\erfa\none\empty_to_int\eraVersionMajor
-        @erfa_none_empty_to_int: eraVersionMicro astro\erfa\none\empty_to_int\eraVersionMicro
-        @erfa_none_empty_to_int: eraVersionMinor astro\erfa\none\empty_to_int\eraVersionMinor
-        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_x_y_to_void: eraXy06 astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_x_y_to_void\eraXy06
-        @erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys00a astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00a
-        @erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys00b astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00b
-        @erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys06a astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys06a
-        @erfa_double_array_3_parameter_p_to_void: eraZp astro\erfa\double_array_3_parameter\p_to_void\eraZp
-        @erfa_double_array_2_by_3_parameter_pv_to_void: eraZpv astro\erfa\double_array_2_by_3_parameter\pv_to_void\eraZpv
-        @erfa_double_array_3_by_3_parameter_r_to_void: eraZr astro\erfa\double_array_3_by_3_parameter\r_to_void\eraZr
-    @astro\erfa\erfa_mixed_int_double_ref_char_int_array_4_parameter_ndp_angle_sign_idmsf_to_void: eraA2af astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_angle_sign_idmsf_to_void\eraA2af
-    @astro\erfa\erfa_mixed_int_double_ref_char_int_array_4_parameter_ndp_angle_sign_ihmsf_to_void: eraA2tf astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_angle_sign_ihmsf_to_void\eraA2tf
-    @astro\erfa\erfa_mixed_double_array_3_parameter_double_array_3_parameter_double_d132a216da45: eraAb astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_double_doubl_93aa9497a46f\pnat_v_s_bm1_ppr_to_void\eraAb
-    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_az_el_phi_ha_dec_to_void: eraAe2hd astro\erfa\mixed_double_double_double_ref_double_ref_double\az_el_phi_ha_dec_to_void\eraAe2hd
-    @astro\erfa\erfa_mixed_char_int_int_double_ref_double_s_ideg_iamin_asec_rad_to_int: eraAf2a astro\erfa\mixed_char_int_int_double_ref_double\s_ideg_iamin_asec_rad_to_int\eraAf2a
-    @astro\erfa\erfa_double_a: eraAnp astro\erfa\double\a\eraAnp
-    @astro\erfa\erfa_double_a: eraAnpm astro\erfa\double\a\eraAnpm
-    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_c0eba7c4582d: eraApcg astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_parameter_ref_eraASTROM\date1_date2_ebpv_ehp_astrom_to_void\eraApcg
-    @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_date1_date2_astrom_to_void: eraApcg13 astro\erfa\mixed_double_double_ref_eraASTROM\date1_date2_astrom_to_void\eraApcg13
-    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_62bcdcd8e8ec: eraApci astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_8afc87e20d8d\date1_date2_ebpv_ehp_x_y_s_astrom_to_void\eraApci
-    @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_ref_double_date1_date2_astrom_eo_to_void: eraApci13 astro\erfa\mixed_double_double_ref_eraASTROM_ref_double\date1_date2_astrom_eo_to_void\eraApci13
-    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_1f030492a3e7: eraApco astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_055611415c04\date1_date2_ebpv_ehp_x_y_s_theta_elong_phi_hm_xp_yp_sp_refa_refb_astrom_to_void\eraApco
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_4fa5242deb18: eraApco13 astro\erfa\mixed_double_double_double_double_double_double_double_double_double_a19ab8a73c1d\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_eo_to_int\eraApco13
-    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_896cd7256860: eraApcs astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_1de953b4a0bc\date1_date2_pv_ebpv_ehp_astrom_to_void\eraApcs
-    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_ref_eraASTROM_0b9a30344c2b: eraApcs13 astro\erfa\mixed_double_double_double_array_2_by_3_parameter_ref_eraASTROM\date1_date2_pv_astrom_to_void\eraApcs13
-    @astro\erfa\erfa_mixed_double_ref_eraASTROM_theta_astrom_to_void: eraAper astro\erfa\mixed_double_ref_eraASTROM\theta_astrom_to_void\eraAper
-    @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_ut11_ut12_astrom_to_void: eraAper13 astro\erfa\mixed_double_double_ref_eraASTROM\ut11_ut12_astrom_to_void\eraAper13
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_dac49c184d8b: eraApio astro\erfa\mixed_double_double_double_double_double_double_double_double_double_ref_eraASTROM\sp_theta_elong_phi_hm_xp_yp_refa_refb_astrom_to_void\eraApio
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_8519766e8983: eraApio13 astro\erfa\mixed_double_double_double_double_double_double_double_double_double_ffa546d500d2\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_to_int\eraApio13
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_r_5025cab48037: eraAtcc13 astro\erfa\mixed_double_double_double_double_double_double_double_double_ref_double_ref_double\rc_dc_pr_pd_px_rv_date1_date2_ra_da_to_void\eraAtcc13
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_eraASTROM_r_ff2fd2ef59a4: eraAtccq astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ra_da_to_void\eraAtccq
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_r_f0c56a950428: eraAtci13 astro\erfa\mixed_double_double_double_double_double_double_double_double_ref_do_9fa0ab9f66c6\rc_dc_pr_pd_px_rv_date1_date2_ri_di_eo_to_void\eraAtci13
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_eraASTROM_r_cf8252bcb162: eraAtciq astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ri_di_to_void\eraAtciq
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_eraASTROM_i_da4a75cc237e: eraAtciqn astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_int_er_32a19a58f330\rc_dc_pr_pd_px_rv_astrom_n_b_ri_di_to_void\eraAtciqn
-    @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_ref_double_ref_double_rc_dc_astrom_ri_di_to_void: eraAtciqz astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_astrom_ri_di_to_void\eraAtciqz
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_e8621520f7d2: eraAtco13 astro\erfa\mixed_double_double_double_double_double_double_double_double_double_f285975f640e\rc_dc_pr_pd_px_rv_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ao_200e0ed78e2b\eraAtco13
-    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_e18cd29ff3af: eraAtic13 astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double\ri_di_date1_date2_rc_dc_eo_to_void\eraAtic13
-    @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_ref_double_ref_double_ri_di_astrom_rc_dc_to_void: eraAticq astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double\ri_di_astrom_rc_dc_to_void\eraAticq
-    @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_int_eraLDBODY_array_ref_doubl_b13406f03fa5: eraAticqn astro\erfa\mixed_double_double_ref_eraASTROM_int_eraLDBODY_array_ref_double_ref_double\ri_di_astrom_n_b_rc_dc_to_void\eraAticqn
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_70a8d3a8058b: eraAtio13 astro\erfa\mixed_double_double_double_double_double_double_double_double_double_a13186cb1a7d\ri_di_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_aob_zob_hob_dob_rob_to_int\eraAtio13
-    @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_ref_double_ref_double_ref_dou_37c23a0466b8: eraAtioq astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double_ref_double_ref_double_ref_double\ri_di_astrom_aob_zob_hob_dob_rob_to_void\eraAtioq
-    @astro\erfa\erfa_mixed_const_char_ptr_double_double_double_double_double_double_d66788511fb6: eraAtoc13 astro\erfa\mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_rc_dc_to_int\eraAtoc13
-    @astro\erfa\erfa_mixed_const_char_ptr_double_double_double_double_double_double_4e801e4b080c: eraAtoi13 astro\erfa\mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ri_di_to_int\eraAtoi13
-    @astro\erfa\erfa_mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_a5256ae7a90f: eraAtoiq astro\erfa\mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_double\type_ob1_ob2_astrom_ri_di_to_void\eraAtoiq
-    @astro\erfa\erfa_ref_double_dpsibi_depsbi_dra_to_void: eraBi00 astro\erfa\ref_double\dpsibi_depsbi_dra_to_void\eraBi00
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_0761c0ae2640: eraBp00 astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp00
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_0761c0ae2640: eraBp06 astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp06
-    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_ref_double_ref_double_rbpn_x_y_to_void: eraBpn2xy astro\erfa\mixed_double_array_3_by_3_parameter_ref_double_ref_double\rbpn_x_y_to_void\eraBpn2xy
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i00a astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00a
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i00b astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00b
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i06a astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i06a
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_4c7a9e5ddbef: eraC2ibpn astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_3_parameter\date1_date2_rbpn_rc2i_to_void\eraC2ibpn
-    @astro\erfa\erfa_mixed_double_double_double_double_double_array_3_by_3_parameter_20505b5cc0fb: eraC2ixy astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\date1_date2_x_y_rc2i_to_void\eraC2ixy
-    @astro\erfa\erfa_mixed_double_double_double_double_array_3_by_3_parameter_x_y_s_rc2i_to_void: eraC2ixys astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\x_y_s_rc2i_to_void\eraC2ixys
-    @astro\erfa\erfa_mixed_double_array_3_parameter_ref_double_ref_double_p_theta_phi_to_void: eraC2s astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double\p_theta_phi_to_void\eraC2s
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t00a astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00a
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t00b astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00b
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t06a astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t06a
-    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_b084c2ae6dc1: eraC2tcio astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rc2i_era_rpom_rc2t_to_void\eraC2tcio
-    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_63e21593168d: eraC2teqx astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rbpn_gst_rpom_rc2t_to_void\eraC2teqx
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_f8778359c493: eraC2tpe astro\erfa\mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c\tta_ttb_uta_utb_dpsi_deps_xp_yp_rc2t_to_void\eraC2tpe
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_3fdf860d918c: eraC2txy astro\erfa\mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c\tta_ttb_uta_utb_x_y_xp_yp_rc2t_to_void\eraC2txy
-    @astro\erfa\erfa_mixed_int_int_int_ref_double_ref_double_iy_im_id_djm0_djm: eraCal2jd astro\erfa\mixed_int_int_int_ref_double_ref_double\iy_im_id_djm0_djm\eraCal2jd
-    @astro\erfa\erfa_double_array_3_parameter_pc_to_void: eraCp astro\erfa\double_array_3_parameter\pc_to_void\eraCp
-    @astro\erfa\erfa_double_array_2_by_3_parameter_pv_c_to_void: eraCpv astro\erfa\double_array_2_by_3_parameter\pv_c_to_void\eraCpv
-    @astro\erfa\erfa_double_array_3_by_3_parameter_rc_to_void: eraCr astro\erfa\double_array_3_by_3_parameter\rc_to_void\eraCr
-    @astro\erfa\erfa_mixed_const_char_ptr_int_double_double_ref_int_ref_int_ref_int_f8bb3e3f0f57: eraD2dtf astro\erfa\mixed_const_char_ptr_int_double_double_ref_int_ref_int_ref_int_int_array_4_parameter\scale_ndp_d1_d2_iy_im_id_ihmsf_to_int\eraD2dtf
-    @astro\erfa\erfa_mixed_int_double_ref_char_int_array_4_parameter_ndp_days_sign_ihmsf_to_void: eraD2tf astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_days_sign_ihmsf_to_void\eraD2tf
-    @astro\erfa\erfa_mixed_int_int_int_double_ref_double_iy_im_id_fd_deltat: eraDat astro\erfa\mixed_int_int_int_double_ref_double\iy_im_id_fd_deltat\eraDat
-    @astro\erfa\erfa_double_date1_date2_ut_elong_u_v: eraDtdb astro\erfa\double\date1_date2_ut_elong_u_v\eraDtdb
-    @astro\erfa\erfa_mixed_const_char_ptr_int_int_int_int_int_double_ref_double_ref_9e1d0aa88b74: eraDtf2d astro\erfa\mixed_const_char_ptr_int_int_int_int_int_double_ref_double_ref_double\scale_iy_im_id_ihr_imn_sec_d1_d2_to_int\eraDtf2d
-    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_date1_d_de9bab920141: eraEceq06 astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dl_db_dr_dd_to_void\eraEceq06
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rm_to_void: eraEcm06 astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rm_to_void\eraEcm06
-    @astro\erfa\erfa_double_date1_date2_epsa_dpsi: eraEe00 astro\erfa\double\date1_date2_epsa_dpsi\eraEe00
-    @astro\erfa\erfa_double_date1_date2: eraEe00a astro\erfa\double\date1_date2\eraEe00a
-    @astro\erfa\erfa_double_date1_date2: eraEe00b astro\erfa\double\date1_date2\eraEe00b
-    @astro\erfa\erfa_double_date1_date2: eraEe06a astro\erfa\double\date1_date2\eraEe06a
-    @astro\erfa\erfa_double_date1_date2: eraEect00 astro\erfa\double\date1_date2\eraEect00
-    @astro\erfa\erfa_mixed_int_ref_double_ref_double_naf: eraEform astro\erfa\mixed_int_ref_double_ref_double\naf\eraEform
-    @astro\erfa\erfa_double_date1_date2: eraEo06a astro\erfa\double\date1_date2\eraEo06a
-    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_rnpb_s_to_double: eraEors astro\erfa\mixed_double_array_3_by_3_parameter_double\rnpb_s_to_double\eraEors
-    @astro\erfa\erfa_double_dj1_dj2: eraEpb astro\erfa\double\dj1_dj2\eraEpb
-    @astro\erfa\erfa_mixed_double_ref_double_ref_double_epb_djm0_djm_to_void: eraEpb2jd astro\erfa\mixed_double_ref_double_ref_double\epb_djm0_djm_to_void\eraEpb2jd
-    @astro\erfa\erfa_double_dj1_dj2: eraEpj astro\erfa\double\dj1_dj2\eraEpj
-    @astro\erfa\erfa_mixed_double_ref_double_ref_double_epj_djm0_djm_to_void: eraEpj2jd astro\erfa\mixed_double_ref_double_ref_double\epj_djm0_djm_to_void\eraEpj2jd
-    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_49616c9aa6e3: eraEpv00 astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\date1_date2_pvh_pvb_to_int\eraEpv00
-    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_date1_d_82e95f54ab35: eraEqec06 astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dr_dd_dl_db_to_void\eraEqec06
-    @astro\erfa\erfa_double_date1_date2: eraEqeq94 astro\erfa\double\date1_date2\eraEqeq94
-    @astro\erfa\erfa_double_dj1_dj2: eraEra00 astro\erfa\double\dj1_dj2\eraEra00
-    @astro\erfa\erfa_double_t: eraFad03 astro\erfa\double\t\eraFad03
-    @astro\erfa\erfa_double_t: eraFae03 astro\erfa\double\t\eraFae03
-    @astro\erfa\erfa_double_t: eraFaf03 astro\erfa\double\t\eraFaf03
-    @astro\erfa\erfa_double_t: eraFaju03 astro\erfa\double\t\eraFaju03
-    @astro\erfa\erfa_double_t: eraFal03 astro\erfa\double\t\eraFal03
-    @astro\erfa\erfa_double_t: eraFalp03 astro\erfa\double\t\eraFalp03
-    @astro\erfa\erfa_double_t: eraFama03 astro\erfa\double\t\eraFama03
-    @astro\erfa\erfa_double_t: eraFame03 astro\erfa\double\t\eraFame03
-    @astro\erfa\erfa_double_t: eraFane03 astro\erfa\double\t\eraFane03
-    @astro\erfa\erfa_double_t: eraFaom03 astro\erfa\double\t\eraFaom03
-    @astro\erfa\erfa_double_t: eraFapa03 astro\erfa\double\t\eraFapa03
-    @astro\erfa\erfa_double_t: eraFasa03 astro\erfa\double\t\eraFasa03
-    @astro\erfa\erfa_double_t: eraFaur03 astro\erfa\double\t\eraFaur03
-    @astro\erfa\erfa_double_t: eraFave03 astro\erfa\double\t\eraFave03
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_double_ref_f20a833b872b: eraFk425 astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r1950_d1950_dr1950_dd1950_p1950_v1950_r2000_d2000_dr2000_dd2000_p2000_v2000_to_void\eraFk425
-    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_r1950_d1950_be_00241baaf723: eraFk45z astro\erfa\mixed_double_double_double_ref_double_ref_double\r1950_d1950_bepoch_r2000_d2000_to_void\eraFk45z
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_double_ref_eb80404a226d: eraFk524 astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r2000_d2000_dr2000_dd2000_p2000_v2000_r1950_d1950_dr1950_dd1950_p1950_v1950_to_void\eraFk524
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_double_ref_a191815a98f9: eraFk52h astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r5_d5_dr5_dd5_px5_rv5_rh_dh_drh_ddh_pxh_rvh_to_void\eraFk52h
-    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_ref_double_ref_a0cf2f796539: eraFk54z astro\erfa\mixed_double_double_double_ref_double_ref_double_ref_double_ref_double\r2000_d2000_bepoch_r1950_d1950_dr1950_dd1950_to_void\eraFk54z
-    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_r5h_s5h_to_void: eraFk5hip astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter\r5h_s5h_to_void\eraFk5hip
-    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_r5_d5_d_0dbc76bc9acf: eraFk5hz astro\erfa\mixed_double_double_double_double_ref_double_ref_double\r5_d5_date1_date2_rh_dh_to_void\eraFk5hz
-    @astro\erfa\erfa_mixed_double_double_double_double_double_array_3_by_3_parameter_cfa13b188190: eraFw2m astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\gamb_phib_psi_eps_r_to_void\eraFw2m
-    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_gamb_ph_0d9c67d006aa: eraFw2xy astro\erfa\mixed_double_double_double_double_ref_double_ref_double\gamb_phib_psi_eps_x_y_to_void\eraFw2xy
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_dl_db_dr_dd_to_void: eraG2icrs astro\erfa\mixed_double_double_ref_double_ref_double\dl_db_dr_dd_to_void\eraG2icrs
-    @astro\erfa\erfa_mixed_int_double_array_3_parameter_ref_double_ref_double_ref_do_651d9c0912d9: eraGc2gd astro\erfa\mixed_int_double_array_3_parameter_ref_double_ref_double_ref_double\n_xyz_elong_phi_height\eraGc2gd
-    @astro\erfa\erfa_mixed_double_double_double_array_3_parameter_ref_double_ref_dou_6caae977672a: eraGc2gde astro\erfa\mixed_double_double_double_array_3_parameter_ref_double_ref_double_ref_double\a_f_xyz_elong_phi_height_to_int\eraGc2gde
-    @astro\erfa\erfa_mixed_int_double_double_double_double_array_3_parameter_n_elong_phi_height_xyz: eraGd2gc astro\erfa\mixed_int_double_double_double_double_array_3_parameter\n_elong_phi_height_xyz\eraGd2gc
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_array_3_paramet_e3087e59e69e: eraGd2gce astro\erfa\mixed_double_double_double_double_double_double_array_3_parameter\a_f_elong_phi_height_xyz_to_int\eraGd2gce
-    @astro\erfa\erfa_ref_ref_eraLEAPSECOND_leapseconds_to_int: eraGetLeapSeconds astro\erfa\ref_ref_eraLEAPSECOND\leapseconds_to_int\eraGetLeapSeconds
-    @astro\erfa\erfa_double_uta_utb_tta_ttb: eraGmst00 astro\erfa\double\uta_utb_tta_ttb\eraGmst00
-    @astro\erfa\erfa_double_uta_utb_tta_ttb: eraGmst06 astro\erfa\double\uta_utb_tta_ttb\eraGmst06
-    @astro\erfa\erfa_double_dj1_dj2: eraGmst82 astro\erfa\double\dj1_dj2\eraGmst82
-    @astro\erfa\erfa_double_uta_utb_tta_ttb: eraGst00a astro\erfa\double\uta_utb_tta_ttb\eraGst00a
-    @astro\erfa\erfa_double_uta_utb: eraGst00b astro\erfa\double\uta_utb\eraGst00b
-    @astro\erfa\erfa_mixed_double_double_double_double_double_array_3_by_3_parameter_f1a22496f0f9: eraGst06 astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\uta_utb_tta_ttb_rnpb\eraGst06
-    @astro\erfa\erfa_double_uta_utb_tta_ttb: eraGst06a astro\erfa\double\uta_utb_tta_ttb\eraGst06a
-    @astro\erfa\erfa_double_uta_utb: eraGst94 astro\erfa\double\uta_utb\eraGst94
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_double_ref_f99c7bdf78eb: eraH2fk5 astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\rh_dh_drh_ddh_pxh_rvh_r5_d5_dr5_dd5_px5_rv5_to_void\eraH2fk5
-    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_ha_dec_phi_az_el_to_void: eraHd2ae astro\erfa\mixed_double_double_double_ref_double_ref_double\ha_dec_phi_az_el_to_void\eraHd2ae
-    @astro\erfa\erfa_double_ha_dec_phi: eraHd2pa astro\erfa\double\ha_dec_phi\eraHd2pa
-    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_3da418f1d16e: eraHfk5z astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double_ref_double\rh_dh_date1_date2_r5_d5_dr5_dd5_to_void\eraHfk5z
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_dr_dd_dl_db_to_void: eraIcrs2g astro\erfa\mixed_double_double_ref_double_ref_double\dr_dd_dl_db_to_void\eraIcrs2g
-    @astro\erfa\erfa_double_array_3_by_3_parameter_r_to_void: eraIr astro\erfa\double_array_3_by_3_parameter\r_to_void\eraIr
-    @astro\erfa\erfa_mixed_double_double_ref_int_ref_int_ref_int_ref_double_dj1_dj2_iy_im_id_fd_to_int: eraJd2cal astro\erfa\mixed_double_double_ref_int_ref_int_ref_int_ref_double\dj1_dj2_iy_im_id_fd_to_int\eraJd2cal
-    @astro\erfa\erfa_mixed_int_double_double_int_array_4_parameter_ndp_dj1_dj2_iymdf: eraJdcalf astro\erfa\mixed_int_double_double_int_array_4_parameter\ndp_dj1_dj2_iymdf\eraJdcalf
-    @astro\erfa\erfa_mixed_double_double_array_3_parameter_double_array_3_parameter_a4da7fa94e9d: eraLd astro\erfa\mixed_double_double_array_3_parameter_double_array_3_parameter_doubl_6cab40351d59\bm_p_q_e_em_dlim_p1_to_void\eraLd
-    @astro\erfa\erfa_mixed_int_eraLDBODY_array_double_array_3_parameter_double_array_f69d76c03118: eraLdn astro\erfa\mixed_int_eraLDBODY_array_double_array_3_parameter_double_array_3_pa_0195c76efdab\n_b_ob_sc_sn_to_void\eraLdn
-    @astro\erfa\erfa_mixed_double_array_3_parameter_double_array_3_parameter_double_e4a58012fc21: eraLdsun astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_double_double_array_3_parameter\p_e_em_p1_to_void\eraLdsun
-    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_epj_dl_db_dr_dd_to_void: eraLteceq astro\erfa\mixed_double_double_double_ref_double_ref_double\epj_dl_db_dr_dd_to_void\eraLteceq
-    @astro\erfa\erfa_mixed_double_double_array_3_by_3_parameter_epj_rm_to_void: eraLtecm astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rm_to_void\eraLtecm
-    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_epj_dr_dd_dl_db_to_void: eraLteqec astro\erfa\mixed_double_double_double_ref_double_ref_double\epj_dr_dd_dl_db_to_void\eraLteqec
-    @astro\erfa\erfa_mixed_double_double_array_3_by_3_parameter_epj_rp_to_void: eraLtp astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rp_to_void\eraLtp
-    @astro\erfa\erfa_mixed_double_double_array_3_by_3_parameter_epj_rpb_to_void: eraLtpb astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rpb_to_void\eraLtpb
-    @astro\erfa\erfa_mixed_double_double_array_3_parameter_epj_vec_to_void: eraLtpecl astro\erfa\mixed_double_double_array_3_parameter\epj_vec_to_void\eraLtpecl
-    @astro\erfa\erfa_mixed_double_double_array_3_parameter_epj_veq_to_void: eraLtpequ astro\erfa\mixed_double_double_array_3_parameter\epj_veq_to_void\eraLtpequ
-    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_date1_date2_pv_to_void: eraMoon98 astro\erfa\mixed_double_double_double_array_2_by_3_parameter\date1_date2_pv_to_void\eraMoon98
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum00a astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00a
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum00b astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00b
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum06a astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum06a
-    @astro\erfa\erfa_mixed_double_double_double_double_array_3_by_3_parameter_epsa_d_624a6fa626b7: eraNumat astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\epsa_dpsi_deps_rmatn_to_void\eraNumat
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut00a astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00a
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut00b astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00b
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut06a astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut06a
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut80 astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut80
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNutm80 astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNutm80
-    @astro\erfa\erfa_double_date1_date2: eraObl06 astro\erfa\double\date1_date2\eraObl06
-    @astro\erfa\erfa_double_date1_date2: eraObl80 astro\erfa\double\date1_date2\eraObl80
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_ref_double_cab1ab814cb4: eraP06e astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double_ref_86eda2ec95aa\date1_date2_eps0_psia_oma_bpa_bqa_pia_bpia_epsa_chia_za_zetaa_thetaa_b1dc48606826\eraP06e
-    @astro\erfa\erfa_mixed_double_array_3_parameter_double_array_2_by_3_parameter_p_pv_to_void: eraP2pv astro\erfa\mixed_double_array_3_parameter_double_array_2_by_3_parameter\p_pv_to_void\eraP2pv
-    @astro\erfa\erfa_mixed_double_array_3_parameter_ref_double_ref_double_ref_double_869f51d42dfc: eraP2s astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double_ref_double\p_theta_phi_r_to_void\eraP2s
-    @astro\erfa\erfa_double_array_3_parameter_ab_to_double: eraPap astro\erfa\double_array_3_parameter\ab_to_double\eraPap
-    @astro\erfa\erfa_double_al_ap_bl_bp: eraPas astro\erfa\double\al_ap_bl_bp\eraPas
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date_66e370c28998: eraPb06 astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_bzeta_bz_btheta_to_void\eraPb06
-    @astro\erfa\erfa_double_array_3_parameter_ab_to_double: eraPdp astro\erfa\double_array_3_parameter\ab_to_double\eraPdp
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_ref_double_4d355361beb5: eraPfw06 astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double\date1_date2_gamb_phib_psib_epsa_to_void\eraPfw06
-    @astro\erfa\erfa_mixed_double_double_int_double_array_2_by_3_parameter_date1_date2_np_pv_to_int: eraPlan94 astro\erfa\mixed_double_double_int_double_array_2_by_3_parameter\date1_date2_np_pv_to_int\eraPlan94
-    @astro\erfa\erfa_double_array_3_parameter_p_to_double: eraPm astro\erfa\double_array_3_parameter\p_to_double\eraPm
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbp_to_void: eraPmat00 astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat00
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbp_to_void: eraPmat06 astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat06
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatp_to_void: eraPmat76 astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatp_to_void\eraPmat76
-    @astro\erfa\erfa_double_array_3_parameter_a_b_amb_to_void: eraPmp astro\erfa\double_array_3_parameter\a_b_amb_to_void\eraPmp
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_a_8d9e0ee278ef: eraPmpx astro\erfa\mixed_double_double_double_double_double_double_double_double_array_5e47dad537b1\rc_dc_pr_pd_px_rv_pmt_pob_pco_to_void\eraPmpx
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_47a3823ab73d: eraPmsafe astro\erfa\mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19\ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int\eraPmsafe
-    @astro\erfa\erfa_mixed_double_array_3_parameter_ref_double_double_array_3_parameter_pru_to_void: eraPn astro\erfa\mixed_double_array_3_parameter_ref_double_double_array_3_parameter\pru_to_void\eraPn
-    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_double_array_3_by_ea0aaf92f935: eraPn00 astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn00a astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00a
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn00b astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00b
-    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_double_array_3_by_ea0aaf92f935: eraPn06 astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn06
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn06a astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn06a
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbpn_to_void: eraPnm00a astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00a
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbpn_to_void: eraPnm00b astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00b
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rnpb_to_void: eraPnm06a astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rnpb_to_void\eraPnm06a
-    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatpn_to_void: eraPnm80 astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatpn_to_void\eraPnm80
-    @astro\erfa\erfa_mixed_double_double_double_double_array_3_by_3_parameter_xp_yp_sp_rpom_to_void: eraPom00 astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\xp_yp_sp_rpom_to_void\eraPom00
-    @astro\erfa\erfa_double_array_3_parameter_a_b_apb_to_void: eraPpp astro\erfa\double_array_3_parameter\a_b_apb_to_void\eraPpp
-    @astro\erfa\erfa_mixed_double_array_3_parameter_double_double_array_3_parameter_72f4851aabab: eraPpsp astro\erfa\mixed_double_array_3_parameter_double_double_array_3_parameter_double_array_3_parameter\a_s_b_apsb_to_void\eraPpsp
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsipr_depspr_to_void: eraPr00 astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsipr_depspr_to_void\eraPr00
-    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_4ff9423f2f7d: eraPrec76 astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double\date01_date02_date11_date12_zeta_z_theta_to_void\eraPrec76
-    @astro\erfa\erfa_mixed_double_array_2_by_3_parameter_double_array_3_parameter_pv_p_to_void: eraPv2p astro\erfa\mixed_double_array_2_by_3_parameter_double_array_3_parameter\pv_p_to_void\eraPv2p
-    @astro\erfa\erfa_mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_d_beb76ad8754c: eraPv2s astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_double_4bd33b13ff04\pv_theta_phi_r_td_pd_rd_to_void\eraPv2s
-    @astro\erfa\erfa_mixed_double_array_2_by_3_parameter_double_array_2_by_3_paramet_483da2f8f3b3: eraPvdpv astro\erfa\mixed_double_array_2_by_3_parameter_double_array_2_by_3_parameter_do_54020430df28\a_b_adb_to_void\eraPvdpv
-    @astro\erfa\erfa_mixed_double_array_2_by_3_parameter_ref_double_ref_double_pv_r_s_to_void: eraPvm astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double\pv_r_s_to_void\eraPvm
-    @astro\erfa\erfa_double_array_2_by_3_parameter_a_b_amb_to_void: eraPvmpv astro\erfa\double_array_2_by_3_parameter\a_b_amb_to_void\eraPvmpv
-    @astro\erfa\erfa_double_array_2_by_3_parameter_a_b_apb_to_void: eraPvppv astro\erfa\double_array_2_by_3_parameter\a_b_apb_to_void\eraPvppv
-    @astro\erfa\erfa_mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_d_645c135e59d0: eraPvstar astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_double_4bd33b13ff04\pv_ra_dec_pmr_pmd_px_rv_to_int\eraPvstar
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_a_6a4848efc0b2: eraPvtob astro\erfa\mixed_double_double_double_double_double_double_double_double_array_2_by_3_parameter\elong_phi_height_xp_yp_sp_theta_pv_to_void\eraPvtob
-    @astro\erfa\erfa_mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_bc036aa26a74: eraPvu astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\dt_pv_upv_to_void\eraPvu
-    @astro\erfa\erfa_mixed_double_double_array_2_by_3_parameter_double_array_3_parameter_dt_pv_p_to_void: eraPvup astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_3_parameter\dt_pv_p_to_void\eraPvup
-    @astro\erfa\erfa_double_array_2_by_3_parameter_a_b_axb_to_void: eraPvxpv astro\erfa\double_array_2_by_3_parameter\a_b_axb_to_void\eraPvxpv
-    @astro\erfa\erfa_double_array_3_parameter_a_b_axb_to_void: eraPxp astro\erfa\double_array_3_parameter\a_b_axb_to_void\eraPxp
-    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_phpa_tc_f4d98bd54dbc: eraRefco astro\erfa\mixed_double_double_double_double_ref_double_ref_double\phpa_tc_rh_wl_refa_refb_to_void\eraRefco
-    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_rw_to_void: eraRm2v astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter\rw_to_void\eraRm2v
-    @astro\erfa\erfa_mixed_double_array_3_parameter_double_array_3_by_3_parameter_wr_to_void: eraRv2m astro\erfa\mixed_double_array_3_parameter_double_array_3_by_3_parameter\wr_to_void\eraRv2m
-    @astro\erfa\erfa_mixed_double_double_array_3_by_3_parameter_phi_r_to_void: eraRx astro\erfa\mixed_double_double_array_3_by_3_parameter\phi_r_to_void\eraRx
-    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_do_ff24d5857590: eraRxp astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter_double_array_3_parameter\r_p_rp_to_void\eraRxp
-    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_array_2_by_3_paramet_211d29ef07cc: eraRxpv astro\erfa\mixed_double_array_3_by_3_parameter_double_array_2_by_3_parameter_do_cb1170ba3822\r_pv_rpv_to_void\eraRxpv
-    @astro\erfa\erfa_double_array_3_by_3_parameter_a_b_atb_to_void: eraRxr astro\erfa\double_array_3_by_3_parameter\a_b_atb_to_void\eraRxr
-    @astro\erfa\erfa_mixed_double_double_array_3_by_3_parameter_theta_r_to_void: eraRy astro\erfa\mixed_double_double_array_3_by_3_parameter\theta_r_to_void\eraRy
-    @astro\erfa\erfa_mixed_double_double_array_3_by_3_parameter_psi_r_to_void: eraRz astro\erfa\mixed_double_double_array_3_by_3_parameter\psi_r_to_void\eraRz
-    @astro\erfa\erfa_double_date1_date2_x_y: eraS00 astro\erfa\double\date1_date2_x_y\eraS00
-    @astro\erfa\erfa_double_date1_date2: eraS00a astro\erfa\double\date1_date2\eraS00a
-    @astro\erfa\erfa_double_date1_date2: eraS00b astro\erfa\double\date1_date2\eraS00b
-    @astro\erfa\erfa_double_date1_date2_x_y: eraS06 astro\erfa\double\date1_date2_x_y\eraS06
-    @astro\erfa\erfa_double_date1_date2: eraS06a astro\erfa\double\date1_date2\eraS06a
-    @astro\erfa\erfa_mixed_double_double_double_array_3_parameter_theta_phi_c_to_void: eraS2c astro\erfa\mixed_double_double_double_array_3_parameter\theta_phi_c_to_void\eraS2c
-    @astro\erfa\erfa_mixed_double_double_double_double_array_3_parameter_theta_phi_r_p_to_void: eraS2p astro\erfa\mixed_double_double_double_double_array_3_parameter\theta_phi_r_p_to_void\eraS2p
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_array_2_67f9fda1338c: eraS2pv astro\erfa\mixed_double_double_double_double_double_double_double_array_2_by_3_parameter\theta_phi_r_td_pd_rd_pv_to_void\eraS2pv
-    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_8ab91fcfe2f6: eraS2xpv astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\s1_s2_pv_spv_to_void\eraS2xpv
-    @astro\erfa\erfa_double_array_3_parameter_ab_to_double: eraSepp astro\erfa\double_array_3_parameter\ab_to_double\eraSepp
-    @astro\erfa\erfa_double_al_ap_bl_bp: eraSeps astro\erfa\double\al_ap_bl_bp\eraSeps
-    @astro\erfa\erfa_mixed_ref_eraLEAPSECOND_int_leapseconds_count_to_void: eraSetLeapSeconds astro\erfa\mixed_ref_eraLEAPSECOND_int\leapseconds_count_to_void\eraSetLeapSeconds
-    @astro\erfa\erfa_none_empty_to_const_char_ptr: eraSofaVersion astro\erfa\none\empty_to_const_char_ptr\eraSofaVersion
-    @astro\erfa\erfa_double_date1_date2: eraSp00 astro\erfa\double\date1_date2\eraSp00
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_47a3823ab73d: eraStarpm astro\erfa\mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19\ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int\eraStarpm
-    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_array_2_ee3e4212bb5c: eraStarpv astro\erfa\mixed_double_double_double_double_double_double_double_array_2_by_3_parameter\ra_dec_pmr_pmd_px_rv_pv_to_int\eraStarpv
-    @astro\erfa\erfa_mixed_double_double_array_3_parameter_double_array_3_parameter_s_p_sp_to_void: eraSxp astro\erfa\mixed_double_double_array_3_parameter_double_array_3_parameter\s_p_sp_to_void\eraSxp
-    @astro\erfa\erfa_mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_e2e6fe1939bc: eraSxpv astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\s_pv_spv_to_void\eraSxpv
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_tai1_tai2_tt1_tt2_to_int: eraTaitt astro\erfa\mixed_double_double_ref_double_ref_double\tai1_tai2_tt1_tt2_to_int\eraTaitt
-    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_tai1_tai2_dta_ut11_ut12_to_int: eraTaiut1 astro\erfa\mixed_double_double_double_ref_double_ref_double\tai1_tai2_dta_ut11_ut12_to_int\eraTaiut1
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_tai1_tai2_utc1_utc2_to_int: eraTaiutc astro\erfa\mixed_double_double_ref_double_ref_double\tai1_tai2_utc1_utc2_to_int\eraTaiutc
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_tcb1_tcb2_tdb1_tdb2_to_int: eraTcbtdb astro\erfa\mixed_double_double_ref_double_ref_double\tcb1_tcb2_tdb1_tdb2_to_int\eraTcbtdb
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_tcg1_tcg2_tt1_tt2_to_int: eraTcgtt astro\erfa\mixed_double_double_ref_double_ref_double\tcg1_tcg2_tt1_tt2_to_int\eraTcgtt
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_tdb1_tdb2_tcb1_tcb2_to_int: eraTdbtcb astro\erfa\mixed_double_double_ref_double_ref_double\tdb1_tdb2_tcb1_tcb2_to_int\eraTdbtcb
-    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_tdb1_tdb2_dtr_tt1_tt2_to_int: eraTdbtt astro\erfa\mixed_double_double_double_ref_double_ref_double\tdb1_tdb2_dtr_tt1_tt2_to_int\eraTdbtt
-    @astro\erfa\erfa_mixed_char_int_int_double_ref_double_s_ihour_imin_sec_rad_to_int: eraTf2a astro\erfa\mixed_char_int_int_double_ref_double\s_ihour_imin_sec_rad_to_int\eraTf2a
-    @astro\erfa\erfa_mixed_char_int_int_double_ref_double_s_ihour_imin_sec_days_to_int: eraTf2d astro\erfa\mixed_char_int_int_double_ref_double\s_ihour_imin_sec_days_to_int\eraTf2d
-    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_5d4ffcef2d2e: eraTpors astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double_ref_double\xi_eta_a_b_a01_b01_a02_b02_to_int\eraTpors
-    @astro\erfa\erfa_mixed_double_double_double_array_3_parameter_double_array_3_par_6118931f674e: eraTporv astro\erfa\mixed_double_double_double_array_3_parameter_double_array_3_paramete_b10d892096d0\xi_eta_v_v01_v02_to_int\eraTporv
-    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_xi_eta_a0_b0_a_b_to_void: eraTpsts astro\erfa\mixed_double_double_double_double_ref_double_ref_double\xi_eta_a0_b0_a_b_to_void\eraTpsts
-    @astro\erfa\erfa_mixed_double_double_double_array_3_parameter_double_array_3_par_30426b74a813: eraTpstv astro\erfa\mixed_double_double_double_array_3_parameter_double_array_3_parameter\xi_eta_v0_v_to_void\eraTpstv
-    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_a_b_a0_b0_xi_eta_to_int: eraTpxes astro\erfa\mixed_double_double_double_double_ref_double_ref_double\a_b_a0_b0_xi_eta_to_int\eraTpxes
-    @astro\erfa\erfa_mixed_double_array_3_parameter_double_array_3_parameter_ref_dou_0fca2c4df53d: eraTpxev astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_ref_double_ref_double\v_v0_xi_eta_to_int\eraTpxev
-    @astro\erfa\erfa_double_array_3_by_3_parameter_r_rt_to_void: eraTr astro\erfa\double_array_3_by_3_parameter\r_rt_to_void\eraTr
-    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_do_bdc1288cc848: eraTrxp astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter_double_array_3_parameter\r_p_trp_to_void\eraTrxp
-    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_array_2_by_3_paramet_ce13f2d36d54: eraTrxpv astro\erfa\mixed_double_array_3_by_3_parameter_double_array_2_by_3_parameter_do_cb1170ba3822\r_pv_trpv_to_void\eraTrxpv
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_tt1_tt2_tai1_tai2_to_int: eraTttai astro\erfa\mixed_double_double_ref_double_ref_double\tt1_tt2_tai1_tai2_to_int\eraTttai
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_tt1_tt2_tcg1_tcg2_to_int: eraTttcg astro\erfa\mixed_double_double_ref_double_ref_double\tt1_tt2_tcg1_tcg2_to_int\eraTttcg
-    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_tt1_tt2_dtr_tdb1_tdb2_to_int: eraTttdb astro\erfa\mixed_double_double_double_ref_double_ref_double\tt1_tt2_dtr_tdb1_tdb2_to_int\eraTttdb
-    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_tt1_tt2_dt_ut11_ut12_to_int: eraTtut1 astro\erfa\mixed_double_double_double_ref_double_ref_double\tt1_tt2_dt_ut11_ut12_to_int\eraTtut1
-    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_ut11_ut12_dta_tai1_tai2_to_int: eraUt1tai astro\erfa\mixed_double_double_double_ref_double_ref_double\ut11_ut12_dta_tai1_tai2_to_int\eraUt1tai
-    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_ut11_ut12_dt_tt1_tt2_to_int: eraUt1tt astro\erfa\mixed_double_double_double_ref_double_ref_double\ut11_ut12_dt_tt1_tt2_to_int\eraUt1tt
-    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_ut11_ut12_dut1_utc1_utc2_to_int: eraUt1utc astro\erfa\mixed_double_double_double_ref_double_ref_double\ut11_ut12_dut1_utc1_utc2_to_int\eraUt1utc
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_utc1_utc2_tai1_tai2_to_int: eraUtctai astro\erfa\mixed_double_double_ref_double_ref_double\utc1_utc2_tai1_tai2_to_int\eraUtctai
-    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_utc1_utc2_dut1_ut11_ut12_to_int: eraUtcut1 astro\erfa\mixed_double_double_double_ref_double_ref_double\utc1_utc2_dut1_ut11_ut12_to_int\eraUtcut1
-    @astro\erfa\erfa_none_empty_to_const_char_ptr: eraVersion astro\erfa\none\empty_to_const_char_ptr\eraVersion
-    @astro\erfa\erfa_none_empty_to_int: eraVersionMajor astro\erfa\none\empty_to_int\eraVersionMajor
-    @astro\erfa\erfa_none_empty_to_int: eraVersionMicro astro\erfa\none\empty_to_int\eraVersionMicro
-    @astro\erfa\erfa_none_empty_to_int: eraVersionMinor astro\erfa\none\empty_to_int\eraVersionMinor
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_x_y_to_void: eraXy06 astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_x_y_to_void\eraXy06
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys00a astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00a
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys00b astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00b
-    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys06a astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys06a
-    @astro\erfa\erfa_double_array_3_parameter_p_to_void: eraZp astro\erfa\double_array_3_parameter\p_to_void\eraZp
-    @astro\erfa\erfa_double_array_2_by_3_parameter_pv_to_void: eraZpv astro\erfa\double_array_2_by_3_parameter\pv_to_void\eraZpv
-    @astro\erfa\erfa_double_array_3_by_3_parameter_r_to_void: eraZr astro\erfa\double_array_3_by_3_parameter\r_to_void\eraZr
+        @erfa_mixed_int_double_ref_char_int_array_4_parameter_ndp_angle_sign_idmsf_to_void: eraA2af := astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_angle_sign_idmsf_to_void\eraA2af
+        @erfa_mixed_int_double_ref_char_int_array_4_parameter_ndp_angle_sign_ihmsf_to_void: eraA2tf := astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_angle_sign_ihmsf_to_void\eraA2tf
+        @erfa_mixed_double_array_3_parameter_double_array_3_parameter_double_d132a216da45: eraAb := astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_double_doubl_93aa9497a46f\pnat_v_s_bm1_ppr_to_void\eraAb
+        @erfa_mixed_double_double_double_ref_double_ref_double_az_el_phi_ha_dec_to_void: eraAe2hd := astro\erfa\mixed_double_double_double_ref_double_ref_double\az_el_phi_ha_dec_to_void\eraAe2hd
+        @erfa_mixed_char_int_int_double_ref_double_s_ideg_iamin_asec_rad_to_int: eraAf2a := astro\erfa\mixed_char_int_int_double_ref_double\s_ideg_iamin_asec_rad_to_int\eraAf2a
+        @erfa_double_a: eraAnp := astro\erfa\double\a\eraAnp
+        @erfa_double_a: eraAnpm := astro\erfa\double\a\eraAnpm
+        @erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_c0eba7c4582d: eraApcg := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_parameter_ref_eraASTROM\date1_date2_ebpv_ehp_astrom_to_void\eraApcg
+        @erfa_mixed_double_double_ref_eraASTROM_date1_date2_astrom_to_void: eraApcg13 := astro\erfa\mixed_double_double_ref_eraASTROM\date1_date2_astrom_to_void\eraApcg13
+        @erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_62bcdcd8e8ec: eraApci := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_8afc87e20d8d\date1_date2_ebpv_ehp_x_y_s_astrom_to_void\eraApci
+        @erfa_mixed_double_double_ref_eraASTROM_ref_double_date1_date2_astrom_eo_to_void: eraApci13 := astro\erfa\mixed_double_double_ref_eraASTROM_ref_double\date1_date2_astrom_eo_to_void\eraApci13
+        @erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_1f030492a3e7: eraApco := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_055611415c04\date1_date2_ebpv_ehp_x_y_s_theta_elong_phi_hm_xp_yp_sp_refa_refb_astrom_to_void\eraApco
+        @erfa_mixed_double_double_double_double_double_double_double_double_d_4fa5242deb18: eraApco13 := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_a19ab8a73c1d\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_eo_to_int\eraApco13
+        @erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_896cd7256860: eraApcs := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_1de953b4a0bc\date1_date2_pv_ebpv_ehp_astrom_to_void\eraApcs
+        @erfa_mixed_double_double_double_array_2_by_3_parameter_ref_eraASTROM_0b9a30344c2b: eraApcs13 := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_ref_eraASTROM\date1_date2_pv_astrom_to_void\eraApcs13
+        @erfa_mixed_double_ref_eraASTROM_theta_astrom_to_void: eraAper := astro\erfa\mixed_double_ref_eraASTROM\theta_astrom_to_void\eraAper
+        @erfa_mixed_double_double_ref_eraASTROM_ut11_ut12_astrom_to_void: eraAper13 := astro\erfa\mixed_double_double_ref_eraASTROM\ut11_ut12_astrom_to_void\eraAper13
+        @erfa_mixed_double_double_double_double_double_double_double_double_d_dac49c184d8b: eraApio := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_ref_eraASTROM\sp_theta_elong_phi_hm_xp_yp_refa_refb_astrom_to_void\eraApio
+        @erfa_mixed_double_double_double_double_double_double_double_double_d_8519766e8983: eraApio13 := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_ffa546d500d2\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_to_int\eraApio13
+        @erfa_mixed_double_double_double_double_double_double_double_double_r_5025cab48037: eraAtcc13 := astro\erfa\mixed_double_double_double_double_double_double_double_double_ref_double_ref_double\rc_dc_pr_pd_px_rv_date1_date2_ra_da_to_void\eraAtcc13
+        @erfa_mixed_double_double_double_double_double_double_ref_eraASTROM_r_ff2fd2ef59a4: eraAtccq := astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ra_da_to_void\eraAtccq
+        @erfa_mixed_double_double_double_double_double_double_double_double_r_f0c56a950428: eraAtci13 := astro\erfa\mixed_double_double_double_double_double_double_double_double_ref_do_9fa0ab9f66c6\rc_dc_pr_pd_px_rv_date1_date2_ri_di_eo_to_void\eraAtci13
+        @erfa_mixed_double_double_double_double_double_double_ref_eraASTROM_r_cf8252bcb162: eraAtciq := astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ri_di_to_void\eraAtciq
+        @erfa_mixed_double_double_double_double_double_double_ref_eraASTROM_i_da4a75cc237e: eraAtciqn := astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_int_er_32a19a58f330\rc_dc_pr_pd_px_rv_astrom_n_b_ri_di_to_void\eraAtciqn
+        @erfa_mixed_double_double_ref_eraASTROM_ref_double_ref_double_rc_dc_astrom_ri_di_to_void: eraAtciqz := astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_astrom_ri_di_to_void\eraAtciqz
+        @erfa_mixed_double_double_double_double_double_double_double_double_d_e8621520f7d2: eraAtco13 := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_f285975f640e\rc_dc_pr_pd_px_rv_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ao_200e0ed78e2b\eraAtco13
+        @erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_e18cd29ff3af: eraAtic13 := astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double\ri_di_date1_date2_rc_dc_eo_to_void\eraAtic13
+        @erfa_mixed_double_double_ref_eraASTROM_ref_double_ref_double_ri_di_astrom_rc_dc_to_void: eraAticq := astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double\ri_di_astrom_rc_dc_to_void\eraAticq
+        @erfa_mixed_double_double_ref_eraASTROM_int_eraLDBODY_array_ref_doubl_b13406f03fa5: eraAticqn := astro\erfa\mixed_double_double_ref_eraASTROM_int_eraLDBODY_array_ref_double_ref_double\ri_di_astrom_n_b_rc_dc_to_void\eraAticqn
+        @erfa_mixed_double_double_double_double_double_double_double_double_d_70a8d3a8058b: eraAtio13 := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_a13186cb1a7d\ri_di_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_aob_zob_hob_dob_rob_to_int\eraAtio13
+        @erfa_mixed_double_double_ref_eraASTROM_ref_double_ref_double_ref_dou_37c23a0466b8: eraAtioq := astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double_ref_double_ref_double_ref_double\ri_di_astrom_aob_zob_hob_dob_rob_to_void\eraAtioq
+        @erfa_mixed_const_char_ptr_double_double_double_double_double_double_d66788511fb6: eraAtoc13 := astro\erfa\mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_rc_dc_to_int\eraAtoc13
+        @erfa_mixed_const_char_ptr_double_double_double_double_double_double_4e801e4b080c: eraAtoi13 := astro\erfa\mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ri_di_to_int\eraAtoi13
+        @erfa_mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_a5256ae7a90f: eraAtoiq := astro\erfa\mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_double\type_ob1_ob2_astrom_ri_di_to_void\eraAtoiq
+        @erfa_ref_double_dpsibi_depsbi_dra_to_void: eraBi00 := astro\erfa\ref_double\dpsibi_depsbi_dra_to_void\eraBi00
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_0761c0ae2640: eraBp00 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp00
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_0761c0ae2640: eraBp06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp06
+        @erfa_mixed_double_array_3_by_3_parameter_ref_double_ref_double_rbpn_x_y_to_void: eraBpn2xy := astro\erfa\mixed_double_array_3_by_3_parameter_ref_double_ref_double\rbpn_x_y_to_void\eraBpn2xy
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00a
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00b
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i06a
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_4c7a9e5ddbef: eraC2ibpn := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_3_parameter\date1_date2_rbpn_rc2i_to_void\eraC2ibpn
+        @erfa_mixed_double_double_double_double_double_array_3_by_3_parameter_20505b5cc0fb: eraC2ixy := astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\date1_date2_x_y_rc2i_to_void\eraC2ixy
+        @erfa_mixed_double_double_double_double_array_3_by_3_parameter_x_y_s_rc2i_to_void: eraC2ixys := astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\x_y_s_rc2i_to_void\eraC2ixys
+        @erfa_mixed_double_array_3_parameter_ref_double_ref_double_p_theta_phi_to_void: eraC2s := astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double\p_theta_phi_to_void\eraC2s
+        @erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t00a := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00a
+        @erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t00b := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00b
+        @erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t06a := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t06a
+        @erfa_mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_b084c2ae6dc1: eraC2tcio := astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rc2i_era_rpom_rc2t_to_void\eraC2tcio
+        @erfa_mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_63e21593168d: eraC2teqx := astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rbpn_gst_rpom_rc2t_to_void\eraC2teqx
+        @erfa_mixed_double_double_double_double_double_double_double_double_d_f8778359c493: eraC2tpe := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c\tta_ttb_uta_utb_dpsi_deps_xp_yp_rc2t_to_void\eraC2tpe
+        @erfa_mixed_double_double_double_double_double_double_double_double_d_3fdf860d918c: eraC2txy := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c\tta_ttb_uta_utb_x_y_xp_yp_rc2t_to_void\eraC2txy
+        @erfa_mixed_int_int_int_ref_double_ref_double_iy_im_id_djm0_djm: eraCal2jd := astro\erfa\mixed_int_int_int_ref_double_ref_double\iy_im_id_djm0_djm\eraCal2jd
+        @erfa_double_array_3_parameter_pc_to_void: eraCp := astro\erfa\double_array_3_parameter\pc_to_void\eraCp
+        @erfa_double_array_2_by_3_parameter_pv_c_to_void: eraCpv := astro\erfa\double_array_2_by_3_parameter\pv_c_to_void\eraCpv
+        @erfa_double_array_3_by_3_parameter_rc_to_void: eraCr := astro\erfa\double_array_3_by_3_parameter\rc_to_void\eraCr
+        @erfa_mixed_const_char_ptr_int_double_double_ref_int_ref_int_ref_int_f8bb3e3f0f57: eraD2dtf := astro\erfa\mixed_const_char_ptr_int_double_double_ref_int_ref_int_ref_int_int_array_4_parameter\scale_ndp_d1_d2_iy_im_id_ihmsf_to_int\eraD2dtf
+        @erfa_mixed_int_double_ref_char_int_array_4_parameter_ndp_days_sign_ihmsf_to_void: eraD2tf := astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_days_sign_ihmsf_to_void\eraD2tf
+        @erfa_mixed_int_int_int_double_ref_double_iy_im_id_fd_deltat: eraDat := astro\erfa\mixed_int_int_int_double_ref_double\iy_im_id_fd_deltat\eraDat
+        @erfa_double_date1_date2_ut_elong_u_v: eraDtdb := astro\erfa\double\date1_date2_ut_elong_u_v\eraDtdb
+        @erfa_mixed_const_char_ptr_int_int_int_int_int_double_ref_double_ref_9e1d0aa88b74: eraDtf2d := astro\erfa\mixed_const_char_ptr_int_int_int_int_int_double_ref_double_ref_double\scale_iy_im_id_ihr_imn_sec_d1_d2_to_int\eraDtf2d
+        @erfa_mixed_double_double_double_double_ref_double_ref_double_date1_d_de9bab920141: eraEceq06 := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dl_db_dr_dd_to_void\eraEceq06
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rm_to_void: eraEcm06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rm_to_void\eraEcm06
+        @erfa_double_date1_date2_epsa_dpsi: eraEe00 := astro\erfa\double\date1_date2_epsa_dpsi\eraEe00
+        @erfa_double_date1_date2: eraEe00a := astro\erfa\double\date1_date2\eraEe00a
+        @erfa_double_date1_date2: eraEe00b := astro\erfa\double\date1_date2\eraEe00b
+        @erfa_double_date1_date2: eraEe06a := astro\erfa\double\date1_date2\eraEe06a
+        @erfa_double_date1_date2: eraEect00 := astro\erfa\double\date1_date2\eraEect00
+        @erfa_mixed_int_ref_double_ref_double_naf: eraEform := astro\erfa\mixed_int_ref_double_ref_double\naf\eraEform
+        @erfa_double_date1_date2: eraEo06a := astro\erfa\double\date1_date2\eraEo06a
+        @erfa_mixed_double_array_3_by_3_parameter_double_rnpb_s_to_double: eraEors := astro\erfa\mixed_double_array_3_by_3_parameter_double\rnpb_s_to_double\eraEors
+        @erfa_double_dj1_dj2: eraEpb := astro\erfa\double\dj1_dj2\eraEpb
+        @erfa_mixed_double_ref_double_ref_double_epb_djm0_djm_to_void: eraEpb2jd := astro\erfa\mixed_double_ref_double_ref_double\epb_djm0_djm_to_void\eraEpb2jd
+        @erfa_double_dj1_dj2: eraEpj := astro\erfa\double\dj1_dj2\eraEpj
+        @erfa_mixed_double_ref_double_ref_double_epj_djm0_djm_to_void: eraEpj2jd := astro\erfa\mixed_double_ref_double_ref_double\epj_djm0_djm_to_void\eraEpj2jd
+        @erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_49616c9aa6e3: eraEpv00 := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\date1_date2_pvh_pvb_to_int\eraEpv00
+        @erfa_mixed_double_double_double_double_ref_double_ref_double_date1_d_82e95f54ab35: eraEqec06 := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dr_dd_dl_db_to_void\eraEqec06
+        @erfa_double_date1_date2: eraEqeq94 := astro\erfa\double\date1_date2\eraEqeq94
+        @erfa_double_dj1_dj2: eraEra00 := astro\erfa\double\dj1_dj2\eraEra00
+        @erfa_double_t: eraFad03 := astro\erfa\double\t\eraFad03
+        @erfa_double_t: eraFae03 := astro\erfa\double\t\eraFae03
+        @erfa_double_t: eraFaf03 := astro\erfa\double\t\eraFaf03
+        @erfa_double_t: eraFaju03 := astro\erfa\double\t\eraFaju03
+        @erfa_double_t: eraFal03 := astro\erfa\double\t\eraFal03
+        @erfa_double_t: eraFalp03 := astro\erfa\double\t\eraFalp03
+        @erfa_double_t: eraFama03 := astro\erfa\double\t\eraFama03
+        @erfa_double_t: eraFame03 := astro\erfa\double\t\eraFame03
+        @erfa_double_t: eraFane03 := astro\erfa\double\t\eraFane03
+        @erfa_double_t: eraFaom03 := astro\erfa\double\t\eraFaom03
+        @erfa_double_t: eraFapa03 := astro\erfa\double\t\eraFapa03
+        @erfa_double_t: eraFasa03 := astro\erfa\double\t\eraFasa03
+        @erfa_double_t: eraFaur03 := astro\erfa\double\t\eraFaur03
+        @erfa_double_t: eraFave03 := astro\erfa\double\t\eraFave03
+        @erfa_mixed_double_double_double_double_double_double_ref_double_ref_f20a833b872b: eraFk425 := astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r1950_d1950_dr1950_dd1950_p1950_v1950_r2000_d2000_dr2000_dd2000_p2000_v2000_to_void\eraFk425
+        @erfa_mixed_double_double_double_ref_double_ref_double_r1950_d1950_be_00241baaf723: eraFk45z := astro\erfa\mixed_double_double_double_ref_double_ref_double\r1950_d1950_bepoch_r2000_d2000_to_void\eraFk45z
+        @erfa_mixed_double_double_double_double_double_double_ref_double_ref_eb80404a226d: eraFk524 := astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r2000_d2000_dr2000_dd2000_p2000_v2000_r1950_d1950_dr1950_dd1950_p1950_v1950_to_void\eraFk524
+        @erfa_mixed_double_double_double_double_double_double_ref_double_ref_a191815a98f9: eraFk52h := astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r5_d5_dr5_dd5_px5_rv5_rh_dh_drh_ddh_pxh_rvh_to_void\eraFk52h
+        @erfa_mixed_double_double_double_ref_double_ref_double_ref_double_ref_a0cf2f796539: eraFk54z := astro\erfa\mixed_double_double_double_ref_double_ref_double_ref_double_ref_double\r2000_d2000_bepoch_r1950_d1950_dr1950_dd1950_to_void\eraFk54z
+        @erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_r5h_s5h_to_void: eraFk5hip := astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter\r5h_s5h_to_void\eraFk5hip
+        @erfa_mixed_double_double_double_double_ref_double_ref_double_r5_d5_d_0dbc76bc9acf: eraFk5hz := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\r5_d5_date1_date2_rh_dh_to_void\eraFk5hz
+        @erfa_mixed_double_double_double_double_double_array_3_by_3_parameter_cfa13b188190: eraFw2m := astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\gamb_phib_psi_eps_r_to_void\eraFw2m
+        @erfa_mixed_double_double_double_double_ref_double_ref_double_gamb_ph_0d9c67d006aa: eraFw2xy := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\gamb_phib_psi_eps_x_y_to_void\eraFw2xy
+        @erfa_mixed_double_double_ref_double_ref_double_dl_db_dr_dd_to_void: eraG2icrs := astro\erfa\mixed_double_double_ref_double_ref_double\dl_db_dr_dd_to_void\eraG2icrs
+        @erfa_mixed_int_double_array_3_parameter_ref_double_ref_double_ref_do_651d9c0912d9: eraGc2gd := astro\erfa\mixed_int_double_array_3_parameter_ref_double_ref_double_ref_double\n_xyz_elong_phi_height\eraGc2gd
+        @erfa_mixed_double_double_double_array_3_parameter_ref_double_ref_dou_6caae977672a: eraGc2gde := astro\erfa\mixed_double_double_double_array_3_parameter_ref_double_ref_double_ref_double\a_f_xyz_elong_phi_height_to_int\eraGc2gde
+        @erfa_mixed_int_double_double_double_double_array_3_parameter_n_elong_phi_height_xyz: eraGd2gc := astro\erfa\mixed_int_double_double_double_double_array_3_parameter\n_elong_phi_height_xyz\eraGd2gc
+        @erfa_mixed_double_double_double_double_double_double_array_3_paramet_e3087e59e69e: eraGd2gce := astro\erfa\mixed_double_double_double_double_double_double_array_3_parameter\a_f_elong_phi_height_xyz_to_int\eraGd2gce
+        @erfa_ref_ref_eraLEAPSECOND_leapseconds_to_int: eraGetLeapSeconds := astro\erfa\ref_ref_eraLEAPSECOND\leapseconds_to_int\eraGetLeapSeconds
+        @erfa_double_uta_utb_tta_ttb: eraGmst00 := astro\erfa\double\uta_utb_tta_ttb\eraGmst00
+        @erfa_double_uta_utb_tta_ttb: eraGmst06 := astro\erfa\double\uta_utb_tta_ttb\eraGmst06
+        @erfa_double_dj1_dj2: eraGmst82 := astro\erfa\double\dj1_dj2\eraGmst82
+        @erfa_double_uta_utb_tta_ttb: eraGst00a := astro\erfa\double\uta_utb_tta_ttb\eraGst00a
+        @erfa_double_uta_utb: eraGst00b := astro\erfa\double\uta_utb\eraGst00b
+        @erfa_mixed_double_double_double_double_double_array_3_by_3_parameter_f1a22496f0f9: eraGst06 := astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\uta_utb_tta_ttb_rnpb\eraGst06
+        @erfa_double_uta_utb_tta_ttb: eraGst06a := astro\erfa\double\uta_utb_tta_ttb\eraGst06a
+        @erfa_double_uta_utb: eraGst94 := astro\erfa\double\uta_utb\eraGst94
+        @erfa_mixed_double_double_double_double_double_double_ref_double_ref_f99c7bdf78eb: eraH2fk5 := astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\rh_dh_drh_ddh_pxh_rvh_r5_d5_dr5_dd5_px5_rv5_to_void\eraH2fk5
+        @erfa_mixed_double_double_double_ref_double_ref_double_ha_dec_phi_az_el_to_void: eraHd2ae := astro\erfa\mixed_double_double_double_ref_double_ref_double\ha_dec_phi_az_el_to_void\eraHd2ae
+        @erfa_double_ha_dec_phi: eraHd2pa := astro\erfa\double\ha_dec_phi\eraHd2pa
+        @erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_3da418f1d16e: eraHfk5z := astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double_ref_double\rh_dh_date1_date2_r5_d5_dr5_dd5_to_void\eraHfk5z
+        @erfa_mixed_double_double_ref_double_ref_double_dr_dd_dl_db_to_void: eraIcrs2g := astro\erfa\mixed_double_double_ref_double_ref_double\dr_dd_dl_db_to_void\eraIcrs2g
+        @erfa_double_array_3_by_3_parameter_r_to_void: eraIr := astro\erfa\double_array_3_by_3_parameter\r_to_void\eraIr
+        @erfa_mixed_double_double_ref_int_ref_int_ref_int_ref_double_dj1_dj2_iy_im_id_fd_to_int: eraJd2cal := astro\erfa\mixed_double_double_ref_int_ref_int_ref_int_ref_double\dj1_dj2_iy_im_id_fd_to_int\eraJd2cal
+        @erfa_mixed_int_double_double_int_array_4_parameter_ndp_dj1_dj2_iymdf: eraJdcalf := astro\erfa\mixed_int_double_double_int_array_4_parameter\ndp_dj1_dj2_iymdf\eraJdcalf
+        @erfa_mixed_double_double_array_3_parameter_double_array_3_parameter_a4da7fa94e9d: eraLd := astro\erfa\mixed_double_double_array_3_parameter_double_array_3_parameter_doubl_6cab40351d59\bm_p_q_e_em_dlim_p1_to_void\eraLd
+        @erfa_mixed_int_eraLDBODY_array_double_array_3_parameter_double_array_f69d76c03118: eraLdn := astro\erfa\mixed_int_eraLDBODY_array_double_array_3_parameter_double_array_3_pa_0195c76efdab\n_b_ob_sc_sn_to_void\eraLdn
+        @erfa_mixed_double_array_3_parameter_double_array_3_parameter_double_e4a58012fc21: eraLdsun := astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_double_double_array_3_parameter\p_e_em_p1_to_void\eraLdsun
+        @erfa_mixed_double_double_double_ref_double_ref_double_epj_dl_db_dr_dd_to_void: eraLteceq := astro\erfa\mixed_double_double_double_ref_double_ref_double\epj_dl_db_dr_dd_to_void\eraLteceq
+        @erfa_mixed_double_double_array_3_by_3_parameter_epj_rm_to_void: eraLtecm := astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rm_to_void\eraLtecm
+        @erfa_mixed_double_double_double_ref_double_ref_double_epj_dr_dd_dl_db_to_void: eraLteqec := astro\erfa\mixed_double_double_double_ref_double_ref_double\epj_dr_dd_dl_db_to_void\eraLteqec
+        @erfa_mixed_double_double_array_3_by_3_parameter_epj_rp_to_void: eraLtp := astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rp_to_void\eraLtp
+        @erfa_mixed_double_double_array_3_by_3_parameter_epj_rpb_to_void: eraLtpb := astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rpb_to_void\eraLtpb
+        @erfa_mixed_double_double_array_3_parameter_epj_vec_to_void: eraLtpecl := astro\erfa\mixed_double_double_array_3_parameter\epj_vec_to_void\eraLtpecl
+        @erfa_mixed_double_double_array_3_parameter_epj_veq_to_void: eraLtpequ := astro\erfa\mixed_double_double_array_3_parameter\epj_veq_to_void\eraLtpequ
+        @erfa_mixed_double_double_double_array_2_by_3_parameter_date1_date2_pv_to_void: eraMoon98 := astro\erfa\mixed_double_double_double_array_2_by_3_parameter\date1_date2_pv_to_void\eraMoon98
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00a
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00b
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum06a
+        @erfa_mixed_double_double_double_double_array_3_by_3_parameter_epsa_d_624a6fa626b7: eraNumat := astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\epsa_dpsi_deps_rmatn_to_void\eraNumat
+        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut00a := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00a
+        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut00b := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00b
+        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut06a := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut06a
+        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut80 := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut80
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNutm80 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNutm80
+        @erfa_double_date1_date2: eraObl06 := astro\erfa\double\date1_date2\eraObl06
+        @erfa_double_date1_date2: eraObl80 := astro\erfa\double\date1_date2\eraObl80
+        @erfa_mixed_double_double_ref_double_ref_double_ref_double_ref_double_cab1ab814cb4: eraP06e := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double_ref_86eda2ec95aa\date1_date2_eps0_psia_oma_bpa_bqa_pia_bpia_epsa_chia_za_zetaa_thetaa_b1dc48606826\eraP06e
+        @erfa_mixed_double_array_3_parameter_double_array_2_by_3_parameter_p_pv_to_void: eraP2pv := astro\erfa\mixed_double_array_3_parameter_double_array_2_by_3_parameter\p_pv_to_void\eraP2pv
+        @erfa_mixed_double_array_3_parameter_ref_double_ref_double_ref_double_869f51d42dfc: eraP2s := astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double_ref_double\p_theta_phi_r_to_void\eraP2s
+        @erfa_double_array_3_parameter_ab_to_double: eraPap := astro\erfa\double_array_3_parameter\ab_to_double\eraPap
+        @erfa_double_al_ap_bl_bp: eraPas := astro\erfa\double\al_ap_bl_bp\eraPas
+        @erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date_66e370c28998: eraPb06 := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_bzeta_bz_btheta_to_void\eraPb06
+        @erfa_double_array_3_parameter_ab_to_double: eraPdp := astro\erfa\double_array_3_parameter\ab_to_double\eraPdp
+        @erfa_mixed_double_double_ref_double_ref_double_ref_double_ref_double_4d355361beb5: eraPfw06 := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double\date1_date2_gamb_phib_psib_epsa_to_void\eraPfw06
+        @erfa_mixed_double_double_int_double_array_2_by_3_parameter_date1_date2_np_pv_to_int: eraPlan94 := astro\erfa\mixed_double_double_int_double_array_2_by_3_parameter\date1_date2_np_pv_to_int\eraPlan94
+        @erfa_double_array_3_parameter_p_to_double: eraPm := astro\erfa\double_array_3_parameter\p_to_double\eraPm
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbp_to_void: eraPmat00 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat00
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbp_to_void: eraPmat06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat06
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatp_to_void: eraPmat76 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatp_to_void\eraPmat76
+        @erfa_double_array_3_parameter_a_b_amb_to_void: eraPmp := astro\erfa\double_array_3_parameter\a_b_amb_to_void\eraPmp
+        @erfa_mixed_double_double_double_double_double_double_double_double_a_8d9e0ee278ef: eraPmpx := astro\erfa\mixed_double_double_double_double_double_double_double_double_array_5e47dad537b1\rc_dc_pr_pd_px_rv_pmt_pob_pco_to_void\eraPmpx
+        @erfa_mixed_double_double_double_double_double_double_double_double_d_47a3823ab73d: eraPmsafe := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19\ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int\eraPmsafe
+        @erfa_mixed_double_array_3_parameter_ref_double_double_array_3_parameter_pru_to_void: eraPn := astro\erfa\mixed_double_array_3_parameter_ref_double_double_array_3_parameter\pru_to_void\eraPn
+        @erfa_mixed_double_double_double_double_ref_double_double_array_3_by_ea0aaf92f935: eraPn00 := astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00
+        @erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn00a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00a
+        @erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn00b := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00b
+        @erfa_mixed_double_double_double_double_ref_double_double_array_3_by_ea0aaf92f935: eraPn06 := astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn06
+        @erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn06a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn06a
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbpn_to_void: eraPnm00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00a
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbpn_to_void: eraPnm00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00b
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rnpb_to_void: eraPnm06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rnpb_to_void\eraPnm06a
+        @erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatpn_to_void: eraPnm80 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatpn_to_void\eraPnm80
+        @erfa_mixed_double_double_double_double_array_3_by_3_parameter_xp_yp_sp_rpom_to_void: eraPom00 := astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\xp_yp_sp_rpom_to_void\eraPom00
+        @erfa_double_array_3_parameter_a_b_apb_to_void: eraPpp := astro\erfa\double_array_3_parameter\a_b_apb_to_void\eraPpp
+        @erfa_mixed_double_array_3_parameter_double_double_array_3_parameter_72f4851aabab: eraPpsp := astro\erfa\mixed_double_array_3_parameter_double_double_array_3_parameter_double_array_3_parameter\a_s_b_apsb_to_void\eraPpsp
+        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsipr_depspr_to_void: eraPr00 := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsipr_depspr_to_void\eraPr00
+        @erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_4ff9423f2f7d: eraPrec76 := astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double\date01_date02_date11_date12_zeta_z_theta_to_void\eraPrec76
+        @erfa_mixed_double_array_2_by_3_parameter_double_array_3_parameter_pv_p_to_void: eraPv2p := astro\erfa\mixed_double_array_2_by_3_parameter_double_array_3_parameter\pv_p_to_void\eraPv2p
+        @erfa_mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_d_beb76ad8754c: eraPv2s := astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_double_4bd33b13ff04\pv_theta_phi_r_td_pd_rd_to_void\eraPv2s
+        @erfa_mixed_double_array_2_by_3_parameter_double_array_2_by_3_paramet_483da2f8f3b3: eraPvdpv := astro\erfa\mixed_double_array_2_by_3_parameter_double_array_2_by_3_parameter_do_54020430df28\a_b_adb_to_void\eraPvdpv
+        @erfa_mixed_double_array_2_by_3_parameter_ref_double_ref_double_pv_r_s_to_void: eraPvm := astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double\pv_r_s_to_void\eraPvm
+        @erfa_double_array_2_by_3_parameter_a_b_amb_to_void: eraPvmpv := astro\erfa\double_array_2_by_3_parameter\a_b_amb_to_void\eraPvmpv
+        @erfa_double_array_2_by_3_parameter_a_b_apb_to_void: eraPvppv := astro\erfa\double_array_2_by_3_parameter\a_b_apb_to_void\eraPvppv
+        @erfa_mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_d_645c135e59d0: eraPvstar := astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_double_4bd33b13ff04\pv_ra_dec_pmr_pmd_px_rv_to_int\eraPvstar
+        @erfa_mixed_double_double_double_double_double_double_double_double_a_6a4848efc0b2: eraPvtob := astro\erfa\mixed_double_double_double_double_double_double_double_double_array_2_by_3_parameter\elong_phi_height_xp_yp_sp_theta_pv_to_void\eraPvtob
+        @erfa_mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_bc036aa26a74: eraPvu := astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\dt_pv_upv_to_void\eraPvu
+        @erfa_mixed_double_double_array_2_by_3_parameter_double_array_3_parameter_dt_pv_p_to_void: eraPvup := astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_3_parameter\dt_pv_p_to_void\eraPvup
+        @erfa_double_array_2_by_3_parameter_a_b_axb_to_void: eraPvxpv := astro\erfa\double_array_2_by_3_parameter\a_b_axb_to_void\eraPvxpv
+        @erfa_double_array_3_parameter_a_b_axb_to_void: eraPxp := astro\erfa\double_array_3_parameter\a_b_axb_to_void\eraPxp
+        @erfa_mixed_double_double_double_double_ref_double_ref_double_phpa_tc_f4d98bd54dbc: eraRefco := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\phpa_tc_rh_wl_refa_refb_to_void\eraRefco
+        @erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_rw_to_void: eraRm2v := astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter\rw_to_void\eraRm2v
+        @erfa_mixed_double_array_3_parameter_double_array_3_by_3_parameter_wr_to_void: eraRv2m := astro\erfa\mixed_double_array_3_parameter_double_array_3_by_3_parameter\wr_to_void\eraRv2m
+        @erfa_mixed_double_double_array_3_by_3_parameter_phi_r_to_void: eraRx := astro\erfa\mixed_double_double_array_3_by_3_parameter\phi_r_to_void\eraRx
+        @erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_do_ff24d5857590: eraRxp := astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter_double_array_3_parameter\r_p_rp_to_void\eraRxp
+        @erfa_mixed_double_array_3_by_3_parameter_double_array_2_by_3_paramet_211d29ef07cc: eraRxpv := astro\erfa\mixed_double_array_3_by_3_parameter_double_array_2_by_3_parameter_do_cb1170ba3822\r_pv_rpv_to_void\eraRxpv
+        @erfa_double_array_3_by_3_parameter_a_b_atb_to_void: eraRxr := astro\erfa\double_array_3_by_3_parameter\a_b_atb_to_void\eraRxr
+        @erfa_mixed_double_double_array_3_by_3_parameter_theta_r_to_void: eraRy := astro\erfa\mixed_double_double_array_3_by_3_parameter\theta_r_to_void\eraRy
+        @erfa_mixed_double_double_array_3_by_3_parameter_psi_r_to_void: eraRz := astro\erfa\mixed_double_double_array_3_by_3_parameter\psi_r_to_void\eraRz
+        @erfa_double_date1_date2_x_y: eraS00 := astro\erfa\double\date1_date2_x_y\eraS00
+        @erfa_double_date1_date2: eraS00a := astro\erfa\double\date1_date2\eraS00a
+        @erfa_double_date1_date2: eraS00b := astro\erfa\double\date1_date2\eraS00b
+        @erfa_double_date1_date2_x_y: eraS06 := astro\erfa\double\date1_date2_x_y\eraS06
+        @erfa_double_date1_date2: eraS06a := astro\erfa\double\date1_date2\eraS06a
+        @erfa_mixed_double_double_double_array_3_parameter_theta_phi_c_to_void: eraS2c := astro\erfa\mixed_double_double_double_array_3_parameter\theta_phi_c_to_void\eraS2c
+        @erfa_mixed_double_double_double_double_array_3_parameter_theta_phi_r_p_to_void: eraS2p := astro\erfa\mixed_double_double_double_double_array_3_parameter\theta_phi_r_p_to_void\eraS2p
+        @erfa_mixed_double_double_double_double_double_double_double_array_2_67f9fda1338c: eraS2pv := astro\erfa\mixed_double_double_double_double_double_double_double_array_2_by_3_parameter\theta_phi_r_td_pd_rd_pv_to_void\eraS2pv
+        @erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_8ab91fcfe2f6: eraS2xpv := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\s1_s2_pv_spv_to_void\eraS2xpv
+        @erfa_double_array_3_parameter_ab_to_double: eraSepp := astro\erfa\double_array_3_parameter\ab_to_double\eraSepp
+        @erfa_double_al_ap_bl_bp: eraSeps := astro\erfa\double\al_ap_bl_bp\eraSeps
+        @erfa_mixed_ref_eraLEAPSECOND_int_leapseconds_count_to_void: eraSetLeapSeconds := astro\erfa\mixed_ref_eraLEAPSECOND_int\leapseconds_count_to_void\eraSetLeapSeconds
+        @erfa_none_empty_to_const_char_ptr: eraSofaVersion := astro\erfa\none\empty_to_const_char_ptr\eraSofaVersion
+        @erfa_double_date1_date2: eraSp00 := astro\erfa\double\date1_date2\eraSp00
+        @erfa_mixed_double_double_double_double_double_double_double_double_d_47a3823ab73d: eraStarpm := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19\ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int\eraStarpm
+        @erfa_mixed_double_double_double_double_double_double_double_array_2_ee3e4212bb5c: eraStarpv := astro\erfa\mixed_double_double_double_double_double_double_double_array_2_by_3_parameter\ra_dec_pmr_pmd_px_rv_pv_to_int\eraStarpv
+        @erfa_mixed_double_double_array_3_parameter_double_array_3_parameter_s_p_sp_to_void: eraSxp := astro\erfa\mixed_double_double_array_3_parameter_double_array_3_parameter\s_p_sp_to_void\eraSxp
+        @erfa_mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_e2e6fe1939bc: eraSxpv := astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\s_pv_spv_to_void\eraSxpv
+        @erfa_mixed_double_double_ref_double_ref_double_tai1_tai2_tt1_tt2_to_int: eraTaitt := astro\erfa\mixed_double_double_ref_double_ref_double\tai1_tai2_tt1_tt2_to_int\eraTaitt
+        @erfa_mixed_double_double_double_ref_double_ref_double_tai1_tai2_dta_ut11_ut12_to_int: eraTaiut1 := astro\erfa\mixed_double_double_double_ref_double_ref_double\tai1_tai2_dta_ut11_ut12_to_int\eraTaiut1
+        @erfa_mixed_double_double_ref_double_ref_double_tai1_tai2_utc1_utc2_to_int: eraTaiutc := astro\erfa\mixed_double_double_ref_double_ref_double\tai1_tai2_utc1_utc2_to_int\eraTaiutc
+        @erfa_mixed_double_double_ref_double_ref_double_tcb1_tcb2_tdb1_tdb2_to_int: eraTcbtdb := astro\erfa\mixed_double_double_ref_double_ref_double\tcb1_tcb2_tdb1_tdb2_to_int\eraTcbtdb
+        @erfa_mixed_double_double_ref_double_ref_double_tcg1_tcg2_tt1_tt2_to_int: eraTcgtt := astro\erfa\mixed_double_double_ref_double_ref_double\tcg1_tcg2_tt1_tt2_to_int\eraTcgtt
+        @erfa_mixed_double_double_ref_double_ref_double_tdb1_tdb2_tcb1_tcb2_to_int: eraTdbtcb := astro\erfa\mixed_double_double_ref_double_ref_double\tdb1_tdb2_tcb1_tcb2_to_int\eraTdbtcb
+        @erfa_mixed_double_double_double_ref_double_ref_double_tdb1_tdb2_dtr_tt1_tt2_to_int: eraTdbtt := astro\erfa\mixed_double_double_double_ref_double_ref_double\tdb1_tdb2_dtr_tt1_tt2_to_int\eraTdbtt
+        @erfa_mixed_char_int_int_double_ref_double_s_ihour_imin_sec_rad_to_int: eraTf2a := astro\erfa\mixed_char_int_int_double_ref_double\s_ihour_imin_sec_rad_to_int\eraTf2a
+        @erfa_mixed_char_int_int_double_ref_double_s_ihour_imin_sec_days_to_int: eraTf2d := astro\erfa\mixed_char_int_int_double_ref_double\s_ihour_imin_sec_days_to_int\eraTf2d
+        @erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_5d4ffcef2d2e: eraTpors := astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double_ref_double\xi_eta_a_b_a01_b01_a02_b02_to_int\eraTpors
+        @erfa_mixed_double_double_double_array_3_parameter_double_array_3_par_6118931f674e: eraTporv := astro\erfa\mixed_double_double_double_array_3_parameter_double_array_3_paramete_b10d892096d0\xi_eta_v_v01_v02_to_int\eraTporv
+        @erfa_mixed_double_double_double_double_ref_double_ref_double_xi_eta_a0_b0_a_b_to_void: eraTpsts := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\xi_eta_a0_b0_a_b_to_void\eraTpsts
+        @erfa_mixed_double_double_double_array_3_parameter_double_array_3_par_30426b74a813: eraTpstv := astro\erfa\mixed_double_double_double_array_3_parameter_double_array_3_parameter\xi_eta_v0_v_to_void\eraTpstv
+        @erfa_mixed_double_double_double_double_ref_double_ref_double_a_b_a0_b0_xi_eta_to_int: eraTpxes := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\a_b_a0_b0_xi_eta_to_int\eraTpxes
+        @erfa_mixed_double_array_3_parameter_double_array_3_parameter_ref_dou_0fca2c4df53d: eraTpxev := astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_ref_double_ref_double\v_v0_xi_eta_to_int\eraTpxev
+        @erfa_double_array_3_by_3_parameter_r_rt_to_void: eraTr := astro\erfa\double_array_3_by_3_parameter\r_rt_to_void\eraTr
+        @erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_do_bdc1288cc848: eraTrxp := astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter_double_array_3_parameter\r_p_trp_to_void\eraTrxp
+        @erfa_mixed_double_array_3_by_3_parameter_double_array_2_by_3_paramet_ce13f2d36d54: eraTrxpv := astro\erfa\mixed_double_array_3_by_3_parameter_double_array_2_by_3_parameter_do_cb1170ba3822\r_pv_trpv_to_void\eraTrxpv
+        @erfa_mixed_double_double_ref_double_ref_double_tt1_tt2_tai1_tai2_to_int: eraTttai := astro\erfa\mixed_double_double_ref_double_ref_double\tt1_tt2_tai1_tai2_to_int\eraTttai
+        @erfa_mixed_double_double_ref_double_ref_double_tt1_tt2_tcg1_tcg2_to_int: eraTttcg := astro\erfa\mixed_double_double_ref_double_ref_double\tt1_tt2_tcg1_tcg2_to_int\eraTttcg
+        @erfa_mixed_double_double_double_ref_double_ref_double_tt1_tt2_dtr_tdb1_tdb2_to_int: eraTttdb := astro\erfa\mixed_double_double_double_ref_double_ref_double\tt1_tt2_dtr_tdb1_tdb2_to_int\eraTttdb
+        @erfa_mixed_double_double_double_ref_double_ref_double_tt1_tt2_dt_ut11_ut12_to_int: eraTtut1 := astro\erfa\mixed_double_double_double_ref_double_ref_double\tt1_tt2_dt_ut11_ut12_to_int\eraTtut1
+        @erfa_mixed_double_double_double_ref_double_ref_double_ut11_ut12_dta_tai1_tai2_to_int: eraUt1tai := astro\erfa\mixed_double_double_double_ref_double_ref_double\ut11_ut12_dta_tai1_tai2_to_int\eraUt1tai
+        @erfa_mixed_double_double_double_ref_double_ref_double_ut11_ut12_dt_tt1_tt2_to_int: eraUt1tt := astro\erfa\mixed_double_double_double_ref_double_ref_double\ut11_ut12_dt_tt1_tt2_to_int\eraUt1tt
+        @erfa_mixed_double_double_double_ref_double_ref_double_ut11_ut12_dut1_utc1_utc2_to_int: eraUt1utc := astro\erfa\mixed_double_double_double_ref_double_ref_double\ut11_ut12_dut1_utc1_utc2_to_int\eraUt1utc
+        @erfa_mixed_double_double_ref_double_ref_double_utc1_utc2_tai1_tai2_to_int: eraUtctai := astro\erfa\mixed_double_double_ref_double_ref_double\utc1_utc2_tai1_tai2_to_int\eraUtctai
+        @erfa_mixed_double_double_double_ref_double_ref_double_utc1_utc2_dut1_ut11_ut12_to_int: eraUtcut1 := astro\erfa\mixed_double_double_double_ref_double_ref_double\utc1_utc2_dut1_ut11_ut12_to_int\eraUtcut1
+        @erfa_none_empty_to_const_char_ptr: eraVersion := astro\erfa\none\empty_to_const_char_ptr\eraVersion
+        @erfa_none_empty_to_int: eraVersionMajor := astro\erfa\none\empty_to_int\eraVersionMajor
+        @erfa_none_empty_to_int: eraVersionMicro := astro\erfa\none\empty_to_int\eraVersionMicro
+        @erfa_none_empty_to_int: eraVersionMinor := astro\erfa\none\empty_to_int\eraVersionMinor
+        @erfa_mixed_double_double_ref_double_ref_double_date1_date2_x_y_to_void: eraXy06 := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_x_y_to_void\eraXy06
+        @erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys00a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00a
+        @erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys00b := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00b
+        @erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys06a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys06a
+        @erfa_double_array_3_parameter_p_to_void: eraZp := astro\erfa\double_array_3_parameter\p_to_void\eraZp
+        @erfa_double_array_2_by_3_parameter_pv_to_void: eraZpv := astro\erfa\double_array_2_by_3_parameter\pv_to_void\eraZpv
+        @erfa_double_array_3_by_3_parameter_r_to_void: eraZr := astro\erfa\double_array_3_by_3_parameter\r_to_void\eraZr
+    @astro\erfa\erfa_mixed_int_double_ref_char_int_array_4_parameter_ndp_angle_sign_idmsf_to_void: eraA2af := astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_angle_sign_idmsf_to_void\eraA2af
+    @astro\erfa\erfa_mixed_int_double_ref_char_int_array_4_parameter_ndp_angle_sign_ihmsf_to_void: eraA2tf := astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_angle_sign_ihmsf_to_void\eraA2tf
+    @astro\erfa\erfa_mixed_double_array_3_parameter_double_array_3_parameter_double_d132a216da45: eraAb := astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_double_doubl_93aa9497a46f\pnat_v_s_bm1_ppr_to_void\eraAb
+    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_az_el_phi_ha_dec_to_void: eraAe2hd := astro\erfa\mixed_double_double_double_ref_double_ref_double\az_el_phi_ha_dec_to_void\eraAe2hd
+    @astro\erfa\erfa_mixed_char_int_int_double_ref_double_s_ideg_iamin_asec_rad_to_int: eraAf2a := astro\erfa\mixed_char_int_int_double_ref_double\s_ideg_iamin_asec_rad_to_int\eraAf2a
+    @astro\erfa\erfa_double_a: eraAnp := astro\erfa\double\a\eraAnp
+    @astro\erfa\erfa_double_a: eraAnpm := astro\erfa\double\a\eraAnpm
+    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_c0eba7c4582d: eraApcg := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_parameter_ref_eraASTROM\date1_date2_ebpv_ehp_astrom_to_void\eraApcg
+    @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_date1_date2_astrom_to_void: eraApcg13 := astro\erfa\mixed_double_double_ref_eraASTROM\date1_date2_astrom_to_void\eraApcg13
+    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_62bcdcd8e8ec: eraApci := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_8afc87e20d8d\date1_date2_ebpv_ehp_x_y_s_astrom_to_void\eraApci
+    @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_ref_double_date1_date2_astrom_eo_to_void: eraApci13 := astro\erfa\mixed_double_double_ref_eraASTROM_ref_double\date1_date2_astrom_eo_to_void\eraApci13
+    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_1f030492a3e7: eraApco := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_055611415c04\date1_date2_ebpv_ehp_x_y_s_theta_elong_phi_hm_xp_yp_sp_refa_refb_astrom_to_void\eraApco
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_4fa5242deb18: eraApco13 := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_a19ab8a73c1d\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_eo_to_int\eraApco13
+    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_896cd7256860: eraApcs := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_1de953b4a0bc\date1_date2_pv_ebpv_ehp_astrom_to_void\eraApcs
+    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_ref_eraASTROM_0b9a30344c2b: eraApcs13 := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_ref_eraASTROM\date1_date2_pv_astrom_to_void\eraApcs13
+    @astro\erfa\erfa_mixed_double_ref_eraASTROM_theta_astrom_to_void: eraAper := astro\erfa\mixed_double_ref_eraASTROM\theta_astrom_to_void\eraAper
+    @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_ut11_ut12_astrom_to_void: eraAper13 := astro\erfa\mixed_double_double_ref_eraASTROM\ut11_ut12_astrom_to_void\eraAper13
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_dac49c184d8b: eraApio := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_ref_eraASTROM\sp_theta_elong_phi_hm_xp_yp_refa_refb_astrom_to_void\eraApio
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_8519766e8983: eraApio13 := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_ffa546d500d2\utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_to_int\eraApio13
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_r_5025cab48037: eraAtcc13 := astro\erfa\mixed_double_double_double_double_double_double_double_double_ref_double_ref_double\rc_dc_pr_pd_px_rv_date1_date2_ra_da_to_void\eraAtcc13
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_eraASTROM_r_ff2fd2ef59a4: eraAtccq := astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ra_da_to_void\eraAtccq
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_r_f0c56a950428: eraAtci13 := astro\erfa\mixed_double_double_double_double_double_double_double_double_ref_do_9fa0ab9f66c6\rc_dc_pr_pd_px_rv_date1_date2_ri_di_eo_to_void\eraAtci13
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_eraASTROM_r_cf8252bcb162: eraAtciq := astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_pr_pd_px_rv_astrom_ri_di_to_void\eraAtciq
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_eraASTROM_i_da4a75cc237e: eraAtciqn := astro\erfa\mixed_double_double_double_double_double_double_ref_eraASTROM_int_er_32a19a58f330\rc_dc_pr_pd_px_rv_astrom_n_b_ri_di_to_void\eraAtciqn
+    @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_ref_double_ref_double_rc_dc_astrom_ri_di_to_void: eraAtciqz := astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double\rc_dc_astrom_ri_di_to_void\eraAtciqz
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_e8621520f7d2: eraAtco13 := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_f285975f640e\rc_dc_pr_pd_px_rv_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ao_200e0ed78e2b\eraAtco13
+    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_e18cd29ff3af: eraAtic13 := astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double\ri_di_date1_date2_rc_dc_eo_to_void\eraAtic13
+    @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_ref_double_ref_double_ri_di_astrom_rc_dc_to_void: eraAticq := astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double\ri_di_astrom_rc_dc_to_void\eraAticq
+    @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_int_eraLDBODY_array_ref_doubl_b13406f03fa5: eraAticqn := astro\erfa\mixed_double_double_ref_eraASTROM_int_eraLDBODY_array_ref_double_ref_double\ri_di_astrom_n_b_rc_dc_to_void\eraAticqn
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_70a8d3a8058b: eraAtio13 := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_a13186cb1a7d\ri_di_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_aob_zob_hob_dob_rob_to_int\eraAtio13
+    @astro\erfa\erfa_mixed_double_double_ref_eraASTROM_ref_double_ref_double_ref_dou_37c23a0466b8: eraAtioq := astro\erfa\mixed_double_double_ref_eraASTROM_ref_double_ref_double_ref_double_ref_double_ref_double\ri_di_astrom_aob_zob_hob_dob_rob_to_void\eraAtioq
+    @astro\erfa\erfa_mixed_const_char_ptr_double_double_double_double_double_double_d66788511fb6: eraAtoc13 := astro\erfa\mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_rc_dc_to_int\eraAtoc13
+    @astro\erfa\erfa_mixed_const_char_ptr_double_double_double_double_double_double_4e801e4b080c: eraAtoi13 := astro\erfa\mixed_const_char_ptr_double_double_double_double_double_double_doubl_7a79072aafad\type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ri_di_to_int\eraAtoi13
+    @astro\erfa\erfa_mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_a5256ae7a90f: eraAtoiq := astro\erfa\mixed_const_char_ptr_double_double_ref_eraASTROM_ref_double_ref_double\type_ob1_ob2_astrom_ri_di_to_void\eraAtoiq
+    @astro\erfa\erfa_ref_double_dpsibi_depsbi_dra_to_void: eraBi00 := astro\erfa\ref_double\dpsibi_depsbi_dra_to_void\eraBi00
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_0761c0ae2640: eraBp00 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp00
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_0761c0ae2640: eraBp06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488\date1_date2_rb_rp_rbp_to_void\eraBp06
+    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_ref_double_ref_double_rbpn_x_y_to_void: eraBpn2xy := astro\erfa\mixed_double_array_3_by_3_parameter_ref_double_ref_double\rbpn_x_y_to_void\eraBpn2xy
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00a
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i00b
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rc2i_to_void: eraC2i06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rc2i_to_void\eraC2i06a
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_double_array_4c7a9e5ddbef: eraC2ibpn := astro\erfa\mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_3_parameter\date1_date2_rbpn_rc2i_to_void\eraC2ibpn
+    @astro\erfa\erfa_mixed_double_double_double_double_double_array_3_by_3_parameter_20505b5cc0fb: eraC2ixy := astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\date1_date2_x_y_rc2i_to_void\eraC2ixy
+    @astro\erfa\erfa_mixed_double_double_double_double_array_3_by_3_parameter_x_y_s_rc2i_to_void: eraC2ixys := astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\x_y_s_rc2i_to_void\eraC2ixys
+    @astro\erfa\erfa_mixed_double_array_3_parameter_ref_double_ref_double_p_theta_phi_to_void: eraC2s := astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double\p_theta_phi_to_void\eraC2s
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t00a := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00a
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t00b := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t00b
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_array_3_3dff5b9e610e: eraC2t06a := astro\erfa\mixed_double_double_double_double_double_double_double_array_3_by_3_parameter\tta_ttb_uta_utb_xp_yp_rc2t_to_void\eraC2t06a
+    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_b084c2ae6dc1: eraC2tcio := astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rc2i_era_rpom_rc2t_to_void\eraC2tcio
+    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_63e21593168d: eraC2teqx := astro\erfa\mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717\rbpn_gst_rpom_rc2t_to_void\eraC2teqx
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_f8778359c493: eraC2tpe := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c\tta_ttb_uta_utb_dpsi_deps_xp_yp_rc2t_to_void\eraC2tpe
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_3fdf860d918c: eraC2txy := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c\tta_ttb_uta_utb_x_y_xp_yp_rc2t_to_void\eraC2txy
+    @astro\erfa\erfa_mixed_int_int_int_ref_double_ref_double_iy_im_id_djm0_djm: eraCal2jd := astro\erfa\mixed_int_int_int_ref_double_ref_double\iy_im_id_djm0_djm\eraCal2jd
+    @astro\erfa\erfa_double_array_3_parameter_pc_to_void: eraCp := astro\erfa\double_array_3_parameter\pc_to_void\eraCp
+    @astro\erfa\erfa_double_array_2_by_3_parameter_pv_c_to_void: eraCpv := astro\erfa\double_array_2_by_3_parameter\pv_c_to_void\eraCpv
+    @astro\erfa\erfa_double_array_3_by_3_parameter_rc_to_void: eraCr := astro\erfa\double_array_3_by_3_parameter\rc_to_void\eraCr
+    @astro\erfa\erfa_mixed_const_char_ptr_int_double_double_ref_int_ref_int_ref_int_f8bb3e3f0f57: eraD2dtf := astro\erfa\mixed_const_char_ptr_int_double_double_ref_int_ref_int_ref_int_int_array_4_parameter\scale_ndp_d1_d2_iy_im_id_ihmsf_to_int\eraD2dtf
+    @astro\erfa\erfa_mixed_int_double_ref_char_int_array_4_parameter_ndp_days_sign_ihmsf_to_void: eraD2tf := astro\erfa\mixed_int_double_ref_char_int_array_4_parameter\ndp_days_sign_ihmsf_to_void\eraD2tf
+    @astro\erfa\erfa_mixed_int_int_int_double_ref_double_iy_im_id_fd_deltat: eraDat := astro\erfa\mixed_int_int_int_double_ref_double\iy_im_id_fd_deltat\eraDat
+    @astro\erfa\erfa_double_date1_date2_ut_elong_u_v: eraDtdb := astro\erfa\double\date1_date2_ut_elong_u_v\eraDtdb
+    @astro\erfa\erfa_mixed_const_char_ptr_int_int_int_int_int_double_ref_double_ref_9e1d0aa88b74: eraDtf2d := astro\erfa\mixed_const_char_ptr_int_int_int_int_int_double_ref_double_ref_double\scale_iy_im_id_ihr_imn_sec_d1_d2_to_int\eraDtf2d
+    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_date1_d_de9bab920141: eraEceq06 := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dl_db_dr_dd_to_void\eraEceq06
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rm_to_void: eraEcm06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rm_to_void\eraEcm06
+    @astro\erfa\erfa_double_date1_date2_epsa_dpsi: eraEe00 := astro\erfa\double\date1_date2_epsa_dpsi\eraEe00
+    @astro\erfa\erfa_double_date1_date2: eraEe00a := astro\erfa\double\date1_date2\eraEe00a
+    @astro\erfa\erfa_double_date1_date2: eraEe00b := astro\erfa\double\date1_date2\eraEe00b
+    @astro\erfa\erfa_double_date1_date2: eraEe06a := astro\erfa\double\date1_date2\eraEe06a
+    @astro\erfa\erfa_double_date1_date2: eraEect00 := astro\erfa\double\date1_date2\eraEect00
+    @astro\erfa\erfa_mixed_int_ref_double_ref_double_naf: eraEform := astro\erfa\mixed_int_ref_double_ref_double\naf\eraEform
+    @astro\erfa\erfa_double_date1_date2: eraEo06a := astro\erfa\double\date1_date2\eraEo06a
+    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_rnpb_s_to_double: eraEors := astro\erfa\mixed_double_array_3_by_3_parameter_double\rnpb_s_to_double\eraEors
+    @astro\erfa\erfa_double_dj1_dj2: eraEpb := astro\erfa\double\dj1_dj2\eraEpb
+    @astro\erfa\erfa_mixed_double_ref_double_ref_double_epb_djm0_djm_to_void: eraEpb2jd := astro\erfa\mixed_double_ref_double_ref_double\epb_djm0_djm_to_void\eraEpb2jd
+    @astro\erfa\erfa_double_dj1_dj2: eraEpj := astro\erfa\double\dj1_dj2\eraEpj
+    @astro\erfa\erfa_mixed_double_ref_double_ref_double_epj_djm0_djm_to_void: eraEpj2jd := astro\erfa\mixed_double_ref_double_ref_double\epj_djm0_djm_to_void\eraEpj2jd
+    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_49616c9aa6e3: eraEpv00 := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\date1_date2_pvh_pvb_to_int\eraEpv00
+    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_date1_d_82e95f54ab35: eraEqec06 := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\date1_date2_dr_dd_dl_db_to_void\eraEqec06
+    @astro\erfa\erfa_double_date1_date2: eraEqeq94 := astro\erfa\double\date1_date2\eraEqeq94
+    @astro\erfa\erfa_double_dj1_dj2: eraEra00 := astro\erfa\double\dj1_dj2\eraEra00
+    @astro\erfa\erfa_double_t: eraFad03 := astro\erfa\double\t\eraFad03
+    @astro\erfa\erfa_double_t: eraFae03 := astro\erfa\double\t\eraFae03
+    @astro\erfa\erfa_double_t: eraFaf03 := astro\erfa\double\t\eraFaf03
+    @astro\erfa\erfa_double_t: eraFaju03 := astro\erfa\double\t\eraFaju03
+    @astro\erfa\erfa_double_t: eraFal03 := astro\erfa\double\t\eraFal03
+    @astro\erfa\erfa_double_t: eraFalp03 := astro\erfa\double\t\eraFalp03
+    @astro\erfa\erfa_double_t: eraFama03 := astro\erfa\double\t\eraFama03
+    @astro\erfa\erfa_double_t: eraFame03 := astro\erfa\double\t\eraFame03
+    @astro\erfa\erfa_double_t: eraFane03 := astro\erfa\double\t\eraFane03
+    @astro\erfa\erfa_double_t: eraFaom03 := astro\erfa\double\t\eraFaom03
+    @astro\erfa\erfa_double_t: eraFapa03 := astro\erfa\double\t\eraFapa03
+    @astro\erfa\erfa_double_t: eraFasa03 := astro\erfa\double\t\eraFasa03
+    @astro\erfa\erfa_double_t: eraFaur03 := astro\erfa\double\t\eraFaur03
+    @astro\erfa\erfa_double_t: eraFave03 := astro\erfa\double\t\eraFave03
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_double_ref_f20a833b872b: eraFk425 := astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r1950_d1950_dr1950_dd1950_p1950_v1950_r2000_d2000_dr2000_dd2000_p2000_v2000_to_void\eraFk425
+    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_r1950_d1950_be_00241baaf723: eraFk45z := astro\erfa\mixed_double_double_double_ref_double_ref_double\r1950_d1950_bepoch_r2000_d2000_to_void\eraFk45z
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_double_ref_eb80404a226d: eraFk524 := astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r2000_d2000_dr2000_dd2000_p2000_v2000_r1950_d1950_dr1950_dd1950_p1950_v1950_to_void\eraFk524
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_double_ref_a191815a98f9: eraFk52h := astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\r5_d5_dr5_dd5_px5_rv5_rh_dh_drh_ddh_pxh_rvh_to_void\eraFk52h
+    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_ref_double_ref_a0cf2f796539: eraFk54z := astro\erfa\mixed_double_double_double_ref_double_ref_double_ref_double_ref_double\r2000_d2000_bepoch_r1950_d1950_dr1950_dd1950_to_void\eraFk54z
+    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_r5h_s5h_to_void: eraFk5hip := astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter\r5h_s5h_to_void\eraFk5hip
+    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_r5_d5_d_0dbc76bc9acf: eraFk5hz := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\r5_d5_date1_date2_rh_dh_to_void\eraFk5hz
+    @astro\erfa\erfa_mixed_double_double_double_double_double_array_3_by_3_parameter_cfa13b188190: eraFw2m := astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\gamb_phib_psi_eps_r_to_void\eraFw2m
+    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_gamb_ph_0d9c67d006aa: eraFw2xy := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\gamb_phib_psi_eps_x_y_to_void\eraFw2xy
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_dl_db_dr_dd_to_void: eraG2icrs := astro\erfa\mixed_double_double_ref_double_ref_double\dl_db_dr_dd_to_void\eraG2icrs
+    @astro\erfa\erfa_mixed_int_double_array_3_parameter_ref_double_ref_double_ref_do_651d9c0912d9: eraGc2gd := astro\erfa\mixed_int_double_array_3_parameter_ref_double_ref_double_ref_double\n_xyz_elong_phi_height\eraGc2gd
+    @astro\erfa\erfa_mixed_double_double_double_array_3_parameter_ref_double_ref_dou_6caae977672a: eraGc2gde := astro\erfa\mixed_double_double_double_array_3_parameter_ref_double_ref_double_ref_double\a_f_xyz_elong_phi_height_to_int\eraGc2gde
+    @astro\erfa\erfa_mixed_int_double_double_double_double_array_3_parameter_n_elong_phi_height_xyz: eraGd2gc := astro\erfa\mixed_int_double_double_double_double_array_3_parameter\n_elong_phi_height_xyz\eraGd2gc
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_array_3_paramet_e3087e59e69e: eraGd2gce := astro\erfa\mixed_double_double_double_double_double_double_array_3_parameter\a_f_elong_phi_height_xyz_to_int\eraGd2gce
+    @astro\erfa\erfa_ref_ref_eraLEAPSECOND_leapseconds_to_int: eraGetLeapSeconds := astro\erfa\ref_ref_eraLEAPSECOND\leapseconds_to_int\eraGetLeapSeconds
+    @astro\erfa\erfa_double_uta_utb_tta_ttb: eraGmst00 := astro\erfa\double\uta_utb_tta_ttb\eraGmst00
+    @astro\erfa\erfa_double_uta_utb_tta_ttb: eraGmst06 := astro\erfa\double\uta_utb_tta_ttb\eraGmst06
+    @astro\erfa\erfa_double_dj1_dj2: eraGmst82 := astro\erfa\double\dj1_dj2\eraGmst82
+    @astro\erfa\erfa_double_uta_utb_tta_ttb: eraGst00a := astro\erfa\double\uta_utb_tta_ttb\eraGst00a
+    @astro\erfa\erfa_double_uta_utb: eraGst00b := astro\erfa\double\uta_utb\eraGst00b
+    @astro\erfa\erfa_mixed_double_double_double_double_double_array_3_by_3_parameter_f1a22496f0f9: eraGst06 := astro\erfa\mixed_double_double_double_double_double_array_3_by_3_parameter\uta_utb_tta_ttb_rnpb\eraGst06
+    @astro\erfa\erfa_double_uta_utb_tta_ttb: eraGst06a := astro\erfa\double\uta_utb_tta_ttb\eraGst06a
+    @astro\erfa\erfa_double_uta_utb: eraGst94 := astro\erfa\double\uta_utb\eraGst94
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_ref_double_ref_f99c7bdf78eb: eraH2fk5 := astro\erfa\mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc\rh_dh_drh_ddh_pxh_rvh_r5_d5_dr5_dd5_px5_rv5_to_void\eraH2fk5
+    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_ha_dec_phi_az_el_to_void: eraHd2ae := astro\erfa\mixed_double_double_double_ref_double_ref_double\ha_dec_phi_az_el_to_void\eraHd2ae
+    @astro\erfa\erfa_double_ha_dec_phi: eraHd2pa := astro\erfa\double\ha_dec_phi\eraHd2pa
+    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_3da418f1d16e: eraHfk5z := astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double_ref_double\rh_dh_date1_date2_r5_d5_dr5_dd5_to_void\eraHfk5z
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_dr_dd_dl_db_to_void: eraIcrs2g := astro\erfa\mixed_double_double_ref_double_ref_double\dr_dd_dl_db_to_void\eraIcrs2g
+    @astro\erfa\erfa_double_array_3_by_3_parameter_r_to_void: eraIr := astro\erfa\double_array_3_by_3_parameter\r_to_void\eraIr
+    @astro\erfa\erfa_mixed_double_double_ref_int_ref_int_ref_int_ref_double_dj1_dj2_iy_im_id_fd_to_int: eraJd2cal := astro\erfa\mixed_double_double_ref_int_ref_int_ref_int_ref_double\dj1_dj2_iy_im_id_fd_to_int\eraJd2cal
+    @astro\erfa\erfa_mixed_int_double_double_int_array_4_parameter_ndp_dj1_dj2_iymdf: eraJdcalf := astro\erfa\mixed_int_double_double_int_array_4_parameter\ndp_dj1_dj2_iymdf\eraJdcalf
+    @astro\erfa\erfa_mixed_double_double_array_3_parameter_double_array_3_parameter_a4da7fa94e9d: eraLd := astro\erfa\mixed_double_double_array_3_parameter_double_array_3_parameter_doubl_6cab40351d59\bm_p_q_e_em_dlim_p1_to_void\eraLd
+    @astro\erfa\erfa_mixed_int_eraLDBODY_array_double_array_3_parameter_double_array_f69d76c03118: eraLdn := astro\erfa\mixed_int_eraLDBODY_array_double_array_3_parameter_double_array_3_pa_0195c76efdab\n_b_ob_sc_sn_to_void\eraLdn
+    @astro\erfa\erfa_mixed_double_array_3_parameter_double_array_3_parameter_double_e4a58012fc21: eraLdsun := astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_double_double_array_3_parameter\p_e_em_p1_to_void\eraLdsun
+    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_epj_dl_db_dr_dd_to_void: eraLteceq := astro\erfa\mixed_double_double_double_ref_double_ref_double\epj_dl_db_dr_dd_to_void\eraLteceq
+    @astro\erfa\erfa_mixed_double_double_array_3_by_3_parameter_epj_rm_to_void: eraLtecm := astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rm_to_void\eraLtecm
+    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_epj_dr_dd_dl_db_to_void: eraLteqec := astro\erfa\mixed_double_double_double_ref_double_ref_double\epj_dr_dd_dl_db_to_void\eraLteqec
+    @astro\erfa\erfa_mixed_double_double_array_3_by_3_parameter_epj_rp_to_void: eraLtp := astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rp_to_void\eraLtp
+    @astro\erfa\erfa_mixed_double_double_array_3_by_3_parameter_epj_rpb_to_void: eraLtpb := astro\erfa\mixed_double_double_array_3_by_3_parameter\epj_rpb_to_void\eraLtpb
+    @astro\erfa\erfa_mixed_double_double_array_3_parameter_epj_vec_to_void: eraLtpecl := astro\erfa\mixed_double_double_array_3_parameter\epj_vec_to_void\eraLtpecl
+    @astro\erfa\erfa_mixed_double_double_array_3_parameter_epj_veq_to_void: eraLtpequ := astro\erfa\mixed_double_double_array_3_parameter\epj_veq_to_void\eraLtpequ
+    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_date1_date2_pv_to_void: eraMoon98 := astro\erfa\mixed_double_double_double_array_2_by_3_parameter\date1_date2_pv_to_void\eraMoon98
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00a
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum00b
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNum06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNum06a
+    @astro\erfa\erfa_mixed_double_double_double_double_array_3_by_3_parameter_epsa_d_624a6fa626b7: eraNumat := astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\epsa_dpsi_deps_rmatn_to_void\eraNumat
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut00a := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00a
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut00b := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut00b
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut06a := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut06a
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsi_deps_to_void: eraNut80 := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsi_deps_to_void\eraNut80
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatn_to_void: eraNutm80 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatn_to_void\eraNutm80
+    @astro\erfa\erfa_double_date1_date2: eraObl06 := astro\erfa\double\date1_date2\eraObl06
+    @astro\erfa\erfa_double_date1_date2: eraObl80 := astro\erfa\double\date1_date2\eraObl80
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_ref_double_cab1ab814cb4: eraP06e := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double_ref_86eda2ec95aa\date1_date2_eps0_psia_oma_bpa_bqa_pia_bpia_epsa_chia_za_zetaa_thetaa_b1dc48606826\eraP06e
+    @astro\erfa\erfa_mixed_double_array_3_parameter_double_array_2_by_3_parameter_p_pv_to_void: eraP2pv := astro\erfa\mixed_double_array_3_parameter_double_array_2_by_3_parameter\p_pv_to_void\eraP2pv
+    @astro\erfa\erfa_mixed_double_array_3_parameter_ref_double_ref_double_ref_double_869f51d42dfc: eraP2s := astro\erfa\mixed_double_array_3_parameter_ref_double_ref_double_ref_double\p_theta_phi_r_to_void\eraP2s
+    @astro\erfa\erfa_double_array_3_parameter_ab_to_double: eraPap := astro\erfa\double_array_3_parameter\ab_to_double\eraPap
+    @astro\erfa\erfa_double_al_ap_bl_bp: eraPas := astro\erfa\double\al_ap_bl_bp\eraPas
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date_66e370c28998: eraPb06 := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_bzeta_bz_btheta_to_void\eraPb06
+    @astro\erfa\erfa_double_array_3_parameter_ab_to_double: eraPdp := astro\erfa\double_array_3_parameter\ab_to_double\eraPdp
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_ref_double_4d355361beb5: eraPfw06 := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_ref_double\date1_date2_gamb_phib_psib_epsa_to_void\eraPfw06
+    @astro\erfa\erfa_mixed_double_double_int_double_array_2_by_3_parameter_date1_date2_np_pv_to_int: eraPlan94 := astro\erfa\mixed_double_double_int_double_array_2_by_3_parameter\date1_date2_np_pv_to_int\eraPlan94
+    @astro\erfa\erfa_double_array_3_parameter_p_to_double: eraPm := astro\erfa\double_array_3_parameter\p_to_double\eraPm
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbp_to_void: eraPmat00 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat00
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbp_to_void: eraPmat06 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbp_to_void\eraPmat06
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatp_to_void: eraPmat76 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatp_to_void\eraPmat76
+    @astro\erfa\erfa_double_array_3_parameter_a_b_amb_to_void: eraPmp := astro\erfa\double_array_3_parameter\a_b_amb_to_void\eraPmp
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_a_8d9e0ee278ef: eraPmpx := astro\erfa\mixed_double_double_double_double_double_double_double_double_array_5e47dad537b1\rc_dc_pr_pd_px_rv_pmt_pob_pco_to_void\eraPmpx
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_47a3823ab73d: eraPmsafe := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19\ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int\eraPmsafe
+    @astro\erfa\erfa_mixed_double_array_3_parameter_ref_double_double_array_3_parameter_pru_to_void: eraPn := astro\erfa\mixed_double_array_3_parameter_ref_double_double_array_3_parameter\pru_to_void\eraPn
+    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_double_array_3_by_ea0aaf92f935: eraPn00 := astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn00a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00a
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn00b := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn00b
+    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_double_array_3_by_ea0aaf92f935: eraPn06 := astro\erfa\mixed_double_double_double_double_ref_double_double_array_3_by_3_par_aa3ae416736d\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn06
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_double_arr_25275f728a31: eraPn06a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double_double_array_3_f07a2fb7282f\date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void\eraPn06a
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbpn_to_void: eraPnm00a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00a
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rbpn_to_void: eraPnm00b := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rbpn_to_void\eraPnm00b
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rnpb_to_void: eraPnm06a := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rnpb_to_void\eraPnm06a
+    @astro\erfa\erfa_mixed_double_double_double_array_3_by_3_parameter_date1_date2_rmatpn_to_void: eraPnm80 := astro\erfa\mixed_double_double_double_array_3_by_3_parameter\date1_date2_rmatpn_to_void\eraPnm80
+    @astro\erfa\erfa_mixed_double_double_double_double_array_3_by_3_parameter_xp_yp_sp_rpom_to_void: eraPom00 := astro\erfa\mixed_double_double_double_double_array_3_by_3_parameter\xp_yp_sp_rpom_to_void\eraPom00
+    @astro\erfa\erfa_double_array_3_parameter_a_b_apb_to_void: eraPpp := astro\erfa\double_array_3_parameter\a_b_apb_to_void\eraPpp
+    @astro\erfa\erfa_mixed_double_array_3_parameter_double_double_array_3_parameter_72f4851aabab: eraPpsp := astro\erfa\mixed_double_array_3_parameter_double_double_array_3_parameter_double_array_3_parameter\a_s_b_apsb_to_void\eraPpsp
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_dpsipr_depspr_to_void: eraPr00 := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_dpsipr_depspr_to_void\eraPr00
+    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_4ff9423f2f7d: eraPrec76 := astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double\date01_date02_date11_date12_zeta_z_theta_to_void\eraPrec76
+    @astro\erfa\erfa_mixed_double_array_2_by_3_parameter_double_array_3_parameter_pv_p_to_void: eraPv2p := astro\erfa\mixed_double_array_2_by_3_parameter_double_array_3_parameter\pv_p_to_void\eraPv2p
+    @astro\erfa\erfa_mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_d_beb76ad8754c: eraPv2s := astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_double_4bd33b13ff04\pv_theta_phi_r_td_pd_rd_to_void\eraPv2s
+    @astro\erfa\erfa_mixed_double_array_2_by_3_parameter_double_array_2_by_3_paramet_483da2f8f3b3: eraPvdpv := astro\erfa\mixed_double_array_2_by_3_parameter_double_array_2_by_3_parameter_do_54020430df28\a_b_adb_to_void\eraPvdpv
+    @astro\erfa\erfa_mixed_double_array_2_by_3_parameter_ref_double_ref_double_pv_r_s_to_void: eraPvm := astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double\pv_r_s_to_void\eraPvm
+    @astro\erfa\erfa_double_array_2_by_3_parameter_a_b_amb_to_void: eraPvmpv := astro\erfa\double_array_2_by_3_parameter\a_b_amb_to_void\eraPvmpv
+    @astro\erfa\erfa_double_array_2_by_3_parameter_a_b_apb_to_void: eraPvppv := astro\erfa\double_array_2_by_3_parameter\a_b_apb_to_void\eraPvppv
+    @astro\erfa\erfa_mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_d_645c135e59d0: eraPvstar := astro\erfa\mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_double_4bd33b13ff04\pv_ra_dec_pmr_pmd_px_rv_to_int\eraPvstar
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_a_6a4848efc0b2: eraPvtob := astro\erfa\mixed_double_double_double_double_double_double_double_double_array_2_by_3_parameter\elong_phi_height_xp_yp_sp_theta_pv_to_void\eraPvtob
+    @astro\erfa\erfa_mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_bc036aa26a74: eraPvu := astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\dt_pv_upv_to_void\eraPvu
+    @astro\erfa\erfa_mixed_double_double_array_2_by_3_parameter_double_array_3_parameter_dt_pv_p_to_void: eraPvup := astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_3_parameter\dt_pv_p_to_void\eraPvup
+    @astro\erfa\erfa_double_array_2_by_3_parameter_a_b_axb_to_void: eraPvxpv := astro\erfa\double_array_2_by_3_parameter\a_b_axb_to_void\eraPvxpv
+    @astro\erfa\erfa_double_array_3_parameter_a_b_axb_to_void: eraPxp := astro\erfa\double_array_3_parameter\a_b_axb_to_void\eraPxp
+    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_phpa_tc_f4d98bd54dbc: eraRefco := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\phpa_tc_rh_wl_refa_refb_to_void\eraRefco
+    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_rw_to_void: eraRm2v := astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter\rw_to_void\eraRm2v
+    @astro\erfa\erfa_mixed_double_array_3_parameter_double_array_3_by_3_parameter_wr_to_void: eraRv2m := astro\erfa\mixed_double_array_3_parameter_double_array_3_by_3_parameter\wr_to_void\eraRv2m
+    @astro\erfa\erfa_mixed_double_double_array_3_by_3_parameter_phi_r_to_void: eraRx := astro\erfa\mixed_double_double_array_3_by_3_parameter\phi_r_to_void\eraRx
+    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_do_ff24d5857590: eraRxp := astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter_double_array_3_parameter\r_p_rp_to_void\eraRxp
+    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_array_2_by_3_paramet_211d29ef07cc: eraRxpv := astro\erfa\mixed_double_array_3_by_3_parameter_double_array_2_by_3_parameter_do_cb1170ba3822\r_pv_rpv_to_void\eraRxpv
+    @astro\erfa\erfa_double_array_3_by_3_parameter_a_b_atb_to_void: eraRxr := astro\erfa\double_array_3_by_3_parameter\a_b_atb_to_void\eraRxr
+    @astro\erfa\erfa_mixed_double_double_array_3_by_3_parameter_theta_r_to_void: eraRy := astro\erfa\mixed_double_double_array_3_by_3_parameter\theta_r_to_void\eraRy
+    @astro\erfa\erfa_mixed_double_double_array_3_by_3_parameter_psi_r_to_void: eraRz := astro\erfa\mixed_double_double_array_3_by_3_parameter\psi_r_to_void\eraRz
+    @astro\erfa\erfa_double_date1_date2_x_y: eraS00 := astro\erfa\double\date1_date2_x_y\eraS00
+    @astro\erfa\erfa_double_date1_date2: eraS00a := astro\erfa\double\date1_date2\eraS00a
+    @astro\erfa\erfa_double_date1_date2: eraS00b := astro\erfa\double\date1_date2\eraS00b
+    @astro\erfa\erfa_double_date1_date2_x_y: eraS06 := astro\erfa\double\date1_date2_x_y\eraS06
+    @astro\erfa\erfa_double_date1_date2: eraS06a := astro\erfa\double\date1_date2\eraS06a
+    @astro\erfa\erfa_mixed_double_double_double_array_3_parameter_theta_phi_c_to_void: eraS2c := astro\erfa\mixed_double_double_double_array_3_parameter\theta_phi_c_to_void\eraS2c
+    @astro\erfa\erfa_mixed_double_double_double_double_array_3_parameter_theta_phi_r_p_to_void: eraS2p := astro\erfa\mixed_double_double_double_double_array_3_parameter\theta_phi_r_p_to_void\eraS2p
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_array_2_67f9fda1338c: eraS2pv := astro\erfa\mixed_double_double_double_double_double_double_double_array_2_by_3_parameter\theta_phi_r_td_pd_rd_pv_to_void\eraS2pv
+    @astro\erfa\erfa_mixed_double_double_double_array_2_by_3_parameter_double_array_8ab91fcfe2f6: eraS2xpv := astro\erfa\mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\s1_s2_pv_spv_to_void\eraS2xpv
+    @astro\erfa\erfa_double_array_3_parameter_ab_to_double: eraSepp := astro\erfa\double_array_3_parameter\ab_to_double\eraSepp
+    @astro\erfa\erfa_double_al_ap_bl_bp: eraSeps := astro\erfa\double\al_ap_bl_bp\eraSeps
+    @astro\erfa\erfa_mixed_ref_eraLEAPSECOND_int_leapseconds_count_to_void: eraSetLeapSeconds := astro\erfa\mixed_ref_eraLEAPSECOND_int\leapseconds_count_to_void\eraSetLeapSeconds
+    @astro\erfa\erfa_none_empty_to_const_char_ptr: eraSofaVersion := astro\erfa\none\empty_to_const_char_ptr\eraSofaVersion
+    @astro\erfa\erfa_double_date1_date2: eraSp00 := astro\erfa\double\date1_date2\eraSp00
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_double_d_47a3823ab73d: eraStarpm := astro\erfa\mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19\ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int\eraStarpm
+    @astro\erfa\erfa_mixed_double_double_double_double_double_double_double_array_2_ee3e4212bb5c: eraStarpv := astro\erfa\mixed_double_double_double_double_double_double_double_array_2_by_3_parameter\ra_dec_pmr_pmd_px_rv_pv_to_int\eraStarpv
+    @astro\erfa\erfa_mixed_double_double_array_3_parameter_double_array_3_parameter_s_p_sp_to_void: eraSxp := astro\erfa\mixed_double_double_array_3_parameter_double_array_3_parameter\s_p_sp_to_void\eraSxp
+    @astro\erfa\erfa_mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_e2e6fe1939bc: eraSxpv := astro\erfa\mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter\s_pv_spv_to_void\eraSxpv
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_tai1_tai2_tt1_tt2_to_int: eraTaitt := astro\erfa\mixed_double_double_ref_double_ref_double\tai1_tai2_tt1_tt2_to_int\eraTaitt
+    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_tai1_tai2_dta_ut11_ut12_to_int: eraTaiut1 := astro\erfa\mixed_double_double_double_ref_double_ref_double\tai1_tai2_dta_ut11_ut12_to_int\eraTaiut1
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_tai1_tai2_utc1_utc2_to_int: eraTaiutc := astro\erfa\mixed_double_double_ref_double_ref_double\tai1_tai2_utc1_utc2_to_int\eraTaiutc
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_tcb1_tcb2_tdb1_tdb2_to_int: eraTcbtdb := astro\erfa\mixed_double_double_ref_double_ref_double\tcb1_tcb2_tdb1_tdb2_to_int\eraTcbtdb
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_tcg1_tcg2_tt1_tt2_to_int: eraTcgtt := astro\erfa\mixed_double_double_ref_double_ref_double\tcg1_tcg2_tt1_tt2_to_int\eraTcgtt
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_tdb1_tdb2_tcb1_tcb2_to_int: eraTdbtcb := astro\erfa\mixed_double_double_ref_double_ref_double\tdb1_tdb2_tcb1_tcb2_to_int\eraTdbtcb
+    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_tdb1_tdb2_dtr_tt1_tt2_to_int: eraTdbtt := astro\erfa\mixed_double_double_double_ref_double_ref_double\tdb1_tdb2_dtr_tt1_tt2_to_int\eraTdbtt
+    @astro\erfa\erfa_mixed_char_int_int_double_ref_double_s_ihour_imin_sec_rad_to_int: eraTf2a := astro\erfa\mixed_char_int_int_double_ref_double\s_ihour_imin_sec_rad_to_int\eraTf2a
+    @astro\erfa\erfa_mixed_char_int_int_double_ref_double_s_ihour_imin_sec_days_to_int: eraTf2d := astro\erfa\mixed_char_int_int_double_ref_double\s_ihour_imin_sec_days_to_int\eraTf2d
+    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_ref_dou_5d4ffcef2d2e: eraTpors := astro\erfa\mixed_double_double_double_double_ref_double_ref_double_ref_double_ref_double\xi_eta_a_b_a01_b01_a02_b02_to_int\eraTpors
+    @astro\erfa\erfa_mixed_double_double_double_array_3_parameter_double_array_3_par_6118931f674e: eraTporv := astro\erfa\mixed_double_double_double_array_3_parameter_double_array_3_paramete_b10d892096d0\xi_eta_v_v01_v02_to_int\eraTporv
+    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_xi_eta_a0_b0_a_b_to_void: eraTpsts := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\xi_eta_a0_b0_a_b_to_void\eraTpsts
+    @astro\erfa\erfa_mixed_double_double_double_array_3_parameter_double_array_3_par_30426b74a813: eraTpstv := astro\erfa\mixed_double_double_double_array_3_parameter_double_array_3_parameter\xi_eta_v0_v_to_void\eraTpstv
+    @astro\erfa\erfa_mixed_double_double_double_double_ref_double_ref_double_a_b_a0_b0_xi_eta_to_int: eraTpxes := astro\erfa\mixed_double_double_double_double_ref_double_ref_double\a_b_a0_b0_xi_eta_to_int\eraTpxes
+    @astro\erfa\erfa_mixed_double_array_3_parameter_double_array_3_parameter_ref_dou_0fca2c4df53d: eraTpxev := astro\erfa\mixed_double_array_3_parameter_double_array_3_parameter_ref_double_ref_double\v_v0_xi_eta_to_int\eraTpxev
+    @astro\erfa\erfa_double_array_3_by_3_parameter_r_rt_to_void: eraTr := astro\erfa\double_array_3_by_3_parameter\r_rt_to_void\eraTr
+    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_array_3_parameter_do_bdc1288cc848: eraTrxp := astro\erfa\mixed_double_array_3_by_3_parameter_double_array_3_parameter_double_array_3_parameter\r_p_trp_to_void\eraTrxp
+    @astro\erfa\erfa_mixed_double_array_3_by_3_parameter_double_array_2_by_3_paramet_ce13f2d36d54: eraTrxpv := astro\erfa\mixed_double_array_3_by_3_parameter_double_array_2_by_3_parameter_do_cb1170ba3822\r_pv_trpv_to_void\eraTrxpv
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_tt1_tt2_tai1_tai2_to_int: eraTttai := astro\erfa\mixed_double_double_ref_double_ref_double\tt1_tt2_tai1_tai2_to_int\eraTttai
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_tt1_tt2_tcg1_tcg2_to_int: eraTttcg := astro\erfa\mixed_double_double_ref_double_ref_double\tt1_tt2_tcg1_tcg2_to_int\eraTttcg
+    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_tt1_tt2_dtr_tdb1_tdb2_to_int: eraTttdb := astro\erfa\mixed_double_double_double_ref_double_ref_double\tt1_tt2_dtr_tdb1_tdb2_to_int\eraTttdb
+    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_tt1_tt2_dt_ut11_ut12_to_int: eraTtut1 := astro\erfa\mixed_double_double_double_ref_double_ref_double\tt1_tt2_dt_ut11_ut12_to_int\eraTtut1
+    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_ut11_ut12_dta_tai1_tai2_to_int: eraUt1tai := astro\erfa\mixed_double_double_double_ref_double_ref_double\ut11_ut12_dta_tai1_tai2_to_int\eraUt1tai
+    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_ut11_ut12_dt_tt1_tt2_to_int: eraUt1tt := astro\erfa\mixed_double_double_double_ref_double_ref_double\ut11_ut12_dt_tt1_tt2_to_int\eraUt1tt
+    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_ut11_ut12_dut1_utc1_utc2_to_int: eraUt1utc := astro\erfa\mixed_double_double_double_ref_double_ref_double\ut11_ut12_dut1_utc1_utc2_to_int\eraUt1utc
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_utc1_utc2_tai1_tai2_to_int: eraUtctai := astro\erfa\mixed_double_double_ref_double_ref_double\utc1_utc2_tai1_tai2_to_int\eraUtctai
+    @astro\erfa\erfa_mixed_double_double_double_ref_double_ref_double_utc1_utc2_dut1_ut11_ut12_to_int: eraUtcut1 := astro\erfa\mixed_double_double_double_ref_double_ref_double\utc1_utc2_dut1_ut11_ut12_to_int\eraUtcut1
+    @astro\erfa\erfa_none_empty_to_const_char_ptr: eraVersion := astro\erfa\none\empty_to_const_char_ptr\eraVersion
+    @astro\erfa\erfa_none_empty_to_int: eraVersionMajor := astro\erfa\none\empty_to_int\eraVersionMajor
+    @astro\erfa\erfa_none_empty_to_int: eraVersionMicro := astro\erfa\none\empty_to_int\eraVersionMicro
+    @astro\erfa\erfa_none_empty_to_int: eraVersionMinor := astro\erfa\none\empty_to_int\eraVersionMinor
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_date1_date2_x_y_to_void: eraXy06 := astro\erfa\mixed_double_double_ref_double_ref_double\date1_date2_x_y_to_void\eraXy06
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys00a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00a
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys00b := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys00b
+    @astro\erfa\erfa_mixed_double_double_ref_double_ref_double_ref_double_date1_date2_x_y_s_to_void: eraXys06a := astro\erfa\mixed_double_double_ref_double_ref_double_ref_double\date1_date2_x_y_s_to_void\eraXys06a
+    @astro\erfa\erfa_double_array_3_parameter_p_to_void: eraZp := astro\erfa\double_array_3_parameter\p_to_void\eraZp
+    @astro\erfa\erfa_double_array_2_by_3_parameter_pv_to_void: eraZpv := astro\erfa\double_array_2_by_3_parameter\pv_to_void\eraZpv
+    @astro\erfa\erfa_double_array_3_by_3_parameter_r_to_void: eraZr := astro\erfa\double_array_3_by_3_parameter\r_to_void\eraZr

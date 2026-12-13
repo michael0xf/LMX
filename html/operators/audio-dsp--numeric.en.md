@@ -862,8 +862,8 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   Measure how far the result of `sincf` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\sincf(_x)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\sincf(_x)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1111,8 +1111,8 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   Test 17 for primality.
 
   ```lm2
-  uint: candidate 17
-  int: prime audio\dsp\liquid_dsp\liquid_is_prime(candidate)
+  uint: candidate := 17
+  int: prime := audio\dsp\liquid_dsp\liquid_is_prime(candidate)
   ```
 
   Its only positive divisors are 1 and 17.

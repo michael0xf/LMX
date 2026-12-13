@@ -48,8 +48,8 @@
   Сохраним адрес, возвращённый `CreateGPUShader`, и проверим его перед обращением к данным.
 
   ```lm2
-  @image\gpu\sdl\SDL_GPUShader: address image\gpu\sdl\CreateGPUShader(device createinfo)
-  int: hasAddress address != 0
+  @image\gpu\sdl\SDL_GPUShader: address := image\gpu\sdl\CreateGPUShader(device createinfo)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -720,8 +720,8 @@
   Сохраним ответ `SetGPURenderStateFragmentUniforms` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\SetGPURenderStateFragmentUniforms(state slot_index data length)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\SetGPURenderStateFragmentUniforms(state slot_index data length)
   if: flag
       matches += 1
   ```

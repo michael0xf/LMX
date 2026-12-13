@@ -3,11 +3,11 @@ Example:
     return: @
     run:
         throws: copy(@sys\resize\throws)
-        []int: accepted []
+        []int: accepted := []
         sys\resize(accepted, length(items))
-        int: total 0
-        int: used 0
-        int: bad -1
+        int: total := 0
+        int: used := 0
+        int: bad := -1
         while: used < length(items)
             if: items[used] < 0
                 bad := used

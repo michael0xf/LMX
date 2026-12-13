@@ -12,8 +12,8 @@ SelectIcon:
     @image\libnsbmp\ico_collection: icons
     return: @image\libnsbmp\bmp_image
     run:
-        uint16_t: width 32
-        uint16_t: height 32
+        uint16_t: width := 32
+        uint16_t: height := 32
         return: image\libnsbmp\ico_find(icons width height)
 ```
 
@@ -193,13 +193,13 @@ include: "fixtures/more_data_nsbmp_pixel.lm3"
 NsbmpPixel:
     return: int
     run:
-        image\libnsbmp\bmp_bitmap_callback_vt: callbacks NsBmpNative\bitmapCallbacks()
+        image\libnsbmp\bmp_bitmap_callback_vt: callbacks := NsBmpNative\bitmapCallbacks()
         image\libnsbmp\bmp_image: bitmapImage
         Standard\assert(image\bmp_create(@bitmapImage, @callbacks) = NsBmpNative\BMP_OK())
         Standard\assert(image\bmp_analyse(@bitmapImage, 58, @BmpPixelFixture\bytes[0]) = NsBmpNative\BMP_OK())
         Standard\assert(bitmapImage\width = 1 && bitmapImage\height = 1)
         Standard\assert(image\bmp_decode(@bitmapImage) = NsBmpNative\BMP_OK())
-        @uint8_t: pixel NsBmpNative\pixelBuffer(bitmapImage\bitmap)
+        @uint8_t: pixel := NsBmpNative\pixelBuffer(bitmapImage\bitmap)
         Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
         image\bmp_finalise(@bitmapImage)
         Standard\puts("BMP 1 x 1: RGBA 255, 0, 0, 255")

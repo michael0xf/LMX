@@ -11,7 +11,7 @@
 DecodeHalf:
     return: float
     run:
-        uint16_t: bits 0x3E00
+        uint16_t: bits := 0x3E00
         return: number\float\fp16\lmx_fp16_ieee_to_float(bits)
 ```
 
@@ -202,8 +202,8 @@ include: "../bindings/number.lm2"
 HalfPrecisionStorage:
     return: int
     run:
-        uint16_t: stored number\float\fp16_ieee_from_fp32_value(1.5)
-        float: restored number\float\fp16_ieee_to_fp32_value(stored)
+        uint16_t: stored := number\float\fp16_ieee_from_fp32_value(1.5)
+        float: restored := number\float\fp16_ieee_to_fp32_value(stored)
         Standard\assert(stored = 0x3E00)
         Standard\assert(restored = 1.5)
         Standard\puts("binary16 = 0x3E00; restored = 1.5")
@@ -285,8 +285,8 @@ number\float\fp16\fp16_ieee_to_fp32_value(input_h)
 Значение пикселя хранится в 16-битном формате IEEE 754. Прочитаем его как обычное число float.
 
 ```lm2
-uint16_t: bits 0x3800
-float: intensity number\float\fp16\fp16_ieee_to_fp32_value(bits)
+uint16_t: bits := 0x3800
+float: intensity := number\float\fp16\fp16_ieee_to_fp32_value(bits)
 ```
 
 Код 0x3800 обозначает 0,5. Это половина единичной интенсивности.

@@ -88,8 +88,8 @@ Settings control subsequent work; a callback connects an event to an application
   Compare the result of `session_banner_set` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed net\ssh\libssh2\session_banner_set(session banner)
-  int: matches observed = expected
+  int: observed := net\ssh\libssh2\session_banner_set(session banner)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -409,8 +409,8 @@ The following methods operate on the selected family’s state and data.
   Check whether `session_handshake` succeeded.
 
   ```lm2
-  int: status net\ssh\libssh2\session_handshake(session sock)
-  int: succeeded status = 0
+  int: status := net\ssh\libssh2\session_handshake(session sock)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -641,8 +641,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `session_banner_get` and check it before accessing the data.
 
   ```lm2
-  const: @char: address net\ssh\libssh2\session_banner_get(session)
-  int: hasAddress address != 0
+  const: @char: address := net\ssh\libssh2\session_banner_get(session)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -740,7 +740,7 @@ IsNonblocking:
     @net\ssh\libssh2\LIBSSH2_SESSION: session
     return: int
     run:
-        int: blocking net\ssh\libssh2\session_get_blocking(session)
+        int: blocking := net\ssh\libssh2\session_get_blocking(session)
         return: blocking = 0
 ```
 
@@ -794,8 +794,8 @@ Completion operations close an exchange or release resources owned by an object.
   Compare the result of `session_free` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed net\ssh\libssh2\session_free(session)
-  int: matches observed = expected
+  int: observed := net\ssh\libssh2\session_free(session)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -836,8 +836,8 @@ A session holds the state of the exchange with a server. When creating it you ca
   After initializing libssh2, create an SSH session using its default allocator. Pass three null function pointers and a null context.
 
   ```lm2
-  @net\ssh\libssh2\LIBSSH2_SESSION: session net\ssh\libssh2\session_init_ex(0 0 0 0)
-  int: created session != 0
+  @net\ssh\libssh2\LIBSSH2_SESSION: session := net\ssh\libssh2\session_init_ex(0 0 0 0)
+  int: created := session != 0
   ```
 
   A nonzero address means the session exists. Connecting to a server is a separate step. Call session_free when finished.
@@ -1680,8 +1680,8 @@ The following methods operate on the selected family’s state and data.
   Compare the result of `userauth_authenticated` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed net\ssh\libssh2\userauth_authenticated(session)
-  int: matches observed = expected
+  int: observed := net\ssh\libssh2\userauth_authenticated(session)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2027,8 +2027,8 @@ Completion operations close an exchange or release resources owned by an object.
   Compare the result of `publickey_shutdown` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed net\ssh\libssh2\publickey_shutdown(pkey)
-  int: matches observed = expected
+  int: observed := net\ssh\libssh2\publickey_shutdown(pkey)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2103,8 +2103,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `agent_get_identity_path` and check it before accessing the data.
 
   ```lm2
-  const: @char: address net\ssh\libssh2\agent_get_identity_path(agent)
-  int: hasAddress address != 0
+  const: @char: address := net\ssh\libssh2\agent_get_identity_path(agent)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2186,8 +2186,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Save the address returned by `agent_init` and check it before accessing the data.
 
   ```lm2
-  @net\ssh\libssh2\LIBSSH2_AGENT: address net\ssh\libssh2\agent_init(session)
-  int: hasAddress address != 0
+  @net\ssh\libssh2\LIBSSH2_AGENT: address := net\ssh\libssh2\agent_init(session)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2427,8 +2427,8 @@ Completion operations close an exchange or release resources owned by an object.
   Compare the result of `channel_free` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed net\ssh\libssh2\channel_free(channel)
-  int: matches observed = expected
+  int: observed := net\ssh\libssh2\channel_free(channel)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2556,8 +2556,8 @@ The following methods operate on the selected family’s state and data.
   Compare the result of `channel_eof` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed net\ssh\libssh2\channel_eof(channel)
-  int: matches observed = expected
+  int: observed := net\ssh\libssh2\channel_eof(channel)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3203,8 +3203,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `sftp_get_channel` and check it before accessing the data.
 
   ```lm2
-  @net\ssh\libssh2\LIBSSH2_CHANNEL: address net\ssh\libssh2\sftp_get_channel(sftp)
-  int: hasAddress address != 0
+  @net\ssh\libssh2\LIBSSH2_CHANNEL: address := net\ssh\libssh2\sftp_get_channel(sftp)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3829,8 +3829,8 @@ The following methods operate on the selected family’s state and data.
   Compare the result of `sftp_tell` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed net\ssh\libssh2\sftp_tell(handle)
-  int: matches observed = expected
+  size_t: observed := net\ssh\libssh2\sftp_tell(handle)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3965,8 +3965,8 @@ Completion operations close an exchange or release resources owned by an object.
   Compare the result of `sftp_shutdown` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed net\ssh\libssh2\sftp_shutdown(sftp)
-  int: matches observed = expected
+  int: observed := net\ssh\libssh2\sftp_shutdown(sftp)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4021,8 +4021,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Save the address returned by `sftp_init` and check it before accessing the data.
 
   ```lm2
-  @net\ssh\libssh2\LIBSSH2_SFTP: address net\ssh\libssh2\sftp_init(session)
-  int: hasAddress address != 0
+  @net\ssh\libssh2\LIBSSH2_SFTP: address := net\ssh\libssh2\sftp_init(session)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4252,15 +4252,15 @@ Settings determine operating mode; error codes and text describe session-operati
   MoreSystemsSshKnownHost:
       return: int
       run:
-          []char: key "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
-          []char: line "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
+          []char: key := "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
+          []char: line := "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
           Standard\assert(net\ssh\libssh2\init(0) = 0)
-          @net\ssh\libssh2\LIBSSH2_SESSION: session SshNative\createSession()
+          @net\ssh\libssh2\LIBSSH2_SESSION: session := SshNative\createSession()
           Standard\assert(session != 0)
-          @net\ssh\libssh2\LIBSSH2_KNOWNHOSTS: hosts net\ssh\libssh2\knownhost_init(session)
+          @net\ssh\libssh2\LIBSSH2_KNOWNHOSTS: hosts := net\ssh\libssh2\knownhost_init(session)
           Standard\assert(hosts != 0)
           Standard\assert(net\ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative\LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
-          int: flags SshNative\LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative\LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative\LIBSSH2_KNOWNHOST_KEY_ED25519()
+          int: flags := SshNative\LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative\LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative\LIBSSH2_KNOWNHOST_KEY_ED25519()
           Standard\assert(net\ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_MATCH())
           Standard\assert(net\ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
           net\ssh\libssh2\knownhost_free(hosts)
@@ -4383,8 +4383,8 @@ Settings determine operating mode; error codes and text describe session-operati
   Save the address returned by `version` and check it before accessing the data.
 
   ```lm2
-  const: @char: address net\ssh\libssh2\version(req_version_num)
-  int: hasAddress address != 0
+  const: @char: address := net\ssh\libssh2\version(req_version_num)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

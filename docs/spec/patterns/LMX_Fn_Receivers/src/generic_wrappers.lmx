@@ -4,9 +4,9 @@
 # FxKernel attempt/raise — доступ к обычному catch/throw, не новая VM.
 
 FxLazyState:
-    @: operation 0
-    int: status 0
-    @: value 0
+    @: operation := 0
+    int: status := 0
+    @: value := 0
 
 FxLazyEngine:
     @: state
@@ -14,19 +14,19 @@ FxLazyEngine:
     return: @
     run:
         throws: FxCallFailure FxKernelFailure FxLazyCycle FxTypeToken
-        @: activeState state
-        @: activeFrame frame
+        @: activeState := state
+        @: activeFrame := frame
         if: activeState\status = 2
             return: activeState\value
         if: activeState\status = 1
             throw: FxLazyCycle()
-        int: completed 0
+        int: completed := 0
         finally:
             if: completed = 0
                 activeState\status := 0
         ---
         activeState\status := 1
-        @: result FxFrameApply\apply(activeFrame)
+        @: result := FxFrameApply\apply(activeFrame)
         activeState\value := result
         activeState\status := 2
         completed := 1
@@ -40,11 +40,11 @@ FxOnce:
     return: @
     once:
         throws: copy(@FxThrows\adapter)
-        @: info FxKernel\signature(subject := operation)
-        @: contract FxSignatures\make(info\inputTypes info\resultType)
-        @: state (@: operation 0; int: status 0; @: value 0)
-        state\operation := operation
-        @: failures FxFailures\union(info\throws, ("FxLazyCycle"))
+        @: info := FxKernel\signature(subject := operation)
+        @: contract := FxSignatures\make(info\inputTypes info\resultType)
+        @: state := (@: operation := 0; int: status := 0; @: value := 0)
+        state\@\operation := operation
+        @: failures := FxFailures\union(info\throws, ("FxLazyCycle"))
         return: FxWrap\make(contract, @FxLazyEngine\run, state, failures, FxFullPolicy\make(operation))
 
 # lazy получает thunk; partial(F;allArgs) превращает любой F в thunk.
@@ -53,7 +53,7 @@ FxLazy:
     return: @
     lazy:
         throws: copy(@FxThrows\adapter)
-        @: info FxKernel\signature(subject := operation)
+        @: info := FxKernel\signature(subject := operation)
         if: length(info\inputTypes) != 0
             throw: FxArity()
         return: FxOnce\once(operation := operation)
@@ -68,18 +68,18 @@ FxForce:
 FxRepeat:
     @: operation
     int: count
-    @: args ()
+    @: args := ()
     return: @
     repeat:
         throws: copy(@FxThrows\retry)
-        int: repeatCount count
+        int: repeatCount := count
         if: repeatCount < 0
             throw: FxIndex()
-        @: target operation
-        @: captured FxArguments\capture(target args)
-        @: result (copy(()))
+        @: target := operation
+        @: captured := FxArguments\capture(target args)
+        @: result := (copy(()))
         sys\resize(result repeatCount)
-        int: i 0
+        int: i := 0
         while: i < repeatCount
             result[i] := FxApply\apply(target captured)
             i += 1
@@ -92,13 +92,13 @@ FxUntil:
     return: @
     runUntil:
         throws: copy(@FxThrows\call)
-        @: current initial
-        @: nextStep step
-        @: finishTest finished
+        @: current := initial
+        @: nextStep := step
+        @: finishTest := finished
         while: 1
             current := FxApply\apply(nextStep, FxOne\make(current))
-            @: flagRecord FxApply\apply(finishTest, FxOne\make(current))
-            int: flag \flagRecord
+            @: flagRecord := FxApply\apply(finishTest, FxOne\make(current))
+            int: flag := \flagRecord
             if: flag != 0
                 return: current
 
@@ -108,17 +108,17 @@ FxUntil:
 FxRetry:
     @: operation
     int: attempts
-    @: args ()
+    @: args := ()
     return: @
     retryCall:
         throws: copy(@FxThrows\retry)
-        int: attemptCount attempts
+        int: attemptCount := attempts
         if: attemptCount < 1
             throw: FxIndex()
-        @: target operation
-        @: captured FxArguments\capture(target args)
-        @: last 0
-        int: i 0
+        @: target := operation
+        @: captured := FxArguments\capture(target args)
+        @: last := 0
+        int: i := 0
         while: i < attemptCount
             last := FxTry\attempt(target captured)
             if: last\ok != 0
@@ -147,15 +147,15 @@ FxAround:
     @: acquire
     @: release
     @: action
-    @: arguments ()
+    @: arguments := ()
     return: @
     around:
         throws: copy(@FxThrows\traversal)
-        @: openResource acquire
-        @: closeResource release
-        @: useResource action
-        @: callArguments arguments
-        @: resourceArgs (copy(()))
+        @: openResource := acquire
+        @: closeResource := release
+        @: useResource := action
+        @: callArguments := arguments
+        @: resourceArgs := (copy(()))
         sys\resize(resourceArgs 1)
         resourceArgs[0] := FxApply\apply(openResource, ())
         finally:
@@ -163,8 +163,8 @@ FxAround:
         return: FxApply\apply(useResource, FxAppend\append(resourceArgs callArguments))
 
 FxRecoverState:
-    @: operation 0
-    @: handler 0
+    @: operation := 0
+    @: handler := 0
 
 FxRecoverEngine:
     @: state
@@ -172,13 +172,13 @@ FxRecoverEngine:
     return: @
     run:
         throws: copy(@FxThrows\snapshot)
-        @: activeState state
-        @: activeFrame frame
-        @: outcome FxFrameAttempt\attempt(activeFrame)
+        @: activeState := state
+        @: activeFrame := frame
+        @: outcome := FxFrameAttempt\attempt(activeFrame)
         if: outcome\ok != 0
             return: outcome\value
-        @: failureRecord (outcome\failure FxRecordOperands\record)
-        @: actuals FxTwo\make(failureRecord outcome\payload)
+        @: failureRecord := (outcome\failure FxRecordOperands\record)
+        @: actuals := FxTwo\make(failureRecord outcome\payload)
         actuals := FxAppend\append(actuals, FxOne\make(FxRecords\reference(FxFrameObserve\observe(activeFrame))))
         return: FxApply\apply(activeState\handler actuals)
 
@@ -193,23 +193,23 @@ FxRecover:
     return: @
     recover:
         throws: copy(@FxThrows\adapter)
-        @: info FxKernel\signature(subject := operation)
-        @: handlerInfo FxKernel\signature(subject := handler)
-        @: contract FxSignatures\make(info\inputTypes info\resultType)
-        @: state (@: operation 0; @: handler 0)
-        state\operation := operation
-        state\handler := handler
+        @: info := FxKernel\signature(subject := operation)
+        @: handlerInfo := FxKernel\signature(subject := handler)
+        @: contract := FxSignatures\make(info\inputTypes info\resultType)
+        @: state := (@: operation := 0; @: handler := 0)
+        state\@\operation := operation
+        state\@\handler := handler
         return: FxWrap\make(contract, @FxRecoverEngine\run, state, handlerInfo\throws, FxFullPolicy\make(operation))
 
 FxTraceState:
-    @: operation 0
-    @: sink 0
+    @: operation := 0
+    @: sink := 0
 
 FxTraceEvent:
-    []char: phase ""
-    @: args 0
-    @: value 0
-    int: hasValue 0
+    []char: phase := ""
+    @: args := 0
+    @: value := 0
+    int: hasValue := 0
 
 FxTraceEmit:
     @: sink
@@ -219,12 +219,12 @@ FxTraceEmit:
     int: hasValue
     emit:
         throws: copy(@FxThrows\recordcall)
-        @: event ([]char: phase ""; @: args 0; @: value 0; int: hasValue 0)
-        sys\resize(event\phase, length(phase))
-        event\phase := phase
-        event\args := args
-        event\value := value
-        event\hasValue := hasValue
+        @: event := ([]char: phase := ""; @: args := 0; @: value := 0; int: hasValue := 0)
+        sys\resize(event\[]char\phase, length(phase))
+        event\[]char\phase := phase
+        event\@\args := args
+        event\@\value := value
+        event\int\hasValue := hasValue
         FxApply\apply(sink, FxOne\make(FxRecords\reference(event)))
 
 FxTraceEngine:
@@ -233,16 +233,16 @@ FxTraceEngine:
     return: @
     run:
         throws: FxCallFailure FxIndex FxKernelFailure FxRecordArity FxTypeToken
-        @: activeState state
-        @: activeFrame frame
+        @: activeState := state
+        @: activeFrame := frame
         FxTraceEmit\emit(activeState\sink, "enter", FxFrameObserve\observe(activeFrame), 0, 0)
-        int: succeeded 0
+        int: succeeded := 0
         finally:
             if: succeeded = 0
                 FxTraceEmit\emit(activeState\sink, "leave-without-result", FxFrameObserve\observe(activeFrame), 0, 0)
         ---
-        @: value FxFrameApply\apply(activeFrame)
-        @: info FxKernel\signature(subject := activeState\operation)
+        @: value := FxFrameApply\apply(activeFrame)
+        @: info := FxKernel\signature(subject := activeState\operation)
         FxTraceEmit\emit(activeState\sink, "return", FxFrameObserve\observe(activeFrame), value, info\hasResult)
         succeeded := 1
         return: value
@@ -255,11 +255,11 @@ FxTrace:
     return: @
     trace:
         throws: copy(@FxThrows\adapter)
-        @: info FxKernel\signature(subject := operation)
-        @: sinkInfo FxKernel\signature(subject := sink)
-        @: contract FxSignatures\make(info\inputTypes info\resultType)
-        @: failures FxFailures\union(info\throws sinkInfo\throws)
-        @: state (@: operation 0; @: sink 0)
-        state\operation := operation
-        state\sink := sink
+        @: info := FxKernel\signature(subject := operation)
+        @: sinkInfo := FxKernel\signature(subject := sink)
+        @: contract := FxSignatures\make(info\inputTypes info\resultType)
+        @: failures := FxFailures\union(info\throws sinkInfo\throws)
+        @: state := (@: operation := 0; @: sink := 0)
+        state\@\operation := operation
+        state\@\sink := sink
         return: FxWrap\make(contract, @FxTraceEngine\run, state, failures, FxFullPolicy\make(operation))

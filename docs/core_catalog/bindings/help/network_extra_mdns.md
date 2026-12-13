@@ -247,8 +247,8 @@ net\discovery\mdns\mdns_answer_get_record_count(input_records input_record_count
 Compare the result of `mdns_answer_get_record_count` with a threshold of 16, including the boundary.
 
 ```lm2
-uint16_t: measured net\discovery\mdns\mdns_answer_get_record_count(records record_count)
-int: atLeast16 measured >= 16
+uint16_t: measured := net\discovery\mdns\mdns_answer_get_record_count(records record_count)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -366,8 +366,8 @@ net\discovery\mdns\mdns_discovery_send(input_sock)
 Compare the result of `mdns_discovery_send` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\discovery\mdns\mdns_discovery_send(sock)
-int: matches observed = expected
+int: observed := net\discovery\mdns\mdns_discovery_send(sock)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -541,8 +541,8 @@ net\discovery\mdns\mdns_is_string_ref(input_val)
 Record the answer from `mdns_is_string_ref` and count true results.
 
 ```lm2
-int: matches 0
-int: flag net\discovery\mdns\mdns_is_string_ref(val)
+int: matches := 0
+int: flag := net\discovery\mdns\mdns_is_string_ref(val)
 if: flag
     matches += 1
 ```
@@ -892,8 +892,8 @@ net\discovery\mdns\mdns_record_parse_a(input_buffer input_size input_offset inpu
 Save the address returned by `mdns_record_parse_a` and check it before accessing the data.
 
 ```lm2
-@net\discovery\mdns\struct_sockaddr_in: address net\discovery\mdns\mdns_record_parse_a(buffer size offset length addr)
-int: hasAddress address != 0
+@net\discovery\mdns\struct_sockaddr_in: address := net\discovery\mdns\mdns_record_parse_a(buffer size offset length addr)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1315,8 +1315,8 @@ net\discovery\mdns\mdns_socket_setup_ipv4(input_sock input_saddr)
 Compare the result of `mdns_socket_setup_ipv4` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\discovery\mdns\mdns_socket_setup_ipv4(sock saddr)
-int: matches observed = expected
+int: observed := net\discovery\mdns\mdns_socket_setup_ipv4(sock saddr)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1516,10 +1516,10 @@ MoreSystemsMdnsName:
         [64]uchar: wire
         [64]char: decoded
         Standard\memset(@wire[0] 0 64)
-        size_t: offset 0
-        @: end net\discovery\mdns\mdns_string_make(@wire[0] 64 @wire[0] "printer.local." 14 0)
+        size_t: offset := 0
+        @: end := net\discovery\mdns\mdns_string_make(@wire[0] 64 @wire[0] "printer.local." 14 0)
         Standard\assert(end = @wire[15] && wire[0] = 7 && wire[8] = 5 && wire[14] = 0)
-        net\discovery\mdns\mdns_string_t: name net\discovery\mdns\mdns_string_extract(@wire[0] 15 @offset @decoded[0] 64)
+        net\discovery\mdns\mdns_string_t: name := net\discovery\mdns\mdns_string_extract(@wire[0] 15 @offset @decoded[0] 64)
         Standard\assert(name\length = 14 && Standard\memcmp(name\str "printer.local." 14) = 0)
         Standard\assert(offset = 15)
         Standard\puts("mDNS name: printer.local.; wire bytes = 15")

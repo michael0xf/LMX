@@ -640,8 +640,8 @@ geo\shapelib\DBFGetRecordCount(input_psDBF)
 Сравним результат `DBFGetRecordCount` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured geo\shapelib\DBFGetRecordCount(psDBF)
-int: atLeast16 measured >= 16
+int: measured := geo\shapelib\DBFGetRecordCount(psDBF)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1394,7 +1394,7 @@ include: "../bindings/extensions/geospatial_shapelib.lm2"
 AttributeTableRoundtrip:
     return: int
     run:
-        geo\shapelib\DBFHandle: table geo\DBFCreate("attributes.dbf")
+        geo\shapelib\DBFHandle: table := geo\DBFCreate("attributes.dbf")
         Standard\assert(table != 0)
         Standard\assert(geo\DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
         Standard\assert(geo\DBFWriteDoubleAttribute(table 0 0 31.25))
@@ -1869,8 +1869,8 @@ geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 i
 Сверим ответ `SHPCheckBoundsOverlap` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed geo\shapelib\SHPCheckBoundsOverlap(inputDoublePtr1 inputDoublePtr2 inputDoublePtr3 inputDoublePtr4 inputInt5)
-int: matches observed = expected
+int: observed := geo\shapelib\SHPCheckBoundsOverlap(inputDoublePtr1 inputDoublePtr2 inputDoublePtr3 inputDoublePtr4 inputInt5)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

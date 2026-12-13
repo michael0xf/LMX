@@ -30,14 +30,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "PoolMessage:\n    int: job\n    int: next 0\n    @: worker0\n    @: worker1\n    submit:\n        @: selected worker0\n        if: node\\next = 1\n            selected := worker1\n        node\\next := 1 - node\\next\n        post:\n            ask:\n                selected\\work(job := job)\n\nWorkerMessage:\n    int: job\n    @: collector\n    work:\n        post:\n            ask:\n                collector\\accept(value := job * job)\n",
+          "code": "PoolMessage:\n    int: job\n    int: next := 0\n    @: worker0\n    @: worker1\n    submit:\n        @: selected := worker0\n        if: node\\int\\next = 1\n            selected := worker1\n        node\\int\\next := 1 - node\\int\\next\n        post:\n            ask:\n                selected\\work(job := job)\n\nWorkerMessage:\n    int: job\n    @: collector\n    work:\n        post:\n            ask:\n                collector\\accept(value := job * job)\n",
           "notes_ru": "LMX использует отдельные исполняемые Message с собственной ареной и последовательными turns. Шаблоны явно запускаются хостом; адресованные вызовы проходят общий post, а удалённый профиль — описанный HTTP transport. Полный контракт обвязки находится в MESSAGE_HTTP_PROFILE.md. Хост создаёт ровно два WorkerMessage и один PoolMessage, явно передавая ссылки worker0/worker1/collector. collector.accept(int):void собирает четыре результата и используется как barrier. Pool хранит только прикладные адресаты; runtime membership остаётся Thread.children. Завершение работников после drain выполняет lifecycle harness.",
           "notes_en": "LMX uses separate executable Messages with their own arenas and serial turns. Templates are explicitly launched by the host; addressed calls use post and remote delivery uses the documented HTTP transport. MESSAGE_HTTP_PROFILE.md defines shared integration. The host creates exactly two WorkerMessages and one PoolMessage, explicitly passing worker0/worker1/collector. collector.accept(int):void collects four results as a barrier. Pool stores application destinations; runtime membership remains Thread.children. The lifecycle harness closes workers after drain.",
           "metrics": {
-            "characters": 233,
+            "characters": 249,
             "nonblank_lines": 20,
-            "utf8_bytes": 418,
-            "sha256": "ab954febaa5b0b73f6248ebcc67dad366ade0038db0d188b05f7fa2a48b36c20"
+            "utf8_bytes": 436,
+            "sha256": "da258df918a2a388cf46f01c99ab528280b4faecf02edd17d0c0511b28f70ae4"
           }
         },
         {
@@ -102,14 +102,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "ProducerMessage:\n    @: consumer\n    run:\n        post:\n            ask:\n                consumer\\accept(value := 1)\n                consumer\\accept(value := 2)\n                consumer\\accept(value := 3)\n                consumer\\finish()\n\nConsumerMessage:\n    int: value\n    int: total 0\n    @: sink\n    accept:\n        node\\total += value\n    finish:\n        sink\\write(node\\total)\n",
+          "code": "ProducerMessage:\n    @: consumer\n    run:\n        post:\n            ask:\n                consumer\\accept(value := 1)\n                consumer\\accept(value := 2)\n                consumer\\accept(value := 3)\n                consumer\\finish()\n\nConsumerMessage:\n    int: value\n    int: total := 0\n    @: sink\n    accept:\n        node\\int\\total += value\n    finish:\n        sink\\write(node\\int\\total)\n",
           "notes_ru": "LMX использует отдельные исполняемые Message с собственной ареной и последовательными turns. Шаблоны явно запускаются хостом; адресованные вызовы проходят общий post, а удалённый профиль — описанный HTTP transport. Полный контракт обвязки находится в MESSAGE_HTTP_PROFILE.md. sink.write(int):void — supplied result sink. Хост запускает два Message и связывает consumer. Все четыре письма идут от одного отправителя к одному получателю; публикация и admission сохраняют их порядок. Между разными отправителями finish требует явного barrier.",
           "notes_en": "LMX uses separate executable Messages with their own arenas and serial turns. Templates are explicitly launched by the host; addressed calls use post and remote delivery uses the documented HTTP transport. MESSAGE_HTTP_PROFILE.md defines shared integration. sink.write(int):void is a supplied result sink. The host launches two Messages and binds consumer. All four letters go from one sender to one recipient; publication/admission preserve their order. Across senders, finish needs an explicit barrier.",
           "metrics": {
-            "characters": 225,
+            "characters": 235,
             "nonblank_lines": 17,
-            "utf8_bytes": 384,
-            "sha256": "abbb789a17b46c949c8669dc462a9f524c2cc9f54dbf9f5f9453f0dcb867f5f0"
+            "utf8_bytes": 395,
+            "sha256": "316c1c25ea06762731ee7b6ba2ce7cb62c5fca3df3ad017ca8e24f1e6e5ed225"
           }
         },
         {
@@ -174,14 +174,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "CounterMessage:\n    int: delta\n    int: total 0\n    return: int\n    add:\n        node\\total += delta\n        return: read()\n    read:\n        return: node\\total\n",
+          "code": "CounterMessage:\n    int: delta\n    int: total := 0\n    return: int\n    add:\n        node\\int\\total += delta\n        return: read()\n    read:\n        return: node\\int\\total\n",
           "notes_ru": "LMX использует отдельные исполняемые Message с собственной ареной и последовательными turns. Шаблоны явно запускаются хостом; адресованные вызовы проходят общий post, а удалённый профиль — описанный HTTP transport. Полный контракт обвязки находится в MESSAGE_HTTP_PROFILE.md. LMX создаёт один CounterMessage; add/read — обычные методы в адресованных post requests. Общий sender ожидает два семантических результата перед read. В Go каждая команда содержит отдельный reply channel; в Erlang From/Ref коррелируют ответы. После обновления add вызывает уже показанный read: это обычный локальный вызов того же владельца, без нового письма.",
           "notes_en": "LMX uses separate executable Messages with their own arenas and serial turns. Templates are explicitly launched by the host; addressed calls use post and remote delivery uses the documented HTTP transport. MESSAGE_HTTP_PROFILE.md defines shared integration. LMX creates one CounterMessage; add/read are ordinary methods in addressed post requests. The harness waits for both semantic replies before read. Go commands use separate reply channels; Erlang From/Ref correlate responses. After the update, add reuses the included read method: an ordinary local call on the same owner, with no new letter.",
           "metrics": {
-            "characters": 100,
+            "characters": 110,
             "nonblank_lines": 9,
-            "utf8_bytes": 161,
-            "sha256": "da987c3a720df3c48c4629c3dff78edbbe2b69f37b275aae3fda97f799de94ce"
+            "utf8_bytes": 172,
+            "sha256": "2eecce1cd6dcd98a45beb57f14d7df076c4d1c737278bba535b69a3bc1d2c6cd"
           }
         },
         {
@@ -320,14 +320,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "ReactorMessage:\n    int: fd\n    @: io\n    @: sink\n    ready:\n        int: n io\\readReady(fd)\n        if: n > 0\n            sink\\write(n)\n        if: n < 0\n            io\\unregister(fd)\n",
+          "code": "ReactorMessage:\n    int: fd\n    @: io\n    @: sink\n    ready:\n        int: n := io\\readReady(fd)\n        if: n > 0\n            sink\\write(n)\n        if: n < 0\n            io\\unregister(fd)\n",
           "notes_ru": "LMX использует отдельные исполняемые Message с собственной ареной и последовательными turns. Шаблоны явно запускаются хостом; адресованные вызовы проходят общий post, а удалённый профиль — описанный HTTP transport. Полный контракт обвязки находится в MESSAGE_HTTP_PROFILE.md. io.readReady(fd:int):int — supplied nonblocking adapter: >0 количество байт, 0 would-block, −1 закрытие; unregister(fd):void отключает readiness. sink.write(int):void фиксирует число байт. Readiness demultiplexer принадлежит I/O-провайдеру и публикует письма owner, не запускает второй turn.",
           "notes_en": "LMX uses separate executable Messages with their own arenas and serial turns. Templates are explicitly launched by the host; addressed calls use post and remote delivery uses the documented HTTP transport. MESSAGE_HTTP_PROFILE.md defines shared integration. io.readReady(fd:int):int is a supplied nonblocking adapter: >0 byte count, 0 would-block, -1 closure; unregister(fd):void disables readiness. sink.write(int):void records the byte count. The I/O provider owns readiness demultiplexing and mails the owner without starting a second turn.",
           "metrics": {
-            "characters": 100,
+            "characters": 102,
             "nonblank_lines": 10,
-            "utf8_bytes": 185,
-            "sha256": "6945ac2ec48d8366b88646384abe515b7ed5706c1b6c086ff4055861939657c3"
+            "utf8_bytes": 188,
+            "sha256": "0d8f63bf2068aaa816c3655bdd450f2e17a53cba01f2a4119d5e09433b50d65e"
           }
         },
         {
@@ -452,14 +452,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FutureMessage:\n    int: requestId\n    int: next\n    int: ready 0\n    int: value 0\n    @: waiters\n    @: replies\n    reply:\n        replies\\send(requestId node\\value)\n    get:\n        if: node\\ready = 1\n            reply()\n            return\n        waiters\\push(requestId)\n    resolve:\n        if: node\\ready = 1\n            return\n        node\\value := next\n        node\\ready := 1\n        while: waiters\\size() > 0\n            reply(waiters\\pop())\n",
+          "code": "FutureMessage:\n    int: requestId\n    int: next\n    int: ready := 0\n    int: value := 0\n    @: waiters\n    @: replies\n    reply:\n        replies\\send(requestId node\\int\\value)\n    get:\n        if: node\\int\\ready = 1\n            reply()\n            return\n        waiters\\push(requestId)\n    resolve:\n        if: node\\int\\ready = 1\n            return\n        node\\int\\value := next\n        node\\int\\ready := 1\n        while: waiters\\size() > 0\n            reply(waiters\\pop())\n",
           "notes_ru": "LMX использует отдельные исполняемые Message с собственной ареной и последовательными turns. Шаблоны явно запускаются хостом; адресованные вызовы проходят общий post, а удалённый профиль — описанный HTTP transport. Полный контракт обвязки находится в MESSAGE_HTTP_PROFILE.md. waiters — supplied owner-local FIFO ID; replies.send(id,value):void доставляет ответ живому клиентскому Message. Это явно выбранный future protocol, не встроенный тип Future LMX; callback не ссылается на завершённый кадр. Повтор resolve игнорируется без изменения результата во всех трёх версиях. Общий reply полностью включён в листинг и подсчёт. reply() получает requestId явно, а reply(waiters\\pop()) получает очередной ID позиционно; оба читают текущее node\\value.",
           "notes_en": "LMX uses separate executable Messages with their own arenas and serial turns. Templates are explicitly launched by the host; addressed calls use post and remote delivery uses the documented HTTP transport. MESSAGE_HTTP_PROFILE.md defines shared integration. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers to a live client Message. This is an explicit future protocol, not a built-in LMX Future type; callbacks do not refer to ended frames. Repeated resolve is ignored without changing the result in all versions. The shared reply body is included and counted. reply() receives requestId explicitly, while reply(waiters\\pop()) receives the next ID positionally; both read the current node\\value.",
           "metrics": {
-            "characters": 267,
+            "characters": 291,
             "nonblank_lines": 21,
-            "utf8_bytes": 450,
-            "sha256": "a4cefc2487de56078cbd1cfe49d74b2c392817a24546640d247c3fc1946f3403"
+            "utf8_bytes": 476,
+            "sha256": "7c61c372c77539ef61865f2485cddb085cf8bfd2867a7d35f254e90c4a373a4a"
           }
         },
         {
@@ -526,14 +526,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "IngressMessage:\n    int: frame\n    @: worker\n    received:\n        post:\n            ask:\n                worker\\process(frame := frame)\n\nWorkerMessage:\n    int: frame\n    @: writer\n    process:\n        int: result frame * frame\n        post:\n            ask:\n                writer\\write(value := result)\n",
+          "code": "IngressMessage:\n    int: frame\n    @: worker\n    received:\n        post:\n            ask:\n                worker\\process(frame := frame)\n\nWorkerMessage:\n    int: frame\n    @: writer\n    process:\n        int: result := frame * frame\n        post:\n            ask:\n                writer\\write(value := result)\n",
           "notes_ru": "LMX использует отдельные исполняемые Message с собственной ареной и последовательными turns. Шаблоны явно запускаются хостом; адресованные вызовы проходят общий post, а удалённый профиль — описанный HTTP transport. Полный контракт обвязки находится в MESSAGE_HTTP_PROFILE.md. Входной I/O adapter посылает уже выделенный frame:int в IngressMessage и не выполняет process на I/O callback. writer.write(int):void — поставленный выходной adapter; в LMX это отдельный Message. Хост явно запускает ingress,worker,writer. Контрольные версии получают decoded frames и Write.",
           "notes_en": "LMX uses separate executable Messages with their own arenas and serial turns. Templates are explicitly launched by the host; addressed calls use post and remote delivery uses the documented HTTP transport. MESSAGE_HTTP_PROFILE.md defines shared integration. The ingress I/O adapter mails a framed int to IngressMessage without executing process on its I/O callback. writer.write(int):void is a supplied output adapter; in LMX it is another Message. The host explicitly launches ingress, worker and writer. Controls receive decoded frames and Write.",
           "metrics": {
-            "characters": 174,
+            "characters": 176,
             "nonblank_lines": 15,
-            "utf8_bytes": 306,
-            "sha256": "a16829ce3594d36fdf292191369e16a987f264349f1e1f4e8af9a5b5183a3fd6"
+            "utf8_bytes": 309,
+            "sha256": "46a20ffc847f30120fd0aa823a600fbf04317a18385b2236c78d044af70d4299"
           }
         },
         {
@@ -592,14 +592,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "ScopeMessage:\n    int: childId\n    int: ok\n    int: value\n    []int: seen [0 0]\n    int: remaining 2\n    int: failed 0\n    int: total 0\n    @: lifecycle\n    @: result\n    stopped:\n        if: node\\seen[childId] = 1\n            return\n        node\\seen[childId] := 1\n        if: ok = 0\n            node\\failed := 1\n            lifecycle\\requestStopChildren()\n        if: ok = 1\n            node\\total += value\n        node\\remaining -= 1\n        if: node\\remaining = 0\n            result\\finish(1 - node\\failed, node\\total)\n",
+          "code": "ScopeMessage:\n    int: childId\n    int: ok\n    int: value\n    []int: seen := [0 0]\n    int: remaining := 2\n    int: failed := 0\n    int: total := 0\n    @: lifecycle\n    @: result\n    stopped:\n        if: node\\[]int\\seen[childId] = 1\n            return\n        node\\[]int\\seen[childId] := 1\n        if: ok = 0\n            node\\int\\failed := 1\n            lifecycle\\requestStopChildren()\n        if: ok = 1\n            node\\int\\total += value\n        node\\int\\remaining -= 1\n        if: node\\int\\remaining = 0\n            result\\finish(1 - node\\int\\failed, node\\int\\total)\n",
           "notes_ru": "Хост запускает двух дочерних исполнителей `ScopeMessage`. Каждый сообщает `stopped` только после освобождения своих ресурсов и завершения. Поле `seen` позволяет учесть сообщение от каждого ребёнка один раз.\n\nПервый отказ запускает `requestStopChildren()`. Итог отправляется через `result\\finish` только после двух сообщений о завершении. При `ok=0` накопленная сумма не считается успешным результатом. Так родитель ждёт завершения всех детей, даже когда один из них отказал.",
           "notes_en": "The host starts two direct children of `ScopeMessage`. Each reports `stopped` only after cleanup and termination. The `seen` field makes each child's notification count once.\n\nThe first failure calls `requestStopChildren()`. `result\\finish` sends the final outcome only after both termination notifications. When `ok=0`, the accumulated total is not a successful result. The parent therefore waits for all children even when one fails.",
           "metrics": {
-            "characters": 316,
+            "characters": 360,
             "nonblank_lines": 22,
-            "utf8_bytes": 523,
-            "sha256": "9f4930fc415215666ad5975bf15ea9fe4f9b212bcadfea282af8e663a3aa96e3"
+            "utf8_bytes": 571,
+            "sha256": "b3d740b90b559c70f8cc78fc3e70f88ad62cb34efe2bdc0bdfa834f70d80da41"
           }
         },
         {
@@ -664,14 +664,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "SupervisorMessage:\n    int: failed\n    int: restarts 0\n    @: template\n    @: lifecycle\n    @: child 0\n    stopped:\n        if: failed = 0\n            return\n        if: node\\restarts >= 1\n            lifecycle\\reportExhausted()\n            return\n        node\\restarts += 1\n        node\\child := lifecycle\\startChild(template)\n",
+          "code": "SupervisorMessage:\n    int: failed\n    int: restarts := 0\n    @: template\n    @: lifecycle\n    @: child := 0\n    stopped:\n        if: failed = 0\n            return\n        if: node\\int\\restarts >= 1\n            lifecycle\\reportExhausted()\n            return\n        node\\int\\restarts += 1\n        node\\@\\child := lifecycle\\startChild(template)\n",
           "notes_ru": "LMX использует отдельные исполняемые Message с собственной ареной и последовательными turns. Шаблоны явно запускаются хостом; адресованные вызовы проходят общий post, а удалённый профиль — описанный HTTP transport. Полный контракт обвязки находится в MESSAGE_HTTP_PROFILE.md. lifecycle.startChild(template):MessageAddress явно создаёт нового прямого ребёнка с копией шаблона/своей ареной; reportExhausted():void сообщает отказ родителю. Lifecycle-провайдер передаёт stopped однократно, только для текущего child и после его полной остановки; события прежних поколений не поступают в этот handler. child — прикладная ссылка, не альтернативный membership registry. Erlang фрагмент — callbacks модуля -behaviour(supervisor), WorkerModule поставляет start_link/0.",
           "notes_en": "LMX uses separate executable Messages with their own arenas and serial turns. Templates are explicitly launched by the host; addressed calls use post and remote delivery uses the documented HTTP transport. MESSAGE_HTTP_PROFILE.md defines shared integration. lifecycle.startChild(template):MessageAddress explicitly creates a new direct child with copied template and its own arena; reportExhausted():void reports exhaustion to the parent. The lifecycle provider delivers stopped exactly once for the current child and only after full termination; stale notifications from prior generations do not enter this handler. child is an application reference, not an alternative membership registry. The Erlang fragment supplies callbacks for a -behaviour(supervisor) module; WorkerModule provides start_link/0.",
           "metrics": {
-            "characters": 205,
+            "characters": 219,
             "nonblank_lines": 14,
-            "utf8_bytes": 328,
-            "sha256": "4ff2156ce461560325dcfb75b2c5d63ff95744f0749b20b8c7c2811c9c5d3acf"
+            "utf8_bytes": 344,
+            "sha256": "8a86bef59ee4900616dd05817da1669e7e747d23f0ca86cf0ea15a7fb551fe40"
           }
         },
         {
@@ -730,14 +730,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "MapperMessage:\n    int: value\n    @: even\n    @: odd\n    @: barrier\n    map:\n        @: reducer even\n        if: value % 2 = 1\n            reducer := odd\n        post:\n            ask:\n                reducer\\add()\n            answer:\n                barrier\\accepted\n\nReducerMessage:\n    int: count 0\n    return: int\n    add:\n        node\\count += 1\n        return: read()\n    read:\n        return: node\\count\n",
+          "code": "MapperMessage:\n    int: value\n    @: even\n    @: odd\n    @: barrier\n    map:\n        @: reducer := even\n        if: value % 2 = 1\n            reducer := odd\n        post:\n            ask:\n                reducer\\add()\n            answer:\n                barrier\\accepted\n\nReducerMessage:\n    int: count := 0\n    return: int\n    add:\n        node\\int\\count += 1\n        return: read()\n    read:\n        return: node\\int\\count\n",
           "notes_ru": "LMX использует отдельные исполняемые Message с собственной ареной и последовательными turns. Шаблоны явно запускаются хостом; адресованные вызовы проходят общий post, а удалённый профиль — описанный HTTP transport. Полный контракт обвязки находится в MESSAGE_HTTP_PROFILE.md. Хост запускает два MapperMessage и два ReducerMessage. Каждый элемент partition посылается своему mapper. barrier.accepted(int):void считает четыре семантических ответа add; только затем хост запрашивает read у обоих reducers. Barrier не выводится из группировки post автоматически. Go/Erlang используют один reducer для двух ключей — та же агрегация с иным размещением. ReducerMessage повторно использует свой read после изменения count; mapper, отдельные владельцы и подтверждения барьера остаются прежними.",
           "notes_en": "LMX uses separate executable Messages with their own arenas and serial turns. Templates are explicitly launched by the host; addressed calls use post and remote delivery uses the documented HTTP transport. MESSAGE_HTTP_PROFILE.md defines shared integration. The host launches two MapperMessages and two ReducerMessages. Partition items are mailed to their mapper. barrier.accepted(int):void counts four semantic add replies; only then does the host read both reducers. post grouping does not imply a barrier. Go/Erlang use one reducer for both keys: the same aggregation with different placement. ReducerMessage reuses its read after changing count; the mapper, separate owners and barrier acknowledgements are unchanged.",
           "metrics": {
-            "characters": 216,
+            "characters": 228,
             "nonblank_lines": 22,
-            "utf8_bytes": 411,
-            "sha256": "6ceba3c0a4c88d9f38c49f9da3aed19d031d27b5d60effa028e6eeea418397ce"
+            "utf8_bytes": 425,
+            "sha256": "cdff1f56ca4cca91348cec8e767ea0e97822676ad2e7b5b1fc56c2bfbbdd4002"
           }
         },
         {
@@ -805,14 +805,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "# Handle one pending business request. Ordinary post owns transport correlation.\nAskReply:\n    i64: token 0\n    int: value 0\n\nAskClientMessage:\n    int: value\n    i64: token\n    @AskReply: response\n    @: service\n    @: timer\n    @: selfAddress\n    @: events\n    int: active 0\n    i64: next 0\n    i64: current 0\n    start:\n        if: node\\active = 1\n            events\\rejected(1)\n            return\n        if: node\\next = 9223372036854775807\n            events\\rejected(2)\n            return\n        node\\next += 1\n        node\\current := node\\next\n        node\\active := 1\n        timer\\schedule(node\\current selfAddress)\n        post:\n            ask:\n                service\\compute(token := node\\current, value := value)\n            answer:\n                selfAddress\\received\n    received:\n        if: node\\active = 0 || response\\token != node\\current\n            return\n        node\\active := 0\n        events\\finished(response\\token 0 response\\value)\n    expire:\n        if: node\\active = 0 || token != node\\current\n            return\n        node\\active := 0\n        events\\finished(token 1 0)\n    query:\n        events\\status(node\\active node\\current)\n\nAskServiceMessage:\n    i64: token\n    int: value\n    return: @AskReply\n    compute:\n        @AskReply: result (i64: token 0; int: value 0)\n        result\\token := token\n        result\\value := value * 2\n        return: result\n",
+          "code": "# Handle one pending business request. Ordinary post owns transport correlation.\nAskReply:\n    i64: token := 0\n    int: value := 0\n\nAskClientMessage:\n    int: value\n    i64: token\n    @AskReply: response\n    @: service\n    @: timer\n    @: selfAddress\n    @: events\n    int: active := 0\n    i64: next := 0\n    i64: current := 0\n    start:\n        if: node\\int\\active = 1\n            events\\rejected(1)\n            return\n        if: node\\i64\\next = 9223372036854775807\n            events\\rejected(2)\n            return\n        node\\i64\\next += 1\n        node\\i64\\current := node\\i64\\next\n        node\\int\\active := 1\n        timer\\schedule(node\\i64\\current selfAddress)\n        post:\n            ask:\n                service\\compute(token := node\\i64\\current, value := value)\n            answer:\n                selfAddress\\received\n    received:\n        if: node\\int\\active = 0 || response\\i64\\token != node\\i64\\current\n            return\n        node\\int\\active := 0\n        events\\finished(response\\i64\\token 0 response\\int\\value)\n    expire:\n        if: node\\int\\active = 0 || token != node\\i64\\current\n            return\n        node\\int\\active := 0\n        events\\finished(token 1 0)\n    query:\n        events\\status(node\\int\\active node\\i64\\current)\n\nAskServiceMessage:\n    i64: token\n    int: value\n    return: @AskReply\n    compute:\n        @AskReply: result := (i64: token := 0; int: value := 0)\n        result\\i64\\token := token\n        result\\int\\value := value * 2\n        return: result\n",
           "notes_ru": "Исполняемые экземпляры создаются штатным R0/Message host profile. Message не вводит deadlock; синхронного ожидания потока и LMX synchronized здесь нет. post сам связывает адресованный обмен и корреляцию. Поля token/epoch относятся к прикладному deadline или поколению ресурса, не реализуют второй scheduler. events — nonblocking owner-local observer для проверяемого trace; он не обращается синхронно к чужому Message. Физические timer/lifecycle/native adapters остаются REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. timer.schedule(token,selfAddress) только регистрирует поздний expire(token), не вызывает его внутри start. Service возвращает AskReply, answer выбирает received. Timeout переводит только локальный запрос в terminal state и не отменяет совершённый сервисом эффект. finished(token,status,value): status=0 success, status=1 timeout; при timeout value не является результатом. Host сохраняет ожидаемый failure route обычного post при transport rejection; здесь service/timer admission заранее принят.",
           "notes_en": "Executable instances use the ordinary R0/Message host profile. Message itself does not introduce deadlock; no blocking thread wait or LMX synchronized is added. post already binds addressed exchange and correlation. token/epoch are application deadline or resource-generation data, not a second scheduler. events is a nonblocking owner-local observation sink, never a synchronous call into another Message. Physical timer/lifecycle/native adapters remain REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. timer.schedule(token,selfAddress) registers a later expire(token), never reenters start. The service returns AskReply and answer selects received. Timeout ends only the local request and does not undo a service effect. finished status 0 means success and 1 timeout; the timeout value is inactive. The ordinary post failure route handles transport rejection; this fixture pre-admits service/timer delivery.",
           "metrics": {
-            "characters": 901,
+            "characters": 1001,
             "nonblank_lines": 52,
-            "utf8_bytes": 1392,
-            "sha256": "0159e3518189c4a5026a47023061e606852d552fb9bf9bfd86bb0a743def2383"
+            "utf8_bytes": 1500,
+            "sha256": "9758076962aa48a7c44fc877de367b340e0a1969b90ef9a32869f60a9ffe4c65"
           }
         },
         {
@@ -880,14 +880,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "# Only queued work is deferred. Control, queries and replies keep their routes.\nSelectiveMessage:\n    int: requestId\n    int: value\n    int: mode\n    @: selfAddress\n    @: events\n    int: phase 0\n    int: head 0\n    int: count 0\n    []int: ids [0 0]\n    []int: values [0 0]\n    work:\n        if: node\\phase = 2\n            events\\rejected(requestId 2)\n            return\n        if: node\\phase = 1 && node\\count = 0\n            events\\finished(requestId, value * 2)\n            return\n        if: node\\count = 2\n            events\\rejected(requestId 1)\n            return\n        int: index (node\\head + node\\count) % 2\n        node\\ids[index] := requestId\n        node\\values[index] := value\n        node\\count += 1\n        if: node\\phase = 1\n            post:\n                ask:\n                    selfAddress\\pump()\n    become:\n        if: node\\phase = 2 || mode < 0 || mode > 1\n            return\n        node\\phase := mode\n        if: node\\phase = 1 && node\\count > 0\n            post:\n                ask:\n                    selfAddress\\pump()\n    pump:\n        if: node\\phase != 1 || node\\count = 0\n            return\n        int: id node\\ids[node\\head]\n        int: nextValue node\\values[node\\head]\n        node\\head := (node\\head + 1) % 2\n        node\\count -= 1\n        events\\finished(id, nextValue * 2)\n        if: node\\count > 0\n            post:\n                ask:\n                    selfAddress\\pump()\n    reply:\n        events\\replySeen(requestId value)\n    query:\n        events\\status(node\\phase node\\count)\n    stop:\n        if: node\\phase = 2\n            return\n        node\\phase := 2\n        while: node\\count > 0\n            int: id node\\ids[node\\head]\n            node\\head := (node\\head + 1) % 2\n            node\\count -= 1\n            events\\rejected(id 2)\n        events\\stopped()\n",
+          "code": "# Only queued work is deferred. Control, queries and replies keep their routes.\nSelectiveMessage:\n    int: requestId\n    int: value\n    int: mode\n    @: selfAddress\n    @: events\n    int: phase := 0\n    int: head := 0\n    int: count := 0\n    []int: ids := [0 0]\n    []int: values := [0 0]\n    work:\n        if: node\\int\\phase = 2\n            events\\rejected(requestId 2)\n            return\n        if: node\\int\\phase = 1 && node\\int\\count = 0\n            events\\finished(requestId, value * 2)\n            return\n        if: node\\int\\count = 2\n            events\\rejected(requestId 1)\n            return\n        int: index := (node\\int\\head + node\\int\\count) % 2\n        node\\[]int\\ids[index] := requestId\n        node\\[]int\\values[index] := value\n        node\\int\\count += 1\n        if: node\\int\\phase = 1\n            post:\n                ask:\n                    selfAddress\\pump()\n    become:\n        if: node\\int\\phase = 2 || mode < 0 || mode > 1\n            return\n        node\\int\\phase := mode\n        if: node\\int\\phase = 1 && node\\int\\count > 0\n            post:\n                ask:\n                    selfAddress\\pump()\n    pump:\n        if: node\\int\\phase != 1 || node\\int\\count = 0\n            return\n        int: id := node\\[]int\\ids[node\\int\\head]\n        int: nextValue := node\\[]int\\values[node\\int\\head]\n        node\\int\\head := (node\\int\\head + 1) % 2\n        node\\int\\count -= 1\n        events\\finished(id, nextValue * 2)\n        if: node\\int\\count > 0\n            post:\n                ask:\n                    selfAddress\\pump()\n    reply:\n        events\\replySeen(requestId value)\n    query:\n        events\\status(node\\int\\phase node\\int\\count)\n    stop:\n        if: node\\int\\phase = 2\n            return\n        node\\int\\phase := 2\n        while: node\\int\\count > 0\n            int: id := node\\[]int\\ids[node\\int\\head]\n            node\\int\\head := (node\\int\\head + 1) % 2\n            node\\int\\count -= 1\n            events\\rejected(id 2)\n        events\\stopped()\n",
           "notes_ru": "Исполняемые экземпляры создаются штатным R0/Message host profile. Message не вводит deadlock; синхронного ожидания потока и LMX synchronized здесь нет. post сам связывает адресованный обмен и корреляцию. Поля token/epoch относятся к прикладному deadline или поколению ресурса, не реализуют второй scheduler. events — nonblocking owner-local observer для проверяемого trace; он не обращается синхронно к чужому Message. Физические timer/lifecycle/native adapters остаются REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. Кольцо из двух элементов полностью реализовано внутри LMX: ids,values,head,count. phase 0 paused, 1 running, 2 stopped. become меняет обычные данные поведения; это не встроенный scheduler opcode. pump удаляет item до эффекта и публикует лишь следующий обычный self Message. Control/query/reply ни в одной ветви не идут в очередь work. Stash содержит copied scalar values, не ссылки на умерший Frame.",
           "notes_en": "Executable instances use the ordinary R0/Message host profile. Message itself does not introduce deadlock; no blocking thread wait or LMX synchronized is added. post already binds addressed exchange and correlation. token/epoch are application deadline or resource-generation data, not a second scheduler. events is a nonblocking owner-local observation sink, never a synchronous call into another Message. Physical timer/lifecycle/native adapters remain REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. The two-item ring is entirely implemented in LMX using ids/values/head/count. Phases are paused 0, running 1, stopped 2. become changes ordinary behavior data, not a scheduler opcode. pump removes the item before its effect and posts only the next ordinary self Message. Control/query/reply never enter the work queue; stored values are scalars, not references to a dead Frame.",
           "metrics": {
-            "characters": 1067,
+            "characters": 1231,
             "nonblank_lines": 64,
-            "utf8_bytes": 1815,
-            "sha256": "24641bb830aa3a7f998ce9c162a2dc1e46d19e7ebc9c9b2c3af9237b432dd1c0"
+            "utf8_bytes": 1988,
+            "sha256": "37016d8e9f7cf05025343398302fb7ce2cd4152023d7e1461427b8af77663513"
           }
         },
         {
@@ -955,14 +955,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "# A live parent drains, requests child close, then closes itself safely.\nPhasedParentMessage:\n    int: childId\n    i64: epoch\n    int: ok\n    @: first\n    @: second\n    @: lifecycle\n    @: events\n    i64: generation 1\n    int: phase 0\n    int: failed 0\n    int: pendingDrain 2\n    int: pendingStop 2\n    []int: drainedSeen [0 0]\n    []int: stoppedSeen [0 0]\n    beginStop:\n        if: node\\phase != 0\n            return\n        node\\phase := 1\n        post:\n            ask:\n                first\\drain(epoch := node\\generation)\n                second\\drain(epoch := node\\generation)\n    drained:\n        if: node\\phase != 1 || epoch != node\\generation || childId < 0 || childId > 1\n            return\n        if: node\\drainedSeen[childId] = 1\n            return\n        node\\drainedSeen[childId] := 1\n        if: ok != 1\n            node\\failed := 1\n        node\\pendingDrain -= 1\n        if: node\\pendingDrain = 0\n            node\\phase := 2\n            lifecycle\\requestChildrenClose(node\\generation)\n    stopped:\n        if: node\\phase != 2 || epoch != node\\generation || childId < 0 || childId > 1\n            return\n        if: node\\stoppedSeen[childId] = 1\n            return\n        node\\stoppedSeen[childId] := 1\n        node\\pendingStop -= 1\n        if: node\\pendingStop = 0\n            node\\phase := 3\n            events\\finished(1 - node\\failed)\n            lifecycle\\requestOwnerClose()\n    query:\n        events\\status(node\\phase node\\pendingDrain node\\pendingStop)\n\nPhasedChildMessage:\n    i64: epoch\n    int: ok\n    int: value\n    @: parentAddress\n    @: selfAddress\n    @: native\n    @: events\n    int: childId\n    i64: generation 1\n    int: phase 0\n    work:\n        if: node\\phase != 0\n            events\\rejected()\n            return\n        events\\value(value * 2)\n    drain:\n        if: node\\phase != 0 || epoch != node\\generation\n            return\n        node\\phase := 1\n        native\\beginFlush(node\\generation selfAddress)\n    flushed:\n        if: node\\phase != 1 || epoch != node\\generation\n            return\n        native\\releaseCompleted()\n        node\\phase := 2\n        post:\n            ask:\n                parentAddress\\drained(childId := node\\childId, epoch := node\\generation, ok := ok)\n    query:\n        events\\childStatus(node\\childId node\\phase)\n",
+          "code": "# A live parent drains, requests child close, then closes itself safely.\nPhasedParentMessage:\n    int: childId\n    i64: epoch\n    int: ok\n    @: first\n    @: second\n    @: lifecycle\n    @: events\n    i64: generation := 1\n    int: phase := 0\n    int: failed := 0\n    int: pendingDrain := 2\n    int: pendingStop := 2\n    []int: drainedSeen := [0 0]\n    []int: stoppedSeen := [0 0]\n    beginStop:\n        if: node\\int\\phase != 0\n            return\n        node\\int\\phase := 1\n        post:\n            ask:\n                first\\drain(epoch := node\\i64\\generation)\n                second\\drain(epoch := node\\i64\\generation)\n    drained:\n        if: node\\int\\phase != 1 || epoch != node\\i64\\generation || childId < 0 || childId > 1\n            return\n        if: node\\[]int\\drainedSeen[childId] = 1\n            return\n        node\\[]int\\drainedSeen[childId] := 1\n        if: ok != 1\n            node\\int\\failed := 1\n        node\\int\\pendingDrain -= 1\n        if: node\\int\\pendingDrain = 0\n            node\\int\\phase := 2\n            lifecycle\\requestChildrenClose(node\\i64\\generation)\n    stopped:\n        if: node\\int\\phase != 2 || epoch != node\\i64\\generation || childId < 0 || childId > 1\n            return\n        if: node\\[]int\\stoppedSeen[childId] = 1\n            return\n        node\\[]int\\stoppedSeen[childId] := 1\n        node\\int\\pendingStop -= 1\n        if: node\\int\\pendingStop = 0\n            node\\int\\phase := 3\n            events\\finished(1 - node\\int\\failed)\n            lifecycle\\requestOwnerClose()\n    query:\n        events\\status(node\\int\\phase node\\int\\pendingDrain node\\int\\pendingStop)\n\nPhasedChildMessage:\n    i64: epoch\n    int: ok\n    int: value\n    @: parentAddress\n    @: selfAddress\n    @: native\n    @: events\n    int: childId\n    i64: generation := 1\n    int: phase := 0\n    work:\n        if: node\\int\\phase != 0\n            events\\rejected()\n            return\n        events\\value(value * 2)\n    drain:\n        if: node\\int\\phase != 0 || epoch != node\\i64\\generation\n            return\n        node\\int\\phase := 1\n        native\\beginFlush(node\\i64\\generation selfAddress)\n    flushed:\n        if: node\\int\\phase != 1 || epoch != node\\i64\\generation\n            return\n        native\\releaseCompleted()\n        node\\int\\phase := 2\n        post:\n            ask:\n                parentAddress\\drained(childId := node\\int\\childId, epoch := node\\i64\\generation, ok := ok)\n    query:\n        events\\childStatus(node\\int\\childId node\\int\\phase)\n",
           "notes_ru": "Исполняемые экземпляры создаются штатным R0/Message host profile. Message не вводит deadlock; синхронного ожидания потока и LMX synchronized здесь нет. post сам связывает адресованный обмен и корреляцию. Поля token/epoch относятся к прикладному deadline или поколению ресурса, не реализуют второй scheduler. events — nonblocking owner-local observer для проверяемого trace; он не обращается синхронно к чужому Message. Физические timer/lifecycle/native adapters остаются REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. lifecycle.requestChildrenClose(epoch) только инициирует штатное закрытие двух прямых Thread.children; stopped(id,epoch) доставляется после действительной остановки и cleanup. Прикладные first/second являются адресатами drain, не вторым membership registry. requestOwnerClose инициируется в живом handler только после всех stopped. native.beginFlush возвращает admission сразу и позже посылает flushed(epoch,ok); releaseCompleted не ждёт будущего callback. childId 0/1 и generation задаёт host при создании отдельных экземпляров.",
           "notes_en": "Executable instances use the ordinary R0/Message host profile. Message itself does not introduce deadlock; no blocking thread wait or LMX synchronized is added. post already binds addressed exchange and correlation. token/epoch are application deadline or resource-generation data, not a second scheduler. events is a nonblocking owner-local observation sink, never a synchronous call into another Message. Physical timer/lifecycle/native adapters remain REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. requestChildrenClose(epoch) only initiates ordinary close of the two direct Thread.children; stopped arrives after actual termination and cleanup. first/second are drain destinations, not another membership registry. requestOwnerClose starts from the live handler after all stopped events. beginFlush admits immediately and later sends flushed; releaseCompleted never waits for another callback. The host binds childId 0/1 and the generation when creating distinct instances.",
           "metrics": {
-            "characters": 1478,
+            "characters": 1648,
             "nonblank_lines": 80,
-            "utf8_bytes": 2290,
-            "sha256": "62013bfae465f06c464793187720a9c4bafad3998847af2c834336690ad10a40"
+            "utf8_bytes": 2469,
+            "sha256": "0a4d89c7363a93b74c5b18b8b4c3b843d10cae1e6a414ef8b8647573eb5b9e85"
           }
         },
         {
@@ -1030,14 +1030,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "# Method submit is nonblocking. The physical blocking call belongs to native L2.\nBlockingClientMessage:\n    int: value\n    i64: token\n    int: ok\n    @: native\n    @: selfAddress\n    @: lifecycle\n    @: events\n    int: phase 0\n    int: active 0\n    i64: next 0\n    i64: current 0\n    submit:\n        if: node\\phase != 0 || node\\active = 1\n            events\\rejected(1)\n            return\n        if: node\\next = 9223372036854775807\n            events\\rejected(2)\n            return\n        node\\next += 1\n        node\\current := node\\next\n        node\\active := 1\n        int: admitted native\\submit(node\\current value selfAddress)\n        if: admitted != 1\n            node\\active := 0\n            events\\rejected(3)\n    completed:\n        if: node\\active = 0 || token != node\\current\n            return\n        node\\active := 0\n        events\\finished(token ok value)\n        if: node\\phase = 1\n            finishClose()\n    beginClose:\n        if: node\\phase != 0\n            return\n        node\\phase := 1\n        if: node\\active = 0\n            finishClose()\n    finishClose:\n        if: node\\phase != 1 || node\\active != 0\n            return\n        native\\releaseIdle()\n        node\\phase := 2\n        events\\closed()\n        lifecycle\\requestOwnerClose()\n    query:\n        events\\status(node\\phase node\\active)\n",
+          "code": "# Method submit is nonblocking. The physical blocking call belongs to native L2.\nBlockingClientMessage:\n    int: value\n    i64: token\n    int: ok\n    @: native\n    @: selfAddress\n    @: lifecycle\n    @: events\n    int: phase := 0\n    int: active := 0\n    i64: next := 0\n    i64: current := 0\n    submit:\n        if: node\\int\\phase != 0 || node\\int\\active = 1\n            events\\rejected(1)\n            return\n        if: node\\i64\\next = 9223372036854775807\n            events\\rejected(2)\n            return\n        node\\i64\\next += 1\n        node\\i64\\current := node\\i64\\next\n        node\\int\\active := 1\n        int: admitted := native\\submit(node\\i64\\current value selfAddress)\n        if: admitted != 1\n            node\\int\\active := 0\n            events\\rejected(3)\n    completed:\n        if: node\\int\\active = 0 || token != node\\i64\\current\n            return\n        node\\int\\active := 0\n        events\\finished(token ok value)\n        if: node\\int\\phase = 1\n            finishClose()\n    beginClose:\n        if: node\\int\\phase != 0\n            return\n        node\\int\\phase := 1\n        if: node\\int\\active = 0\n            finishClose()\n    finishClose:\n        if: node\\int\\phase != 1 || node\\int\\active != 0\n            return\n        native\\releaseIdle()\n        node\\int\\phase := 2\n        events\\closed()\n        lifecycle\\requestOwnerClose()\n    query:\n        events\\status(node\\int\\phase node\\int\\active)\n",
           "notes_ru": "Исполняемые экземпляры создаются штатным R0/Message host profile. Message не вводит deadlock; синхронного ожидания потока и LMX synchronized здесь нет. post сам связывает адресованный обмен и корреляцию. Поля token/epoch относятся к прикладному deadline или поколению ресурса, не реализуют второй scheduler. events — nonblocking owner-local observer для проверяемого trace; он не обращается синхронно к чужому Message. Физические timer/lifecycle/native adapters остаются REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. native.submit(token,value,selfAddress):int — узкая L2/host граница: 1 означает admission, 0 отказ без запуска. Она копирует вход, удерживает ресурсы и немедленно возвращается; blocking I/O, C API locks и OS waits исполняются только вне Message owner в выбранном native executor/process. completed(token,ok,value) публикуется после возврата native call и освобождения его holds, не синхронным callback в submit. releaseIdle допустим лишь после последнего completion. c.* и физические synchronization primitives остаются L2. Успешная admission не является successful job result.",
           "notes_en": "Executable instances use the ordinary R0/Message host profile. Message itself does not introduce deadlock; no blocking thread wait or LMX synchronized is added. post already binds addressed exchange and correlation. token/epoch are application deadline or resource-generation data, not a second scheduler. events is a nonblocking owner-local observation sink, never a synchronous call into another Message. Physical timer/lifecycle/native adapters remain REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. native.submit(token,value,selfAddress):int is a narrow L2/host boundary: one admits and zero rejects without launching. It copies input, retains resources and returns immediately. Blocking I/O, C API locks and OS waits run outside the Message owner in the selected native executor/process. completed is posted after the native call returns and its holds are released, never as a reentrant submit callback. releaseIdle runs only after the last completion. c.* and physical synchronization remain L2. Admission is not job success.",
           "metrics": {
-            "characters": 832,
+            "characters": 926,
             "nonblank_lines": 49,
-            "utf8_bytes": 1321,
-            "sha256": "6cdafdad6587c71af4a978296981412fe1a602f1343d8888c736401a86107b3b"
+            "utf8_bytes": 1420,
+            "sha256": "28c44d218f9d28e538ad278dc6e6d8849d226bbd984450e5d526e080f4fa0b12"
           }
         },
         {

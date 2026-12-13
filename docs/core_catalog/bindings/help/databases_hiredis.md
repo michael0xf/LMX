@@ -14,7 +14,7 @@ PingLength:
     const: @size_t: lengths
     return: longlong
     run:
-        int: count 1
+        int: count := 1
         return: db\redis\hiredis\redisFormatSdsCommandArgv(command count words lengths)
 ```
 
@@ -304,8 +304,8 @@ db\redis\hiredis\dictGenHashFunction(input_buf input_len)
 Compare the result of `dictGenHashFunction` with a reference value `expected` of the same type.
 
 ```lm2
-uint: observed db\redis\hiredis\dictGenHashFunction(buf len)
-int: matches observed = expected
+uint: observed := db\redis\hiredis\dictGenHashFunction(buf len)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2041,8 +2041,8 @@ db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
 Save the address returned by `redisAsyncConnectWithOptions` and check it before accessing the data.
 
 ```lm2
-@db\redis\hiredis\redisAsyncContext: address db\redis\hiredis\redisAsyncConnectWithOptions(options)
-int: hasAddress address != 0
+@db\redis\hiredis\redisAsyncContext: address := db\redis\hiredis\redisAsyncConnectWithOptions(options)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2544,8 +2544,8 @@ db\redis\hiredis\redisBufferRead(input_c)
 Compare the result of `redisBufferRead` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed db\redis\hiredis\redisBufferRead(c)
-int: matches observed = expected
+int: observed := db\redis\hiredis\redisBufferRead(c)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2597,8 +2597,8 @@ db\redis\hiredis\redisBufferWrite(input_c input_done)
 Compare the result of `redisBufferWrite` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed db\redis\hiredis\redisBufferWrite(c done)
-int: matches observed = expected
+int: observed := db\redis\hiredis\redisBufferWrite(c done)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4288,8 +4288,8 @@ db\redis\hiredis\redisLibevAttach(input_ac)
 Compare the result of `redisLibevAttach` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed db\redis\hiredis\redisLibevAttach(ac)
-int: matches observed = expected
+int: observed := db\redis\hiredis\redisLibevAttach(ac)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6482,8 +6482,8 @@ db\redis\hiredis\redisPollGetNow()
 Measure how far the result of `redisPollGetNow` lies from `reference`.
 
 ```lm2
-double: observed db\redis\hiredis\redisPollGetNow()
-double: difference observed - reference
+double: observed := db\redis\hiredis\redisPollGetNow()
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -6662,8 +6662,8 @@ db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
 Save the address returned by `redisReaderCreateWithFunctions` and check it before accessing the data.
 
 ```lm2
-@db\redis\hiredis\redisReader: address db\redis\hiredis\redisReaderCreateWithFunctions(fn)
-int: hasAddress address != 0
+@db\redis\hiredis\redisReader: address := db\redis\hiredis\redisReaderCreateWithFunctions(fn)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -6719,14 +6719,14 @@ include: "../bindings/extensions/databases_hiredis.lm2"
 HiredisResp:
     return: int
     run:
-        @db\redis\hiredis\redisReader: reader db\redis\redisReaderCreate()
-        @: decoded 0
+        @db\redis\hiredis\redisReader: reader := db\redis\redisReaderCreate()
+        @: decoded := 0
         Standard\assert(reader != 0)
         Standard\assert(db\redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative\REDIS_OK())
         Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded = 0)
         Standard\assert(db\redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative\REDIS_OK())
         Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded != 0)
-        @HiredisNative\Reply: reply (cast: (@HiredisNative\Reply) decoded)
+        @HiredisNative\Reply: reply := (cast: (@HiredisNative\Reply) decoded)
         Standard\assert(reply\type = HiredisNative\REDIS_REPLY_ARRAY() && reply\elements = 2)
         Standard\assert(reply\element[0]\type = HiredisNative\REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
         Standard\assert(reply\element[1]\type = HiredisNative\REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
@@ -6831,8 +6831,8 @@ db\redis\hiredis\redisReconnect(input_c)
 Compare the result of `redisReconnect` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed db\redis\hiredis\redisReconnect(c)
-int: matches observed = expected
+int: observed := db\redis\hiredis\redisReconnect(c)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6886,8 +6886,8 @@ db\redis\hiredis\redisSSLContextGetError(input_error)
 Save the address returned by `redisSSLContextGetError` and check it before accessing the data.
 
 ```lm2
-const: @char: address db\redis\hiredis\redisSSLContextGetError(givenError)
-int: hasAddress address != 0
+const: @char: address := db\redis\hiredis\redisSSLContextGetError(givenError)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7527,8 +7527,8 @@ db\redis\hiredis\sdsAllocSize(input_s)
 Compare the result of `sdsAllocSize` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured db\redis\hiredis\sdsAllocSize(s)
-int: atLeast16 measured >= 16
+size_t: measured := db\redis\hiredis\sdsAllocSize(s)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

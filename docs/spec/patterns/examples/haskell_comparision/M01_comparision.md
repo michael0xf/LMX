@@ -12,14 +12,14 @@
 
 ```lmx
 Counter:
-    int: value 0
+    int: value := 0
     int: delta
     return: int
     add:
-        node\value += delta
+        node\int\value += delta
         return: read()
     read:
-        return: node\value
+        return: node\int\value
 ```
 
 [Общий исходник](source/lmx/M01.lm3). Обе формы используют этот текст. 93 непробельных символов; 9 непустых строк. Все объявления и Throws включены.

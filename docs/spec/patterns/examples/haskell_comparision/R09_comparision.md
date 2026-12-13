@@ -19,12 +19,12 @@ UninitializedGraph:
         number := 5
         return: number
     graphWrite:
-        UninitializedGraph\number := 5
-        return: UninitializedGraph\number
+        UninitializedGraph\int\number := 5
+        return: UninitializedGraph\int\number
 
 ReadyValues:
-    int: number 0
-    @: reference 0
+    int: number := 0
+    @: reference := 0
 ```
 
 [Общий исходник](source/lmx/R09.lm3). Обе формы используют этот текст. 189 непробельных символов; 13 непустых строк. Все объявления и Throws включены.

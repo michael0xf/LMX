@@ -13,7 +13,7 @@
 ```lmx
 strategy:
     int: value
-    @: operation @twice
+    @: operation := @twice
     return: int
     twice:
         return: value * 2
@@ -22,8 +22,8 @@ strategy:
     apply:
         return: operation(value)
     demo:
-        @: selected @twice
-        int: first apply(5 selected)
+        @: selected := @twice
+        int: first := apply(5 selected)
         selected := @thrice
         return: first + apply(5 selected)
 ```

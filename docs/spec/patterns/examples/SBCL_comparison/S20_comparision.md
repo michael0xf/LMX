@@ -54,23 +54,23 @@
 
 ```lmx
 Counter:
-    int: calls 0
+    int: calls := 0
 
 Producer:
     @: counter
     int: value
     return: int
     produce:
-        counter\calls += 1
+        counter\int\calls += 1
         return: value
 
 Example:
     int: value
     return: @
     run:
-        @: counter (int: calls 0)
-        int: saved Producer\produce(counter value)
-        return: (saved + saved; counter\calls)
+        @: counter := (int: calls := 0)
+        int: saved := Producer\produce(counter value)
+        return: (saved + saved; counter\int\calls)
 ```
 
 [Полный исходник](source/lmx/procedural/S20.lm3). 214 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
@@ -79,22 +79,22 @@ Example:
 
 ```lmx
 Counter:
-    int: calls 0
+    int: calls := 0
 
 Producer:
     @: counter
     int: value
     return: int
     produce:
-        counter\calls += 1
+        counter\int\calls += 1
         return: value
 
 Example:
     int: value
     return: @
     run:
-        @: counter (int: calls 0)
-        return: (Producer\produce(counter value) * 2; counter\calls)
+        @: counter := (int: calls := 0)
+        return: (Producer\produce(counter value) * 2; counter\int\calls)
 ```
 
 [Полный исходник](source/lmx/S20.lm3). 196 непробельных символов; 15 непустых строк. Все объявления и Throws включены.

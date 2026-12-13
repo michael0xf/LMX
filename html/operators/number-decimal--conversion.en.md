@@ -169,8 +169,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Compare the result of `decContextTestEndian` with a reference value `expected` of the same type.
 
   ```lm2
-  int32_t: observed number\decimal\decnumber\decContextTestEndian(inputUint8T1)
-  int: matches observed = expected
+  int32_t: observed := number\decimal\decnumber\decContextTestEndian(inputUint8T1)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -643,8 +643,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Save the address returned by `decimal64ToNumber` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\decnumber\decNumber: address number\decimal\decnumber\decimal64ToNumber(inputDecimal641 inputDecNumber2)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decimal64ToNumber(inputDecimal641 inputDecNumber2)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3213,8 +3213,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Save the address returned by `decimal128ToNumber` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\decnumber\decNumber: address number\decimal\decnumber\decimal128ToNumber(inputDecimal1281 inputDecNumber2)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decimal128ToNumber(inputDecimal1281 inputDecNumber2)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3559,8 +3559,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Save the address returned by `decimal32ToNumber` and check it before accessing the data.
 
   ```lm2
-  @number\decimal\decnumber\decNumber: address number\decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
-  int: hasAddress address != 0
+  @number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

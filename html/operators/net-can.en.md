@@ -43,8 +43,8 @@ Frames enter a transmit queue or receive processing with an identifier and paylo
   Record the answer from `canard_ingest_frame` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag net\can\libcanard\canard_ingest_frame(self timestamp iface_index extended_can_id can_data)
+  int: matches := 0
+  native_bool: flag := net\can\libcanard\canard_ingest_frame(self timestamp iface_index extended_can_id can_data)
   if: flag
       matches += 1
   ```
@@ -82,8 +82,8 @@ A filter selects accepted identifiers; addressing associates frames with nodes a
   Record the answer from `canard_set_node_id` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag net\can\libcanard\canard_set_node_id(self node_id)
+  int: matches := 0
+  native_bool: flag := net\can\libcanard\canard_set_node_id(self node_id)
   if: flag
       matches += 1
   ```
@@ -614,7 +614,7 @@ In protocol v0 the checksum starts from a value derived from the data type signa
 InitialChecksum:
     return: uint16_t
     run:
-        const: uint64_t: signature 0
+        const: uint64_t: signature := 0
         return: net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(signature)
 ```
 
@@ -689,8 +689,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Record the answer from `canard_new` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag net\can\libcanard\canard_new(self vtable memory iface_bitmap tx_queue_capacity prng_seed filter_count)
+  int: matches := 0
+  native_bool: flag := net\can\libcanard\canard_new(self vtable memory iface_bitmap tx_queue_capacity prng_seed filter_count)
   if: flag
       matches += 1
   ```
@@ -769,7 +769,7 @@ Creation and initialization prepare working state; reset returns it to the start
           node\user_context := @bus
           node\tx\fd := 0
           Standard\assert(net\can\libcanard\canard_set_node_id(@node 11))
-          []uchar: payload [10 20 30]
+          []uchar: payload := [10 20 30]
           CanardNative\Payload: data
           data\bytes\size := 3
           data\bytes\data := @payload[0]

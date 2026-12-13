@@ -436,8 +436,8 @@ A sound object connects a source to playback. After loading, set volume, looping
   Measure how far the result of `cs_sound_get_pitch` lies from `reference`.
 
   ```lm2
-  float: observed audio\cute_sound\cs_sound_get_pitch(sound)
-  float: difference observed - reference
+  float: observed := audio\cute_sound\cs_sound_get_pitch(sound)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2054,7 +2054,7 @@ MonoSource:
     const: @audio\cute_sound\cs_audio_source_t: recording
     return: int
     run:
-        int: channels audio\cute_sound\cs_get_channel_count(recording)
+        int: channels := audio\cute_sound\cs_get_channel_count(recording)
         return: channels = 1
 ```
 

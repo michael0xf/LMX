@@ -422,8 +422,8 @@ An array builder appends elements in call order and supplies the numeric keys of
   Record the answer from `bson_array_builder_append_null` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_array_builder_append_null(bab)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_array_builder_append_null(bab)
   if: flag
       matches += 1
   ```
@@ -985,8 +985,8 @@ An array builder appends elements in call order and supplies the numeric keys of
   Record the answer from `bson_vector_int8_const_view_init` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out binary_data binary_data_len)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out binary_data binary_data_len)
   if: flag
       matches += 1
   ```
@@ -1171,8 +1171,8 @@ An array builder appends elements in call order and supplies the numeric keys of
   Record the answer from `bson_append_array_end` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_append_array_end(bson child)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_append_array_end(bson child)
   if: flag
       matches += 1
   ```
@@ -1492,7 +1492,7 @@ An array builder appends elements in call order and supplies the numeric keys of
   BsonDocument:
       return: int
       run:
-          @document\bson\mongo_c_driver\bson_t: sensorDocument document\bson\bson_new()
+          @document\bson\mongo_c_driver\bson_t: sensorDocument := document\bson\bson_new()
           document\bson\mongo_c_driver\bson_iter_t: field
           uint32_t: length
           Standard\assert(sensorDocument != 0)
@@ -1500,7 +1500,7 @@ An array builder appends elements in call order and supplies the numeric keys of
           Standard\assert(document\bson\bson_append_int32(sensorDocument, "rate", -1, 42))
           Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "rate") && document\bson\bson_iter_int32(@field) = 42)
           Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "name"))
-          const: @char: name document\bson\bson_iter_utf8(@field, @length)
+          const: @char: name := document\bson\bson_iter_utf8(@field, @length)
           Standard\assert(length = 5 && Standard\strcmp(name, "north") = 0)
           document\bson\bson_destroy(sensorDocument)
           Standard\puts("BSON sensor north: rate 42")
@@ -1605,8 +1605,8 @@ An array builder appends elements in call order and supplies the numeric keys of
   Record the answer from `bson_append_null` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_append_null(bson key key_length)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_append_null(bson key key_length)
   if: flag
       matches += 1
   ```
@@ -2419,8 +2419,8 @@ An array builder appends elements in call order and supplies the numeric keys of
   Save the address returned by `bson_sized_new` and check it before accessing the data.
 
   ```lm2
-  @document\bson\mongo_c_driver\bson_t: address document\bson\mongo_c_driver\bson_sized_new(size)
-  int: hasAddress address != 0
+  @document\bson\mongo_c_driver\bson_t: address := document\bson\mongo_c_driver\bson_sized_new(size)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2776,8 +2776,8 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   Save the address returned by `bson_utf8_escape_for_json` and check it before accessing the data.
 
   ```lm2
-  @char: address document\bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 utf8_len)
-  int: hasAddress address != 0
+  @char: address := document\bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 utf8_len)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2915,8 +2915,8 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   Record the answer from `bson_oid_equal_unsafe` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 oid2)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 oid2)
   if: flag
       matches += 1
   ```
@@ -3123,8 +3123,8 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   Record the answer from `bson_utf8_validate` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_utf8_validate(utf8 utf8_len allow_null)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_utf8_validate(utf8 utf8_len allow_null)
   if: flag
       matches += 1
   ```
@@ -3305,8 +3305,8 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   Save the address returned by `bson_get_version` and check it before accessing the data.
 
   ```lm2
-  const: @char: address document\bson\mongo_c_driver\bson_get_version()
-  int: hasAddress address != 0
+  const: @char: address := document\bson\mongo_c_driver\bson_get_version()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3519,7 +3519,7 @@ Check whether the library for binary BSON documents belongs to the 2.x series.
 BsonSeriesTwo:
     return: int
     run:
-        int: major document\bson\mongo_c_driver\bson_get_major_version()
+        int: major := document\bson\mongo_c_driver\bson_get_major_version()
         return: major = 2
 ```
 
@@ -3674,8 +3674,8 @@ An iterator points to one document field. Initialize it and move to a field befo
   Record the answer from `bson_iter_next` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_iter_next(iter)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_iter_next(iter)
   if: flag
       matches += 1
   ```
@@ -4072,8 +4072,8 @@ An iterator points to one document field. Initialize it and move to a field befo
   Record the answer from `bson_iter_bool_unsafe` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_iter_bool_unsafe(iter)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_iter_bool_unsafe(iter)
   if: flag
       matches += 1
   ```
@@ -4782,10 +4782,10 @@ BSON validation detects format violations and can report an error position. Docu
   The program requires libbson 1.20.0 or later.
 
   ```lm2
-  int: major 1
-  int: minor 20
-  int: patch 0
-  native_bool: compatible document\bson\mongo_c_driver\bson_check_version(major minor patch)
+  int: major := 1
+  int: minor := 20
+  int: patch := 0
+  native_bool: compatible := document\bson\mongo_c_driver\bson_check_version(major minor patch)
   ```
 
   Check the version once before processing documents.
@@ -5070,8 +5070,8 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
   Record the answer from `bson_vector_int8_view_read` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_vector_int8_view_read(view values_out element_count vector_offset_elements)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_vector_int8_view_read(view values_out element_count vector_offset_elements)
   if: flag
       matches += 1
   ```
@@ -5320,8 +5320,8 @@ Creation, copying and destruction determine ownership of a document and its memo
   Record the answer from `bson_steal` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_steal(dst src)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_steal(dst src)
   if: flag
       matches += 1
   ```
@@ -5453,8 +5453,8 @@ Creation, copying and destruction determine ownership of a document and its memo
   Compare the result of `bson_vector_int8_view_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\bson\mongo_c_driver\bson_vector_int8_view_length(view)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\bson\mongo_c_driver\bson_vector_int8_view_length(view)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -5862,8 +5862,8 @@ Creation, copying and destruction determine ownership of a document and its memo
   Record the answer from `bson_isspace` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_isspace(c)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_isspace(c)
   if: flag
       matches += 1
   ```

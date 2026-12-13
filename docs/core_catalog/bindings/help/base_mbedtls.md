@@ -11,7 +11,7 @@ An Mbed TLS version occupies four bytes. Release 3.6.7 has the value `0x03060700
 MbedMajorVersion:
     return: uint
     run:
-        uint: version crypto\mbedtls\mbedtls_version_get_number()
+        uint: version := crypto\mbedtls\mbedtls_version_get_number()
         return: version >> 24
 ```
 
@@ -676,9 +676,9 @@ crypto\mbedtls\mbedtls_aes_self_test(input_verbose)
 Run the AES self-test quietly.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_aes_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_aes_self_test(verbose)
+int: passed := status = 0
 ```
 
 Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -1828,8 +1828,8 @@ crypto\mbedtls\mbedtls_asn1_get_len(input_p input_end input_len)
 Check whether `mbedtls_asn1_get_len` succeeded.
 
 ```lm2
-int: status crypto\mbedtls\mbedtls_asn1_get_len(p end len)
-int: succeeded status = 0
+int: status := crypto\mbedtls\mbedtls_asn1_get_len(p end len)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -2514,8 +2514,8 @@ crypto\mbedtls\mbedtls_asn1_write_len(input_p input_start input_len)
 Compare the result of `mbedtls_asn1_write_len` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed crypto\mbedtls\mbedtls_asn1_write_len(p start len)
-int: matches observed = expected
+int: observed := crypto\mbedtls\mbedtls_asn1_write_len(p start len)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3072,18 +3072,18 @@ include: "../bindings/extensions/base_mbedtls.lm2"
 MoreSystemsMbedtlsBase64:
     return: int
     run:
-        []uchar: binary [0 255 65]
+        []uchar: binary := [0 255 65]
         [5]uchar: encoded
         [3]uchar: restored
-        size_t: required 0
-        size_t: written 0
+        size_t: required := 0
+        size_t: written := 0
         Standard\assert(crypto\mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = MbedtlsNative\MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
         Standard\assert(required = 5)
         Standard\assert(crypto\mbedtls\mbedtls_base64_encode(@encoded[0] 5 @written @binary[0] 3) = 0)
         Standard\assert(written = 4 && Standard\memcmp(@encoded[0] "AP9B" 5) = 0)
         Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @encoded[0] 4) = 0)
         Standard\assert(written = 3 && Standard\memcmp(@restored[0] @binary[0] 3) = 0)
-        []uchar: invalid [65 36 57 66]
+        []uchar: invalid := [65 36 57 66]
         Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = MbedtlsNative\MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
         Standard\puts("Base64: 00 FF 41 -> AP9B -> 00 FF 41")
         return: 0
@@ -3510,9 +3510,9 @@ crypto\mbedtls\mbedtls_camellia_self_test(input_verbose)
 Run the CAMELLIA self-test quietly.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_camellia_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_camellia_self_test(verbose)
+int: passed := status = 0
 ```
 
 Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -3870,9 +3870,9 @@ crypto\mbedtls\mbedtls_ccm_self_test(input_verbose)
 Run the CCM self-test quietly.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_ccm_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_ccm_self_test(verbose)
+int: passed := status = 0
 ```
 
 Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -5877,8 +5877,8 @@ crypto\mbedtls\mbedtls_cipher_get_iv_size(input_ctx)
 Compare the result of `mbedtls_cipher_get_iv_size` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed crypto\mbedtls\mbedtls_cipher_get_iv_size(ctx)
-int: matches observed = expected
+int: observed := crypto\mbedtls\mbedtls_cipher_get_iv_size(ctx)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6449,8 +6449,8 @@ crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(input_info)
 Compare the result of `mbedtls_cipher_info_has_variable_iv_size` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
-int: matches observed = expected
+int: observed := crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -7168,9 +7168,9 @@ crypto\mbedtls\mbedtls_cmac_self_test(input_verbose)
 Run the CMAC self-test quietly.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_cmac_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_cmac_self_test(verbose)
+int: passed := status = 0
 ```
 
 Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -7768,8 +7768,8 @@ crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(input_ctx input_len)
 Check whether `mbedtls_ctr_drbg_set_nonce_len` succeeded.
 
 ```lm2
-int: status crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
-int: succeeded status = 0
+int: status := crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -8777,9 +8777,9 @@ crypto\mbedtls\mbedtls_des_self_test(input_verbose)
 Run the DES self-test quietly.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_des_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_des_self_test(verbose)
+int: passed := status = 0
 ```
 
 Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -9069,8 +9069,8 @@ crypto\mbedtls\mbedtls_dhm_get_len(input_ctx)
 Compare the result of `mbedtls_dhm_get_len` with a reference value `expected` of the same type.
 
 ```lm2
-size_t: observed crypto\mbedtls\mbedtls_dhm_get_len(ctx)
-int: matches observed = expected
+size_t: observed := crypto\mbedtls\mbedtls_dhm_get_len(ctx)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -10428,8 +10428,8 @@ crypto\mbedtls\mbedtls_ecdsa_can_do(input_gid)
 Compare the result of `mbedtls_ecdsa_can_do` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed crypto\mbedtls\mbedtls_ecdsa_can_do(gid)
-int: matches observed = expected
+int: observed := crypto\mbedtls\mbedtls_ecdsa_can_do(gid)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -12947,8 +12947,8 @@ crypto\mbedtls\mbedtls_ecp_is_zero(input_pt)
 Compare the result of `mbedtls_ecp_is_zero` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed crypto\mbedtls\mbedtls_ecp_is_zero(pt)
-int: matches observed = expected
+int: observed := crypto\mbedtls\mbedtls_ecp_is_zero(pt)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -16049,9 +16049,9 @@ crypto\mbedtls\mbedtls_hmac_drbg_self_test(input_verbose)
 Run the HMAC_DRBG self-test quietly.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_hmac_drbg_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_hmac_drbg_self_test(verbose)
+int: passed := status = 0
 ```
 
 Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -17067,8 +17067,8 @@ crypto\mbedtls\mbedtls_low_level_strerr(input_error_code)
 Save the address returned by `mbedtls_low_level_strerr` and check it before accessing the data.
 
 ```lm2
-const: @char: address crypto\mbedtls\mbedtls_low_level_strerr(error_code)
-int: hasAddress address != 0
+const: @char: address := crypto\mbedtls\mbedtls_low_level_strerr(error_code)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -17374,9 +17374,9 @@ crypto\mbedtls\mbedtls_md5_self_test(input_verbose)
 Run the MD5 self-test quietly.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_md5_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_md5_self_test(verbose)
+int: passed := status = 0
 ```
 
 Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -17804,8 +17804,8 @@ crypto\mbedtls\mbedtls_md_get_size_from_type(input_md_type)
 Compare the result of `mbedtls_md_get_size_from_type` with a reference value `expected` of the same type.
 
 ```lm2
-uchar: observed crypto\mbedtls\mbedtls_md_get_size_from_type(md_type)
-int: matches observed = expected
+uchar: observed := crypto\mbedtls\mbedtls_md_get_size_from_type(md_type)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -18837,9 +18837,9 @@ crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(input_verbose)
 Run the MEMORY_BUFFER_ALLOC self-test quietly.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
+int: passed := status = 0
 ```
 
 Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -19110,8 +19110,8 @@ crypto\mbedtls\mbedtls_mpi_bitlen(input_X)
 Compare the result of `mbedtls_mpi_bitlen` with a reference value `expected` of the same type.
 
 ```lm2
-size_t: observed crypto\mbedtls\mbedtls_mpi_bitlen(X)
-int: matches observed = expected
+size_t: observed := crypto\mbedtls\mbedtls_mpi_bitlen(X)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -19945,8 +19945,8 @@ crypto\mbedtls\mbedtls_mpi_lset(input_X input_z)
 Check whether `mbedtls_mpi_lset` succeeded.
 
 ```lm2
-int: status crypto\mbedtls\mbedtls_mpi_lset(X z)
-int: succeeded status = 0
+int: status := crypto\mbedtls\mbedtls_mpi_lset(X z)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -20789,8 +20789,8 @@ crypto\mbedtls\mbedtls_mpi_size(input_X)
 Compare the result of `mbedtls_mpi_size` with a reference value `expected` of the same type.
 
 ```lm2
-size_t: observed crypto\mbedtls\mbedtls_mpi_size(X)
-int: matches observed = expected
+size_t: observed := crypto\mbedtls\mbedtls_mpi_size(X)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -21526,8 +21526,8 @@ net\mbedtls\mbedtls_net_poll(input_ctx input_rw input_timeout)
 Compare the result of `mbedtls_net_poll` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\mbedtls\mbedtls_net_poll(ctx rw timeout)
-int: matches observed = expected
+int: observed := net\mbedtls\mbedtls_net_poll(ctx rw timeout)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -21722,8 +21722,8 @@ net\mbedtls\mbedtls_net_set_block(input_ctx)
 Check whether `mbedtls_net_set_block` succeeded.
 
 ```lm2
-int: status net\mbedtls\mbedtls_net_set_block(ctx)
-int: succeeded status = 0
+int: status := net\mbedtls\mbedtls_net_set_block(ctx)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -21918,9 +21918,9 @@ crypto\mbedtls\mbedtls_nist_kw_self_test(input_verbose)
 Run the NIST_KW self-test quietly.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_nist_kw_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_nist_kw_self_test(verbose)
+int: passed := status = 0
 ```
 
 Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -22212,8 +22212,8 @@ crypto\mbedtls\mbedtls_oid_get_cipher_alg(input_oid input_cipher_alg)
 Check whether `mbedtls_oid_get_cipher_alg` succeeded.
 
 ```lm2
-int: status crypto\mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
-int: succeeded status = 0
+int: status := crypto\mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -22424,8 +22424,8 @@ crypto\mbedtls\mbedtls_oid_get_numeric_string(input_buf input_size input_oid)
 Compare the result of `mbedtls_oid_get_numeric_string` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed crypto\mbedtls\mbedtls_oid_get_numeric_string(buf size oid)
-int: matches observed = expected
+int: observed := crypto\mbedtls\mbedtls_oid_get_numeric_string(buf size oid)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -23534,8 +23534,8 @@ crypto\mbedtls\mbedtls_pk_get_len(input_ctx)
 Compare the result of `mbedtls_pk_get_len` with a reference value `expected` of the same type.
 
 ```lm2
-size_t: observed crypto\mbedtls\mbedtls_pk_get_len(ctx)
-int: matches observed = expected
+size_t: observed := crypto\mbedtls\mbedtls_pk_get_len(ctx)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -25344,9 +25344,9 @@ crypto\mbedtls\mbedtls_pkcs5_self_test(input_verbose)
 Run the PKCS5 self-test quietly.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_pkcs5_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_pkcs5_self_test(verbose)
+int: passed := status = 0
 ```
 
 Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -25713,8 +25713,8 @@ crypto\mbedtls\mbedtls_platform_set_calloc_free(input_calloc_func input_free_fun
 Compare the result of `mbedtls_platform_set_calloc_free` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
-int: matches observed = expected
+int: observed := crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -25757,8 +25757,8 @@ crypto\mbedtls\mbedtls_platform_set_exit(input_exit_func)
 Check whether `mbedtls_platform_set_exit` succeeded.
 
 ```lm2
-int: status crypto\mbedtls\mbedtls_platform_set_exit(exit_func)
-int: succeeded status = 0
+int: status := crypto\mbedtls\mbedtls_platform_set_exit(exit_func)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -26487,9 +26487,9 @@ crypto\mbedtls\mbedtls_poly1305_self_test(input_verbose)
 Run the POLY1305 self-test quietly.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_poly1305_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_poly1305_self_test(verbose)
+int: passed := status = 0
 ```
 
 Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -26747,8 +26747,8 @@ crypto\mbedtls\mbedtls_psa_get_random(input_p_rng input_output input_output_size
 Check whether `mbedtls_psa_get_random` succeeded.
 
 ```lm2
-int: status crypto\mbedtls\mbedtls_psa_get_random(p_rng output output_size)
-int: succeeded status = 0
+int: status := crypto\mbedtls\mbedtls_psa_get_random(p_rng output output_size)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -27913,8 +27913,8 @@ crypto\mbedtls\mbedtls_rsa_get_len(input_ctx)
 Compare the result of `mbedtls_rsa_get_len` with a reference value `expected` of the same type.
 
 ```lm2
-size_t: observed crypto\mbedtls\mbedtls_rsa_get_len(ctx)
-int: matches observed = expected
+size_t: observed := crypto\mbedtls\mbedtls_rsa_get_len(ctx)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -29404,9 +29404,9 @@ crypto\mbedtls\mbedtls_sha1_self_test(input_verbose)
 Run the SHA1 self-test quietly.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_sha1_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_sha1_self_test(verbose)
+int: passed := status = 0
 ```
 
 Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -30701,8 +30701,8 @@ net\tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_sessi
 Check whether `mbedtls_ssl_cache_remove` succeeded.
 
 ```lm2
-int: status net\tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
-int: succeeded status = 0
+int: status := net\tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -30850,8 +30850,8 @@ net\tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
 Compare the result of `mbedtls_ssl_check_pending` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\tls\mbedtls\mbedtls_ssl_check_pending(ssl)
-int: matches observed = expected
+int: observed := net\tls\mbedtls\mbedtls_ssl_check_pending(ssl)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -31059,8 +31059,8 @@ net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
 Compare the result of `mbedtls_ssl_ciphersuite_get_cipher_key_bitlen` with a reference value `expected` of the same type.
 
 ```lm2
-size_t: observed net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
-int: matches observed = expected
+size_t: observed := net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -32660,8 +32660,8 @@ net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
 Check whether `mbedtls_ssl_conf_max_frag_len` succeeded.
 
 ```lm2
-int: status net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
-int: succeeded status = 0
+int: status := net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -33197,8 +33197,8 @@ net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_ident
 Check whether `mbedtls_ssl_conf_psk_opaque` succeeded.
 
 ```lm2
-int: status net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
-int: succeeded status = 0
+int: status := net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -35733,8 +35733,8 @@ net\tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
 Save the address returned by `mbedtls_ssl_get_version` and check it before accessing the data.
 
 ```lm2
-const: @char: address net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
-int: hasAddress address != 0
+const: @char: address := net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -36047,8 +36047,8 @@ net\tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
 Record the answer from `mbedtls_ssl_is_handshake_over` and count true results.
 
 ```lm2
-int: matches 0
-int: flag net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
+int: matches := 0
+int: flag := net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
 if: flag
     matches += 1
 ```
@@ -36494,8 +36494,8 @@ net\tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
 Compare the result of `mbedtls_ssl_session_get_id_len` with a reference value `expected` of the same type.
 
 ```lm2
-size_t: observed net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
-int: matches observed = expected
+size_t: observed := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -36689,8 +36689,8 @@ net\tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
 Check whether `mbedtls_ssl_session_reset` succeeded.
 
 ```lm2
-int: status net\tls\mbedtls\mbedtls_ssl_session_reset(ssl)
-int: succeeded status = 0
+int: status := net\tls\mbedtls\mbedtls_ssl_session_reset(ssl)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -37383,8 +37383,8 @@ net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
 Check whether `mbedtls_ssl_set_hs_ecjpake_password_opaque` succeeded.
 
 ```lm2
-int: status net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
-int: succeeded status = 0
+int: status := net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -37532,8 +37532,8 @@ net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
 Check whether `mbedtls_ssl_set_hs_psk_opaque` succeeded.
 
 ```lm2
-int: status net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
-int: succeeded status = 0
+int: status := net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -37657,8 +37657,8 @@ net\tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
 Check whether `mbedtls_ssl_set_session` succeeded.
 
 ```lm2
-int: status net\tls\mbedtls\mbedtls_ssl_set_session(ssl session)
-int: succeeded status = 0
+int: status := net\tls\mbedtls\mbedtls_ssl_set_session(ssl session)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -38825,9 +38825,9 @@ crypto\mbedtls\mbedtls_version_check_feature(input_feature)
 Check whether this build includes the feature named by `feature`, for example `MBEDTLS_AES_C`.
 
 ```lm2
-int: status crypto\mbedtls\mbedtls_version_check_feature(feature)
-int: present status = 0
-int: checkUnavailable status = -2
+int: status := crypto\mbedtls\mbedtls_version_check_feature(feature)
+int: present := status = 0
+int: checkUnavailable := status = -2
 ```
 
 Zero confirms the feature is present. A result of −1 means it is absent. A result of −2 means this build lacks feature checking.
@@ -39181,8 +39181,8 @@ crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(input_chain input_path)
 Check whether `mbedtls_x509_crl_parse_file` succeeded.
 
 ```lm2
-int: status crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
-int: succeeded status = 0
+int: status := crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -39508,8 +39508,8 @@ crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
 Record the answer from `mbedtls_x509_crt_is_revoked` and count true results.
 
 ```lm2
-int: matches 0
-int: flag crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
+int: matches := 0
+int: flag := crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
 if: flag
     matches += 1
 ```
@@ -40301,8 +40301,8 @@ crypto\certificate\mbedtls\mbedtls_x509_csr_info(input_buf input_size input_pref
 Compare the result of `mbedtls_x509_csr_info` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed crypto\certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
-int: matches observed = expected
+int: observed := crypto\certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -40703,8 +40703,8 @@ crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(input_san_buf inp
 Check whether `mbedtls_x509_parse_subject_alt_name` succeeded.
 
 ```lm2
-int: status crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
-int: succeeded status = 0
+int: status := crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -40963,8 +40963,8 @@ crypto\certificate\mbedtls\mbedtls_x509_time_is_past(input_to)
 Record the answer from `mbedtls_x509_time_is_past` and count true results.
 
 ```lm2
-int: matches 0
-int: flag crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to)
+int: matches := 0
+int: flag := crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to)
 if: flag
     matches += 1
 ```
@@ -41632,8 +41632,8 @@ crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(inpu
 Check whether `mbedtls_x509write_crt_set_subject_key_identifier` succeeded.
 
 ```lm2
-int: status crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
-int: succeeded status = 0
+int: status := crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -42872,8 +42872,8 @@ crypto\mbedtls\psa_aead_set_lengths(input_operation input_ad_length input_plaint
 Call `psa_aead_set_lengths` once and compare the status with the one expected for this case.
 
 ```lm2
-crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
-int: matched observed = expectedStatus
+crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -44281,8 +44281,8 @@ crypto\mbedtls\psa_close_key(input_handle)
 Call `psa_close_key` once and compare the status with the one expected for this case.
 
 ```lm2
-crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_close_key(handle)
-int: matched observed = expectedStatus
+crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_close_key(handle)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -44613,8 +44613,8 @@ crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(input_inputs input_peer_len)
 Call `psa_crypto_driver_pake_get_peer_len` once and compare the status with the one expected for this case.
 
 ```lm2
-crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
-int: matched observed = expectedStatus
+crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -45175,8 +45175,8 @@ crypto\mbedtls\psa_generate_key(input_attributes input_key)
 Call `psa_generate_key` once and compare the status with the one expected for this case.
 
 ```lm2
-crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_generate_key(attributes key)
-int: matched observed = expectedStatus
+crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_generate_key(attributes key)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -45396,8 +45396,8 @@ crypto\mbedtls\psa_generate_random(input_output input_output_size)
 Call `psa_generate_random` once and compare the status with the one expected for this case.
 
 ```lm2
-crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_generate_random(output output_size)
-int: matched observed = expectedStatus
+crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_generate_random(output output_size)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -46830,8 +46830,8 @@ crypto\mbedtls\psa_key_derivation_get_capacity(input_operation input_capacity)
 Call `psa_key_derivation_get_capacity` once and compare the status with the one expected for this case.
 
 ```lm2
-crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_key_derivation_get_capacity(operation capacity)
-int: matched observed = expectedStatus
+crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_key_derivation_get_capacity(operation capacity)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -47974,8 +47974,8 @@ crypto\mbedtls\psa_key_id_is_builtin(input_key_id)
 Record the answer from `psa_key_id_is_builtin` and count true results.
 
 ```lm2
-int: matches 0
-int: flag crypto\mbedtls\psa_key_id_is_builtin(key_id)
+int: matches := 0
+int: flag := crypto\mbedtls\psa_key_id_is_builtin(key_id)
 if: flag
     matches += 1
 ```
@@ -51069,8 +51069,8 @@ crypto\mbedtls\psa_sign_hash_get_num_ops(input_operation)
 Compare the result of `psa_sign_hash_get_num_ops` with a threshold of 16, including the boundary.
 
 ```lm2
-uint32_t: measured crypto\mbedtls\psa_sign_hash_get_num_ops(operation)
-int: atLeast16 measured >= 16
+uint32_t: measured := crypto\mbedtls\psa_sign_hash_get_num_ops(operation)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -51793,9 +51793,9 @@ crypto\mbedtls\session_id_bytes(input_session)
 How many hexadecimal digits do we need for this session identifier?
 
 ```lm2
-const: @uchar: data crypto\mbedtls\session_id_bytes(session)
-size_t: used net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
-size_t: digits used * 2
+const: @uchar: data := crypto\mbedtls\session_id_bytes(session)
+size_t: used := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+size_t: digits := used * 2
 ```
 
 The buffer holds 32 bytes but may be only partly filled. A 12-byte identifier takes 24 digits. When the length is zero, leave `data` unread.

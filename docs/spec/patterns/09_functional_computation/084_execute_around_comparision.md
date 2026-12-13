@@ -24,26 +24,26 @@ Around:
     return: int
     use:
         throws: ResourceFailure
-        @: resource acquire()
+        @: resource := acquire()
         finally:
             release(resource := resource)
         return: action(resource := resource)
 
 Resource:
-    int: value 42
+    int: value := 42
 
 Trace:
-    int: mode 0
-    int: events 0
+    int: mode := 0
+    int: events := 0
     lib:
         int: x
         int: failureMode
         eval:
-            Trace\events := Trace\events * 10 + x
+            Trace\int\events := Trace\int\events * 10 + x
         code:
             throws: ResourceFailure
             eval()
-            if: Trace\mode = failureMode
+            if: Trace\int\mode = failureMode
                 throw: ResourceFailure()
         end: code
     Acquire:
@@ -58,7 +58,7 @@ Trace:
         use:
             throws: ResourceFailure
             lib\code(2 1)
-        return: resource\value
+        return: resource\int\value
     Release:
         @: resource
         close:
@@ -68,13 +68,13 @@ Trace:
         int: mode
         return: int
         run:
-            Trace\mode := mode
-            Trace\events := 0
-            int: value Around\use(@Acquire\open, @Release\close, @Action\use)
-            return: value * 1000 + Trace\events
+            Trace\int\mode := mode
+            Trace\int\events := 0
+            int: value := Around\use(@Acquire\open, @Release\close, @Action\use)
+            return: value * 1000 + Trace\int\events
             catch:
                 ResourceFailure:
-                    return: -Trace\events
+                    return: -Trace\int\events
 ```
 
 [Полный исходник](examples/lmx/procedural/084_execute_around.lm3). 745 непробельных символов; 56 непустых строк. Все объявления и Throws включены.
@@ -83,20 +83,20 @@ Trace:
 
 ```lmx
 Resource:
-    int: value 42
+    int: value := 42
 
 Trace:
-    int: mode 0
-    int: events 0
+    int: mode := 0
+    int: events := 0
     lib:
         int: x
         int: failureMode
         eval:
-            Trace\events := Trace\events * 10 + x
+            Trace\int\events := Trace\int\events * 10 + x
         code:
             throws: ResourceFailure
             eval()
-            if: Trace\mode = failureMode
+            if: Trace\int\mode = failureMode
                 throw: ResourceFailure()
         end: code
     Acquire:
@@ -111,7 +111,7 @@ Trace:
         use:
             throws: ResourceFailure
             lib\code(2 1)
-        return: resource\value
+        return: resource\int\value
     Release:
         @: resource
         close:
@@ -122,14 +122,14 @@ Trace:
         return: int
         run:
             throws: copy(@FxThrows\sequence)
-            Trace\mode := mode
-            Trace\events := 0
-            int: value \bracket(@Acquire\open, @Release\close, @Action\use)
-            return: value * 1000 + Trace\events
+            Trace\int\mode := mode
+            Trace\int\events := 0
+            int: value := \bracket(@Acquire\open, @Release\close, @Action\use)
+            return: value * 1000 + Trace\int\events
             catch:
                 @: error
                 FxCallFailure:
-                    return: -Trace\events
+                    return: -Trace\int\events
 ```
 
 [Полный исходник](examples/lmx/084_execute_around.lm3). 623 непробельных символов; 47 непустых строк. Все объявления и Throws включены.

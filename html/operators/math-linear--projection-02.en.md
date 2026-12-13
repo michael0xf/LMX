@@ -2689,8 +2689,8 @@ View and projection matrices and conversion between screen and spatial coordinat
   Measure how far the result of `glms_project_z` lies from `reference`.
 
   ```lm2
-  float: observed math\linear\cglm\glms_project_z(v m)
-  float: difference observed - reference
+  float: observed := math\linear\cglm\glms_project_z(v m)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

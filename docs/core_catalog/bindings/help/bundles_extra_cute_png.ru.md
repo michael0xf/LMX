@@ -13,8 +13,8 @@ UnpackLetters:
     @: letters
     return: int
     run:
-        int: packedBytes 8
-        int: capacity 3
+        int: packedBytes := 8
+        int: capacity := 3
         return: image\cute_png\cp_inflate(block packedBytes letters capacity)
 ```
 
@@ -395,14 +395,14 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsCutePngAlpha:
     return: int
     run:
-        image\cute_png\cp_image_t: pixels image\cute_png\cp_load_png_mem(@SystemsFixtures\png[0] length(SystemsFixtures\png))
+        image\cute_png\cp_image_t: pixels := image\cute_png\cp_load_png_mem(@SystemsFixtures\png[0] length(SystemsFixtures\png))
         Standard\assert(pixels\pix != 0 && pixels\w = 2 && pixels\h = 1)
         image\cute_png\cp_premultiply(@pixels)
         Standard\assert(pixels\pix[0]\r = 255 && pixels\pix[0]\a = 255)
         Standard\assert(pixels\pix[1]\g = 128 && pixels\pix[1]\a = 128)
-        image\cute_png\cp_saved_png_t: encoded image\cute_png\cp_save_png_to_memory(@pixels)
+        image\cute_png\cp_saved_png_t: encoded := image\cute_png\cp_save_png_to_memory(@pixels)
         Standard\assert(encoded\data != 0 && encoded\size > 0)
-        image\cute_png\cp_image_t: restored image\cute_png\cp_load_png_mem(encoded\data encoded\size)
+        image\cute_png\cp_image_t: restored := image\cute_png\cp_load_png_mem(encoded\data encoded\size)
         Standard\assert(restored\pix != 0 && restored\w = 2 && restored\h = 1)
         Standard\assert(Standard\memcmp(restored\pix pixels\pix 8) = 0)
         image\cute_png\cp_free_png(@restored)

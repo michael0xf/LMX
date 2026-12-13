@@ -14,14 +14,14 @@
 
 ```lmx
 independent: AccountDto:
-    int: id 0
-    int: cents 0
+    int: id := 0
+    int: cents := 0
 
 Export:
     @: account
     return: @
     dto:
-        return: (merge(@AccountDto, (int: id account\id; int: cents account\cents)))
+        return: (merge(@AccountDto, (int: id := account\int\id; int: cents := account\int\cents)))
 ```
 
 AccountDto — independent-шаблон двух готовых примитивных полей. dto копирует его, явно записывает вычисленные значения в слоты и возвращает готовый DTO. HTTP-профиль LMX уже передаёт application/lmx; проекция предшествует сериализации и Message intake. Сокращение: One merge initializes both independent DTO fields; the source account is not returned.

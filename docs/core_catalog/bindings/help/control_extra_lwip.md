@@ -11,7 +11,7 @@ Validate IPv4 mask `255.255.255.255`. All 32 bits are set.
 SingleAddressMask:
     return: net\lwip\u8_t
     run:
-        net\lwip\u32_t: mask 0xFFFFFFFF
+        net\lwip\u32_t: mask := 0xFFFFFFFF
         return: net\lwip\ip4_addr_netmask_valid(mask)
 ```
 
@@ -2669,8 +2669,8 @@ net\lwip\dhcp_start(input_netif)
 Call `dhcp_start` once and compare the status with the one expected for this case.
 
 ```lm2
-net\lwip\err_t: observed net\lwip\dhcp_start(netif)
-int: matched observed = expectedStatus
+net\lwip\err_t: observed := net\lwip\dhcp_start(netif)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2840,8 +2840,8 @@ net\lwip\dns_getserver(input_numdns)
 Save the address returned by `dns_getserver` and check it before accessing the data.
 
 ```lm2
-const: @net\lwip\ip_addr_t: address net\lwip\dns_getserver(numdns)
-int: hasAddress address != 0
+const: @net\lwip\ip_addr_t: address := net\lwip\dns_getserver(numdns)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4202,8 +4202,8 @@ net\lwip\igmp_lookfor_group(input_ifp input_addr)
 Save the address returned by `igmp_lookfor_group` and check it before accessing the data.
 
 ```lm2
-@net\lwip\struct_igmp_group: address net\lwip\igmp_lookfor_group(ifp addr)
-int: hasAddress address != 0
+@net\lwip\struct_igmp_group: address := net\lwip\igmp_lookfor_group(ifp addr)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4966,8 +4966,8 @@ net\lwip\ip4_reass(input_p)
 Save the address returned by `ip4_reass` and check it before accessing the data.
 
 ```lm2
-@net\lwip\struct_pbuf: address net\lwip\ip4_reass(p)
-int: hasAddress address != 0
+@net\lwip\struct_pbuf: address := net\lwip\ip4_reass(p)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5010,8 +5010,8 @@ net\lwip\ip4_route(input_dest)
 Save the address returned by `ip4_route` and check it before accessing the data.
 
 ```lm2
-@net\lwip\struct_netif: address net\lwip\ip4_route(dest)
-int: hasAddress address != 0
+@net\lwip\struct_netif: address := net\lwip\ip4_route(dest)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5178,8 +5178,8 @@ net\lwip\ip4addr_ntoa(input_addr)
 Save the address returned by `ip4addr_ntoa` and check it before accessing the data.
 
 ```lm2
-@char: address net\lwip\ip4addr_ntoa(addr)
-int: hasAddress address != 0
+@char: address := net\lwip\ip4addr_ntoa(addr)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5812,8 +5812,8 @@ net\lwip\ip6addr_ntoa(input_addr)
 Save the address returned by `ip6addr_ntoa` and check it before accessing the data.
 
 ```lm2
-@char: address net\lwip\ip6addr_ntoa(addr)
-int: hasAddress address != 0
+@char: address := net\lwip\ip6addr_ntoa(addr)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7494,8 +7494,8 @@ net\lwip\lwip_stricmp(input_str1 input_str2)
 Compare the host names Example.ORG and example.org ignoring ASCII case.
 
 ```lm2
-int: order net\lwip\lwip_stricmp(host canonical)
-int: sameHost order = 0
+int: order := net\lwip\lwip_stricmp(host canonical)
+int: sameHost := order = 0
 ```
 
 Both names identify the same host.
@@ -7734,8 +7734,8 @@ net\lwip\mem_calloc(input_count input_size)
 Save the address returned by `mem_calloc` and check it before accessing the data.
 
 ```lm2
-@: address net\lwip\mem_calloc(count size)
-int: hasAddress address != 0
+@: address := net\lwip\mem_calloc(count size)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -8710,8 +8710,8 @@ net\lwip\nd6_find_route(input_ip6addr)
 Save the address returned by `nd6_find_route` and check it before accessing the data.
 
 ```lm2
-@net\lwip\struct_netif: address net\lwip\nd6_find_route(ip6addr)
-int: hasAddress address != 0
+@net\lwip\struct_netif: address := net\lwip\nd6_find_route(ip6addr)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -13894,8 +13894,8 @@ net\lwip\sys_mbox_valid(input_mbox)
 Compare the result of `sys_mbox_valid` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\lwip\sys_mbox_valid(mbox)
-int: matches observed = expected
+int: observed := net\lwip\sys_mbox_valid(mbox)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -14022,8 +14022,8 @@ net\lwip\sys_mutex_new(input_mutex)
 Call `sys_mutex_new` once and compare the status with the one expected for this case.
 
 ```lm2
-net\lwip\err_t: observed net\lwip\sys_mutex_new(mutex)
-int: matched observed = expectedStatus
+net\lwip\err_t: observed := net\lwip\sys_mutex_new(mutex)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -15085,8 +15085,8 @@ net\lwip\tcp_new()
 Save the address returned by `tcp_new` and check it before accessing the data.
 
 ```lm2
-@net\lwip\struct_tcp_pcb: address net\lwip\tcp_new()
-int: hasAddress address != 0
+@net\lwip\struct_tcp_pcb: address := net\lwip\tcp_new()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -15158,8 +15158,8 @@ net\lwip\tcp_output(input_pcb)
 Call `tcp_output` once and compare the status with the one expected for this case.
 
 ```lm2
-net\lwip\err_t: observed net\lwip\tcp_output(pcb)
-int: matched observed = expectedStatus
+net\lwip\err_t: observed := net\lwip\tcp_output(pcb)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -15558,8 +15558,8 @@ net\lwip\tcpip_callbackmsg_trycallback(input_msg)
 Call `tcpip_callbackmsg_trycallback` once and compare the status with the one expected for this case.
 
 ```lm2
-net\lwip\err_t: observed net\lwip\tcpip_callbackmsg_trycallback(msg)
-int: matched observed = expectedStatus
+net\lwip\err_t: observed := net\lwip\tcpip_callbackmsg_trycallback(msg)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -16120,8 +16120,8 @@ net\lwip\udp_new()
 Save the address returned by `udp_new` and check it before accessing the data.
 
 ```lm2
-@net\lwip\struct_udp_pcb: address net\lwip\udp_new()
-int: hasAddress address != 0
+@net\lwip\struct_udp_pcb: address := net\lwip\udp_new()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

@@ -207,8 +207,8 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
   Save the address returned by `memcache_find_server_hash` and check it before accessing the data.
 
   ```lm2
-  @db\apr_util\apr_memcache_server_t: address db\apr_util\memcache_find_server_hash(mc hash)
-  int: hasAddress address != 0
+  @db\apr_util\apr_memcache_server_t: address := db\apr_util\memcache_find_server_hash(mc hash)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -364,8 +364,8 @@ Writing associates a key with a value; deletion removes that association. Local 
   Call `dbm_delete` once and compare the status with the one expected for this case.
 
   ```lm2
-  db\apr_util\apr_status_t: observed db\apr_util\dbm_delete(dbm key)
-  int: matched observed = expectedStatus
+  db\apr_util\apr_status_t: observed := db\apr_util\dbm_delete(dbm key)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.

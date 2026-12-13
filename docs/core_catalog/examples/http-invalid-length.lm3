@@ -5,8 +5,8 @@ include: "../bindings/extensions/llhttp.lm2"
 HttpInvalidLength:
     return: int
     run:
-        []char: bad "POST / HTTP/1.1\r\nHost: local\r\nContent-Length: cats\r\n\r\n"
-        []char: good "GET / HTTP/1.1\r\nHost: local\r\n\r\n"
+        []char: bad := "POST / HTTP/1.1\r\nHost: local\r\nContent-Length: cats\r\n\r\n"
+        []char: good := "GET / HTTP/1.1\r\nHost: local\r\n\r\n"
         net\http\llhttp\llhttp_t: parser
         net\http\llhttp\llhttp_settings_t: settings
         net\http\llhttp_settings_init(@settings)

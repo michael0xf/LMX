@@ -15,7 +15,7 @@
     "Prepared typed records and journal values must be read through their ordinary LMX types; JSON describes observations rather than a new marshalling protocol.",
     "RB01 exercises a deferred DATA default inside around, not an effectful explicit actual evaluated before entry.",
     "RB06 explicitly tests nesting inside acquisition; inner release of resource 20 precedes outer release of resource 10.",
-    "The fixtures save ready references or primitive values in CODE locals. They do not copy referent graphs, roll back shared DATA actuals, or extend an ended CODE frame.",
+    "The fixtures save ready references or primitive values in CODE locals. They do not copy referent graphs, alias same-header formal places, or extend an ended CODE frame.",
     "Runtime provider lifetime and native/mixed execution remain unverified."
   ],
   "cases": [

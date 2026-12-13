@@ -696,8 +696,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Save the address returned by `htmlParseFile` and check it before accessing the data.
 
   ```lm2
-  @document\html\libxml2\xmlDoc: address document\html\libxml2\htmlParseFile(filename encoding)
-  int: hasAddress address != 0
+  @document\html\libxml2\xmlDoc: address := document\html\libxml2\htmlParseFile(filename encoding)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1204,8 +1204,8 @@ The function returns 0 and the handler receives one end-of-file token. The docum
   Save the address returned by `htmlEntityValueLookup` and check it before accessing the data.
 
   ```lm2
-  @document\html\libxml2\XML_DEPRECATED_const_htmlEntityDesc: address document\html\libxml2\htmlEntityValueLookup(givenValue)
-  int: hasAddress address != 0
+  @document\html\libxml2\XML_DEPRECATED_const_htmlEntityDesc: address := document\html\libxml2\htmlEntityValueLookup(givenValue)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1666,8 +1666,8 @@ Serialization writes a document or node to memory, a file or an output stream. F
   Compare the result of `htmlSaveFile` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed document\html\libxml2\htmlSaveFile(filename cur)
-  int: matches observed = expected
+  int: observed := document\html\libxml2\htmlSaveFile(filename cur)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1806,8 +1806,8 @@ A document holds HTML structure and encoding information. Helpers identify tag a
   Save the address returned by `htmlGetMetaEncoding` and check it before accessing the data.
 
   ```lm2
-  const: @document\html\libxml2\xmlChar: address document\html\libxml2\htmlGetMetaEncoding(doc)
-  int: hasAddress address != 0
+  const: @document\html\libxml2\xmlChar: address := document\html\libxml2\htmlGetMetaEncoding(doc)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

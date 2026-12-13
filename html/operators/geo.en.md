@@ -79,8 +79,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   Convert latitude from radians to degrees for a map label.
 
   ```lm2
-  double: latitude 0.785398163397
-  double: degrees geo\h3\radsToDegs(latitude)
+  double: latitude := 0.785398163397
+  double: degrees := geo\h3\radsToDegs(latitude)
   ```
 
   The result is approximately 45° north.
@@ -496,11 +496,11 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
       return: int
       run:
           geo\geodesic\struct_geod_geodesic: earth
-          double: distance 0.0
-          double: bearing 0.0
-          double: endBearing 0.0
-          double: latitude 0.0
-          double: longitude 0.0
+          double: distance := 0.0
+          double: bearing := 0.0
+          double: endBearing := 0.0
+          double: latitude := 0.0
+          double: longitude := 0.0
           geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
           geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
           Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
@@ -751,18 +751,18 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   GeodesicSphericalTriangle:
       return: int
       run:
-          double: radius 6371000.0
-          double: pi 3.14159265358979323846
+          double: radius := 6371000.0
+          double: pi := 3.14159265358979323846
           geo\geodesic\struct_geod_geodesic: sphere
           geo\geodesic\struct_geod_polygon: triangle
-          double: area 0.0
-          double: perimeter 0.0
+          double: area := 0.0
+          double: perimeter := 0.0
           geo\geod_init(@sphere radius 0.0)
           geo\geod_polygon_init(@triangle 0)
           geo\geod_polygon_addpoint(@sphere @triangle 0.0 0.0)
           geo\geod_polygon_addpoint(@sphere @triangle 0.0 90.0)
           geo\geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
-          geo\geodesic\unsigned_GEOD_DLL: vertices geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
+          geo\geodesic\unsigned_GEOD_DLL: vertices := geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
           Standard\assert(vertices = 3)
           Standard\assert(math\fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
           Standard\assert(math\fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
@@ -1075,7 +1075,7 @@ The input coordinates use degrees and H3 expects radians. Convert the latitude o
 EquatorLatitude:
     return: double
     run:
-        double: degrees 0.0
+        double: degrees := 0.0
         return: geo\h3\degsToRads(degrees)
 ```
 
@@ -1104,10 +1104,10 @@ SamePlace:
     @double: area
     return: geo\geodesic\double_GEOD_DLL
     run:
-        double: latA 0.0
-        double: lonA 0.0
-        double: latB 0.0
-        double: lonB 0.0
+        double: latA := 0.0
+        double: lonA := 0.0
+        double: latB := 0.0
+        double: lonB := 0.0
         return: geo\geodesic\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)
 ```
 
@@ -1229,17 +1229,17 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
   RectangleSearch:
       return: int
       run:
-          @geo\rtree\struct_rtree: tree geo\rtree_new()
+          @geo\rtree\struct_rtree: tree := geo\rtree_new()
           Standard\assert(tree != 0)
-          [2]double: amin [0, 0]
-          [2]double: amax [1, 1]
-          [2]double: bmin [3, 3]
-          [2]double: bmax [4, 4]
-          [2]double: qmin [0.5, 0.5]
-          [2]double: qmax [1.5, 1.5]
-          int: first 7
-          int: second 9
-          [2]int: result [0, 0]
+          [2]double: amin := [0, 0]
+          [2]double: amax := [1, 1]
+          [2]double: bmin := [3, 3]
+          [2]double: bmax := [4, 4]
+          [2]double: qmin := [0.5, 0.5]
+          [2]double: qmax := [1.5, 1.5]
+          int: first := 7
+          int: second := 9
+          [2]int: result := [0, 0]
           Standard\assert(geo\rtree_insert(tree @amin[0] @amax[0] @first))
           Standard\assert(geo\rtree_insert(tree @bmin[0] @bmax[0] @second))
           Standard\assert(geo\rtree_count(tree) = 2)
@@ -1268,8 +1268,8 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
   Compare the result of `SHPCheckBoundsOverlap` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed geo\shapelib\SHPCheckBoundsOverlap(inputDoublePtr1 inputDoublePtr2 inputDoublePtr3 inputDoublePtr4 inputInt5)
-  int: matches observed = expected
+  int: observed := geo\shapelib\SHPCheckBoundsOverlap(inputDoublePtr1 inputDoublePtr2 inputDoublePtr3 inputDoublePtr4 inputInt5)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1749,8 +1749,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   Compare the result of `isValidVertex` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed geo\h3\isValidVertex(vertex)
-  int: matches observed = expected
+  int: observed := geo\h3\isValidVertex(vertex)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2108,8 +2108,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   Record the answer from `rtree_delete` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag geo\rtree\rtree_delete(tr min max data)
+  int: matches := 0
+  native_bool: flag := geo\rtree\rtree_delete(tr min max data)
   if: flag
       matches += 1
   ```
@@ -2781,8 +2781,8 @@ The count is 2. Each object contributes one entry regardless of its area.
   Compare the result of `DBFGetRecordCount` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured geo\shapelib\DBFGetRecordCount(psDBF)
-  int: atLeast16 measured >= 16
+  int: measured := geo\shapelib\DBFGetRecordCount(psDBF)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -3248,7 +3248,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   AttributeTableRoundtrip:
       return: int
       run:
-          geo\shapelib\DBFHandle: table geo\DBFCreate("attributes.dbf")
+          geo\shapelib\DBFHandle: table := geo\DBFCreate("attributes.dbf")
           Standard\assert(table != 0)
           Standard\assert(geo\DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
           Standard\assert(geo\DBFWriteDoubleAttribute(table 0 0 31.25))
@@ -4417,8 +4417,8 @@ The result is 2. Adding rows does not change the number of fields.
   Compare the result of `getBaseCellNumber` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured geo\h3\getBaseCellNumber(h)
-  int: atLeast16 measured >= 16
+  int: measured := geo\h3\getBaseCellNumber(h)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4990,8 +4990,8 @@ The result is 2. Adding rows does not change the number of fields.
   Record the answer from `minmea_check` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag geo\minmea\minmea_check(sentence strict)
+  int: matches := 0
+  native_bool: flag := geo\minmea\minmea_check(sentence strict)
   if: flag
       matches += 1
   ```
@@ -5285,7 +5285,7 @@ The result is 2. Adding rows does not change the number of fields.
   GpsPosition:
       return: int
       run:
-          const: @char: sentence "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
+          const: @char: sentence := "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
           geo\minmea\struct_minmea_sentence_rmc: fix
           Standard\assert(geo\minmea_check(sentence 1))
           Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)

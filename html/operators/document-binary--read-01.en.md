@@ -1911,8 +1911,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Record the answer from `mpack_expect_array_or_nil` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\mpack\mpack_expect_array_or_nil(reader count)
+  int: matches := 0
+  native_bool: flag := document\binary\mpack\mpack_expect_array_or_nil(reader count)
   if: flag
       matches += 1
   ```
@@ -3379,8 +3379,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Record the answer from `mpack_expect_bool` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\mpack\mpack_expect_bool(reader)
+  int: matches := 0
+  native_bool: flag := document\binary\mpack\mpack_expect_bool(reader)
   if: flag
       matches += 1
   ```
@@ -4518,8 +4518,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Save the address returned by `UsefulInputBuf_GetBytes` and check it before accessing the data.
 
   ```lm2
-  const: @: address document\binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf uNum)
-  int: hasAddress address != 0
+  const: @: address := document\binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf uNum)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5611,7 +5611,7 @@ FirstTag:
     const: @document\binary\qcbor\QCBORItem: item
     return: uint64_t
     run:
-        uint32_t: index 0
+        uint32_t: index := 0
         return: document\binary\qcbor\QCBORDecode_GetNthTag(context item index)
 ```
 
@@ -6287,8 +6287,8 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   Compare the result of `UsefulInputBuf_GetBufferLength` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

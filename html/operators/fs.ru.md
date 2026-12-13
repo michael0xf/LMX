@@ -872,8 +872,8 @@
   Сохраним ответ `RemovePath` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag fs\sdl\RemovePath(path)
+  int: matches := 0
+  native_bool: flag := fs\sdl\RemovePath(path)
   if: flag
       matches += 1
   ```
@@ -1158,8 +1158,8 @@
   Сохраним ответ `CreateDirectory` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag fs\sdl\CreateDirectory(path)
+  int: matches := 0
+  native_bool: flag := fs\sdl\CreateDirectory(path)
   if: flag
       matches += 1
   ```
@@ -2147,8 +2147,8 @@
   Сохраним ответ `CloseStorage` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag fs\sdl\CloseStorage(storage)
+  int: matches := 0
+  native_bool: flag := fs\sdl\CloseStorage(storage)
   if: flag
       matches += 1
   ```
@@ -3265,8 +3265,8 @@
   Сохраним ответ `StorageReady` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag fs\sdl\StorageReady(storage)
+  int: matches := 0
+  native_bool: flag := fs\sdl\StorageReady(storage)
   if: flag
       matches += 1
   ```
@@ -3844,7 +3844,7 @@ ReadThreeBytes:
     @: buffer
     return: fs\spiffs\s32_t
     run:
-        fs\spiffs\s32_t: count 3
+        fs\spiffs\s32_t: count := 3
         return: fs\spiffs\SPIFFS_read(filesystem file buffer count)
 ```
 
@@ -3868,7 +3868,7 @@ ReadShortFile:
     @fs\fatfs\UINT: bytesRead
     return: fs\fatfs\FRESULT
     run:
-        fs\fatfs\UINT: capacity 4
+        fs\fatfs\UINT: capacity := 4
         return: fs\fatfs\f_read(file buffer capacity bytesRead)
 ```
 
@@ -3910,8 +3910,8 @@ ReadShortFile:
   Сохраним ответ `CopyFile` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag fs\sdl\CopyFile(oldpath newpath)
+  int: matches := 0
+  native_bool: flag := fs\sdl\CopyFile(oldpath newpath)
   if: flag
       matches += 1
   ```
@@ -4136,8 +4136,8 @@ ReadShortFile:
           [512]uint8_t: work
           [6]char: output
           Standard\memset(@output[0], 0, 6)
-          @: descriptors Standard\malloc(4096)
-          @: cache Standard\malloc(4096)
+          @: descriptors := Standard\malloc(4096)
+          @: cache := Standard\malloc(4096)
           Standard\assert(descriptors != 0 && cache != 0)
           Standard\memset(@filesystem, 0, sizeof(filesystem))
           Standard\memset(@options, 0, sizeof(options))
@@ -4656,7 +4656,7 @@ ReadShortFile:
           [4096]uint8_t: work
           [6]char: output
           Standard\memset(@output[0], 0, 6)
-          uint: transferred 0
+          uint: transferred := 0
           options\fmt := FatfsNative\FM_FAT() | FatfsNative\FM_SFD()
           FatfsNative\resetMemoryDisk()
           Standard\assert(fs\f_mkfs("0:", @options, @work[0], 4096) = FatfsNative\FR_OK())
@@ -5618,9 +5618,9 @@ ReadShortFile:
   Для участка файла длиной 4096 байт подготовлена таблица из 32 номеров страниц. Проверим её размер до заполнения.
 
   ```lm2
-  fs\spiffs\u32_t: byteCount 4096
-  fs\spiffs\s32_t: entries fs\spiffs\SPIFFS_bytes_to_ix_map_entries(volume byteCount)
-  int: fits entries > 0 && entries <= 32
+  fs\spiffs\u32_t: byteCount := 4096
+  fs\spiffs\s32_t: entries := fs\spiffs\SPIFFS_bytes_to_ix_map_entries(volume byteCount)
+  int: fits := entries > 0 && entries <= 32
   ```
 
   Функция учитывает размер страницы и запас на смещение внутри неё. Если `fits` равно 1, выделенных мест достаточно.
@@ -6206,8 +6206,8 @@ CrcState:
     const: @: bytes
     return: uint32_t
     run:
-        uint32_t: initial 0xFFFFFFFF
-        size_t: count 9
+        uint32_t: initial := 0xFFFFFFFF
+        size_t: count := 9
         return: fs\littlefs\lfs_crc(initial bytes count)
 ```
 

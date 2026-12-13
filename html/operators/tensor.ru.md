@@ -177,8 +177,8 @@
   Сохраним адрес, возвращённый `ut_clone`, и проверим его перед обращением к данным.
 
   ```lm2
-  @tensor\utensil\ut_tensor: address tensor\utensil\ut_clone(t)
-  int: hasAddress address != 0
+  @tensor\utensil\ut_tensor: address := tensor\utensil\ut_clone(t)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -394,8 +394,8 @@
   Сохраним адрес, возвращённый `mt_image_resize`, и проверим его перед обращением к данным.
 
   ```lm2
-  @tensor\mint\mt_tensor: address tensor\mint\mt_image_resize(t target_height target_width)
-  int: hasAddress address != 0
+  @tensor\mint\mt_tensor: address := tensor\mint\mt_image_resize(t target_height target_width)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -861,8 +861,8 @@
   Сохраним адрес, возвращённый `mt_exp`, и проверим его перед обращением к данным.
 
   ```lm2
-  @tensor\mint\mt_tensor: address tensor\mint\mt_exp(a)
-  int: hasAddress address != 0
+  @tensor\mint\mt_tensor: address := tensor\mint\mt_exp(a)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1310,8 +1310,8 @@ TensorElements:
   Сохраним адрес, возвращённый `mt_matmul`, и проверим его перед обращением к данным.
 
   ```lm2
-  @tensor\mint\mt_tensor: address tensor\mint\mt_matmul(a b)
-  int: hasAddress address != 0
+  @tensor\mint\mt_tensor: address := tensor\mint\mt_matmul(a b)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1336,17 +1336,17 @@ TensorElements:
   MintMatrixProduct:
       return: int
       run:
-          [2]int: shape [2, 2]
-          [4]float: av [1, 2, 3, 4]
-          [4]float: bv [2, 0, 1, 2]
-          [4]float: expected [4, 4, 10, 8]
-          @tensor\mint\mt_tensor: a tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
-          @tensor\mint\mt_tensor: b tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
+          [2]int: shape := [2, 2]
+          [4]float: av := [1, 2, 3, 4]
+          [4]float: bv := [2, 0, 1, 2]
+          [4]float: expected := [4, 4, 10, 8]
+          @tensor\mint\mt_tensor: a := tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
+          @tensor\mint\mt_tensor: b := tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
           Standard\assert(a != 0 && b != 0)
-          @tensor\mint\mt_tensor: out tensor\mt_matmul(a b)
+          @tensor\mint\mt_tensor: out := tensor\mt_matmul(a b)
           Standard\assert(out != 0)
           Standard\assert(out\ndim = 2 && out\shape[0] = 2 && out\shape[1] = 2)
-          int: i 0
+          int: i := 0
           while: i < 4
               Standard\assert(out\data[i] = expected[i])
               i := i + 1
@@ -1394,17 +1394,17 @@ TensorElements:
   UtensilMatrixProduct:
       return: int
       run:
-          [2]int: shape [2, 2]
-          [4]float: av [1, 2, 3, 4]
-          [4]float: bv [2, 0, 1, 2]
-          [4]float: expected [4, 4, 10, 8]
-          @tensor\utensil\ut_tensor: a tensor\ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
-          @tensor\utensil\ut_tensor: b tensor\ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
+          [2]int: shape := [2, 2]
+          [4]float: av := [1, 2, 3, 4]
+          [4]float: bv := [2, 0, 1, 2]
+          [4]float: expected := [4, 4, 10, 8]
+          @tensor\utensil\ut_tensor: a := tensor\ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
+          @tensor\utensil\ut_tensor: b := tensor\ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
           Standard\assert(a != 0 && b != 0)
-          @tensor\utensil\ut_tensor: out tensor\ut_matmul(a b)
+          @tensor\utensil\ut_tensor: out := tensor\ut_matmul(a b)
           Standard\assert(out != 0)
           Standard\assert(out\shape\ndim = 2 && out\shape\shape[0] = 2 && out\shape\shape[1] = 2)
-          int: i 0
+          int: i := 0
           while: i < 4
               Standard\assert(out\data[i] = expected[i])
               i := i + 1
@@ -1503,8 +1503,8 @@ TensorElements:
   Сохраним адрес, возвращённый `mt_layer_kind_to_string`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address tensor\mint\mt_layer_kind_to_string(kind)
-  int: hasAddress address != 0
+  const: @char: address := tensor\mint\mt_layer_kind_to_string(kind)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1618,8 +1618,8 @@ TensorElements:
   Сохраним адрес, возвращённый `mt_max`, и проверим его перед обращением к данным.
 
   ```lm2
-  @tensor\mint\mt_tensor: address tensor\mint\mt_max(input axis keep_dims)
-  int: hasAddress address != 0
+  @tensor\mint\mt_tensor: address := tensor\mint\mt_max(input axis keep_dims)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1983,8 +1983,8 @@ TensorElements:
   Сохраним адрес, возвращённый `mt_tensor_load_image`, и проверим его перед обращением к данным.
 
   ```lm2
-  @tensor\mint\mt_tensor: address tensor\mint\mt_tensor_load_image(filename)
-  int: hasAddress address != 0
+  @tensor\mint\mt_tensor: address := tensor\mint\mt_tensor_load_image(filename)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2942,8 +2942,8 @@ TensorElements:
   Сохраним адрес, возвращённый `ut_global_avgpool2d`, и проверим его перед обращением к данным.
 
   ```lm2
-  @tensor\utensil\ut_tensor: address tensor\utensil\ut_global_avgpool2d(x)
-  int: hasAddress address != 0
+  @tensor\utensil\ut_tensor: address := tensor\utensil\ut_global_avgpool2d(x)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3217,8 +3217,8 @@ TensorElements:
   Сохраним адрес, возвращённый `ut_linear_forward`, и проверим его перед обращением к данным.
 
   ```lm2
-  @tensor\utensil\ut_tensor: address tensor\utensil\ut_linear_forward(l x)
-  int: hasAddress address != 0
+  @tensor\utensil\ut_tensor: address := tensor\utensil\ut_linear_forward(l x)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3797,8 +3797,8 @@ MeanSquareLoss:
   Сохраним адрес, возвращённый `ut_randn`, и проверим его перед обращением к данным.
 
   ```lm2
-  @tensor\utensil\ut_tensor: address tensor\utensil\ut_randn(ndim dim mean stddev dev)
-  int: hasAddress address != 0
+  @tensor\utensil\ut_tensor: address := tensor\utensil\ut_randn(ndim dim mean stddev dev)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

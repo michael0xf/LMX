@@ -25,7 +25,7 @@ WorkerMessage:
     int: frame
     @: writer
     process:
-        int: result frame * frame
+        int: result := frame * frame
         post:
             ask:
                 writer\write(value := result)

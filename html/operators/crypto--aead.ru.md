@@ -132,8 +132,8 @@ AEAD одновременно шифрует сообщение и провер�
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_aead_aegis128l_keybytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_aead_aegis128l_keybytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_aead_aegis128l_keybytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -219,7 +219,7 @@ AEAD одновременно шифрует сообщение и провер�
 TaggedSize:
     return: size_t
     run:
-        size_t: tagLength crypto\libsodium\crypto_aead_aegis128l_abytes()
+        size_t: tagLength := crypto\libsodium\crypto_aead_aegis128l_abytes()
         return: tagLength + 100
 ```
 
@@ -256,8 +256,8 @@ TaggedSize:
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_aead_aegis256_abytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_aead_aegis256_abytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_aead_aegis256_abytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -857,9 +857,9 @@ TaggedSize:
   Проверим `CCM` без промежуточного вывода.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_ccm_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_ccm_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -1646,8 +1646,8 @@ TaggedSize:
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_aead_chacha20poly1305_keybytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -2585,12 +2585,12 @@ TaggedSize:
       run:
           [32]uint8_t: key
           [24]uint8_t: nonce
-          []uint8_t: header [1 0 2 0]
-          []uint8_t: message [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
+          []uint8_t: header := [1 0 2 0]
+          []uint8_t: message := [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
           [14]uint8_t: ciphertext
           [14]uint8_t: restored
           [16]uint8_t: tag
-          size_t: i 0
+          size_t: i := 0
           while: i < 32
               key[i] := i
               i += 1
@@ -2599,7 +2599,7 @@ TaggedSize:
               nonce[i] := 80 + i
               i += 1
           crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
-          int: ok crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+          int: ok := crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
           if: ok != 0
               ok := Standard\memcmp(@restored[0] @message[0] 14) = 0
           ciphertext[0] ^= 1
@@ -3312,8 +3312,8 @@ TaggedSize:
   Вызовем `psa_aead_set_lengths` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
-  int: matched observed = expectedStatus
+  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -3634,8 +3634,8 @@ TaggedSize:
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_secretstream_xchacha20poly1305_abytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.

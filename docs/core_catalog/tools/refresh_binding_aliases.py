@@ -60,7 +60,9 @@ def rewrite_aliases(text, previous, current):
     old_positions, packages = set(), defaultdict(list)
     for path, alias in previous.items():
         position = locations.get(path, 0) - 1
-        if position < 0 or lines[position].strip() != adapters.alias_source_line(path, alias):
+        expected = adapters.alias_source_line(path, alias)
+        # Permit one migration from the preceding spelling of an indexed alias.
+        if position < 0 or lines[position].strip() not in (expected, expected.replace(" := ", " ", 1)):
             raise ValueError("Indexed alias does not match its source: " + path)
         old_positions.add(position)
         packages[path.rsplit("\\", 1)[0]].append(position)

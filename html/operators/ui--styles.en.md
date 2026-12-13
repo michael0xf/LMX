@@ -945,8 +945,8 @@ Color operations set components and convert between supported representations.
   Save the address returned by `nk_style_get_color_by_name` and check it before accessing the data.
 
   ```lm2
-  const: @char: address ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
-  int: hasAddress address != 0
+  const: @char: address := ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1194,8 +1194,8 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
   Record the answer from `nk_style_pop_vec2` and count true results.
 
   ```lm2
-  int: matches 0
-  ui\nuklear\nk_bool: flag ui\nuklear\nk_style_pop_vec2(inputStructNkContext1)
+  int: matches := 0
+  ui\nuklear\nk_bool: flag := ui\nuklear\nk_style_pop_vec2(inputStructNkContext1)
   if: flag
       matches += 1
   ```

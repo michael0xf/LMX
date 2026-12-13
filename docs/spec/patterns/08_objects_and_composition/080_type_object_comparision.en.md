@@ -14,25 +14,25 @@ Changing the shared TypeData affects all references and requires a single Messag
 
 ```lmx
 TypeData:
-    int: damage 2
+    int: damage := 2
 
 First:
-    @: kind @TypeData
+    @: kind := @TypeData
 Second:
-    @: kind @TypeData
+    @: kind := @TypeData
 Operations:
     @: item
     return: int
     damage:
-        return: item\kind\damage
+        return: item\@\kind\damage
     demo:
         TypeData\damage := 2
-        int: before damage(item := @First)
+        int: before := damage(item := @First)
         TypeData\damage := 3
         return: before * 10 + damage(item := @Second)
 ```
 
-Call `Operations\demo()`. TypeData is a user-defined domain object, not the physical type code of a record or a replacement for typeof.
+Call `Operations\demo()`. TypeData is a user-defined domain object, not the physical type code of a record or a replacement for type.
 
 [Standalone listing](examples/lmx/080_type_object.lm3)
 

@@ -2273,8 +2273,8 @@ Scissor:
   Convert a camera’s half-turn to degrees.
 
   ```lm2
-  float: radians 3.14159265
-  float: degrees image\gpu\sokol\sgl_deg(radians)
+  float: radians := 3.14159265
+  float: degrees := image\gpu\sokol\sgl_deg(radians)
   ```
 
   A half-turn gives 180°.

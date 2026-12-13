@@ -14,7 +14,7 @@ ReadThreeBytes:
     @: buffer
     return: fs\spiffs\s32_t
     run:
-        fs\spiffs\s32_t: count 3
+        fs\spiffs\s32_t: count := 3
         return: fs\spiffs\SPIFFS_read(filesystem file buffer count)
 ```
 
@@ -136,9 +136,9 @@ fs\spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
 Для участка файла длиной 4096 байт подготовлена таблица из 32 номеров страниц. Проверим её размер до заполнения.
 
 ```lm2
-fs\spiffs\u32_t: byteCount 4096
-fs\spiffs\s32_t: entries fs\spiffs\SPIFFS_bytes_to_ix_map_entries(volume byteCount)
-int: fits entries > 0 && entries <= 32
+fs\spiffs\u32_t: byteCount := 4096
+fs\spiffs\s32_t: entries := fs\spiffs\SPIFFS_bytes_to_ix_map_entries(volume byteCount)
+int: fits := entries > 0 && entries <= 32
 ```
 
 Функция учитывает размер страницы и запас на смещение внутри неё. Если `fits` равно 1, выделенных мест достаточно.
@@ -1542,8 +1542,8 @@ SpiffsRemount:
         [512]uint8_t: work
         [6]char: output
         Standard\memset(@output[0], 0, 6)
-        @: descriptors Standard\malloc(4096)
-        @: cache Standard\malloc(4096)
+        @: descriptors := Standard\malloc(4096)
+        @: cache := Standard\malloc(4096)
         Standard\assert(descriptors != 0 && cache != 0)
         Standard\memset(@filesystem, 0, sizeof(filesystem))
         Standard\memset(@options, 0, sizeof(options))

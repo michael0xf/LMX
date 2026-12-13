@@ -11,7 +11,7 @@ The application requires SQLite 3.54.0 or later. Each lower version field occupi
 HasSqlite354:
     return: int
     run:
-        int: version db\sql\sqlite3\libversion_number()
+        int: version := db\sql\sqlite3\libversion_number()
         return: version >= 3054000
 ```
 
@@ -470,8 +470,8 @@ db\sql\sqlite3\backup_pagecount(input_p)
 Compare the result of `backup_pagecount` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured db\sql\sqlite3\backup_pagecount(p)
-int: atLeast16 measured >= 16
+int: measured := db\sql\sqlite3\backup_pagecount(p)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -560,25 +560,25 @@ include: "../bindings/extensions/sqlite3.lm2"
 SqliteSnapshot:
     return: int
     run:
-        []char: databasePath ":memory:\0"
-        []char: seedCounterSql "CREATE TABLE counter(value INT); INSERT INTO counter VALUES(7)\0"
-        []char: mainSchema "main\0"
-        []char: changeCounterSql "UPDATE counter SET value=99\0"
-        []char: readCounterSql "SELECT value FROM counter\0"
-        @db\sql\sqlite3\sqlite3: original 0
-        @db\sql\sqlite3\sqlite3: snapshot 0
-        @db\sql\sqlite3\sqlite3_stmt: query 0
+        []char: databasePath := ":memory:\0"
+        []char: seedCounterSql := "CREATE TABLE counter(value INT); INSERT INTO counter VALUES(7)\0"
+        []char: mainSchema := "main\0"
+        []char: changeCounterSql := "UPDATE counter SET value=99\0"
+        []char: readCounterSql := "SELECT value FROM counter\0"
+        @db\sql\sqlite3\sqlite3: original := 0
+        @db\sql\sqlite3\sqlite3: snapshot := 0
+        @db\sql\sqlite3\sqlite3_stmt: query := 0
         Standard\assert(db\sql\open(@databasePath[0], @original) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\open(@databasePath[0], @snapshot) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\exec(original, @seedCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-        @db\sql\sqlite3\sqlite3_backup: backup db\sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
+        @db\sql\sqlite3\sqlite3_backup: backup := db\sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
         Standard\assert(backup != 0)
         Standard\assert(db\sql\backup_step(backup, -1) = SqliteNative\SQLITE_DONE())
         Standard\assert(db\sql\backup_finish(backup) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\exec(original, @changeCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\prepare_v2(snapshot, @readCounterSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW())
-        int: saved db\sql\column_int(query, 0)
+        int: saved := db\sql\column_int(query, 0)
         Standard\assert(saved = 7)
         Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\close(snapshot) = SqliteNative\SQLITE_OK())
@@ -794,12 +794,12 @@ include: "../bindings/extensions/sqlite3.lm2"
 SqliteBoundTotal:
     return: int
     run:
-        []char: databasePath ":memory:\0"
-        []char: createItemsSql "CREATE TABLE item(quantity INT, price INT)\0"
-        []char: insertItemSql "INSERT INTO item VALUES(?1, ?2)\0"
-        []char: selectTotalSql "SELECT sum(quantity * price) FROM item\0"
-        @db\sql\sqlite3\sqlite3: connection 0
-        @db\sql\sqlite3\sqlite3_stmt: statement 0
+        []char: databasePath := ":memory:\0"
+        []char: createItemsSql := "CREATE TABLE item(quantity INT, price INT)\0"
+        []char: insertItemSql := "INSERT INTO item VALUES(?1, ?2)\0"
+        []char: selectTotalSql := "SELECT sum(quantity * price) FROM item\0"
+        @db\sql\sqlite3\sqlite3: connection := 0
+        @db\sql\sqlite3\sqlite3_stmt: statement := 0
         Standard\assert(db\sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\exec(connection, @createItemsSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\prepare_v2(connection, @insertItemSql[0], -1, @statement, 0) = SqliteNative\SQLITE_OK())
@@ -814,7 +814,7 @@ SqliteBoundTotal:
         statement := 0
         Standard\assert(db\sql\prepare_v2(connection, @selectTotalSql[0], -1, @statement, 0) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\step(statement) = SqliteNative\SQLITE_ROW())
-        int: total db\sql\column_int(statement, 0)
+        int: total := db\sql\column_int(statement, 0)
         Standard\assert(total = 42)
         Standard\assert(db\sql\step(statement) = SqliteNative\SQLITE_DONE())
         Standard\assert(db\sql\finalize(statement) = SqliteNative\SQLITE_OK())
@@ -923,8 +923,8 @@ db\sql\sqlite3\bind_parameter_count(input_arg1)
 Compare the result of `bind_parameter_count` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured db\sql\sqlite3\bind_parameter_count(inputSqlite3Stmt1)
-int: atLeast16 measured >= 16
+int: measured := db\sql\sqlite3\bind_parameter_count(inputSqlite3Stmt1)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -2408,8 +2408,8 @@ db\sql\sqlite3\column_count(input_pStmt)
 Compare the result of `column_count` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured db\sql\sqlite3\column_count(pStmt)
-int: atLeast16 measured >= 16
+int: measured := db\sql\sqlite3\column_count(pStmt)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -3124,8 +3124,8 @@ db\sql\sqlite3\compileoption_get(input_N)
 Save the address returned by `compileoption_get` and check it before accessing the data.
 
 ```lm2
-const: @char: address db\sql\sqlite3\compileoption_get(N)
-int: hasAddress address != 0
+const: @char: address := db\sql\sqlite3\compileoption_get(N)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3960,8 +3960,8 @@ db\sql\sqlite3\database_file_object(input_arg1)
 Save the address returned by `database_file_object` and check it before accessing the data.
 
 ```lm2
-@db\sql\sqlite3\sqlite3_file: address db\sql\sqlite3\database_file_object(inputCharPtr1)
-int: hasAddress address != 0
+@db\sql\sqlite3\sqlite3_file: address := db\sql\sqlite3\database_file_object(inputCharPtr1)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4918,8 +4918,8 @@ db\sql\sqlite3\errstr(input_arg1)
 Save the address returned by `errstr` and check it before accessing the data.
 
 ```lm2
-const: @char: address db\sql\sqlite3\errstr(inputInt1)
-int: hasAddress address != 0
+const: @char: address := db\sql\sqlite3\errstr(inputInt1)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5291,8 +5291,8 @@ db\sql\sqlite3\filename_wal(input_arg1)
 Save the address returned by `filename_wal` and check it before accessing the data.
 
 ```lm2
-const: @char: address db\sql\sqlite3\filename_wal(inputSqlite3Filename1)
-int: hasAddress address != 0
+const: @char: address := db\sql\sqlite3\filename_wal(inputSqlite3Filename1)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5507,13 +5507,13 @@ include: "../bindings/extensions/sqlite3.lm2"
 SqliteRollback:
     return: int
     run:
-        []char: databasePath ":memory:\0"
-        []char: createAccountSql "CREATE TABLE account(balance INT); INSERT INTO account VALUES(50)\0"
-        []char: withdrawSql "BEGIN; UPDATE account SET balance=balance-20\0"
-        []char: rollbackSql "ROLLBACK\0"
-        []char: readBalanceSql "SELECT balance FROM account\0"
-        @db\sql\sqlite3\sqlite3: connection 0
-        @db\sql\sqlite3\sqlite3_stmt: query 0
+        []char: databasePath := ":memory:\0"
+        []char: createAccountSql := "CREATE TABLE account(balance INT); INSERT INTO account VALUES(50)\0"
+        []char: withdrawSql := "BEGIN; UPDATE account SET balance=balance-20\0"
+        []char: rollbackSql := "ROLLBACK\0"
+        []char: readBalanceSql := "SELECT balance FROM account\0"
+        @db\sql\sqlite3\sqlite3: connection := 0
+        @db\sql\sqlite3\sqlite3_stmt: query := 0
         Standard\assert(db\sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\exec(connection, @createAccountSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\exec(connection, @withdrawSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
@@ -5522,7 +5522,7 @@ SqliteRollback:
         Standard\assert(db\sql\get_autocommit(connection) != 0)
         Standard\assert(db\sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW())
-        int: balance db\sql\column_int(query, 0)
+        int: balance := db\sql\column_int(query, 0)
         Standard\assert(balance = 50)
         Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_DONE())
         Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK())
@@ -5984,8 +5984,8 @@ db\sql\sqlite3\is_interrupted(input_arg1)
 Compare the result of `is_interrupted` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed db\sql\sqlite3\is_interrupted(inputSqlite31)
-int: matches observed = expected
+int: observed := db\sql\sqlite3\is_interrupted(inputSqlite31)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -7008,8 +7008,8 @@ db\sql\sqlite3\mutex_try(input_arg1)
 Compare the result of `mutex_try` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed db\sql\sqlite3\mutex_try(inputSqlite3Mutex1)
-int: matches observed = expected
+int: observed := db\sql\sqlite3\mutex_try(inputSqlite3Mutex1)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -10936,8 +10936,8 @@ db\sql\sqlite3\str_length(input_arg1)
 Compare the result of `str_length` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured db\sql\sqlite3\str_length(inputSqlite3Str1)
-int: atLeast16 measured >= 16
+int: measured := db\sql\sqlite3\str_length(inputSqlite3Str1)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -12290,8 +12290,8 @@ db\sql\sqlite3\value_bytes(input_arg1)
 Compare the result of `value_bytes` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured db\sql\sqlite3\value_bytes(inputSqlite3Value1)
-int: atLeast16 measured >= 16
+int: measured := db\sql\sqlite3\value_bytes(inputSqlite3Value1)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -12977,8 +12977,8 @@ db\sql\sqlite3\vfs_unregister(input_arg1)
 Compare the result of `vfs_unregister` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed db\sql\sqlite3\vfs_unregister(inputSqlite3Vfs1)
-int: matches observed = expected
+int: observed := db\sql\sqlite3\vfs_unregister(inputSqlite3Vfs1)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

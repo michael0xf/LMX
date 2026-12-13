@@ -3,7 +3,7 @@ Shortage:
     int: available
     return: int
     value:
-        int: gap required - available
+        int: gap := required - available
         if: gap > 0
             return: gap
         return: 0

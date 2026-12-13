@@ -120,20 +120,20 @@ For input `a` equal to 3.25, the result is 3.25. The `@` in the type of `ann` sp
   GenannIndependentCopy:
       return: int
       run:
-          @ml\genann\genann: original ml\genann_init(1 0 0 1)
+          @ml\genann\genann: original := ml\genann_init(1 0 0 1)
           Standard\assert(original != 0)
           GenannNative\useLinearOutput(original)
           original\weight[0] := -1.0
           original\weight[1] := 2.0
-          @ml\genann\genann: copied ml\genann_copy(original)
+          @ml\genann\genann: copied := ml\genann_copy(original)
           Standard\assert(copied != 0)
           Standard\assert(copied\weight != original\weight)
           copied\weight[1] := 3.0
-          [1]double: input [3.0]
-          const: @double: originalResult ml\genann_run(original @input[0])
-          double: first originalResult[0]
-          const: @double: copiedResult ml\genann_run(copied @input[0])
-          double: second copiedResult[0]
+          [1]double: input := [3.0]
+          const: @double: originalResult := ml\genann_run(original @input[0])
+          double: first := originalResult[0]
+          const: @double: copiedResult := ml\genann_run(copied @input[0])
+          double: second := copiedResult[0]
           Standard\assert(first = 7.0)
           Standard\assert(second = 10.0)
           Standard\assert(original\weight[1] = 2.0)
@@ -547,8 +547,8 @@ For input `a` equal to 3.25, the result is 3.25. The `@` in the type of `ann` sp
   Compare the result of `tensor_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured ml\nnom\tensor_size(t)
-  int: atLeast16 measured >= 16
+  size_t: measured := ml\nnom\tensor_size(t)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -772,8 +772,8 @@ For input `a` equal to 3.25, the result is 3.25. The `@` in the type of `ann` sp
   Save the address returned by `genann_read` and check it before accessing the data.
 
   ```lm2
-  @ml\genann\genann: address ml\genann\genann_read(in)
-  int: hasAddress address != 0
+  @ml\genann\genann: address := ml\genann\genann_read(in)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -959,8 +959,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Save the address returned by `Concat` and check it before accessing the data.
 
   ```lm2
-  @ml\nnom\nnom_layer_t: address ml\nnom\Concat(axis)
-  int: hasAddress address != 0
+  @ml\nnom\nnom_layer_t: address := ml\nnom\Concat(axis)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1605,8 +1605,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Save the address returned by `add_s` and check it before accessing the data.
 
   ```lm2
-  @ml\nnom\nnom_layer_t: address ml\nnom\add_s(config)
-  int: hasAddress address != 0
+  @ml\nnom\nnom_layer_t: address := ml\nnom\add_s(config)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2190,8 +2190,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Compare the result of `act_get_dec_bit` with a reference value `expected` of the same type.
 
   ```lm2
-  int32_t: observed ml\nnom\act_get_dec_bit(givenType dec_bit)
-  int: matches observed = expected
+  int32_t: observed := ml\nnom\act_get_dec_bit(givenType dec_bit)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2759,7 +2759,7 @@ LinearOutput:
     const: @ml\genann\genann: network
     return: double
     run:
-        double: signal 3.25
+        double: signal := 3.25
         return: ml\genann\genann_act_linear(network signal)
 ```
 
@@ -2880,8 +2880,8 @@ A linear activation passes through the input unchanged. Values above one, such a
   Save the address returned by `softmax_s` and check it before accessing the data.
 
   ```lm2
-  @ml\nnom\nnom_layer_t: address ml\nnom\softmax_s(config)
-  int: hasAddress address != 0
+  @ml\nnom\nnom_layer_t: address := ml\nnom\softmax_s(config)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2933,8 +2933,8 @@ A linear activation passes through the input unchanged. Values above one, such a
   Call `activation_free` once and compare the status with the one expected for this case.
 
   ```lm2
-  ml\nnom\nnom_status_t: observed ml\nnom\activation_free(layer)
-  int: matched observed = expectedStatus
+  ml\nnom\nnom_status_t: observed := ml\nnom\activation_free(layer)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3194,8 +3194,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Save the address returned by `conv2d_s` and check it before accessing the data.
 
   ```lm2
-  @ml\nnom\nnom_layer_t: address ml\nnom\conv2d_s(config)
-  int: hasAddress address != 0
+  @ml\nnom\nnom_layer_t: address := ml\nnom\conv2d_s(config)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3878,8 +3878,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Compare the result of `conv_output_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint32_t: measured ml\nnom\conv_output_length(input_length filter_size padding stride dilation)
-  int: atLeast16 measured >= 16
+  uint32_t: measured := ml\nnom\conv_output_length(input_length filter_size padding stride dilation)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4050,8 +4050,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Call `conv2d_free` once and compare the status with the one expected for this case.
 
   ```lm2
-  ml\nnom\nnom_status_t: observed ml\nnom\conv2d_free(layer)
-  int: matched observed = expectedStatus
+  ml\nnom\nnom_status_t: observed := ml\nnom\conv2d_free(layer)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -4139,8 +4139,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Save the address returned by `gru_cell_s` and check it before accessing the data.
 
   ```lm2
-  @ml\nnom\nnom_rnn_cell_t: address ml\nnom\gru_cell_s(config)
-  int: hasAddress address != 0
+  @ml\nnom\nnom_rnn_cell_t: address := ml\nnom\gru_cell_s(config)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4550,8 +4550,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Call `check_model_version` once and compare the status with the one expected for this case.
 
   ```lm2
-  ml\nnom\nnom_status_t: observed ml\nnom\check_model_version(model_version)
-  int: matched observed = expectedStatus
+  ml\nnom\nnom_status_t: observed := ml\nnom\check_model_version(model_version)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -4669,9 +4669,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   LinearNeuron:
       return: int
       run:
-          [2]int: sizes [1, 1]
-          [1]double: input [3]
-          @ml\afan_neural_network\NeuralNetwork: net ml\create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
+          [2]int: sizes := [1, 1]
+          [1]double: input := [3]
+          @ml\afan_neural_network\NeuralNetwork: net := ml\create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
           Standard\assert(net != 0)
           net\layers[1]\neurons[0]\weights[0] := 2
           net\layers[1]\neurons[0]\bias := 1
@@ -5159,16 +5159,16 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   TwoStageSigmoid:
       return: int
       run:
-          ml\tinn\Tinn: net ml\xtbuild(1 1 1)
+          ml\tinn\Tinn: net := ml\xtbuild(1 1 1)
           Standard\assert(net\w != 0 && net\b != 0 && net\h != 0 && net\o != 0)
           net\w[0] := 0.5
           net\x[0] := 2
           net\b[0] := 0
           net\b[1] := -1
-          [1]float: input [2]
-          const: @float: out ml\xtpredict(net @input[0])
-          double: hidden 1 / (1 + math\exp(-1.0))
-          double: expected 1 / (1 + math\exp(-(2 * hidden - 1)))
+          [1]float: input := [2]
+          const: @float: out := ml\xtpredict(net @input[0])
+          double: hidden := 1 / (1 + math\exp(-1.0))
+          double: expected := 1 / (1 + math\exp(-(2 * hidden - 1)))
           Standard\assert(math\fabs(net\h[0] - hidden) < 1e-6)
           Standard\assert(math\fabs(out[0] - expected) < 1e-6)
           ml\xtfree(net)
@@ -5471,9 +5471,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   QuantizedDenseRelu:
       return: int
       run:
-          [2]int8_t: input [2, 4]
-          [4]int8_t: weights [3, 1, -3, -1]
-          [2]int8_t: bias [0, 0]
+          [2]int8_t: input := [2, 4]
+          [4]int8_t: weights := [3, 1, -3, -1]
+          [2]int8_t: bias := [0, 0]
           [2]int8_t: output
           ml\local_fully_connected_q7(@input[0] @weights[0] 2 2 0 1 @bias[0] @output[0] 0)
           Standard\assert(output[0] = 5 && output[1] = -5)
@@ -5621,8 +5621,8 @@ A network predicted 3 when the expected output was 1. Measure the loss as half t
 PredictionLoss:
     return: double
     run:
-        double: prediction 3.0
-        double: target 1.0
+        double: prediction := 3.0
+        double: target := 1.0
         return: ml\afan_neural_network\compute_error(prediction target)
 ```
 
@@ -5655,8 +5655,8 @@ The difference is 2 and half its square is also 2. An exact prediction would giv
   Call `dense_free` once and compare the status with the one expected for this case.
 
   ```lm2
-  ml\nnom\nnom_status_t: observed ml\nnom\dense_free(layer)
-  int: matched observed = expectedStatus
+  ml\nnom\nnom_status_t: observed := ml\nnom\dense_free(layer)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -5758,8 +5758,8 @@ The difference is 2 and half its square is also 2. An exact prediction would giv
   Save the address returned by `load_network` and check it before accessing the data.
 
   ```lm2
-  @ml\afan_neural_network\NeuralNetwork: address ml\afan_neural_network\load_network(filename)
-  int: hasAddress address != 0
+  @ml\afan_neural_network\NeuralNetwork: address := ml\afan_neural_network\load_network(filename)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5933,8 +5933,8 @@ A forward pass evaluates the model, a loss function compares it with the target,
   Measure how far the result of `compute_loss_derivative` lies from `reference`.
 
   ```lm2
-  double: observed ml\afan_neural_network\compute_loss_derivative(output expected_output loss_function)
-  double: difference observed - reference
+  double: observed := ml\afan_neural_network\compute_loss_derivative(output expected_output loss_function)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -5979,18 +5979,18 @@ A forward pass evaluates the model, a loss function compares it with the target,
   GenannOneLearningStep:
       return: int
       run:
-          @ml\genann\genann: network ml\genann_init(1 0 0 1)
+          @ml\genann\genann: network := ml\genann_init(1 0 0 1)
           Standard\assert(network != 0)
           GenannNative\useLinearOutput(network)
           network\weight[0] := 0.0
           network\weight[1] := 0.0
-          [1]double: input [2.0]
-          [1]double: desired [4.0]
-          @double: prediction ml\genann_run(network @input[0])
-          double: before prediction[0]
+          [1]double: input := [2.0]
+          [1]double: desired := [4.0]
+          @double: prediction := ml\genann_run(network @input[0])
+          double: before := prediction[0]
           ml\genann_train(network @input[0] @desired[0] 0.1)
           prediction := ml\genann_run(network @input[0])
-          double: after prediction[0]
+          double: after := prediction[0]
           Standard\assert(before = 0.0)
           Standard\assert(math\fabs(after - 2.0) < 1e-12)
           Standard\assert(math\fabs(desired[0] - after) < math\fabs(desired[0] - before))
@@ -6074,7 +6074,7 @@ FixedPrediction:
     const: @float: target
     return: float
     run:
-        float: rate 0.0
+        float: rate := 0.0
         return: ml\tinn\xttrain(network inputValues target rate)
 ```
 
@@ -6563,16 +6563,16 @@ The prediction is 0.5 and the resulting loss is zero.
   SquareGradient:
       return: int
       run:
-          @ml\kann\kad_node_t: x ml\kann_new_scalar(KannNative\variableFlag() 3)
+          @ml\kann\kad_node_t: x := ml\kann_new_scalar(KannNative\variableFlag() 3)
           Standard\assert(x != 0)
-          float: gradient 0
+          float: gradient := 0
           x\g := @gradient
-          @ml\kann\kad_node_t: y ml\kad_mul(x x)
-          [1]@ml\kann\kad_node_t: roots [y]
+          @ml\kann\kad_node_t: y := ml\kad_mul(x x)
+          [1]@ml\kann\kad_node_t: roots := [y]
           int: count
-          @@ml\kann\kad_node_t: graph ml\kad_compile_array(@count 1 @roots[0])
+          @@ml\kann\kad_node_t: graph := ml\kad_compile_array(@count 1 @roots[0])
           Standard\assert(graph != 0)
-          const: @float: value ml\kad_eval_at(count graph count - 1)
+          const: @float: value := ml\kad_eval_at(count graph count - 1)
           Standard\assert(value[0] = 9)
           ml\kad_grad(count graph count - 1)
           Standard\assert(x\g[0] = 6)
@@ -6948,8 +6948,8 @@ The prediction is 0.5 and the resulting loss is zero.
   Compare the result of `kad_size_var` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured ml\kann\kad_size_var(n v)
-  int: atLeast16 measured >= 16
+  int: measured := ml\kann\kad_size_var(n v)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -7223,8 +7223,8 @@ Multiplying the dimensions gives 6, the number of values needed in a flat buffer
   Save the address returned by `kad_concat_array` and check it before accessing the data.
 
   ```lm2
-  @ml\kann\kad_node_t: address ml\kann\kad_concat_array(axis n p)
-  int: hasAddress address != 0
+  @ml\kann\kad_node_t: address := ml\kann\kad_concat_array(axis n p)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7301,8 +7301,8 @@ Multiplying the dimensions gives 6, the number of values needed in a flat buffer
   Save the address returned by `kad_matmul` and check it before accessing the data.
 
   ```lm2
-  @ml\kann\kad_node_t: address ml\kann\kad_matmul(x y)
-  int: hasAddress address != 0
+  @ml\kann\kad_node_t: address := ml\kann\kad_matmul(x y)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7339,8 +7339,8 @@ Multiplying the dimensions gives 6, the number of values needed in a flat buffer
   Save the address returned by `kad_max` and check it before accessing the data.
 
   ```lm2
-  @ml\kann\kad_node_t: address ml\kann\kad_max(n x)
-  int: hasAddress address != 0
+  @ml\kann\kad_node_t: address := ml\kann\kad_max(n x)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7410,8 +7410,8 @@ Multiplying the dimensions gives 6, the number of values needed in a flat buffer
   Save the address returned by `kad_softmax` and check it before accessing the data.
 
   ```lm2
-  @ml\kann\kad_node_t: address ml\kann\kad_softmax(x)
-  int: hasAddress address != 0
+  @ml\kann\kad_node_t: address := ml\kann\kad_softmax(x)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7451,8 +7451,8 @@ Multiplying the dimensions gives 6, the number of values needed in a flat buffer
   Measure how far the result of `kann_cost` lies from `reference`.
 
   ```lm2
-  float: observed ml\kann\kann_cost(a cost_label cal_grad)
-  float: difference observed - reference
+  float: observed := ml\kann\kann_cost(a cost_label cal_grad)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -7516,8 +7516,8 @@ Multiplying the dimensions gives 6, the number of values needed in a flat buffer
   Save the address returned by `kann_layer_cost` and check it before accessing the data.
 
   ```lm2
-  @ml\kann\kad_node_t: address ml\kann\kann_layer_cost(t n_out cost_type)
-  int: hasAddress address != 0
+  @ml\kann\kad_node_t: address := ml\kann\kann_layer_cost(t n_out cost_type)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7903,8 +7903,8 @@ Multiplying the dimensions gives 6, the number of values needed in a flat buffer
   Compare the result of `nnom_io_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured ml\nnom\nnom_io_length(io)
-  int: atLeast16 measured >= 16
+  size_t: measured := ml\nnom\nnom_io_length(io)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

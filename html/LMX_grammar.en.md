@@ -17,7 +17,7 @@ Indentation also places `return`, `end` and `until`. For instance, `return` desc
 In this method-body fragment, `if`, `else` and the last `return` are siblings:
 
 ```lmx
-@size_t: place reserve_query\find(arena item)
+@size_t: place := reserve_query\find(arena item)
 if: place = 0
     \result := item\length
 else:
@@ -145,7 +145,7 @@ A space, tab, line break, comma, semicolon, any bracket `( ) [ ] { }`, `#` or an
 
 The signs `= : . \ ? + - * / % ! < > & | ^ ~` mark boundaries and form [operators](#operators), including compound operators. A dot inside a word remains part of the name. All other characters, including non-ASCII characters, are allowed in names.
 
-The character `@` belongs to a word. The parser therefore reads `@x` as one name and `@ x` as two. Write `@` **without a space** both in a pointer type such as `@int` and when taking an address such as `@x`. Even the argument count depends on this distinction. The call `f(@struct)` passes one address, while `f(@ struct)` passes two separate arguments.
+The character `@` belongs to a word. The parser therefore reads `@x` as one name and `@ x` as two. Write `@` **without a space** both in a pointer type such as `@int` and when taking an address such as `@x`. Even the argument count depends on this distinction. The call `f(@struct)` passes one address, while `f(@ struct)` passes two separate arguments. For `type@(p)` the attachment is on the right. `type@` is read as one name.
 
 #### Names in executable code
 
@@ -336,7 +336,7 @@ f:
 
 In all three examples, the Frame headed by `f` contains the same three ordered fields. Commas can separate them explicitly: `f(a, b, c)`. The colon creates a head-and-body form. `if:`, `int:`, `[]:` and `outerLoop:` use the same structural rule regardless of the head spelling.
 
-The head is retained in full. For example, `int: i 5` has head `int` and two fields; `@Model: ptr @myModel` has the complete head `@Model`. The fields after the head and colon are called its **tail**. In `@: ptr Model: Other`, the first Frame's head is only `@`, and its tail contains a second Frame, `Model: Other`. The colon's position determines this boundary.
+The complete head is preserved. In `int: i := 5` the head is `int` and in `@Model: ptr := @myModel` it is `@Model`. The part after the colon is the **tail**. The first tail contains `i := 5`, the second `ptr := @myModel`. The token `:=` is indivisible. Its colon opens no further body.
 
 A colon form at source level N opens a body at N + 1. A newline alone does not close it: continuation depends on the next line’s level and the delimiters. When vertical children follow an inline tail, entering and leaving their level creates a separate Structure field. Those fields are not merged into the inline tail. See the [level rules](#levels).
 
@@ -419,17 +419,17 @@ A dot after indentation spaces is an ordinary `.` atom; leading dots in canonica
 
 ```lmx
 Point:
-. int: x 4
-. int: y 5
+. int: x := 4
+. int: y := 5
 ```
 
 ```lmx
 Point:
-    int: x 4
-    int: y 5
+    int: x := 4
+    int: y := 5
 ```
 
-Both forms put two fields in the body of `Point`: `int: x 4` and `int: y 5`. One physical line can contain several nested Frames, and one Frame can occupy several lines. In the table below, K is the current level, K + 1 is its immediate child level, and K − 1 is its parent level.
+Both forms put two fields in the body of `Point`: `int: x := 4` and `int: y := 5`. One physical line can contain several nested Frames, and one Frame can occupy several lines. In the table below, K is the current level, K + 1 is its immediate child level, and K − 1 is its parent level.
 
 | Next level or event | Effect |
 |---|---|
@@ -496,7 +496,7 @@ A structural boundary determines where a body ends. A decrease to an established
 | Boundary | What it completes |
 |---|---|
 | `;` with an open short form | That short form at the current depth |
-| Return to the level of a short form | Closes it. After `int: n 0` a line `\p := m` at the same indentation begins the next item. Deeper lines remain in the body. |
+| Return to the level of a short form | Closes it. After `int: n := 0` a line `\p := m` at the same indentation begins the next item. Deeper lines remain in the body. |
 | A matching `)` or `]` | Its bounded region and any short forms open within it |
 | A decrease to an established source level | The intervening vertical blocks; no closing word is awaited |
 | A level marker or `---` fence | The open tail down to the marker's level |
@@ -549,9 +549,9 @@ In `end: head`, the parser retains an ordinary Frame at the level of that line. 
 D:
     Point:
         Inner:
-            int: x 4
+            int: x := 4
     end: Point
-    int: y 2
+    int: y := 2
 ```
 
 `D` has three sibling fields headed by `Point`, `end` and `int`. The dedent before `end` has already completed the body of `Point`. If `end: Point` is used to indicate completion, the handler checks that its target is the existing `Point` Frame and that this completion is valid in the given context. Every field keeps its original parent. The nesting is also valid without the `end` field. In stored data, `end` can simply name a field.
@@ -585,10 +585,10 @@ A `return` written after a call, `if` or `else` at the same body level executes 
 Root:
     Child:
         Leaf:
-            int: value 1
+            int: value := 1
 
 Next:
-    int: value 2
+    int: value := 2
 ```
 
 `Root` and `Next` are separate root fields. The blank line completes all three nested blocks before `Next`. A separate, unindented `---` line can replace it while retaining the same boundary.
@@ -779,13 +779,14 @@ The following example demonstrates **Expression evaluation**. The method `addPer
 
 ```lmx
 Percent:
-    @int: left
-    int: depth
-    @int: right
-    const: int: PRIORITY sys\priority("+")
-    return: int
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    T: right
+    required: left right
+    return: T
     addPercent:
-        return: \left + \left * \right / 100
+        return: left + left * right / 100
 
 Example:
     return: int
@@ -793,7 +794,7 @@ Example:
         return: 200 Percent\addPercent 5 * 2
 ```
 
-The fields `left` and `right` receive pointers to operands of type `int`; `\left` and `\right` read their values. `depth` is provided for the `.(d)` modifier; no modifier is supplied here. The `PRIORITY` constant gives the method the same precedence as `+`, so the right operand of `addPercent` is the result of `5 * 2`, or `10`.
+The first argument supplies the common operation type `T`. The separator `operatorPriority: "+"` specifies addition precedence. Each side has one operand and `required` demands both. Thus the right operand receives the result of `5 * 2`, namely 10. There is no depth modifier here, so no `depth` argument is passed.
 
 `Example\run()` returns **220**: `200 + 200 * 10 / 100`. In the expression, `Percent\addPercent` selects the method defined above with its DATA. The rules for recognizing this form are covered in [user-defined operator semantics](LMX_semantics.en.md#operand-receiver).
 
@@ -827,16 +828,24 @@ The graph retains the written Structures and the links between them. The groupin
 A Frame's head can consist of several attached parts. The colon separates the entire head from the body:
 
 ```lmx
-int: value 5
-@int: p @value
+int: value := 5
+@int: p := @value
 []@int: pointers
 @[]int: arrayPtr
 [][3]int: matrix
 ```
 
-The first line has head `int` and body fields `value` and `5`. The second has head `@int` and body fields `p` and `@value`. The remaining heads are `[]@int`, `@[]int` and `[][3]int` respectively. Prefix order is preserved.
+The first head is `int` with body `value := 5`. The second is `@int` with body `p := @value`. The remaining heads are `[]@int`, `@[]int` and `[][3]int`. Prefix order is preserved.
 
-The names `int`, `Model` and any other names follow the common lexical rules. A composite head can also have a bounded base: `(Model): p`. The whole group `(Model)` precedes the colon, while `p` is in the body.
+The usual name rules apply to `int` and `Model`. In `(Model): p` the whole group precedes the colon. A complete type can be computed.
+
+```lmx
+lmx: T := type(sample)
+T: x
+type(sample): y
+```
+
+In `T: x` the head refers to an already declared variable `T`. In `type(sample): y` the entire expression `type(sample)` is the head. In `type@(ptr)` the `@` touches `type` to request the type of the final pointer target. In `return: @(\right / 2)` the `@` precedes an expression and gives the address of its result.
 
 ### 4.2 Attached groups
 
@@ -856,13 +865,13 @@ In `[](2)@(3)` each prefix has its own group. No base follows them. The usual ex
 The body after a colon also retains each field separately:
 
 ```lmx
-[]Model: arr [Model Model]
-[]Model: [Model Model]
-[]int: values [1 2 3]
+[]Model: arr := [@Model @Model]
+[]Model: [@Model @Model]
+[]int: values := [1 2 3]
 []int: [1 2 3]
 ```
 
-The first body's two fields are the name `arr` and a square group. The second body contains only the square group. The final two lines show the same distinction with a different head. Interpreting composite heads as [type descriptions](LMX_semantics.en.md#admission), [pointers](LMX_semantics.en.md#lmx-link) or [Arrays](LMX_semantics.en.md#arrays) belongs to semantics.
+In the named Array, `arr` is followed by `:=` and a square group. The anonymous Array retains just the group. The `[]int` examples show the same distinction. See [Array semantics](LMX_semantics.en.md#arrays). Type checks follow the [admission rules](LMX_semantics.en.md#admission).
 
 <a id="array-rank-and-values"></a>
 ## 5. Square regions and modifiers
@@ -887,8 +896,8 @@ To distinguish an index from a slice or an operation, we need to know what the n
 Read the prefixes before the base type from left to right. For example, `[][3]int` describes a two-dimensional Array of integers. The first extent is unspecified, and each row has three elements along the second axis.
 
 ```lmx
-[][3]int: matrix [1 2 3 4 5 6]
-[2][5]int: fixed [[1 2 3 4 5] [1 2 3 4 5]]
+[][3]int: matrix := [1 2 3 4 5 6]
+[2][5]int: fixed := [[1 2 3 4 5] [1 2 3 4 5]]
 ```
 
 The prefixes and the base form a single head. Write them **with no spaces between them**, as in `[]@int`, `[n]@(N)T` and `[n]@[m]T`. Spaces in `[] @int` and `[n] @(N)T` split the head, so these forms are errors in a type description.
@@ -1086,16 +1095,18 @@ An occurrence index distinguishes repeated names in data:
 
 ```lmx
 Record:
-    int: x 10
-    int: y 20
-    int: x 30
+    int: x := 10
+    int: y := 20
+    int: x := 30
 end: Record
 
-Record\[0]x
-Record\[1]x
+Record\[0]int\x
+Record\[2]int\x
 ```
 
-`Record` retains both `x` fields and the `y` field between them. `[0]x` and `[1]x` specify the first and second occurrences of the name `x`: the index counts fields with that name. In each path, the square region and `x` form one step for the translator.
+The name `int` occurs three times in `Record`. The step `[0]int` selects the first occurrence and `[2]int` selects the third. The following step `x` selects a field in each. The results are 10 and 30.
+
+The step `T` in `math\T\id()` is a literal name. In `math\choose(T)\id()` the expression `choose(T)` selects a branch by complete type. Writing `choose(T)(args)` adds a call of the selected branch.
 
 The index position determines what is selected. `товар\[i]цена` finds occurrence `i` among the fields named `цена`. If one field holds an array of prices, `товар\цена[i]` reads an element of that array. An expression can replace `i`.
 
@@ -1110,12 +1121,12 @@ The boundary itself matters. The forms `s[i][j]` and `s[i]\[j]` produce differen
 A single colon separates a head from its body; the composite symbols `:=` and `.:` are retained as operator tokens:
 
 ```lmx
-int: i 3
+int: i := 3
 i := 4
 i: 4
 ```
 
-The first line is a Frame with head `int` and body `i 3`. The second places one token, `:=`, between `i` and `4`. The third is a Frame with head `i` and one body field, `4`. These forms already differ in their written structure. Their use for declaring and changing values is explained in [assignment semantics](LMX_semantics.en.md#assign-known).
+The first line is a Frame with head `int` and body `i := 3`. The second places one token, `:=`, between `i` and `4`. The third is a Frame with head `i` and one body field, `4`. These forms already differ in their written structure. Their use for declaring and changing values is explained in [assignment semantics](LMX_semantics.en.md#assign-known). The left side depends on visibility. Inside `int` an unknown name receives type `int`. A write to a known name updates its place.
 
 ### 6.3 Groups and slices around an operator
 
@@ -1155,17 +1166,17 @@ An LMX tree can be read by the program itself or by another tool. To give both t
 
 **The parser** preserves names and operation signs as [whole atoms](#operators). This applies to every compound operator in the grammar: in `x := 5`, `:=` remains one assignment atom. A tree reader receives the defined operation sign; the assignment is performed only during execution.
 
-**The graph builder** recognizes primitive types and [built-in mathematical operations](LMX_semantics.en.md#operand-receiver). It can therefore store both the three integers in `[]int: values [1 2 3]` and the product in `int: value, 2 * 3` directly. If the calculation requires program data, the graph retains the expression itself.
+**The graph builder** recognizes primitive types and [built-in mathematical operations](LMX_semantics.en.md#operand-receiver). It can therefore store both the three integers in `[]int: values := [1 2 3]` and the product in `int: value := 2 * 3` directly. If the calculation requires program data, the graph retains the expression itself.
 
 ```lmx
 Plain:
-    int: value 5
+    int: value := 5
 
 Structured:
-    int: value other
+    int: value := other
 ```
 
-In `Plain` the value is known. The field `value` stores the pair `{int 5}`. In `Structured` we have the name `other` in place of a number. Until that name is resolved, the entire form `int: value other` is kept. A reader thus finds either a [typed value](LMX_semantics.en.md#type-reference-layout) or a form still to be evaluated.
+In `Plain\int\value` the value is known. The field `value` stores the pair `{int 5}`. In `Structured\int\value` we have the name `other` in place of a number. Until that name is resolved, the entire form `int: value := other` is kept. A reader thus finds either a [typed value](LMX_semantics.en.md#type-reference-layout) or a form still to be evaluated.
 
 The tree keeps field order, nesting, heads, comments and Mix marks. Indentation, fences and separators guide its construction. When writing the tree back, `sys\toLmx` applies standard formatting.
 

@@ -14,10 +14,10 @@
 
 ```lmx
 First:
-    int: value 0
+    int: value := 0
 
 Second:
-    int: value 0
+    int: value := 0
 
 Registry:
     int: key
@@ -30,13 +30,13 @@ Registry:
 Demo:
     return: int
     run:
-        First\value := 0
-        Second\value := 0
-        @: a Registry\get(key := 0)
-        @: b Registry\get(key := 0)
-        @: c Registry\get(key := 1)
-        a\value := 7
-        return: b\value * 10 + c\value
+        First\int\value := 0
+        Second\int\value := 0
+        @: a := Registry\get(key := 0)
+        @: b := Registry\get(key := 0)
+        @: c := Registry\get(key := 1)
+        a\int\value := 7
+        return: b\int\value * 10 + c\int\value
 ```
 
 Вызов `Demo\run()`. Область уникальности — конкретный Registry в одном Message; копия графа или другой Message может иметь свой набор.

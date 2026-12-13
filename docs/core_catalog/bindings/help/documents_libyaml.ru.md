@@ -11,7 +11,7 @@
 DepthWithinLimit:
     return: int
     run:
-        int: limit document\config\libyaml\yaml_get_max_nest_level()
+        int: limit := document\config\libyaml\yaml_get_max_nest_level()
         return: limit >= 20
 ```
 
@@ -1136,8 +1136,8 @@ document\config\libyaml\yaml_get_version_string()
 Сохраним адрес, возвращённый `yaml_get_version_string`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address document\config\libyaml\yaml_get_version_string()
-int: hasAddress address != 0
+const: @char: address := document\config\libyaml\yaml_get_version_string()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1354,17 +1354,17 @@ include: "../bindings/extensions/documents_libyaml.lm2"
 YamlSequence:
     return: int
     run:
-        []char: input "- red\n- blue\n\0"
+        []char: input := "- red\n- blue\n\0"
         document\config\libyaml\yaml_parser_t: parser
         document\config\libyaml\yaml_document_t: yamlDocument
         Standard\assert(document\config\yaml_parser_initialize(@parser))
         document\config\yaml_parser_set_input_string(@parser, (cast: (const: @uchar) @input[0]), 13)
         Standard\assert(document\config\yaml_parser_load(@parser, @yamlDocument))
-        @document\config\libyaml\yaml_node_t: root document\config\yaml_document_get_root_node(@yamlDocument)
+        @document\config\libyaml\yaml_node_t: root := document\config\yaml_document_get_root_node(@yamlDocument)
         Standard\assert(root != 0 && root\type = YamlNative\YAML_SEQUENCE_NODE())
         Standard\assert(YamlNative\sequenceLength(root) = 2)
-        @document\config\libyaml\yaml_node_t: first document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[0])
-        @document\config\libyaml\yaml_node_t: second document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[1])
+        @document\config\libyaml\yaml_node_t: first := document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[0])
+        @document\config\libyaml\yaml_node_t: second := document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[1])
         Standard\assert(first\type = YamlNative\YAML_SCALAR_NODE() && second\type = YamlNative\YAML_SCALAR_NODE())
         Standard\assert(Standard\strcmp((cast: (const: @char) first\data\scalar\value), "red") = 0)
         Standard\assert(Standard\strcmp((cast: (const: @char) second\data\scalar\value), "blue") = 0)

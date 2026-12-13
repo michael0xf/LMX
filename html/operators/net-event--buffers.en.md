@@ -767,8 +767,8 @@ Input and output buffers are serviced through readiness events and callbacks.
   Save the address returned by `bufferevent_get_input` and check it before accessing the data.
 
   ```lm2
-  @net\event\libevent\struct_evbuffer: address net\event\libevent\bufferevent_get_input(bufev)
-  int: hasAddress address != 0
+  @net\event\libevent\struct_evbuffer: address := net\event\libevent\bufferevent_get_input(bufev)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2449,8 +2449,8 @@ Data is appended and consumed from the front; some operations use accessible reg
   Compare the result of `evbuffer_get_contiguous_space` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed net\event\libevent\evbuffer_get_contiguous_space(buf)
-  int: matches observed = expected
+  size_t: observed := net\event\libevent\evbuffer_get_contiguous_space(buf)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2545,13 +2545,13 @@ Data is appended and consumed from the front; some operations use accessible reg
   MoreSystemsEventSplitLines:
       return: int
       run:
-          @net\event\libevent\struct_evbuffer: buffer net\event\libevent\evbuffer_new()
+          @net\event\libevent\struct_evbuffer: buffer := net\event\libevent\evbuffer_new()
           Standard\assert(buffer != 0)
           Standard\assert(net\event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
-          size_t: length 0
+          size_t: length := 0
           Standard\assert(net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
           Standard\assert(net\event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
-          @char: line net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+          @char: line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
           Standard\assert(line != 0 && length = 5 && Standard\strcmp(line "alpha") = 0)
           Standard\free(line)
           line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())

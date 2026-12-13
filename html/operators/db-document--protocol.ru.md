@@ -41,8 +41,8 @@
   Сравним результат `mcd_rpc_header_get_message_length` с порогом 16, включая саму границу.
 
   ```lm2
-  int32_t: measured db\document\mongo_c_driver\mcd_rpc_header_get_message_length(rpc)
-  int: atLeast16 measured >= 16
+  int32_t: measured := db\document\mongo_c_driver\mcd_rpc_header_get_message_length(rpc)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -957,8 +957,8 @@
   Сравним результат `mcd_rpc_op_msg_get_sections_count` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(rpc)
-  int: atLeast16 measured >= 16
+  size_t: measured := db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(rpc)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1811,8 +1811,8 @@
   Сохраним ответ `mongoc_socket_check_closed` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_socket_check_closed(sock)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_socket_check_closed(sock)
   if: flag
       matches += 1
   ```
@@ -2173,8 +2173,8 @@
   Сохраним ответ `mongoc_stream_check_closed` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_stream_check_closed(stream)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_stream_check_closed(stream)
   if: flag
       matches += 1
   ```

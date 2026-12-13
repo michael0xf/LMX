@@ -12,8 +12,8 @@ BetweenLetters:
     const: @char: language
     return: int
     run:
-        text\unicode\libunibreak\utf32_t: left 97
-        text\unicode\libunibreak\utf32_t: right 98
+        text\unicode\libunibreak\utf32_t: left := 97
+        text\unicode\libunibreak\utf32_t: right := 98
         return: text\unicode\libunibreak\is_line_breakable(left right language)
 ```
 
@@ -263,7 +263,7 @@ include: "../bindings/extensions/text_hash_extra_libunibreak.lm2"
 UnibreakGraphemes:
     return: int
     run:
-        [4]uint8_t: characters ['a', 0xcc, 0x81, 'b']
+        [4]uint8_t: characters := ['a', 0xcc, 0x81, 'b']
         [4]char: marks
         text\unicode\init_graphemebreak()
         text\unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])

@@ -19,18 +19,18 @@ Work:
     int: id
     int: cents
     mark:
-        node\dirty\set(id cents)
+        node\@\dirty\set(id cents)
     writeAll:
-        @: rows node\dirty\entries()
-        int: i 0
+        @: rows := node\@\dirty\entries()
+        int: i := 0
         while: i < length(rows)
-            @: row rows[i]
-            node\db\upsert(row\id row\cents)
+            @: row := rows[i]
+            node\@\db\upsert(row\int\id row\int\cents)
             i += 1
     ---
     flush:
-        node\db\atomic(body := writeAll)
-        node\dirty\clear()
+        node\@\db\atomic(body := writeAll)
+        node\@\dirty\clear()
 ```
 
 dirty — явно переданная обычная карта с set/entries/clear, db — порт с upsert/atomic. atomic вызывает callback один раз в транзакции; commit/rollback реализует адаптер. node выбирает состояние этого Unit of Work. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.

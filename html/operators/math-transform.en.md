@@ -166,24 +166,24 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   KissfftLinearConvolution:
       return: int
       run:
-          [4]float: values [1.0, 2.0, 3.0, 0.0]
-          [4]float: taps [1.0, -1.0, 0.0, 0.0]
-          [4]float: expected [1.0, 1.0, 1.0, -3.0]
+          [4]float: values := [1.0, 2.0, 3.0, 0.0]
+          [4]float: taps := [1.0, -1.0, 0.0, 0.0]
+          [4]float: expected := [1.0, 1.0, 1.0, -3.0]
           [4]math\transform\kissfft\kiss_fft_cpx: input
           [4]math\transform\kissfft\kiss_fft_cpx: filter
           [4]math\transform\kissfft\kiss_fft_cpx: a
           [4]math\transform\kissfft\kiss_fft_cpx: b
           [4]math\transform\kissfft\kiss_fft_cpx: product
           [4]math\transform\kissfft\kiss_fft_cpx: output
-          int: i 0
+          int: i := 0
           while: i < 4
               input[i]\r := values[i]
               input[i]\i := 0.0
               filter[i]\r := taps[i]
               filter[i]\i := 0.0
               i := i + 1
-          math\transform\kissfft\kiss_fft_cfg: forward math\transform\kiss_fft_alloc(4 0 0 0)
-          math\transform\kissfft\kiss_fft_cfg: inverse math\transform\kiss_fft_alloc(4 1 0 0)
+          math\transform\kissfft\kiss_fft_cfg: forward := math\transform\kiss_fft_alloc(4 0 0 0)
+          math\transform\kissfft\kiss_fft_cfg: inverse := math\transform\kiss_fft_alloc(4 1 0 0)
           Standard\assert(forward != 0)
           Standard\assert(inverse != 0)
           math\transform\kiss_fft(forward @input[0] @a[0])
@@ -330,16 +330,16 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   KissfftInterleavedChannels:
       return: int
       run:
-          [8]float: values [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
+          [8]float: values := [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
           [8]math\transform\kissfft\kiss_fft_cpx: interleaved
           [4]math\transform\kissfft\kiss_fft_cpx: left
           [4]math\transform\kissfft\kiss_fft_cpx: right
-          int: i 0
+          int: i := 0
           while: i < 8
               interleaved[i]\r := values[i]
               interleaved[i]\i := 0.0
               i := i + 1
-          math\transform\kissfft\kiss_fft_cfg: plan math\transform\kiss_fft_alloc(4 0 0 0)
+          math\transform\kissfft\kiss_fft_cfg: plan := math\transform\kiss_fft_alloc(4 0 0 0)
           Standard\assert(plan != 0)
           math\transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
           math\transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
@@ -553,24 +553,24 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   KissfftRealTone:
       return: int
       run:
-          [8]math\transform\kissfft\kiss_fft_scalar: input [1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0]
+          [8]math\transform\kissfft\kiss_fft_scalar: input := [1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0]
           [8]math\transform\kissfft\kiss_fft_scalar: restored
           [5]math\transform\kissfft\kiss_fft_cpx: spectrum
-          math\transform\kissfft\kiss_fftr_cfg: forward math\transform\kiss_fftr_alloc(8 0 0 0)
-          math\transform\kissfft\kiss_fftr_cfg: inverse math\transform\kiss_fftr_alloc(8 1 0 0)
+          math\transform\kissfft\kiss_fftr_cfg: forward := math\transform\kiss_fftr_alloc(8 0 0 0)
+          math\transform\kissfft\kiss_fftr_cfg: inverse := math\transform\kiss_fftr_alloc(8 1 0 0)
           Standard\assert(forward != 0)
           Standard\assert(inverse != 0)
           math\transform\kiss_fftr(forward @input[0] @spectrum[0])
-          int: k 0
+          int: k := 0
           while: k < 5
-              float: expected 0.0
+              float: expected := 0.0
               if: k = 2
                   expected := 4.0
               Standard\assert(math\fabs(spectrum[k]\r - expected) < 1e-5)
               Standard\assert(math\fabs(spectrum[k]\i) < 1e-5)
               k := k + 1
           math\transform\kiss_fftri(inverse @spectrum[0] @restored[0])
-          int: i 0
+          int: i := 0
           while: i < 8
               Standard\assert(math\fabs(restored[i] / 8.0 - input[i]) < 1e-5)
               i := i + 1
@@ -823,7 +823,7 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   BlockLength:
       return: int
       run:
-          int: samples 768
+          int: samples := 768
           return: math\transform\pffft\pffft_is_power_of_two(samples)
   ```
 
@@ -871,8 +871,8 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   Compare the result of `pffft_min_fft_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured math\transform\pffft\pffft_min_fft_size(transform)
-  int: atLeast16 measured >= 16
+  int: measured := math\transform\pffft\pffft_min_fft_size(transform)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1060,12 +1060,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   RealFftRoundtrip:
       return: int
       run:
-          @math\transform\pffft\PFFFT_Setup: plan math\transform\pffft_new_setup(32 PffftNative\realTransform())
-          @float: input math\transform\pffft_aligned_malloc(32 * sizeof(float))
-          @float: spectrum math\transform\pffft_aligned_malloc(32 * sizeof(float))
-          @float: output math\transform\pffft_aligned_malloc(32 * sizeof(float))
+          @math\transform\pffft\PFFFT_Setup: plan := math\transform\pffft_new_setup(32 PffftNative\realTransform())
+          @float: input := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+          @float: spectrum := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+          @float: output := math\transform\pffft_aligned_malloc(32 * sizeof(float))
           Standard\assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
-          int: i 0
+          int: i := 0
           while: i < 32
               input[i] := 1
               i := i + 1
@@ -1452,7 +1452,7 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   TransformLength:
       return: int
       run:
-          int: samples 1000
+          int: samples := 1000
           return: math\transform\pffft\pffftd_next_power_of_two(samples)
   ```
 
@@ -1764,8 +1764,8 @@ The signal contains 17 samples. Ask KissFFT for the next length whose prime fact
 PaddingForTransform:
     return: int
     run:
-        int: samples 17
-        int: length math\transform\kissfft\kiss_fft_next_fast_size(samples)
+        int: samples := 17
+        int: length := math\transform\kissfft\kiss_fft_next_fast_size(samples)
         return: length - samples
 ```
 
@@ -1788,8 +1788,8 @@ Pad 17 samples with zeros up to the next power of two.
 PaddingToPowerOfTwo:
     return: int
     run:
-        int: samples 17
-        int: length math\transform\pffft\pffft_next_power_of_two(samples)
+        int: samples := 17
+        int: length := math\transform\pffft\pffft_next_power_of_two(samples)
         return: length - samples
 ```
 
@@ -1917,15 +1917,15 @@ The next length is 32, so append 15 zeros.
   HaarReconstruction:
       return: int
       run:
-          [8]double: input [1, 2, 3, 4, 5, 6, 7, 8]
+          [8]double: input := [1, 2, 3, 4, 5, 6, 7, 8]
           [8]double: output
-          math\transform\wavelib\wave_object: wave math\transform\wave_init("haar")
+          math\transform\wavelib\wave_object: wave := math\transform\wave_init("haar")
           Standard\assert(wave != 0)
-          math\transform\wavelib\wt_object: transform math\transform\wt_init(wave "dwt" 8 1)
+          math\transform\wavelib\wt_object: transform := math\transform\wt_init(wave "dwt" 8 1)
           Standard\assert(transform != 0)
           math\transform\dwt(transform @input[0])
           math\transform\idwt(transform @output[0])
-          int: i 0
+          int: i := 0
           while: i < 8
               Standard\assert(math\fabs(output[i] - input[i]) < 1e-12)
               i := i + 1
@@ -2200,8 +2200,8 @@ Estimate the grid size for a continuous wavelet transform of eight samples. Each
 ScalePositions:
     return: int
     run:
-        int: samples 8
-        int: scales math\transform\wavelib\getCWTScaleLength(samples)
+        int: samples := 8
+        int: scales := math\transform\wavelib\getCWTScaleLength(samples)
         return: scales * samples
 ```
 
@@ -2333,8 +2333,8 @@ Plans and work buffers are created for a selected size and format. Check the per
   Compare the result of `getDWPTNodelength` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured math\transform\wavelib\getDWPTNodelength(wt X)
-  int: atLeast16 measured >= 16
+  int: measured := math\transform\wavelib\getDWPTNodelength(wt X)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

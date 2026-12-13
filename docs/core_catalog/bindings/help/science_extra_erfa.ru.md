@@ -11,7 +11,7 @@
 PositiveAngle:
     return: double
     run:
-        double: radians -0.1
+        double: radians := -0.1
         return: astro\erfa\eraAnp(radians)
 ```
 
@@ -268,8 +268,8 @@ astro\erfa\eraAnpm(input_a)
 Измерим отклонение результата `eraAnpm` от опорного значения `reference`.
 
 ```lm2
-double: observed astro\erfa\eraAnpm(a)
-double: difference observed - reference
+double: observed := astro\erfa\eraAnpm(a)
+double: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2536,9 +2536,9 @@ astro\erfa\eraEpb(input_dj1 input_dj2)
 Передадим юлианскую дату эпохи J2000.0 двумя частями.
 
 ```lm2
-double: day 2451545.0
-double: fraction 0.0
-double: measured astro\erfa\eraEpb(day fraction)
+double: day := 2451545.0
+double: fraction := 0.0
+double: measured := astro\erfa\eraEpb(day fraction)
 ```
 
 Для другого времени того же дня достаточно изменить дробную часть даты.
@@ -2613,8 +2613,8 @@ astro\erfa\eraEpj(input_dj1 input_dj2)
 JulianEpoch:
     return: double
     run:
-        double: day 2451545.0
-        double: fraction 0.0
+        double: day := 2451545.0
+        double: fraction := 0.0
         return: astro\erfa\eraEpj(day fraction)
 ```
 
@@ -2691,8 +2691,8 @@ astro\erfa\eraEpv00(input_date1 input_date2 input_pvh input_pvb)
 Сверим ответ `eraEpv00` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed astro\erfa\eraEpv00(date1 date2 pvh pvb)
-int: matches observed = expected
+int: observed := astro\erfa\eraEpv00(date1 date2 pvh pvb)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2830,8 +2830,8 @@ astro\erfa\eraFad03(input_t)
 Измерим отклонение результата `eraFad03` от опорного значения `reference`.
 
 ```lm2
-double: observed astro\erfa\eraFad03(t)
-double: difference observed - reference
+double: observed := astro\erfa\eraFad03(t)
+double: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -6698,9 +6698,9 @@ astro\erfa\eraS00a(input_date1 input_date2)
 Передадим юлианскую дату эпохи J2000.0 двумя частями.
 
 ```lm2
-double: day 2451545.0
-double: fraction 0.0
-double: measured astro\erfa\eraS00a(day fraction)
+double: day := 2451545.0
+double: fraction := 0.0
+double: measured := astro\erfa\eraS00a(day fraction)
 ```
 
 Для другого времени того же дня достаточно изменить дробную часть даты.

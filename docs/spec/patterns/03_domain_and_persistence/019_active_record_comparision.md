@@ -14,17 +14,17 @@
 
 ```lmx
 Account:
-    int: id 7
-    int: cents 100
+    int: id := 7
+    int: cents := 100
     @: db
     int: amount
     debit:
         throws: Funds
-        if: amount < 0 || amount > node\cents
+        if: amount < 0 || amount > node\int\cents
             throw: Funds()
-        node\cents -= amount
+        node\int\cents -= amount
     save:
-        node\db\upsert(node\id node\cents)
+        node\@\db\upsert(node\int\id node\int\cents)
 ```
 
 Состояние обновляется через node\cents. db — явно заданный порт upsert(id,cents). Debit и Save принадлежат одному фактическому DATA.

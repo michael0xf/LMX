@@ -12,7 +12,7 @@ JobsLeft:
     @os\thread\cute_sync\cute_atomic_int_t: completed
     return: int
     run:
-        int: finished os\thread\cute_sync\cute_atomic_get(completed)
+        int: finished := os\thread\cute_sync\cute_atomic_get(completed)
         return: 50 - finished
 ```
 
@@ -294,8 +294,8 @@ os\thread\cute_sync\cute_cacheline_size()
 Расположим счётчики в разных строках кеша. Найдём смещение четвёртого счётчика от начала выровненного буфера.
 
 ```lm2
-int: lineBytes os\thread\cute_sync\cute_cacheline_size()
-int: offset lineBytes > 0 ? 3 * lineBytes : 0
+int: lineBytes := os\thread\cute_sync\cute_cacheline_size()
+int: offset := lineBytes > 0 ? 3 * lineBytes : 0
 ```
 
 Для строки в 64 байта смещение равно 192 байтам. Нулевое смещение здесь означает, что длину строки определить не удалось.
@@ -332,8 +332,8 @@ os\thread\cute_sync\cute_core_count()
 Оставим один логический процессор для интерфейса программы, остальные выделим рабочим потокам.
 
 ```lm2
-int: cores os\thread\cute_sync\cute_core_count()
-int: workers cores > 1 ? cores - 1 : 1
+int: cores := os\thread\cute_sync\cute_core_count()
+int: workers := cores > 1 ? cores - 1 : 1
 ```
 
 При восьми процессорах получим семь рабочих потоков. Если процессор один или число неизвестно, создадим один поток.
@@ -607,8 +607,8 @@ os\thread\cute_sync\cute_ram_size()
 Ограничим размер кеша изображений одной шестнадцатой всей оперативной памяти.
 
 ```lm2
-int: memoryMB os\thread\cute_sync\cute_ram_size()
-int: cacheMB memoryMB > 0 ? memoryMB / 16 : 0
+int: memoryMB := os\thread\cute_sync\cute_ram_size()
+int: cacheMB := memoryMB > 0 ? memoryMB / 16 : 0
 ```
 
 Если функция вернула 8192 МБ, верхняя граница равна 512 МБ. Свободной памяти может оказаться меньше.
@@ -777,7 +777,7 @@ include: "../bindings/standard.lm2"
 MoreSystemsCuteSemaphore:
     return: int
     run:
-        os\thread\cute_sync\cute_semaphore_t: slots os\thread\cute_sync\cute_semaphore_create(2)
+        os\thread\cute_sync\cute_semaphore_t: slots := os\thread\cute_sync\cute_semaphore_create(2)
         Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
         Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
         Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)

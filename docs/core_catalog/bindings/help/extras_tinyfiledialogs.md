@@ -12,7 +12,7 @@ UnknownOption:
     const: @char: name
     return: int
     run:
-        int: option ui\tinyfiledialogs\tinyfd_getGlobalInt(name)
+        int: option := ui\tinyfiledialogs\tinyfd_getGlobalInt(name)
         return: option = -1
 ```
 
@@ -223,8 +223,8 @@ ui\tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
 Save the address returned by `tinyfd_getGlobalChar` and check it before accessing the data.
 
 ```lm2
-const: @char: address ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName)
-int: hasAddress address != 0
+const: @char: address := ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -279,7 +279,7 @@ include: "../bindings/standard.lm2"
 MoreSystemsTinyfdConsoleSettings:
     return: int
     run:
-        int: original ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
+        int: original := ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
         Standard\assert(original >= 0)
         Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
         Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
@@ -1047,8 +1047,8 @@ ui\tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
 Compare the result of `tinyfd_setGlobalInt` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed ui\tinyfiledialogs\tinyfd_setGlobalInt(aIntVariableName aValue)
-int: matches observed = expected
+int: observed := ui\tinyfiledialogs\tinyfd_setGlobalInt(aIntVariableName aValue)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

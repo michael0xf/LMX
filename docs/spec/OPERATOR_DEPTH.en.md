@@ -25,33 +25,30 @@ A dot immediately followed by `(` starts this modifier rather than a decimal fra
 
 The service parameter has the declared type int. The traversal rules in this chapter belong to **standard Map profiles**. A custom handler may interpret depth differently; unless it selects that Map profile, nonnegative-depth, depth>K and frame checks are not imposed globally. In particular an admitted negative int can be passed to such a custom method. This does not authorize an arbitrary non-int service argument.
 
-Prepared infix actuals retain the order **left, depth, right**. The prefix template has **depth, right**; the suffix template has **left, depth**. Each declared side is one argument, possibly a complete group or Array:
+The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`.
 
-```lmx
-ExpressionActuals:
-    @: left
-    int: depth
-    @: right
-```
-
-This is the infix DATA transport fragment, not a complete operand template. A prefix does not declare left, and a suffix does not declare right. Missing depth stays absent. No uninitialized number is read, no universal default zero is inserted, and no separate depthPresent flag or numeric absence sentinel is introduced. Presence belongs to the prepared occurrence; an outer dynamic field named depth does not manufacture a written modifier.
+For `a .(n)op b` the order is `someLmx`, `a`, `b`, `depth := n`. Only an explicit modifier supplies the final named argument. A declared but omitted side receives `nil` afresh and remains unsupplied for `required`. A prefix use binds its operand on the right. A supplied numeric zero has its own record.
 
 An explicitly written depth expression is obtained once when demanded in its source context. The method can independently use dynamic data to choose its own default. For ordinary arithmetic the default is maximum elementwise traversal. For a whole `[op]`, reducer or DATA/TYPE/RAW consumer, absence retains that receiver's default. **Absence and explicit zero therefore remain distinct:** `A [*] B` receives whole matrices; `A .(0)[*] B` selects scalar cells and needs an actual base-product contract admitting them, otherwise it diagnoses the application.
 
-The templates retain the constant PRIORITY. Matching checks the bilateral template before the unilateral templates of separate unary operations. Grouping selects occurrences without executing them; the chosen method requests values, places or unevaluated material under its contract. A computed reference to data retains the Array's group boundary and source context when grouping resumes. A binary application has one left and one right.
+The method below requires the right operand and depth. Each use returns 2.
 
 ```lmx
 DepthProbe:
-    @: left
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    T: right
     int: depth
-    @: right
-    const: int: PRIORITY sys\priority("+")
+    required: right depth
     return: int
-    read:
+    apply:
         return: depth
 
-@: myOperator DepthProbe\read
-int: observed 10 .(1 + 1)myOperator 20
+int: x := 10
+int: both := x .(1 + 1)DepthProbe\apply 20
+int: prefix := .(2)DepthProbe\apply 20
+int: direct := DepthProbe\apply(type(x), x, 20, depth := 2)
 ```
 
 The service actual is 2. Original scalars have no missing Array axes to diagnose. This custom method reads the actual under its declared role; not every custom operand is forced into eager VALUE mapping.
@@ -60,11 +57,11 @@ The service actual is 2. Original scalars have no missing Array axes to diagnose
 ## 3. Receiver form and exact names
 
 ```lmx
-@: values `*`(A, B, depth := 0)
-@: rowProducts `[*]`(A, B, depth := 1)
+@: values := `*`(A, B, depth := 0)
+@: rowProducts := `[*]`(A, B, depth := 1)
 ```
 
-The receiver uses the key of the actual declared method and the same named depth actual. In the listing the keys include their enclosing backticks. Bare operations `*` and `[*]` have their own keys. References that depended on the old equality migrate under the [name contract](LMX_semantics.en.md#field-name-keys). The second example supplies corresponding rows for rank-two A and B. This is its declared logical-argument interface, not a positional call to the three-field operand transport. A custom method exposing that transport directly names left/depth/right.
+The built-in receiver uses its exact name and ordinary logical inputs. The second example supplies corresponding rows of rank-two A and B. A direct call of the custom `DepthProbe\apply` method passes its type first and its named depth last.
 
 Backticks retain exact identifiers. Decoration does not become part of a standard callable name, nor does quoting decode a name. There are no historical dotted aliases. Errors are copied from the actual selected base methods. A wrapper's service depth and an unrelated function's own argument have different owners; no blanket interception of every argument named depth is introduced.
 
@@ -84,17 +81,17 @@ For an iterated Array of rank K, positive d requires d≤K. The first d axes for
 After selecting a cell, the common mechanism calls the selected **base handler without re-entering the same automatic Map wrapper**. Otherwise depth would be erased by recursive remapping. Unsupported remaining Array inputs cause an ordinary admission diagnostic; they are not silently descended into. Explicit operations written inside a user's body retain their normal contracts.
 
 ```lmx
-[2][2]int: A [1 2; 3 4]
-[2][2]int: B [5 6; 7 8]
-@: cells A * B
+[2][2]int: A := [1 2; 3 4]
+[2][2]int: B := [5 6; 7 8]
+@: cells := A * B
 # [5 12; 21 32]
-@: sameCells A .(0)* B
+@: sameCells := A .(0)* B
 # [5 12; 21 32]
-@: explicitCells A .(2)* B
+@: explicitCells := A .(2)* B
 # [5 12; 21 32]
-@: rows A .(1)[*] B
+@: rows := A .(1)[*] B
 # [17 53]
-@: product A [*] B
+@: product := A [*] B
 # [19 22; 43 50]
 ```
 
@@ -114,9 +111,9 @@ Ordinary `:=` is pointwise with exact Array shapes and admitted scalar fill. `.:
 The destination is resolved once. All required pre-write RHS values and target admissions are established before stores, including overlapping permutations:
 
 ```lmx
-int: a 1
-int: b 2
-int: c 3
+int: a := 1
+int: b := 2
+int: c := 3
 (a b c) := (b c a)
 ```
 

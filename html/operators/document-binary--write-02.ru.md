@@ -42,8 +42,8 @@
   Сохраним ответ `cmp_write_map` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\cmp\cmp_write_map(ctx size)
+  int: matches := 0
+  native_bool: flag := document\binary\cmp\cmp_write_map(ctx size)
   if: flag
       matches += 1
   ```
@@ -250,8 +250,8 @@
   Сохраним ответ `cmp_write_integer` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\cmp\cmp_write_integer(ctx d)
+  int: matches := 0
+  native_bool: flag := document\binary\cmp\cmp_write_integer(ctx d)
   if: flag
       matches += 1
   ```
@@ -820,7 +820,7 @@ WriteCounter:
     @document\binary\nanopb\pb_ostream_t: stream
     return: native_bool
     run:
-        uint64_t: counter 150
+        uint64_t: counter := 150
         return: document\binary\nanopb\pb_encode_varint(stream counter)
 ```
 
@@ -1018,8 +1018,8 @@ WriteCounter:
   Сохраним ответ `cmp_write_nil` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\cmp\cmp_write_nil(ctx)
+  int: matches := 0
+  native_bool: flag := document\binary\cmp\cmp_write_nil(ctx)
   if: flag
       matches += 1
   ```
@@ -1406,19 +1406,19 @@ WriteCounter:
   MpackBinary:
       return: int
       run:
-          []char: payloadBytes "A\0B!\0"
-          const: @char: payload @payloadBytes[0]
+          []char: payloadBytes := "A\0B!\0"
+          const: @char: payload := @payloadBytes[0]
           document\binary\mpack\mpack_writer_t: writer
           document\binary\mpack\mpack_tree_t: tree
-          @char: data 0
-          size_t: bytes 0
+          @char: data := 0
+          size_t: bytes := 0
           document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
           document\binary\mpack_write_bin(@writer, payload, 4)
           Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
           document\binary\mpack_tree_init_data(@tree, data, bytes)
           document\binary\mpack_tree_parse(@tree)
           Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
-          document\binary\mpack\mpack_node_t: value document\binary\mpack_tree_root(@tree)
+          document\binary\mpack\mpack_node_t: value := document\binary\mpack_tree_root(@tree)
           Standard\assert(document\binary\mpack_node_bin_size(value) = 4)
           Standard\assert(Standard\memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
           Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
@@ -1891,7 +1891,7 @@ WriteCounter:
       return: int
       run:
           [16]uint8_t: bytes
-          document\binary\nanopb\pb_ostream_t: output document\binary\pb_ostream_from_buffer(@bytes[0], 16)
+          document\binary\nanopb\pb_ostream_t: output := document\binary\pb_ostream_from_buffer(@bytes[0], 16)
           document\binary\nanopb\pb_istream_t: input
           document\binary\nanopb\pb_wire_type_t: wire
           uint32_t: field
@@ -2639,8 +2639,8 @@ WriteCounter:
   Сверим ответ `mpack_writer_buffer_size` с контрольным значением `expected` того же типа.
 
   ```lm2
-  size_t: observed document\binary\mpack\mpack_writer_buffer_size(writer)
-  int: matches observed = expected
+  size_t: observed := document\binary\mpack\mpack_writer_buffer_size(writer)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

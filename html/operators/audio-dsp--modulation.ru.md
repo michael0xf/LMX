@@ -142,8 +142,8 @@
   Сверим ответ `ampmodem_get_delay_mod` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint: observed audio\dsp\liquid_dsp\ampmodem_get_delay_mod(_q)
-  int: matches observed = expected
+  uint: observed := audio\dsp\liquid_dsp\ampmodem_get_delay_mod(_q)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -375,8 +375,8 @@
   Измерим отклонение результата `cpfskdem_get_beta` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\cpfskdem_get_beta(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\cpfskdem_get_beta(_q)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -864,8 +864,8 @@
   Сверим ответ `freqdem_print` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\freqdem_print(_q)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\freqdem_print(_q)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1260,8 +1260,8 @@
   Сравним результат `fskframegen_getframelen` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\fskframegen_getframelen(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\fskframegen_getframelen(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1942,8 +1942,8 @@
   Сравним результат `gmskframegen_getframelen` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\gmskframegen_getframelen(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\gmskframegen_getframelen(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2507,8 +2507,8 @@
   Сохраним ответ `liquid_modem_is_psk` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  int: flag audio\dsp\liquid_dsp\liquid_modem_is_psk(_ms)
+  int: matches := 0
+  int: flag := audio\dsp\liquid_dsp\liquid_modem_is_psk(_ms)
   if: flag
       matches += 1
   ```
@@ -3502,8 +3502,8 @@
   Сравним результат `qpacketmodem_get_frame_len` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

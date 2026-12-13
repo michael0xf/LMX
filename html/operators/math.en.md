@@ -43,12 +43,12 @@ mathExample:
             L2:
                 return: c.sqrt(value)
     ---
-    @: sqrt @sqrtContext\sqrt
+    @: sqrt := @sqrtContext\sqrt
 
 SqrtExampleClient:
     return: double
     run:
-        return: mathExample\sqrt(9.0)
+        return: mathExample\@\sqrt(9.0)
         catch:
             NumericDomain:
                 return: -1.0
@@ -121,8 +121,8 @@ SqrtExampleClient:
   Measure how far the result of `struve` lies from `reference`.
 
   ```lm2
-  double: observed math\cephes\struve(v x)
-  double: difference observed - reference
+  double: observed := math\cephes\struve(v x)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -167,8 +167,8 @@ Comparison establishes the order of values; classification checks properties suc
   DirectedSpeed:
       return: double
       run:
-          double: speed 4.5
-          double: direction -1.0
+          double: speed := 4.5
+          double: direction := -1.0
           return: math\sdl\copysign(speed direction)
   ```
 
@@ -328,7 +328,7 @@ Comparison establishes the order of values; classification checks properties suc
   MissingSample:
       return: int
       run:
-          double: sample 0.0
+          double: sample := 0.0
           return: math\sdl\isnan(sample)
   ```
 
@@ -401,7 +401,7 @@ Comparison establishes the order of values; classification checks properties suc
   ValidReading:
       return: int
       run:
-          double: reading 23.5
+          double: reading := 23.5
           return: math\cephes\isfinite(reading)
   ```
 
@@ -478,7 +478,7 @@ Comparison establishes the order of values; classification checks properties suc
   FloorDistance:
       return: int
       run:
-          int: difference -7
+          int: difference := -7
           return: math\sdl\abs(difference)
   ```
 
@@ -522,7 +522,7 @@ Comparison establishes the order of values; classification checks properties suc
   DistanceFromZero:
       return: double
       run:
-          double: coordinate -2.75
+          double: coordinate := -2.75
           return: math\sdl\fabs(coordinate)
   ```
 
@@ -613,8 +613,8 @@ Comparison establishes the order of values; classification checks properties suc
   ClockHours:
       return: double
       run:
-          double: elapsed 53.5
-          double: period 24.0
+          double: elapsed := 53.5
+          double: period := 24.0
           return: math\sdl\fmod(elapsed period)
   ```
 
@@ -997,7 +997,7 @@ A point on a number line is at −17. Find its distance from the origin.
 DistanceFromOrigin:
     return: int
     run:
-        int: coordinate -17
+        int: coordinate := -17
         return: math\ea_libc\lmx_ea_abs(coordinate)
 ```
 
@@ -1032,8 +1032,8 @@ The absolute value is 17. A point at 17 has the same distance.
   Record the answer from `HasExactlyOneBitSet32` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\sdl\HasExactlyOneBitSet32(x)
+  int: matches := 0
+  native_bool: flag := math\sdl\HasExactlyOneBitSet32(x)
   if: flag
       matches += 1
   ```
@@ -1180,7 +1180,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ParcelBoxes:
       return: double
       run:
-          double: boxes 4.2
+          double: boxes := 4.2
           return: math\sdl\ceil(boxes)
   ```
 
@@ -1285,7 +1285,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   FullHours:
       return: double
       run:
-          double: hours 3.75
+          double: hours := 3.75
           return: math\sdl\floor(hours)
   ```
 
@@ -1482,7 +1482,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   NearestGrid:
       return: double
       run:
-          double: coordinate 12.7
+          double: coordinate := 12.7
           return: math\sdl\round(coordinate)
   ```
 
@@ -1589,8 +1589,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   SmallerImage:
       return: double
       run:
-          double: width 640.0
-          int: exponent -2
+          double: width := 640.0
+          int: exponent := -2
           return: math\sdl\scalbn(width exponent)
   ```
 
@@ -1687,7 +1687,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   WholeDisplacement:
       return: double
       run:
-          double: displacement -3.8
+          double: displacement := -3.8
           return: math\sdl\trunc(displacement)
   ```
 
@@ -1838,8 +1838,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   EnlargeFraction:
       return: double
       run:
-          double: fraction 0.75
-          int: shift 4
+          double: fraction := 0.75
+          int: shift := 4
           return: math\cephes\ldexp(fraction shift)
   ```
 
@@ -1899,7 +1899,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   RightAngle:
       return: double
       run:
-          double: cosine 0.0
+          double: cosine := 0.0
           return: math\sdl\acos(cosine)
   ```
 
@@ -2008,7 +2008,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ElevationAngle:
       return: double
       run:
-          double: ratio 0.5
+          double: ratio := 0.5
           return: math\sdl\asin(ratio)
   ```
 
@@ -2117,7 +2117,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Incline:
       return: double
       run:
-          double: gradient 1.0
+          double: gradient := 1.0
           return: math\sdl\atan(gradient)
   ```
 
@@ -2184,8 +2184,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   DirectionAngle:
       return: double
       run:
-          double: vertical 1.0
-          double: horizontal 1.0
+          double: vertical := 1.0
+          double: horizontal := 1.0
           return: math\sdl\atan2(vertical horizontal)
   ```
 
@@ -2347,8 +2347,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Project an eight-metre ray inclined at 60° onto the horizontal axis. Supply the angle in radians.
 
   ```lm2
-  double: angle 1.0471975512
-  double: metres 8.0 * math\sdl\cos(angle)
+  double: angle := 1.0471975512
+  double: metres := 8.0 * math\sdl\cos(angle)
   ```
 
   The cosine is 0.5, so the projection is four metres.
@@ -2760,7 +2760,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   GroundDistance:
       return: double
       run:
-          double: degrees 60.0
+          double: degrees := 60.0
           return: math\cephes\cosdg(degrees) * 8.0
   ```
 
@@ -2855,8 +2855,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ScreenDiagonal:
       return: double
       run:
-          double: width 12.0
-          double: height 5.0
+          double: width := 12.0
+          double: height := 5.0
           return: math\cephes\hypot(width height)
   ```
 
@@ -2887,9 +2887,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   QuarterTurn:
       return: double
       run:
-          double: degrees 90.0
-          double: minutes 0.0
-          double: seconds 0.0
+          double: degrees := 90.0
+          double: minutes := 0.0
+          double: seconds := 0.0
           return: math\cephes\radian(degrees minutes seconds)
   ```
 
@@ -2936,7 +2936,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   LadderHeight:
       return: double
       run:
-          double: degrees 30.0
+          double: degrees := 30.0
           return: math\cephes\sindg(degrees) * 6.0
   ```
 
@@ -2999,7 +2999,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   RampRise:
       return: double
       run:
-          double: degrees 45.0
+          double: degrees := 45.0
           return: math\cephes\tandg(degrees) * 3.0
   ```
 
@@ -3061,7 +3061,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   RemainingShare:
       return: double
       run:
-          double: exponent -1.0
+          double: exponent := -1.0
           return: math\sdl\exp(exponent)
   ```
 
@@ -3174,7 +3174,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   DoublingInterval:
       return: double
       run:
-          double: ratio 2.0
+          double: ratio := 2.0
           return: math\sdl\log(ratio)
   ```
 
@@ -3376,8 +3376,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   CompoundGrowth:
       return: double
       run:
-          double: factor 1.5
-          double: periods 2.0
+          double: factor := 1.5
+          double: periods := 2.0
           return: math\sdl\pow(factor periods)
   ```
 
@@ -3696,8 +3696,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   UniformWeight:
       return: double
       run:
-          double: first 1.0
-          double: second 1.0
+          double: first := 1.0
+          double: second := 1.0
           return: math\cephes\beta(first second)
   ```
 
@@ -3728,7 +3728,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   CubeEdge:
       return: double
       run:
-          double: volume 125.0
+          double: volume := 125.0
           return: math\cephes\cbrt(volume)
   ```
 
@@ -3815,7 +3815,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   KilometreInMetres:
       return: double
       run:
-          double: exponent 3.0
+          double: exponent := 3.0
           return: math\cephes\exp10(exponent)
   ```
 
@@ -3846,7 +3846,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ColorCount:
       return: double
       run:
-          double: bits 8.0
+          double: bits := 8.0
           return: math\cephes\exp2(bits)
   ```
 
@@ -3909,7 +3909,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Permutations:
       return: double
       run:
-          double: argument 6.0
+          double: argument := 6.0
           return: math\cephes\gamma(argument)
   ```
 
@@ -3935,8 +3935,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   CephesGammaFactorial:
       return: int
       run:
-          double: orders math\gamma(6.0)
-          double: half math\gamma(0.5)
+          double: orders := math\gamma(6.0)
+          double: half := math\gamma(0.5)
           Standard\assert(orders = 120.0)
           Standard\assert(math\fabs(half - math\sqrt(3.14159265358979323846)) < 1e-12)
           Standard\puts("permutations of five tasks = 120")
@@ -4151,7 +4151,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   CephesBesselRadialNode:
       return: int
       run:
-          double: node 2.4048255576957728
+          double: node := 2.4048255576957728
           Standard\assert(math\j0(0.0) = 1.0)
           Standard\assert(math\fabs(math\j0(node)) < 1e-12)
           Standard\assert(math\j0(2.0) > 0.0)
@@ -4357,7 +4357,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ScaleOrders:
       return: double
       run:
-          double: ratio 10000.0
+          double: ratio := 10000.0
           return: math\cephes\log10(ratio)
   ```
 
@@ -4399,9 +4399,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   CephesSmallRelativeChange:
       return: int
       run:
-          double: relativeChange 1e-12
-          double: logarithmicChange math\log1p(relativeChange)
-          double: recovered math\expm1(logarithmicChange)
+          double: relativeChange := 1e-12
+          double: logarithmicChange := math\log1p(relativeChange)
+          double: recovered := math\expm1(logarithmicChange)
           Standard\assert(logarithmicChange > 0.0)
           Standard\assert(math\fabs(recovered - relativeChange) < 1e-27)
           Standard\puts("relative change recovered = 1e-12")
@@ -4429,7 +4429,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ChoiceBits:
       return: double
       run:
-          double: choices 32.0
+          double: choices := 32.0
           return: math\cephes\log2(choices)
   ```
 
@@ -4492,8 +4492,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   GridCells:
       return: double
       run:
-          double: side 8.0
-          int: dimensions 3
+          double: side := 8.0
+          int: dimensions := 3
           return: math\cephes\powi(side dimensions)
   ```
 
@@ -4540,7 +4540,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   SquareSide:
       return: double
       run:
-          double: area 144.0
+          double: area := 144.0
           return: math\cephes\sqrt(area)
   ```
 
@@ -4643,8 +4643,8 @@ A square has area 81. Take the square root to get the side length and then calcu
 SquarePerimeter:
     return: double
     run:
-        double: area 81.0
-        double: side math\sdl\sqrt(area)
+        double: area := 81.0
+        double: side := math\sdl\sqrt(area)
         return: side * 4.0
 ```
 
@@ -4665,8 +4665,8 @@ Find the probability below the centre of a standard normal distribution. At the 
 NormalMidpoint:
     return: double
     run:
-        double: offset 0.0
-        double: errorFunction math\cephes\erf(offset)
+        double: offset := 0.0
+        double: errorFunction := math\cephes\erf(offset)
         return: (errorFunction + 1.0) / 2.0
 ```
 
@@ -4709,8 +4709,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Measure how far the result of `cabs` lies from `reference`.
 
   ```lm2
-  double: observed math\cephes\cabs(z)
-  double: difference observed - reference
+  double: observed := math\cephes\cabs(z)
+  double: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -5132,9 +5132,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Evaluate x² + 2x + 3 at x = 4. The array at coefficients holds 2 and 3. The leading coefficient 1 is implicit.
 
   ```lm2
-  double: x 4.0
-  int: degree 2
-  double: value math\cephes\p1evl(x coefficients degree)
+  double: x := 4.0
+  int: degree := 2
+  double: value := math\cephes\p1evl(x coefficients degree)
   ```
 
   The result is 16 + 8 + 3 = 27.
@@ -5175,8 +5175,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   CalibrationPolynomial:
       return: int
       run:
-          [3]double: coefficients [2.0, -3.0, 5.0]
-          double: measurement math\polevl(3.0 @coefficients[0] 2)
+          [3]double: coefficients := [2.0, -3.0, 5.0]
+          double: measurement := math\polevl(3.0 @coefficients[0] 2)
           Standard\assert(measurement = 14.0)
           Standard\puts("calibrated = 14")
           return: 0
@@ -5223,8 +5223,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   CephesBinomialInspection:
       return: int
       run:
-          double: accepted math\bdtr(1 10 0.1)
-          double: rejected math\bdtrc(1 10 0.1)
+          double: accepted := math\bdtr(1 10 0.1)
+          double: rejected := math\bdtrc(1 10 0.1)
           Standard\assert(math\fabs(accepted - 0.7360989291) < 1e-12)
           Standard\assert(math\fabs(accepted + rejected - 1.0) < 1e-12)
           Standard\puts("accept = 0.7360989291; reject = 0.2639010709")
@@ -5524,7 +5524,7 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   BelowAverage:
       return: double
       run:
-          double: deviations 0.0
+          double: deviations := 0.0
           return: math\cephes\ndtr(deviations)
   ```
 
@@ -5550,8 +5550,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   CephesNormalTolerance:
       return: int
       run:
-          double: sigma 0.5
-          double: probability math\ndtr(1.0 / sigma) - math\ndtr(-1.0 / sigma)
+          double: sigma := 0.5
+          double: probability := math\ndtr(1.0 / sigma) - math\ndtr(-1.0 / sigma)
           Standard\assert(math\fabs(probability - 0.9544997361036416) < 1e-12)
           Standard\puts("within tolerance = 95.45%")
           return: 0
@@ -5578,7 +5578,7 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   MedianPosition:
       return: double
       run:
-          double: probability 0.5
+          double: probability := 0.5
           return: math\cephes\ndtri(probability)
   ```
 
@@ -5604,8 +5604,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   CephesNormalQuantile:
       return: int
       run:
-          double: z math\ndtri(0.95)
-          double: cutoff 100.0 + 15.0 * z
+          double: z := math\ndtri(0.95)
+          double: cutoff := 100.0 + 15.0 * z
           Standard\assert(math\fabs(cutoff - 124.67280440427209) < 1e-10)
           Standard\assert(math\fabs(math\ndtr(z) - 0.95) < 1e-12)
           Standard\puts("95th percentile = 124.673")
@@ -5660,8 +5660,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   CephesPoissonCapacity:
       return: int
       run:
-          double: overload math\pdtrc(4 2.0)
-          double: withinCapacity math\pdtr(4 2.0)
+          double: overload := math\pdtrc(4 2.0)
+          double: withinCapacity := math\pdtr(4 2.0)
           Standard\assert(math\fabs(overload - 0.05265301734371116) < 1e-12)
           Standard\assert(math\fabs(overload + withinCapacity - 1.0) < 1e-12)
           Standard\puts("overload probability = 0.0526530173")
@@ -5872,8 +5872,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Measure how far the result of `stb_perlin_turbulence_noise3` lies from `reference`.
 
   ```lm2
-  float: observed math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
-  float: difference observed - reference
+  float: observed := math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -5905,8 +5905,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Compare the result of `mtherr` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed math\cephes\mtherr(name code)
-  int: matches observed = expected
+  int: observed := math\cephes\mtherr(name code)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

@@ -71,8 +71,8 @@ net\mqtt\coremqtt\MQTTPropAdd_AuthData(input_pPropertyBuilder input_authData inp
 Call `MQTTPropAdd_AuthData` once and compare the status with the one expected for this case.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder authData authDataLength pOptionalMqttPacketType)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder authData authDataLength pOptionalMqttPacketType)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -222,8 +222,8 @@ net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(input_pPropertyBuilder input_maxPack
 Call `MQTTPropAdd_MaxPacketSize` once and compare the status with the one expected for this case.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder maxPacketSize pOptionalMqttPacketType)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder maxPacketSize pOptionalMqttPacketType)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1537,8 +1537,8 @@ net\mqtt\coremqtt\MQTTPropertyBuilder_Init(input_pPropertyBuilder input_buffer i
 Call `MQTTPropertyBuilder_Init` once and compare the status with the one expected for this case.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder buffer length)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder buffer length)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1649,8 +1649,8 @@ net\mqtt\coremqtt\MQTT_CancelCallback(input_pContext input_packetId)
 Call `MQTT_CancelCallback` once and compare the status with the one expected for this case.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_CancelCallback(pContext packetId)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_CancelCallback(pContext packetId)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1693,8 +1693,8 @@ net\mqtt\coremqtt\MQTT_CheckConnectStatus(input_pContext)
 Call `MQTT_CheckConnectStatus` once and compare the status with the one expected for this case.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_CheckConnectStatus(pContext)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_CheckConnectStatus(pContext)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2061,8 +2061,8 @@ net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(input_pDisconnectProperties input
 Call `MQTT_GetDisconnectPacketSize` once and compare the status with the one expected for this case.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties pRemainingLength pPacketSize maxPacketSize pReasonCode)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties pRemainingLength pPacketSize maxPacketSize pReasonCode)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2277,8 +2277,8 @@ net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(input_pPacketSize)
 Call `MQTT_GetPingreqPacketSize` once and compare the status with the one expected for this case.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2325,8 +2325,8 @@ net\mqtt\coremqtt\MQTT_GetPublishPacketSize(input_pPublishInfo input_pPublishPro
 Call `MQTT_GetPublishPacketSize` once and compare the status with the one expected for this case.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo pPublishProperties pRemainingLength pPacketSize maxPacketSize)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo pPublishProperties pRemainingLength pPacketSize maxPacketSize)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2547,8 +2547,8 @@ net\mqtt\coremqtt\MQTT_InitConnect(input_pConnectProperties)
 Call `MQTT_InitConnect` once and compare the status with the one expected for this case.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_InitConnect(pConnectProperties)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_InitConnect(pConnectProperties)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2722,7 +2722,7 @@ include: "../bindings/extensions/control_extra_coremqtt.lm2"
 MoreSystemsMqttTopicFilter:
     return: int
     run:
-        native_bool: matches 0
+        native_bool: matches := 0
         Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
         Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
         Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
@@ -3825,8 +3825,8 @@ net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(input_pPropertyBuilder)
 Call `MQTT_ValidatePublishAckProperties` once and compare the status with the one expected for this case.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3972,8 +3972,8 @@ net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(input_pPropertyBuilder)
 Call `MQTT_ValidateUnsubscribeProperties` once and compare the status with the one expected for this case.
 
 ```lm2
-net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder)
-int: matched observed = expectedStatus
+net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.

@@ -15,13 +15,13 @@ There is no shared sender-clock ordering, exactly-once delivery, or automatic ro
 ```lmx
 CounterMessage:
     int: delta
-    int: total 0
+    int: total := 0
     return: int
     add:
-        node\total += delta
+        node\int\total += delta
         return: read()
     read:
-        return: node\total
+        return: node\int\total
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.

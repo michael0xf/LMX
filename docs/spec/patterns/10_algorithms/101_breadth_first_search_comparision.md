@@ -37,12 +37,12 @@ O(V+E) времени в худшем случае, O(V) дополнитель�
 
 ```lmx
 BfsState:
-    @: graph 0
-    @: distance 0
-    @: queue 0
-    int: head 0
-    int: tail 1
-    int: nextDistance 0
+    @: graph := 0
+    @: distance := 0
+    @: queue := 0
+    int: head := 0
+    int: tail := 1
+    int: nextDistance := 0
 
 BreadthFirst:
     @: graph
@@ -51,17 +51,17 @@ BreadthFirst:
     return: @
     run:
         throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws) ReceiverIndex
-        int: n length(graph)
-        @: state (@: graph 0; @: distance 0; @: queue 0; int: head 0; int: tail 1; int: nextDistance 0)
-        state\graph := graph
-        state\distance := AlgorithmArray\make([]int, n, (-1 record))
+        int: n := length(graph)
+        @: state := (@: graph := 0; @: distance := 0; @: queue := 0; int: head := 0; int: tail := 1; int: nextDistance := 0)
+        state\@\graph := graph
+        state\@\distance := AlgorithmArray\make([]int, n, (-1 record))
         if: n = 0
-            return: state\distance
-        state\queue := FxSeqAllocate\make([]int, n)
-        state\queue[0] := start
-        state\distance[start] := 0
+            return: state\@\distance
+        state\@\queue := FxSeqAllocate\make([]int, n)
+        state\@\queue[0] := start
+        state\@\distance[start] := 0
         FxApply\apply(traverse, FxOne\make(state))
-        return: state\distance
+        return: state\@\distance
 
 BfsDiscover:
     @: state
@@ -70,9 +70,9 @@ BfsDiscover:
     return: int
     run:
         throws: ReceiverIndex
-        if: state\distance[vertex] = -1
-            state\distance[vertex] := state\nextDistance
-            state\queue[tail] := vertex
+        if: state\@\distance[vertex] = -1
+            state\@\distance[vertex] := state\int\nextDistance
+            state\@\queue[tail] := vertex
             tail += 1
         return: tail
 ```
@@ -88,11 +88,11 @@ BfsProcedural:
     run:
         throws: copy(@BfsDiscover\run\throws)
         while: state\head < state\tail
-            int: vertex state\queue[state\head]
+            int: vertex := state\queue[state\head]
             state\head += 1
             state\nextDistance := state\distance[vertex] + 1
-            @: row state\graph[vertex]
-            int: i 0
+            @: row := state\graph[vertex]
+            int: i := 0
             while: i < length(row)
                 state\tail := BfsDiscover\run(state, state\tail, row[i])
                 i += 1
@@ -112,7 +112,7 @@ BfsVisit:
         throws: copy(@foldl\throws) copy(@partial\throws) Stop ReceiverIndex
         if: state\head = state\tail
             throw: Stop()
-        int: vertex state\queue[state\head]
+        int: vertex := state\queue[state\head]
         state\head += 1
         state\nextDistance := state\distance[vertex] + 1
         state\tail := \foldl(state\graph[vertex], (state\tail record), partial(@BfsDiscover\run, (state)))

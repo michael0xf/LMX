@@ -111,8 +111,8 @@ Form controls store values, selection state and availability. Input, select, tex
   Call `dom_html_form_element_get_length` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_form_element_get_length(ele len)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_form_element_get_length(ele len)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1084,8 +1084,8 @@ Form controls store values, selection state and availability. Input, select, tex
   Call `dom_html_input_element_set_size` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_input_element_set_size(input size)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_input_element_set_size(input size)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1984,8 +1984,8 @@ Form controls store values, selection state and availability. Input, select, tex
   Call `dom_html_select_element_set_size` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_select_element_set_size(ele size)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_select_element_set_size(ele size)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2225,8 +2225,8 @@ Form controls store values, selection state and availability. Input, select, tex
   Call `dom_html_text_area_element_get_rows` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2587,8 +2587,8 @@ Form controls store values, selection state and availability. Input, select, tex
   Call `dom_html_label_element_get_form` once and compare the status with the one expected for this case.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_label_element_get_form(ele form)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_label_element_get_form(ele form)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.

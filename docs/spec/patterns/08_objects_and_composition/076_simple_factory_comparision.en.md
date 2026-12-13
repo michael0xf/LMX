@@ -14,10 +14,10 @@ kind is limited to 0 and 1; other kind values use the second variant in this fix
 
 ```lmx
 Small:
-    int: cost 5
+    int: cost := 5
 
 Large:
-    int: cost 9
+    int: cost := 9
 
 Factory:
     int: kind
@@ -30,9 +30,9 @@ Factory:
 Demo:
     return: int
     run:
-        @: a Factory\create(kind := 0)
-        @: b Factory\create(kind := 1)
-        return: a\cost + b\cost
+        @: a := Factory\create(kind := 0)
+        @: b := Factory\create(kind := 1)
+        return: a\int\cost + b\int\cost
 ```
 
 Call `Demo\run()`. An explicit group assembles the copy fields into one new product. The product has no method, so the grouping container's separate slots do not create ambiguity about state ownership.

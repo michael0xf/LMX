@@ -275,8 +275,8 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   How much space does a hexadecimal display of `crypto_stream_chacha20_ietf_keybytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -1285,8 +1285,8 @@ Stream operations produce keystream bytes or apply them to data with XOR.
   How much space does a hexadecimal display of `crypto_stream_salsa208_keybytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_stream_salsa208_keybytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_stream_salsa208_keybytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -1594,8 +1594,8 @@ This family transforms addresses with a selected key; variants differ in input f
   How much space does a hexadecimal display of `crypto_ipcrypt_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_ipcrypt_bytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_ipcrypt_bytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -2015,8 +2015,8 @@ Functions produce a byte stream or combine it with a message using XOR.
   How much space does a hexadecimal display of `crypto_stream_keybytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_stream_keybytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_stream_keybytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -2528,9 +2528,9 @@ The mode defines block processing, the IV and state between message chunks.
   Run the AES self-test quietly.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_aes_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_aes_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -3136,8 +3136,8 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   Compare the result of `mbedtls_cipher_info_has_variable_iv_size` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
-  int: matches observed = expected
+  int: observed := crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3429,9 +3429,9 @@ After key setup, the selected mode processes message blocks.
   Run the CAMELLIA self-test quietly.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_camellia_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_camellia_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -3813,8 +3813,8 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   Compare the result of `mbedtls_cipher_get_iv_size` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed crypto\mbedtls\mbedtls_cipher_get_iv_size(ctx)
-  int: matches observed = expected
+  int: observed := crypto\mbedtls\mbedtls_cipher_get_iv_size(ctx)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5925,9 +5925,9 @@ This family contains key setup, key-property checks and block processing.
   Run the DES self-test quietly.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_des_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_des_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -6049,8 +6049,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Check whether `mbedtls_oid_get_cipher_alg` succeeded.
 
   ```lm2
-  int: status crypto\mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
-  int: succeeded status = 0
+  int: status := crypto\mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

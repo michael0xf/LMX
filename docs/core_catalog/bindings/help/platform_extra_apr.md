@@ -5991,8 +5991,8 @@ text\apr\fnmatch_test(input_pattern)
 Compare the result of `fnmatch_test` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed text\apr\fnmatch_test(pattern)
-int: matches observed = expected
+int: observed := text\apr\fnmatch_test(pattern)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6036,8 +6036,8 @@ os\apr\generate_random_bytes(input_buf input_length)
 Call `generate_random_bytes` once and compare the status with the one expected for this case.
 
 ```lm2
-os\apr\apr_status_t: observed os\apr\generate_random_bytes(buf length)
-int: matched observed = expectedStatus
+os\apr\apr_status_t: observed := os\apr\generate_random_bytes(buf length)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -6304,8 +6304,8 @@ os\apr\gid_compare(input_left input_right)
 Call `gid_compare` once and compare the status with the one expected for this case.
 
 ```lm2
-os\apr\apr_status_t: observed os\apr\gid_compare(left right)
-int: matched observed = expectedStatus
+os\apr\apr_status_t: observed := os\apr\gid_compare(left right)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -6497,8 +6497,8 @@ os\thread\apr\global_mutex_destroy(input_mutex)
 Call `global_mutex_destroy` once and compare the status with the one expected for this case.
 
 ```lm2
-os\thread\apr\apr_status_t: observed os\thread\apr\global_mutex_destroy(mutex)
-int: matched observed = expectedStatus
+os\thread\apr\apr_status_t: observed := os\thread\apr\global_mutex_destroy(mutex)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -6637,8 +6637,8 @@ os\thread\apr\global_mutex_name(input_mutex)
 Save the address returned by `global_mutex_name` and check it before accessing the data.
 
 ```lm2
-const: @char: address os\thread\apr\global_mutex_name(mutex)
-int: hasAddress address != 0
+const: @char: address := os\thread\apr\global_mutex_name(mutex)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7413,14 +7413,14 @@ MoreSystemsAprHashPool:
     return: int
     run:
         Standard\assert(os\apr\initialize() = AprNative\APR_SUCCESS())
-        @os\memory\apr\apr_pool_t: pool 0
+        @os\memory\apr\apr_pool_t: pool := 0
         Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
-        @seq\apr\apr_hash_t: settings seq\apr\hash_make(pool)
+        @seq\apr\apr_hash_t: settings := seq\apr\hash_make(pool)
         Standard\assert(settings != 0)
         seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
         seq\apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
         Standard\assert(seq\apr\hash_count(settings) = 2)
-        @char: port seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
+        @char: port := seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
         Standard\assert(port != 0 && Standard\strcmp(port "8080") = 0)
         seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
         Standard\assert(seq\apr\hash_count(settings) = 1 && seq\apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)
@@ -7599,8 +7599,8 @@ text\apr\itoa(input_p input_n)
 Save the address returned by `itoa` and check it before accessing the data.
 
 ```lm2
-@char: address text\apr\itoa(p n)
-int: hasAddress address != 0
+@char: address := text\apr\itoa(p n)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7848,8 +7848,8 @@ net\apr\mcast_loopback(input_sock input_opt)
 Call `mcast_loopback` once and compare the status with the one expected for this case.
 
 ```lm2
-net\apr\apr_status_t: observed net\apr\mcast_loopback(sock opt)
-int: matched observed = expectedStatus
+net\apr\apr_status_t: observed := net\apr\mcast_loopback(sock opt)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -8585,8 +8585,8 @@ os\apr\os_proc_mutex_get(input_ospmutex input_pmutex)
 Call `os_proc_mutex_get` once and compare the status with the one expected for this case.
 
 ```lm2
-os\apr\apr_status_t: observed os\apr\os_proc_mutex_get(ospmutex pmutex)
-int: matched observed = expectedStatus
+os\apr\apr_status_t: observed := os\apr\os_proc_mutex_get(ospmutex pmutex)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -8977,8 +8977,8 @@ os\apr\os_thread_equal(input_tid1 input_tid2)
 Compare the result of `os_thread_equal` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed os\apr\os_thread_equal(tid1 tid2)
-int: matches observed = expected
+int: observed := os\apr\os_thread_equal(tid1 tid2)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -10194,8 +10194,8 @@ text\apr\pescape_urlencoded(input_p input_str)
 Save the address returned by `pescape_urlencoded` and check it before accessing the data.
 
 ```lm2
-const: @char: address text\apr\pescape_urlencoded(p str)
-int: hasAddress address != 0
+const: @char: address := text\apr\pescape_urlencoded(p str)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -10550,8 +10550,8 @@ net\event\apr\pollcb_wakeup(input_pollcb)
 Call `pollcb_wakeup` once and compare the status with the one expected for this case.
 
 ```lm2
-net\event\apr\apr_status_t: observed net\event\apr\pollcb_wakeup(pollcb)
-int: matched observed = expectedStatus
+net\event\apr\apr_status_t: observed := net\event\apr\pollcb_wakeup(pollcb)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -14463,8 +14463,8 @@ os\thread\apr\setup_signal_thread()
 Call `setup_signal_thread` once and compare the status with the one expected for this case.
 
 ```lm2
-os\thread\apr\apr_status_t: observed os\thread\apr\setup_signal_thread()
-int: matched observed = expectedStatus
+os\thread\apr\apr_status_t: observed := os\thread\apr\setup_signal_thread()
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -14956,8 +14956,8 @@ os\thread\apr\signal_description_get(input_signum)
 Save the address returned by `signal_description_get` and check it before accessing the data.
 
 ```lm2
-const: @char: address os\thread\apr\signal_description_get(signum)
-int: hasAddress address != 0
+const: @char: address := os\thread\apr\signal_description_get(signum)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -16123,8 +16123,8 @@ os\apr\skiplist_size(input_sl)
 Compare the result of `skiplist_size` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured os\apr\skiplist_size(sl)
-int: atLeast16 measured >= 16
+size_t: measured := os\apr\skiplist_size(sl)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -16416,8 +16416,8 @@ net\apr\sockaddr_is_wildcard(input_addr)
 Record the answer from `sockaddr_is_wildcard` and count true results.
 
 ```lm2
-int: matches 0
-int: flag net\apr\sockaddr_is_wildcard(addr)
+int: matches := 0
+int: flag := net\apr\sockaddr_is_wildcard(addr)
 if: flag
     matches += 1
 ```
@@ -19387,8 +19387,8 @@ os\thread\apr\thread_once(input_control input_func)
 Call `thread_once` once and compare the status with the one expected for this case.
 
 ```lm2
-os\thread\apr\apr_status_t: observed os\thread\apr\thread_once(control func)
-int: matched observed = expectedStatus
+os\thread\apr\apr_status_t: observed := os\thread\apr\thread_once(control func)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -19959,8 +19959,8 @@ os\thread\apr\threadattr_guardsize_set(input_attr input_guardsize)
 Call `threadattr_guardsize_set` once and compare the status with the one expected for this case.
 
 ```lm2
-os\thread\apr\apr_status_t: observed os\thread\apr\threadattr_guardsize_set(attr guardsize)
-int: matched observed = expectedStatus
+os\thread\apr\apr_status_t: observed := os\thread\apr\threadattr_guardsize_set(attr guardsize)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -20924,8 +20924,8 @@ os\apr\version_string()
 Save the address returned by `version_string` and check it before accessing the data.
 
 ```lm2
-const: @char: address os\apr\version_string()
-int: hasAddress address != 0
+const: @char: address := os\apr\version_string()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

@@ -10,7 +10,8 @@ System methods access LMX’s own representation: types, headers, storage and th
 
 | Method | Result |
 | --- | --- |
-| `sys\typeof(S)` | A TypeRef to the canonical system description of S's actual type. |
+| `type(x)` | The declared type of variable `x` as an `lmx` value. |
+| `type@(p)` | The final target type after following the entire pointer chain. A null pointer yields `nil`. |
 | `sys\descriptor(S)` | For an ordinary Structure or Array, addresses of the header fields `parent`, `length` and `storage`. For a canonical type description, that type object itself. |
 | `sys\storage(S)` | A pointer to element storage. |
 | `sys\capacity(S)` | A dynamic Array's capacity. |
@@ -19,10 +20,10 @@ System methods access LMX’s own representation: types, headers, storage and th
 Without an argument, `descriptor`, `storage`, `capacity` and `native` select the current call's DATA. A fixed Array has an immutable size and no capacity.
 
 ```lmx
-[]int: obj [1 2 3]
-@: savedType sys\typeof(obj)
-@: valueFields sys\descriptor(obj)
-@: typeInfo sys\descriptor(savedType)
+[]int: obj := [1 2 3]
+lmx: savedType := type(obj)
+@: valueFields := sys\descriptor(obj)
+@: typeInfo := sys\descriptor(savedType)
 ```
 
 `valueFields` contains live addresses of `obj`'s three header fields. `savedType` and `typeInfo` refer to the same immutable type description.
@@ -53,8 +54,8 @@ A missing or ambiguous occurrence makes two-argument `indexof` fail. In the thre
 | `sys\priority(name)` | The ready precedence of an available operation selected by the bytes of string name. |
 
 ```lmx
-[]char: spelling sys\name(userField)
-int: additionPriority sys\priority("+")
+[]char: spelling := sys\name(userField)
+int: additionPriority := sys\priority("+")
 ```
 
 The first query returns the bytes of `userField`; reading its spelling requires no declaration of that field. The second reads ordinary addition's precedence. Both queries use existing descriptions.

@@ -48,17 +48,17 @@ Example:
     return: @
     run:
         throws: copy(@sys\resize\throws) copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []@: out []
-        int: empty 0
-        int: begin 0
-        int: i 0
+        []@: out := []
+        int: empty := 0
+        int: begin := 0
+        int: i := 0
         while: 1
             if: i = length(text) || text[i] = ','
                 if: i = begin
                     empty += 1
-                []char: part []
+                []char: part := []
                 sys\resize(part, i - begin)
-                int: j 0
+                int: j := 0
                 while: j < length(part)
                     part[j] := text[begin + j]
                     j += 1
@@ -86,7 +86,7 @@ Example:
     return: @
     run:
         throws: copy(@byteText\throws) copy(@split\throws) copy(@count\throws)
-        @: fields split(byteText(text), ",")
+        @: fields := split(byteText(text), ",")
         return: (fields; length(fields) = columns; count(fields, @Empty\test))
 ```
 

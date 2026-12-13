@@ -303,12 +303,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
   MoreSystemsAudioBufferLoop:
       return: int
       run:
-          []short: samples [10 20 30 40]
+          []short: samples := [10 20 30 40]
           [6]short: output
           audio\miniaudio\ma_audio_buffer_ref: buffer
           Standard\assert(audio\miniaudio\ma_audio_buffer_ref_init(MiniaudioNative\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\MA_SUCCESS())
           Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\MA_TRUE()) = 6)
-          int: i 0
+          int: i := 0
           while: i < 6
               Standard\assert(output[i] = samples[i % 4])
               i += 1
@@ -838,8 +838,8 @@ A data source exposes PCM through a common read and seek interface. An audio buf
   TenMilliseconds:
       return: audio\miniaudio\ma_uint32
       run:
-          audio\miniaudio\ma_uint32: duration 10
-          audio\miniaudio\ma_uint32: rate 48000
+          audio\miniaudio\ma_uint32: duration := 10
+          audio\miniaudio\ma_uint32: rate := 48000
           return: audio\miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(duration rate)
   ```
 
@@ -1621,7 +1621,7 @@ A data source exposes PCM through a common read and seek interface. An audio buf
       @audio\miniaudio\ma_rb: ring
       return: size_t
       run:
-          size_t: blockBytes audio\miniaudio\ma_rb_get_subbuffer_size(ring)
+          size_t: blockBytes := audio\miniaudio\ma_rb_get_subbuffer_size(ring)
           return: blockBytes * 4
   ```
 

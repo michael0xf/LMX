@@ -518,8 +518,8 @@ net\event\libevent\bufferevent_get_input(input_bufev)
 Сохраним адрес, возвращённый `bufferevent_get_input`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\event\libevent\struct_evbuffer: address net\event\libevent\bufferevent_get_input(bufev)
-int: hasAddress address != 0
+@net\event\libevent\struct_evbuffer: address := net\event\libevent\bufferevent_get_input(bufev)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3733,8 +3733,8 @@ net\event\libevent\evbuffer_get_contiguous_space(input_buf)
 Сверим ответ `evbuffer_get_contiguous_space` с контрольным значением `expected` того же типа.
 
 ```lm2
-size_t: observed net\event\libevent\evbuffer_get_contiguous_space(buf)
-int: matches observed = expected
+size_t: observed := net\event\libevent\evbuffer_get_contiguous_space(buf)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3857,13 +3857,13 @@ include: "../bindings/extensions/network_extra_libevent.lm2"
 MoreSystemsEventSplitLines:
     return: int
     run:
-        @net\event\libevent\struct_evbuffer: buffer net\event\libevent\evbuffer_new()
+        @net\event\libevent\struct_evbuffer: buffer := net\event\libevent\evbuffer_new()
         Standard\assert(buffer != 0)
         Standard\assert(net\event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
-        size_t: length 0
+        size_t: length := 0
         Standard\assert(net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
         Standard\assert(net\event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
-        @char: line net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+        @char: line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
         Standard\assert(line != 0 && length = 5 && Standard\strcmp(line "alpha") = 0)
         Standard\free(line)
         line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
@@ -4803,8 +4803,8 @@ net\event\libevent\evconnlistener_enable(input_lev)
 Сверим ответ `evconnlistener_enable` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\event\libevent\evconnlistener_enable(lev)
-int: matches observed = expected
+int: observed := net\event\libevent\evconnlistener_enable(lev)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4946,8 +4946,8 @@ net\event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags 
 Сохраним адрес, возвращённый `evconnlistener_new`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\event\libevent\struct_evconnlistener: address net\event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
-int: hasAddress address != 0
+@net\event\libevent\struct_evconnlistener: address := net\event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5290,8 +5290,8 @@ net\event\libevent\evdns_base_count_nameservers(input_base)
 Сравним результат `evdns_base_count_nameservers` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured net\event\libevent\evdns_base_count_nameservers(base)
-int: atLeast16 measured >= 16
+int: measured := net\event\libevent\evdns_base_count_nameservers(base)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -7112,8 +7112,8 @@ net\event\libevent\evdns_server_request_drop(input_req)
 Сверим ответ `evdns_server_request_drop` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\event\libevent\evdns_server_request_drop(req)
-int: matches observed = expected
+int: observed := net\event\libevent\evdns_server_request_drop(req)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -8036,8 +8036,8 @@ net\event\libevent\base_get_num_events(input_arg1 input_arg2)
 Сравним результат `base_get_num_events` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured net\event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
-int: atLeast16 measured >= 16
+int: measured := net\event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -9723,8 +9723,8 @@ net\event\libevent\get_version()
 Сохраним адрес, возвращённый `get_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address net\event\libevent\get_version()
-int: hasAddress address != 0
+const: @char: address := net\event\libevent\get_version()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -10332,8 +10332,8 @@ net\event\libevent\remove_timer(input_ev)
 Проверим, успешно ли завершился вызов `remove_timer`.
 
 ```lm2
-int: status net\event\libevent\remove_timer(ev)
-int: succeeded status = 0
+int: status := net\event\libevent\remove_timer(ev)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -12801,8 +12801,8 @@ net\event\libevent\evhttp_request_is_owned(input_req)
 Сохраним ответ `evhttp_request_is_owned` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-int: flag net\event\libevent\evhttp_request_is_owned(req)
+int: matches := 0
+int: flag := net\event\libevent\evhttp_request_is_owned(req)
 if: flag
     matches += 1
 ```
@@ -14734,8 +14734,8 @@ net\event\libevent\evrpc_hook_get_connection(input_ctx)
 Сохраним адрес, возвращённый `evrpc_hook_get_connection`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\event\libevent\struct_evhttp_connection: address net\event\libevent\evrpc_hook_get_connection(ctx)
-int: hasAddress address != 0
+@net\event\libevent\struct_evhttp_connection: address := net\event\libevent\evrpc_hook_get_connection(ctx)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -14778,8 +14778,8 @@ net\event\libevent\evrpc_init(input_server)
 Сохраним адрес, возвращённый `evrpc_init`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\event\libevent\struct_evrpc_base: address net\event\libevent\evrpc_init(server)
-int: hasAddress address != 0
+@net\event\libevent\struct_evrpc_base: address := net\event\libevent\evrpc_init(server)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -14829,8 +14829,8 @@ net\event\libevent\evrpc_make_request(input_ctx)
 Проверим, успешно ли завершился вызов `evrpc_make_request`.
 
 ```lm2
-int: status net\event\libevent\evrpc_make_request(ctx)
-int: succeeded status = 0
+int: status := net\event\libevent\evrpc_make_request(ctx)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -16235,8 +16235,8 @@ net\event\libevent\evthread_make_base_notifiable(input_base)
 Проверим, успешно ли завершился вызов `evthread_make_base_notifiable`.
 
 ```lm2
-int: status net\event\libevent\evthread_make_base_notifiable(base)
-int: succeeded status = 0
+int: status := net\event\libevent\evthread_make_base_notifiable(base)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -16521,8 +16521,8 @@ net\event\libevent\evutil_closesocket(input_sock)
 Проверим, успешно ли завершился вызов `evutil_closesocket`.
 
 ```lm2
-int: status net\event\libevent\evutil_closesocket(sock)
-int: succeeded status = 0
+int: status := net\event\libevent\evutil_closesocket(sock)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -16566,8 +16566,8 @@ net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
 Сверим ответ `evutil_configure_monotonic_time` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\event\libevent\evutil_configure_monotonic_time(timer flags)
-int: matches observed = expected
+int: observed := net\event\libevent\evutil_configure_monotonic_time(timer flags)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -17087,8 +17087,8 @@ net\event\libevent\evutil_make_socket_nonblocking(input_sock)
 Проверим, успешно ли завершился вызов `evutil_make_socket_nonblocking`.
 
 ```lm2
-int: status net\event\libevent\evutil_make_socket_nonblocking(sock)
-int: succeeded status = 0
+int: status := net\event\libevent\evutil_make_socket_nonblocking(sock)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -17246,8 +17246,8 @@ net\event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
 Проверим, успешно ли завершился вызов `evutil_parse_sockaddr_port`.
 
 ```lm2
-int: status net\event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
-int: succeeded status = 0
+int: status := net\event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -17585,8 +17585,8 @@ net\event\libevent\evutil_socket_geterror(input_sock)
 Сверим ответ `evutil_socket_geterror` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\event\libevent\evutil_socket_geterror(sock)
-int: matches observed = expected
+int: observed := net\event\libevent\evutil_socket_geterror(sock)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

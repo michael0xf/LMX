@@ -14,22 +14,22 @@ This is an in-memory-only projection that can be rebuilt by replay. For persiste
 
 ```lmx
 ProjectionMessage:
-    int: total 0
-    int: last 0
+    int: total := 0
+    int: last := 0
     int: seq
     int: delta
     return: int
     apply:
         throws: Gap
-        if: seq <= node\last
+        if: seq <= node\int\last
             return: query()
-        if: seq != node\last + 1
+        if: seq != node\int\last + 1
             throw: Gap()
-        node\total += delta
-        node\last := seq
+        node\int\total += delta
+        node\int\last := seq
         return: query()
     query:
-        return: node\total
+        return: node\int\total
 ```
 
 One Message owns total/last. The seq/delta parameters arrive through Message or HTTP intake; apply modifies only its own graph. Returning query does not scan the source log.

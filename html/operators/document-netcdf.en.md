@@ -729,8 +729,8 @@ A group associates names with variables, dimensions and child groups. Use identi
   Compare the result of `ncaux_plugin_path_stringlen` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed document\netcdf\netcdf\ncaux_plugin_path_stringlen()
-  int: matches observed = expected
+  int: observed := document\netcdf\netcdf\ncaux_plugin_path_stringlen()
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1146,8 +1146,8 @@ A dimension names one axis and its length. A variable uses a list of dimension i
   Check whether `nc_inq_dimlen` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_inq_dimlen(ncid dimid lenp)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_inq_dimlen(ncid dimid lenp)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -2079,8 +2079,8 @@ Alignment, chunk caches and filters configure storage and access. File-level and
   Check whether `nc_set_meta_block_size` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_set_meta_block_size(size)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_set_meta_block_size(size)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

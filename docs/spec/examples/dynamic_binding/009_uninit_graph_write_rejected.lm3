@@ -4,5 +4,5 @@ UninitializedGraphTarget:
     return: int
     refused:
         value := 7
-        UninitializedGraphTarget\value := value
+        UninitializedGraphTarget\int\value := value
         return: value

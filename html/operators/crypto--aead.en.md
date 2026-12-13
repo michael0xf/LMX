@@ -132,8 +132,8 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
   How much space does a hexadecimal display of `crypto_aead_aegis128l_keybytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_aead_aegis128l_keybytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_aead_aegis128l_keybytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -219,7 +219,7 @@ A record holds 100 data bytes and an AEGIS-128L authentication tag. Ask the libr
 TaggedSize:
     return: size_t
     run:
-        size_t: tagLength crypto\libsodium\crypto_aead_aegis128l_abytes()
+        size_t: tagLength := crypto\libsodium\crypto_aead_aegis128l_abytes()
         return: tagLength + 100
 ```
 
@@ -256,8 +256,8 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
   How much space does a hexadecimal display of `crypto_aead_aegis256_abytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_aead_aegis256_abytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_aead_aegis256_abytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -868,9 +868,9 @@ State associates the key, nonce and additional data with the encrypted message.
   Run the CCM self-test quietly.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_ccm_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_ccm_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.
@@ -1750,8 +1750,8 @@ Encryption and tag verification use the same selected variant and nonce format.
   How much space does a hexadecimal display of `crypto_aead_chacha20poly1305_keybytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -2743,12 +2743,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
       run:
           [32]uint8_t: key
           [24]uint8_t: nonce
-          []uint8_t: header [1 0 2 0]
-          []uint8_t: message [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
+          []uint8_t: header := [1 0 2 0]
+          []uint8_t: message := [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
           [14]uint8_t: ciphertext
           [14]uint8_t: restored
           [16]uint8_t: tag
-          size_t: i 0
+          size_t: i := 0
           while: i < 32
               key[i] := i
               i += 1
@@ -2757,7 +2757,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
               nonce[i] := 80 + i
               i += 1
           crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
-          int: ok crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+          int: ok := crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
           if: ok != 0
               ok := Standard\memcmp(@restored[0] @message[0] 14) = 0
           ciphertext[0] ^= 1
@@ -3578,8 +3578,8 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   Call `psa_aead_set_lengths` once and compare the status with the one expected for this case.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
-  int: matched observed = expectedStatus
+  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3998,8 +3998,8 @@ Stream state links successive messages; push and pull handle sending and receivi
   How much space does a hexadecimal display of `crypto_secretstream_xchacha20poly1305_abytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.

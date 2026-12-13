@@ -954,8 +954,8 @@ varn задаёт несколько прямоугольных областей
   Проверим, успешно ли завершился вызов `ncmpi_put_vard`.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_put_vard(ncid varid filetype ip bufcount buftype)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_put_vard(ncid varid filetype ip bufcount buftype)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1629,8 +1629,8 @@ varn задаёт несколько прямоугольных областей
   Проверим, успешно ли завершился вызов `ncmpi_put_var1_uchar`.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_put_var1_uchar(ncid varid start op)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_put_var1_uchar(ncid varid start op)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -2020,8 +2020,8 @@ start задаёт начало, count — число элементов по к
   Проверим, успешно ли завершился вызов `ncmpi_put_vara_uchar`.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_put_vara_uchar(ncid varid start count op)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_put_vara_uchar(ncid varid start count op)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -2412,8 +2412,8 @@ stride выбирает расстояние между соседними эл�
   Проверим, успешно ли завершился вызов `ncmpi_put_vars_uchar`.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_put_vars_uchar(ncid varid start count stride op)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_put_vars_uchar(ncid varid start count stride op)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -2804,8 +2804,8 @@ imap задаёт расстояния между элементами по ос
   Проверим, успешно ли завершился вызов `ncmpi_put_varm_uchar`.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_put_varm_uchar(ncid varid start count stride imap op)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_put_varm_uchar(ncid varid start count stride imap op)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -3054,7 +3054,7 @@ imap задаёт расстояния между элементами по ос
           int: file
           int: dimension
           int: variable
-          [3]int: input [3, 6, 9]
+          [3]int: input := [3, 6, 9]
           [3]int: output
           Standard\assert(PnetcdfNative\initialize() = PnetcdfNative\MPI_SUCCESS())
           Standard\assert(document\netcdf\ncmpi_create(PnetcdfNative\MPI_COMM_SELF(), "parallel.nc", PnetcdfNative\NC_CLOBBER(), PnetcdfNative\MPI_INFO_NULL(), @file) = PnetcdfNative\NC_NOERR())
@@ -3233,8 +3233,8 @@ imap задаёт расстояния между элементами по ос
   Проверим, успешно ли завершился вызов `ncmpi_put_var_uchar`.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_put_var_uchar(ncid varid op)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_put_var_uchar(ncid varid op)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -3368,8 +3368,8 @@ imap задаёт расстояния между элементами по ос
   Проверим, успешно ли завершился вызов `ncrecput`.
 
   ```lm2
-  int: status document\netcdf\netcdf\ncrecput(ncid recnum datap)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\ncrecput(ncid recnum datap)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

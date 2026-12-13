@@ -7,7 +7,7 @@ QrBinaryCapacity:
     run:
         [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: data
         [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: code
-        int: i 0
+        int: i := 0
         while: i < 40
             data[i] := (i * 7) & 255
             i += 1

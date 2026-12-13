@@ -41,8 +41,8 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   Compare the result of `mcd_rpc_header_get_message_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  int32_t: measured db\document\mongo_c_driver\mcd_rpc_header_get_message_length(rpc)
-  int: atLeast16 measured >= 16
+  int32_t: measured := db\document\mongo_c_driver\mcd_rpc_header_get_message_length(rpc)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -963,8 +963,8 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   Compare the result of `mcd_rpc_op_msg_get_sections_count` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(rpc)
-  int: atLeast16 measured >= 16
+  size_t: measured := db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(rpc)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1820,8 +1820,8 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   Record the answer from `mongoc_socket_check_closed` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_socket_check_closed(sock)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_socket_check_closed(sock)
   if: flag
       matches += 1
   ```
@@ -2182,8 +2182,8 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   Record the answer from `mongoc_stream_check_closed` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag db\document\mongo_c_driver\mongoc_stream_check_closed(stream)
+  int: matches := 0
+  native_bool: flag := db\document\mongo_c_driver\mongoc_stream_check_closed(stream)
   if: flag
       matches += 1
   ```

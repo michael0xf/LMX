@@ -136,8 +136,8 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
   Measure how far the result of `agc_crcf_get_bandwidth` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\agc_crcf_get_bandwidth(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\agc_crcf_get_bandwidth(_q)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1126,8 +1126,8 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
   Measure how far the result of `compress_mulaw` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\compress_mulaw(_x _mu)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\compress_mulaw(_x _mu)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1197,8 +1197,8 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
   Compare the result of `poly_expandbinomial` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\poly_expandbinomial(_n _p)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\poly_expandbinomial(_n _p)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1502,8 +1502,8 @@ AGC estimates the input level and adjusts gain. Set its response parameters befo
   Compare the result of `smatrixb_print_expanded` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\smatrixb_print_expanded(_q)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\smatrixb_print_expanded(_q)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

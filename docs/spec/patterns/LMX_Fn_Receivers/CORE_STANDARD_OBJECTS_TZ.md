@@ -29,7 +29,7 @@ primitive, receiver or native provider.** See the [examples](tests/standard_obje
 
 Register the 16 entries from
 [CORE_STANDARD_OBJECT_ADDITIONS.json](CORE_STANDARD_OBJECT_ADDITIONS.json) in the
-one existing current-core catalog and `fun\const` export namespace. Preserve
+one existing current-core catalog and `fun\const\@` export namespace. Preserve
 their lowerCamelCase names, signatures and documented return kinds. Include the
 complete source and its one shared `FxFieldArguments` description in the source
 inventory; do not count an export alias as another algorithm.

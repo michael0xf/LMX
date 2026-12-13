@@ -77,8 +77,8 @@
   Сравним результат `correct_convolutional_encode_len` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured code\channel\libcorrect\correct_convolutional_encode_len(conv msg_len)
-  int: atLeast16 measured >= 16
+  size_t: measured := code\channel\libcorrect\correct_convolutional_encode_len(conv msg_len)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -199,7 +199,7 @@
 OddBitCount:
     return: int
     run:
-        uint: word 7
+        uint: word := 7
         return: code\channel\libcorrect\parity(word)
 ```
 
@@ -660,8 +660,8 @@ OddBitCount:
   Сохраним адрес, возвращённый `create_viterbi27`, и проверим его перед обращением к данным.
 
   ```lm2
-  @: address code\channel\libcorrect\create_viterbi27(num_decoded_bits)
-  int: hasAddress address != 0
+  @: address := code\channel\libcorrect\create_viterbi27(num_decoded_bits)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -899,13 +899,13 @@ OddBitCount:
       return: int
       run:
           [247]uchar: message
-          int: i 0
+          int: i := 0
           while: i < 247
               message[i] := i
               i += 1
           [255]uchar: encoded
           [247]uchar: restored
-          @code\channel\libcorrect\correct_reed_solomon: codec code\channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
+          @code\channel\libcorrect\correct_reed_solomon: codec := code\channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
           Standard\assert(codec != 0)
           Standard\assert(code\channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
           encoded[1] := encoded[1] ^ 0x55

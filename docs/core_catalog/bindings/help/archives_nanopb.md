@@ -12,7 +12,7 @@ WriteCounter:
     @document\binary\nanopb\pb_ostream_t: stream
     return: native_bool
     run:
-        uint64_t: counter 150
+        uint64_t: counter := 150
         return: document\binary\nanopb\pb_encode_varint(stream counter)
 ```
 
@@ -148,8 +148,8 @@ document\binary\nanopb\pb_decode_bool(input_stream input_dest)
 Record the answer from `pb_decode_bool` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag document\binary\nanopb\pb_decode_bool(stream dest)
+int: matches := 0
+native_bool: flag := document\binary\nanopb\pb_decode_bool(stream dest)
 if: flag
     matches += 1
 ```
@@ -843,7 +843,7 @@ NanopbVarint:
     return: int
     run:
         [16]uint8_t: bytes
-        document\binary\nanopb\pb_ostream_t: output document\binary\pb_ostream_from_buffer(@bytes[0], 16)
+        document\binary\nanopb\pb_ostream_t: output := document\binary\pb_ostream_from_buffer(@bytes[0], 16)
         document\binary\nanopb\pb_istream_t: input
         document\binary\nanopb\pb_wire_type_t: wire
         uint32_t: field
@@ -1418,8 +1418,8 @@ document\binary\nanopb\pb_skip_field(input_stream input_wire_type)
 Record the answer from `pb_skip_field` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag document\binary\nanopb\pb_skip_field(stream wire_type)
+int: matches := 0
+native_bool: flag := document\binary\nanopb\pb_skip_field(stream wire_type)
 if: flag
     matches += 1
 ```
@@ -1464,8 +1464,8 @@ document\binary\nanopb\pb_validate_utf8(input_s)
 Record the answer from `pb_validate_utf8` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag document\binary\nanopb\pb_validate_utf8(s)
+int: matches := 0
+native_bool: flag := document\binary\nanopb\pb_validate_utf8(s)
 if: flag
     matches += 1
 ```

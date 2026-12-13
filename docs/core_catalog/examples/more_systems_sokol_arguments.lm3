@@ -5,10 +5,10 @@ include: "../bindings/extensions/graphics_sokol.lm2"
 MoreSystemsSokolArguments:
     return: int
     run:
-        []char: program "viewer"
-        []char: width "width=640"
-        []char: sync "vsync=true"
-        []@char: args [@program[0] @width[0] @sync[0]]
+        []char: program := "viewer"
+        []char: width := "width=640"
+        []char: sync := "vsync=true"
+        []@char: args := [@program[0] @width[0] @sync[0]]
         SokolNative\Arguments: config
         Standard\memset(@config 0 sizeof(config))
         config\argc := 3

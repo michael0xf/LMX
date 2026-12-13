@@ -349,8 +349,8 @@ tensor\mint\mt_exp(input_a)
 Save the address returned by `mt_exp` and check it before accessing the data.
 
 ```lm2
-@tensor\mint\mt_tensor: address tensor\mint\mt_exp(a)
-int: hasAddress address != 0
+@tensor\mint\mt_tensor: address := tensor\mint\mt_exp(a)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -437,8 +437,8 @@ tensor\mint\mt_image_resize(input_t input_target_height input_target_width)
 Save the address returned by `mt_image_resize` and check it before accessing the data.
 
 ```lm2
-@tensor\mint\mt_tensor: address tensor\mint\mt_image_resize(t target_height target_width)
-int: hasAddress address != 0
+@tensor\mint\mt_tensor: address := tensor\mint\mt_image_resize(t target_height target_width)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -584,8 +584,8 @@ tensor\mint\mt_layer_kind_to_string(input_kind)
 Save the address returned by `mt_layer_kind_to_string` and check it before accessing the data.
 
 ```lm2
-const: @char: address tensor\mint\mt_layer_kind_to_string(kind)
-int: hasAddress address != 0
+const: @char: address := tensor\mint\mt_layer_kind_to_string(kind)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -711,8 +711,8 @@ tensor\mint\mt_matmul(input_a input_b)
 Save the address returned by `mt_matmul` and check it before accessing the data.
 
 ```lm2
-@tensor\mint\mt_tensor: address tensor\mint\mt_matmul(a b)
-int: hasAddress address != 0
+@tensor\mint\mt_tensor: address := tensor\mint\mt_matmul(a b)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -735,17 +735,17 @@ include: "../bindings/tensor.lm2"
 MintMatrixProduct:
     return: int
     run:
-        [2]int: shape [2, 2]
-        [4]float: av [1, 2, 3, 4]
-        [4]float: bv [2, 0, 1, 2]
-        [4]float: expected [4, 4, 10, 8]
-        @tensor\mint\mt_tensor: a tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
-        @tensor\mint\mt_tensor: b tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
+        [2]int: shape := [2, 2]
+        [4]float: av := [1, 2, 3, 4]
+        [4]float: bv := [2, 0, 1, 2]
+        [4]float: expected := [4, 4, 10, 8]
+        @tensor\mint\mt_tensor: a := tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
+        @tensor\mint\mt_tensor: b := tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
         Standard\assert(a != 0 && b != 0)
-        @tensor\mint\mt_tensor: out tensor\mt_matmul(a b)
+        @tensor\mint\mt_tensor: out := tensor\mt_matmul(a b)
         Standard\assert(out != 0)
         Standard\assert(out\ndim = 2 && out\shape[0] = 2 && out\shape[1] = 2)
-        int: i 0
+        int: i := 0
         while: i < 4
             Standard\assert(out\data[i] = expected[i])
             i := i + 1
@@ -799,8 +799,8 @@ tensor\mint\mt_max(input_input input_axis input_keep_dims)
 Save the address returned by `mt_max` and check it before accessing the data.
 
 ```lm2
-@tensor\mint\mt_tensor: address tensor\mint\mt_max(input axis keep_dims)
-int: hasAddress address != 0
+@tensor\mint\mt_tensor: address := tensor\mint\mt_max(input axis keep_dims)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1703,8 +1703,8 @@ tensor\mint\mt_tensor_load_image(input_filename)
 Save the address returned by `mt_tensor_load_image` and check it before accessing the data.
 
 ```lm2
-@tensor\mint\mt_tensor: address tensor\mint\mt_tensor_load_image(filename)
-int: hasAddress address != 0
+@tensor\mint\mt_tensor: address := tensor\mint\mt_tensor_load_image(filename)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

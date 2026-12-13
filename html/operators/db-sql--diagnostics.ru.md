@@ -355,8 +355,8 @@
   Сохраним адрес, возвращённый `errstr`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address db\sql\sqlite3\errstr(inputInt1)
-  int: hasAddress address != 0
+  const: @char: address := db\sql\sqlite3\errstr(inputInt1)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -908,8 +908,8 @@
   Сверим ответ `is_interrupted` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed db\sql\sqlite3\is_interrupted(inputSqlite31)
-  int: matches observed = expected
+  int: observed := db\sql\sqlite3\is_interrupted(inputSqlite31)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1573,8 +1573,8 @@
   Сверим ответ `mutex_try` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed db\sql\sqlite3\mutex_try(inputSqlite3Mutex1)
-  int: matches observed = expected
+  int: observed := db\sql\sqlite3\mutex_try(inputSqlite3Mutex1)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1709,8 +1709,8 @@
   Сверим ответ `PQsendDescribePortal` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed db\sql\postgresql_libpq\PQsendDescribePortal(conn portal)
-  int: matches observed = expected
+  int: observed := db\sql\postgresql_libpq\PQsendDescribePortal(conn portal)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2470,8 +2470,8 @@
   Сравним результат `str_length` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured db\sql\sqlite3\str_length(inputSqlite3Str1)
-  int: atLeast16 measured >= 16
+  int: measured := db\sql\sqlite3\str_length(inputSqlite3Str1)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2703,7 +2703,7 @@ FirstCharacter:
     const: @char: text
     return: int
     run:
-        int: encoding 6
+        int: encoding := 6
         return: db\sql\postgresql_libpq\PQmblen(text encoding)
 ```
 
@@ -2800,8 +2800,8 @@ FirstCharacter:
   Сохраним адрес, возвращённый `PQnotifies`, и проверим его перед обращением к данным.
 
   ```lm2
-  @db\sql\postgresql_libpq\PGnotify: address db\sql\postgresql_libpq\PQnotifies(conn)
-  int: hasAddress address != 0
+  @db\sql\postgresql_libpq\PGnotify: address := db\sql\postgresql_libpq\PQnotifies(conn)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3692,8 +3692,8 @@ FirstCharacter:
   Проверим, совпадает ли числовая версия с сохранённой в `expectedVersion`.
 
   ```lm2
-  int: versionCode db\sql\postgresql_libpq\PQfullProtocolVersion(conn)
-  int: sameVersion versionCode = expectedVersion
+  int: versionCode := db\sql\postgresql_libpq\PQfullProtocolVersion(conn)
+  int: sameVersion := versionCode = expectedVersion
   ```
 
   При несовпадении у нас есть оба номера версии, их можно вывести вместе.
@@ -3867,8 +3867,8 @@ FirstCharacter:
   Сохраним адрес, возвращённый `database_file_object`, и проверим его перед обращением к данным.
 
   ```lm2
-  @db\sql\sqlite3\sqlite3_file: address db\sql\sqlite3\database_file_object(inputCharPtr1)
-  int: hasAddress address != 0
+  @db\sql\sqlite3\sqlite3_file: address := db\sql\sqlite3\database_file_object(inputCharPtr1)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -4949,7 +4949,7 @@ FirstCharacter:
 HasSqlite354:
     return: int
     run:
-        int: version db\sql\sqlite3\libversion_number()
+        int: version := db\sql\sqlite3\libversion_number()
         return: version >= 3054000
 ```
 

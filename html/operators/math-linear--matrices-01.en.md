@@ -68,8 +68,8 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   Measure how far the result of `mat2_det` lies from `reference`.
 
   ```lm2
-  float: observed math\linear\cglm\mat2_det(m)
-  float: difference observed - reference
+  float: observed := math\linear\cglm\mat2_det(m)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2982,8 +2982,8 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   Measure how far the result of `mat3_det` lies from `reference`.
 
   ```lm2
-  float: observed math\linear\cglm\mat3_det(mat)
-  float: difference observed - reference
+  float: observed := math\linear\cglm\mat3_det(mat)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -4006,8 +4006,8 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   Check whether transform can be inverted after flattening points onto a plane.
 
   ```lm2
-  float: determinant math\linear\cglm\mat4_det(transform)
-  int: singular determinant = 0.0
+  float: determinant := math\linear\cglm\mat4_det(transform)
+  int: singular := determinant = 0.0
   ```
 
   A zero scale along one axis gives a zero determinant. The original height cannot be recovered.

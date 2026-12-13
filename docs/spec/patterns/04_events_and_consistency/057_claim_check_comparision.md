@@ -14,18 +14,18 @@ ASCII фиксирует одинаковую длину в char/UTF-16/байт
 
 ```lmx
 independent: TicketData:
-    int: key 0
-    int: size 0
+    int: key := 0
+    int: size := 0
 
 SenderMessage:
     @: blobs
     @: transport
     []char: payload
     send:
-        int: key blobs\put(payload)
-        @: ticket (int: key 0; int: size 0)
-        ticket\key := key
-        ticket\size := length(payload)
+        int: key := blobs\put(payload)
+        @: ticket := (int: key := 0; int: size := 0)
+        ticket\int\key := key
+        ticket\int\size := length(payload)
         transport\publish(ticket := ticket)
 
 ConsumerMessage:
@@ -34,8 +34,8 @@ ConsumerMessage:
     @: ticket
     receivePayload:
         throws: Payload
-        @: payload blobs\get(ticket\key)
-        if: length(payload) != ticket\size
+        @: payload := blobs\get(ticket\int\key)
+        if: length(payload) != ticket\int\size
             throw: Payload()
         consume(payload := payload)
 ```

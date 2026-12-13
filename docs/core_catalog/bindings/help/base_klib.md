@@ -11,8 +11,8 @@ Find the probability of exceeding the mean of a standard normal distribution. He
 UpperHalf:
     return: double
     run:
-        double: offset 0.0
-        double: tail seq\klib\kf_erfc(offset)
+        double: offset := 0.0
+        double: tail := seq\klib\kf_erfc(offset)
         return: tail / 2.0
 ```
 
@@ -297,8 +297,8 @@ seq\klib\bgzf_is_bgzf(input_fn)
 Record the answer from `bgzf_is_bgzf` and count true results.
 
 ```lm2
-int: matches 0
-int: flag seq\klib\bgzf_is_bgzf(fn)
+int: matches := 0
+int: flag := seq\klib\bgzf_is_bgzf(fn)
 if: flag
     matches += 1
 ```
@@ -1432,8 +1432,8 @@ seq\klib\kbi_popcount64(input_y)
 Compare the result of `kbi_popcount64` with a threshold of 16, including the boundary.
 
 ```lm2
-uint64_t: measured seq\klib\kbi_popcount64(y)
-int: atLeast16 measured >= 16
+uint64_t: measured := seq\klib\kbi_popcount64(y)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -2218,8 +2218,8 @@ seq\klib\kf_gammap(input_s input_z)
 Measure how far the result of `kf_gammap` lies from `reference`.
 
 ```lm2
-double: observed seq\klib\kf_gammap(s z)
-double: difference observed - reference
+double: observed := seq\klib\kf_gammap(s z)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2293,8 +2293,8 @@ seq\klib\kf_lgamma(input_z)
 Measure how far the result of `kf_lgamma` lies from `reference`.
 
 ```lm2
-double: observed seq\klib\kf_lgamma(z)
-double: difference observed - reference
+double: observed := seq\klib\kf_lgamma(z)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -3345,7 +3345,7 @@ KlibString:
         Standard\assert(seq\kputs("sensor-", @text) >= 0)
         Standard\assert(seq\kputw(42, @text) >= 0)
         Standard\assert(seq\ks_len(@text) = 9 && Standard\strcmp(seq\ks_str(@text), "sensor-42") = 0)
-        @char: owned seq\ks_release(@text)
+        @char: owned := seq\ks_release(@text)
         Standard\assert(owned != 0 && text\s = 0 && text\l = 0)
         Standard\puts(owned)
         Standard\free(owned)
@@ -3788,8 +3788,8 @@ seq\klib\ks_resize(input_s input_size)
 Compare the result of `ks_resize` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed seq\klib\ks_resize(s size)
-int: matches observed = expected
+int: observed := seq\klib\ks_resize(s size)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4138,8 +4138,8 @@ seq\klib\kson_parse(input_json)
 Save the address returned by `kson_parse` and check it before accessing the data.
 
 ```lm2
-@seq\klib\kson_t: address seq\klib\kson_parse(json)
-int: hasAddress address != 0
+@seq\klib\kson_t: address := seq\klib\kson_parse(json)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

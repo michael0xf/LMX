@@ -16,20 +16,20 @@
 BreakerMessage:
     int: now
     @: request
-    int: failures 0
-    int: until 0
+    int: failures := 0
+    int: until := 0
     return: int
     invoke:
-        if: now < node\until
+        if: now < node\int\until
             return: -1
-        int: ok request()
+        int: ok := request()
         if: ok = 1
-            node\failures := 0
-            node\until := 0
+            node\int\failures := 0
+            node\int\until := 0
             return: 1
-        node\failures += 1
-        if: node\failures >= 2
-            node\until := now + 5
+        node\int\failures += 1
+        if: node\int\failures >= 2
+            node\int\until := now + 5
         return: 0
 ```
 

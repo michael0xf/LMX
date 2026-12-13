@@ -19,32 +19,31 @@ LMX uses existing core facilities or an explicitly named compact group defined i
 ```lmx
 MoneyLibrary:
     immutable: Money:
-        int: cents 100
-        int: currency 840
+        int: cents := 100
+        int: currency := 840
     Equality:
         copy: FxPreparedOperands
-        const: int: PRIORITY sys\priority("+")
         return: int
         equals:
             throws: OperandArity
-            @: a \left
-            @: b \right
-            return: a\cents = b\cents && a\currency = b\currency
+            @: a := \left
+            @: b := \right
+            return: a\int\cents = b\int\cents && a\int\currency = b\int\currency
 
 MoneyFields:
     @: value
     return: @
     select:
-        return: (value\cents; value\currency)
+        return: (value\int\cents; value\int\currency)
 
 Demo:
     return: int
     run:
         throws: copy(@FxThrows\predicate) FxRecordArity
-        @: money MoneyLibrary\immutable\Money
-        @: first (copy(money))
-        @: second (copy(money))
-        @: third (merge(money; immutable: (int: currency 978)))
+        @: money := MoneyLibrary\immutable\Money
+        @: first := (copy(money))
+        @: second := (copy(money))
+        @: third := (merge(money; immutable: (int: currency := 978)))
         return: equals(first, second, @MoneyFields\select) * 10 + equals(first, third, @MoneyFields\select)
 ```
 

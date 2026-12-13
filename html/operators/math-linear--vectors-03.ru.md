@@ -1083,8 +1083,8 @@
   Сохраним ответ `glmc_vec4_isvalid` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glmc_vec4_isvalid(v)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glmc_vec4_isvalid(v)
   if: flag
       matches += 1
   ```

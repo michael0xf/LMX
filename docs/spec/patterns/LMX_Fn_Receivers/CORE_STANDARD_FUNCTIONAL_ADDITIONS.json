@@ -28,8 +28,8 @@
         "SF_take_large"
       ],
       "definition": "FxStdCut",
-      "characters": 318,
-      "sha256": "0a19fe12bb3a3eb214ca7e5dff18bc8e2d794973ca70e15e764f3943f122ae9e",
+      "characters": 316,
+      "sha256": "857e6dd16cce08bffd82c6bcd9307759a8d04103156155c0d2cfc90bd96221bd",
       "family": "default",
       "call": {
         "target": "FxStdCut\\take",
@@ -39,7 +39,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\take",
+        "target": "StandardOperands\\const\\@\\take",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -92,8 +92,8 @@
         "SF_drop_large"
       ],
       "definition": "FxStdCut",
-      "characters": 318,
-      "sha256": "0a19fe12bb3a3eb214ca7e5dff18bc8e2d794973ca70e15e764f3943f122ae9e",
+      "characters": 316,
+      "sha256": "857e6dd16cce08bffd82c6bcd9307759a8d04103156155c0d2cfc90bd96221bd",
       "family": "default",
       "call": {
         "target": "FxStdCut\\drop",
@@ -103,7 +103,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\drop",
+        "target": "StandardOperands\\const\\@\\drop",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -155,8 +155,8 @@
         "SF_splitAt_middle"
       ],
       "definition": "FxStdCut",
-      "characters": 318,
-      "sha256": "0a19fe12bb3a3eb214ca7e5dff18bc8e2d794973ca70e15e764f3943f122ae9e",
+      "characters": 316,
+      "sha256": "857e6dd16cce08bffd82c6bcd9307759a8d04103156155c0d2cfc90bd96221bd",
       "family": "default",
       "call": {
         "target": "FxStdCut\\splitAt",
@@ -166,7 +166,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\splitAt",
+        "target": "StandardOperands\\const\\@\\splitAt",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -219,8 +219,8 @@
         "SF_takeWhile_stop"
       ],
       "definition": "FxStdPrefix",
-      "characters": 475,
-      "sha256": "e4443a672b58789615a949c6158f0323ab8138b900c0c8945be0f112939ccfa4",
+      "characters": 478,
+      "sha256": "d365107742fa50eae7a3675ff840fd05b6ce7b5dc8ef61c6a4191844c8c63669",
       "family": "default",
       "call": {
         "target": "FxStdPrefix\\takeWhile",
@@ -230,7 +230,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\takeWhile",
+        "target": "StandardOperands\\const\\@\\takeWhile",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -285,8 +285,8 @@
         "SF_dropWhile_stop"
       ],
       "definition": "FxStdPrefix",
-      "characters": 475,
-      "sha256": "e4443a672b58789615a949c6158f0323ab8138b900c0c8945be0f112939ccfa4",
+      "characters": 478,
+      "sha256": "d365107742fa50eae7a3675ff840fd05b6ce7b5dc8ef61c6a4191844c8c63669",
       "family": "default",
       "call": {
         "target": "FxStdPrefix\\dropWhile",
@@ -296,7 +296,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\dropWhile",
+        "target": "StandardOperands\\const\\@\\dropWhile",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -350,8 +350,8 @@
         "SF_span_stop"
       ],
       "definition": "FxStdPrefix",
-      "characters": 475,
-      "sha256": "e4443a672b58789615a949c6158f0323ab8138b900c0c8945be0f112939ccfa4",
+      "characters": 478,
+      "sha256": "d365107742fa50eae7a3675ff840fd05b6ce7b5dc8ef61c6a4191844c8c63669",
       "family": "default",
       "call": {
         "target": "FxStdPrefix\\span",
@@ -361,7 +361,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\span",
+        "target": "StandardOperands\\const\\@\\span",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -417,8 +417,8 @@
         "SF_partition_typedEmpty"
       ],
       "definition": "FxStdPartition",
-      "characters": 472,
-      "sha256": "637e0407cd5782b7b3de1e366ff686983ffe4fa685a6d0b52a8302da2ed4be22",
+      "characters": 484,
+      "sha256": "a5ca54dd9001b2696c371a98691494c57f440c85d5763f1d24f12d8d04d07572",
       "family": "default",
       "call": {
         "target": "FxStdPartition\\partition",
@@ -428,7 +428,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\partition",
+        "target": "StandardOperands\\const\\@\\partition",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -490,8 +490,8 @@
         "SF_enumerate_overflow"
       ],
       "definition": "FxStdEnumerate",
-      "characters": 385,
-      "sha256": "0d2f0623e93e926c94125e67f1de7f622fc48e3fac35a9648d3ff6e33bab8448",
+      "characters": 394,
+      "sha256": "11197a97a77bbce4f41c2957c5a2596e28bd32a055a4103782248720bd31f1a9",
       "family": "default",
       "call": {
         "target": "FxStdEnumerate\\enumerate",
@@ -501,7 +501,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\enumerate",
+        "target": "StandardOperands\\const\\@\\enumerate",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -512,7 +512,7 @@
         "source": "src/coreStandardFunctional.lmx",
         "declared_inputs": [
           "@: items",
-          "int: start 0"
+          "int: start := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -534,7 +534,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdEnumerate:\n    @: items\n    int: start 0\n    return: @"
+        "source_declaration": "FxStdEnumerate:\n    @: items\n    int: start := 0\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -566,8 +566,8 @@
         "SF_windows_zeroWidth"
       ],
       "definition": "FxStdWindows",
-      "characters": 448,
-      "sha256": "fb9dbe48421ec438668c069c85f783368ecc688256b37e8652f31db1809598ea",
+      "characters": 463,
+      "sha256": "e2eeefadc3f1e52429d5e800bd99316a2fd4e26fd14e3d700252813ac1aff594",
       "family": "default",
       "call": {
         "target": "FxStdWindows\\windows",
@@ -577,7 +577,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\windows",
+        "target": "StandardOperands\\const\\@\\windows",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -588,9 +588,9 @@
         "source": "src/coreStandardFunctional.lmx",
         "declared_inputs": [
           "@: items",
-          "int: width 2",
-          "int: step 1",
-          "int: partial 0"
+          "int: width := 2",
+          "int: step := 1",
+          "int: partial := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -605,7 +605,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdWindows:\n    @: items\n    int: width 2\n    int: step 1\n    int: partial 0\n    return: @"
+        "source_declaration": "FxStdWindows:\n    @: items\n    int: width := 2\n    int: step := 1\n    int: partial := 0\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -636,8 +636,8 @@
         "SF_chunks_zeroSize"
       ],
       "definition": "FxStdChunks",
-      "characters": 249,
-      "sha256": "270d2b4267a40c790b70eecc54374693690f5f01ba30dd1cac6b4811901168d3",
+      "characters": 248,
+      "sha256": "4f4bf04a008d795d57b474e50608821f679768e86a87d776e4a2f7684c337429",
       "family": "default",
       "call": {
         "target": "FxStdChunks\\chunks",
@@ -647,7 +647,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\chunks",
+        "target": "StandardOperands\\const\\@\\chunks",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -659,7 +659,7 @@
         "declared_inputs": [
           "@: items",
           "int: size",
-          "int: strict 0"
+          "int: strict := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -675,7 +675,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdChunks:\n    @: items\n    int: size\n    int: strict 0\n    return: @"
+        "source_declaration": "FxStdChunks:\n    @: items\n    int: size\n    int: strict := 0\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -704,8 +704,8 @@
         "SF_intersperse_singleton"
       ],
       "definition": "FxStdIntersperse",
-      "characters": 535,
-      "sha256": "266559afbb8e3b0e2e74383c7ccf0f352aa8afae7bc6c85a1fa6dc70cc7e627d",
+      "characters": 543,
+      "sha256": "4400bc9365129b6a2fbc6799316b69f2a9b528f51a13e359a69464f504563b87",
       "family": "default",
       "call": {
         "target": "FxStdIntersperse\\intersperse",
@@ -715,7 +715,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\intersperse",
+        "target": "StandardOperands\\const\\@\\intersperse",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -769,7 +769,7 @@
       ],
       "definition": "FxStdJoin",
       "characters": 258,
-      "sha256": "5629679266d545e8e6efbde7b66c63764ab0098bd09056b8175c66c4c281ee91",
+      "sha256": "a5a9376e9335b5093bf322733dedb418a6b21f8e26736a685216093d5bfc9484",
       "family": "Array",
       "call": {
         "target": "FxStdJoin\\join",
@@ -779,7 +779,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\join_Array",
+        "target": "StandardOperands\\const\\@\\join_Array",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -833,8 +833,8 @@
         "SF_unzip_empty"
       ],
       "definition": "FxStdUnzip",
-      "characters": 315,
-      "sha256": "f5178765cff066502057a761fc8b6cfe69b4bd635daed9c5cbbc5ef758075578",
+      "characters": 325,
+      "sha256": "a1a55ce0d87eeac3fb5a10a351e485f1af847344f91e57b2db9e96862b0864d1",
       "family": "default",
       "call": {
         "target": "FxStdUnzip\\unzip",
@@ -844,7 +844,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\unzip",
+        "target": "StandardOperands\\const\\@\\unzip",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -897,7 +897,7 @@
       ],
       "definition": "FxStdRightFold",
       "characters": 292,
-      "sha256": "2ab77489ceb71923b663644e68dee8f71bad671b68095cb126043165d4db3855",
+      "sha256": "4592f11ee497173541e254eab31a2ede92b72f7fb2d53dba0b799da8d9b95a48",
       "family": "default",
       "call": {
         "target": "FxStdRightFold\\foldr",
@@ -907,7 +907,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\foldr",
+        "target": "StandardOperands\\const\\@\\foldr",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -971,7 +971,7 @@
       ],
       "definition": "FxStdRightFold",
       "characters": 292,
-      "sha256": "2ab77489ceb71923b663644e68dee8f71bad671b68095cb126043165d4db3855",
+      "sha256": "4592f11ee497173541e254eab31a2ede92b72f7fb2d53dba0b799da8d9b95a48",
       "family": "default",
       "call": {
         "target": "FxStdRightFold\\scanr",
@@ -981,7 +981,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\scanr",
+        "target": "StandardOperands\\const\\@\\scanr",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1045,8 +1045,8 @@
         "SF_filterMap_directReferenceIdentity"
       ],
       "definition": "FxStdMaybeMap",
-      "characters": 361,
-      "sha256": "79f93ab1c034296d2f2032ae07b386920347f22bdd8a04ab55af3411b8859384",
+      "characters": 352,
+      "sha256": "5de996bdc96fc1b278029ae182521a81f9f4776a3cb6ab3f052eb2bfc8a38d10",
       "family": "default",
       "call": {
         "target": "FxStdMaybeMap\\filterMap",
@@ -1056,7 +1056,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\filterMap",
+        "target": "StandardOperands\\const\\@\\filterMap",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1110,8 +1110,8 @@
         "SF_mapWhile_directNone"
       ],
       "definition": "FxStdMaybeMap",
-      "characters": 361,
-      "sha256": "79f93ab1c034296d2f2032ae07b386920347f22bdd8a04ab55af3411b8859384",
+      "characters": 352,
+      "sha256": "5de996bdc96fc1b278029ae182521a81f9f4776a3cb6ab3f052eb2bfc8a38d10",
       "family": "default",
       "call": {
         "target": "FxStdMaybeMap\\mapWhile",
@@ -1121,7 +1121,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\mapWhile",
+        "target": "StandardOperands\\const\\@\\mapWhile",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1175,8 +1175,8 @@
         "SF_findMap_absent"
       ],
       "definition": "FxStdMaybeMap",
-      "characters": 361,
-      "sha256": "79f93ab1c034296d2f2032ae07b386920347f22bdd8a04ab55af3411b8859384",
+      "characters": 352,
+      "sha256": "5de996bdc96fc1b278029ae182521a81f9f4776a3cb6ab3f052eb2bfc8a38d10",
       "family": "default",
       "call": {
         "target": "FxStdMaybeMap\\findMap",
@@ -1186,7 +1186,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\findMap",
+        "target": "StandardOperands\\const\\@\\findMap",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1240,8 +1240,8 @@
         "SF_mapAccumL_directPairMixedTypes"
       ],
       "definition": "FxStdMapAccum",
-      "characters": 223,
-      "sha256": "6ca2dfa3319f6f898f56de2fe91c8b92d7945a7e798b28c037d251ed6f1564c7",
+      "characters": 217,
+      "sha256": "66febd97b90d5371611b718bb6a6f23e625e64af4f916dfbdc6f65f5d1b78011",
       "family": "default",
       "call": {
         "target": "FxStdMapAccum\\mapAccumL",
@@ -1251,7 +1251,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\mapAccumL",
+        "target": "StandardOperands\\const\\@\\mapAccumL",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1304,8 +1304,8 @@
         "SF_mapAccumR_stateAndOutput"
       ],
       "definition": "FxStdMapAccum",
-      "characters": 223,
-      "sha256": "6ca2dfa3319f6f898f56de2fe91c8b92d7945a7e798b28c037d251ed6f1564c7",
+      "characters": 217,
+      "sha256": "66febd97b90d5371611b718bb6a6f23e625e64af4f916dfbdc6f65f5d1b78011",
       "family": "default",
       "call": {
         "target": "FxStdMapAccum\\mapAccumR",
@@ -1315,7 +1315,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\mapAccumR",
+        "target": "StandardOperands\\const\\@\\mapAccumR",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1370,8 +1370,8 @@
         "SF_groupAdjacent_empty"
       ],
       "definition": "FxStdGroupAdjacent",
-      "characters": 720,
-      "sha256": "46562fee5fdaa3780753fdbfbe2630b7757da05f624aba649100e38b6f4fdb80",
+      "characters": 742,
+      "sha256": "9b46cd9027da6a67b7ae9792cdb3563a6213232f270871ee9f9a85fe79f9ff5e",
       "family": "default",
       "call": {
         "target": "FxStdGroupAdjacent\\groupAdjacent",
@@ -1381,7 +1381,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\groupAdjacent",
+        "target": "StandardOperands\\const\\@\\groupAdjacent",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1392,8 +1392,8 @@
         "source": "src/coreStandardFunctional.lmx",
         "declared_inputs": [
           "@: items",
-          "@: keyOf 0",
-          "@: sameKey 0"
+          "@: keyOf := 0",
+          "@: sameKey := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -1415,7 +1415,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdGroupAdjacent:\n    @: items\n    @: keyOf 0\n    @: sameKey 0\n    return: @"
+        "source_declaration": "FxStdGroupAdjacent:\n    @: items\n    @: keyOf := 0\n    @: sameKey := 0\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1445,8 +1445,8 @@
         "SF_replicate_referenceIdentity"
       ],
       "definition": "FxStdReplicate",
-      "characters": 201,
-      "sha256": "aa45a93646db0ce207006fef41f951da16a980ce587efc3e836a1edb3f2dbf5b",
+      "characters": 207,
+      "sha256": "8ae35563832ed88ff4e28e4ec85a4cf2823752b511447beaf818bfe6757711a8",
       "family": "default",
       "call": {
         "target": "FxStdReplicate\\replicate",
@@ -1456,7 +1456,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\replicate",
+        "target": "StandardOperands\\const\\@\\replicate",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1510,8 +1510,8 @@
         "SF_cycle_overflow"
       ],
       "definition": "FxStdCycle",
-      "characters": 344,
-      "sha256": "4267abc6d949cacbba6aee8c51074241b77c0fea6486e25415692aa9d3dfd526",
+      "characters": 347,
+      "sha256": "1c4cdfd609e24fc64a87dbf1108c1402fd62cb9b323389c9b09697348b2aee4f",
       "family": "default",
       "call": {
         "target": "FxStdCycle\\cycle",
@@ -1521,7 +1521,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\cycle_default",
+        "target": "StandardOperands\\const\\@\\cycle_default",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1533,7 +1533,7 @@
         "declared_inputs": [
           "@: items",
           "int: count",
-          "int: rejectNegative 0"
+          "int: rejectNegative := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -1546,7 +1546,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdCycle:\n    @: items\n    int: count\n    int: rejectNegative 0\n    return: @"
+        "source_declaration": "FxStdCycle:\n    @: items\n    int: count\n    int: rejectNegative := 0\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1574,8 +1574,8 @@
         "SF_starmap_oneWholeArrayActual"
       ],
       "definition": "FxStdStarMap",
-      "characters": 349,
-      "sha256": "fa94fc7cca1013d73746977106671cd50f90f770840beb6841a8932fb7f4015b",
+      "characters": 358,
+      "sha256": "4c37d969acb32596f725236d9eeaa499e7eb248ba9b70931c3b309a233a78cd5",
       "family": "default",
       "call": {
         "target": "FxStdStarMap\\starmap",
@@ -1585,7 +1585,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\starmap",
+        "target": "StandardOperands\\const\\@\\starmap",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1638,8 +1638,8 @@
         "SF_zipLongest_empty"
       ],
       "definition": "FxStdZipLongest",
-      "characters": 392,
-      "sha256": "6f6ac3a762b01f7212e4f2fafb983f61df077fd69a5c50e4c7ac8af7c878b8eb",
+      "characters": 399,
+      "sha256": "69c5f6b7fcfba655e69934b935d5296e355fa64016f555bc891fbe96e17b58de",
       "family": "default",
       "call": {
         "target": "FxStdZipLongest\\zipLongest",
@@ -1649,7 +1649,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\zipLongest",
+        "target": "StandardOperands\\const\\@\\zipLongest",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1708,8 +1708,8 @@
         "SF_collect_badLimit"
       ],
       "definition": "FxStdCollect",
-      "characters": 448,
-      "sha256": "290063f8174fe2b06b4a4d80afc13b5abe45f58a09a04961fec9619e4e4289b0",
+      "characters": 457,
+      "sha256": "9ecd39fd7e9cb466bed180a6aadc4ba560ed0b45bcc77330584eaf307013b095",
       "family": "default",
       "call": {
         "target": "FxStdCollect\\collect",
@@ -1719,7 +1719,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\collect",
+        "target": "StandardOperands\\const\\@\\collect",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1730,7 +1730,7 @@
         "source": "src/coreStandardFunctional.lmx",
         "declared_inputs": [
           "@: next",
-          "int: limit -1"
+          "int: limit := -1"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -1745,7 +1745,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdCollect:\n    @: next\n    int: limit -1\n    return: @"
+        "source_declaration": "FxStdCollect:\n    @: next\n    int: limit := -1\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1775,7 +1775,7 @@
       ],
       "definition": "FxStdMembership",
       "characters": 138,
-      "sha256": "83c58b7ab6b02a74d3ef4d5188eb63a4f8c1aabf58528d2d7ea89a9585698e4a",
+      "sha256": "52d56af927fb0414b74fdf8a73c886eacc44735e41e973d79aa540ba57848d03",
       "family": "default",
       "call": {
         "target": "FxStdMembership\\includes",
@@ -1785,7 +1785,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\includes",
+        "target": "StandardOperands\\const\\@\\includes",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1797,7 +1797,7 @@
         "declared_inputs": [
           "@: items",
           "@: value",
-          "@: same 0"
+          "@: same := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -1812,7 +1812,7 @@
           "ReceiverIndex"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdMembership:\n    @: items\n    @: value\n    @: same 0\n    return: int"
+        "source_declaration": "FxStdMembership:\n    @: items\n    @: value\n    @: same := 0\n    return: int"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1840,8 +1840,8 @@
         "SF_adjoin_identityWhenPresent"
       ],
       "definition": "FxStdAdjoin",
-      "characters": 243,
-      "sha256": "e682532fa49992db2da2607e2c2ed3a6ea07abda9817ea924816ddff62fdbb35",
+      "characters": 245,
+      "sha256": "f0e41507bed481031381fee7bb21c1400e47737673f78b66f505aae13e21e447",
       "family": "default",
       "call": {
         "target": "FxStdAdjoin\\adjoin",
@@ -1851,7 +1851,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\adjoin",
+        "target": "StandardOperands\\const\\@\\adjoin",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1863,7 +1863,7 @@
         "declared_inputs": [
           "@: items",
           "@: value",
-          "@: same 0"
+          "@: same := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -1885,7 +1885,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdAdjoin:\n    @: items\n    @: value\n    @: same 0\n    return: @"
+        "source_declaration": "FxStdAdjoin:\n    @: items\n    @: value\n    @: same := 0\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1913,8 +1913,8 @@
         "SF_union_stable"
       ],
       "definition": "FxStdSets",
-      "characters": 491,
-      "sha256": "88532ec36ab46b86c3dd3c9229a07934eac84445e42e8228aa066b37b43107d6",
+      "characters": 483,
+      "sha256": "ffbe361df8ea5f74a31b5edfafe5f02bd7e5f422a19cafb6d9403e4853fd9eb1",
       "family": "default",
       "call": {
         "target": "FxStdSets\\union",
@@ -1924,7 +1924,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\union",
+        "target": "StandardOperands\\const\\@\\union",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -1936,7 +1936,7 @@
         "declared_inputs": [
           "@: first",
           "@: second",
-          "@: same 0"
+          "@: same := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -1958,7 +1958,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    return: @"
+        "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same := 0\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -1986,8 +1986,8 @@
         "SF_intersection_stable"
       ],
       "definition": "FxStdSets",
-      "characters": 491,
-      "sha256": "88532ec36ab46b86c3dd3c9229a07934eac84445e42e8228aa066b37b43107d6",
+      "characters": 483,
+      "sha256": "ffbe361df8ea5f74a31b5edfafe5f02bd7e5f422a19cafb6d9403e4853fd9eb1",
       "family": "default",
       "call": {
         "target": "FxStdSets\\intersection",
@@ -1997,7 +1997,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\intersection",
+        "target": "StandardOperands\\const\\@\\intersection",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -2009,7 +2009,7 @@
         "declared_inputs": [
           "@: first",
           "@: second",
-          "@: same 0"
+          "@: same := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -2031,7 +2031,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    return: @"
+        "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same := 0\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -2059,8 +2059,8 @@
         "SF_difference_setNotMultiset"
       ],
       "definition": "FxStdSets",
-      "characters": 491,
-      "sha256": "88532ec36ab46b86c3dd3c9229a07934eac84445e42e8228aa066b37b43107d6",
+      "characters": 483,
+      "sha256": "ffbe361df8ea5f74a31b5edfafe5f02bd7e5f422a19cafb6d9403e4853fd9eb1",
       "family": "default",
       "call": {
         "target": "FxStdSets\\difference",
@@ -2070,7 +2070,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\difference",
+        "target": "StandardOperands\\const\\@\\difference",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -2082,7 +2082,7 @@
         "declared_inputs": [
           "@: first",
           "@: second",
-          "@: same 0"
+          "@: same := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -2104,7 +2104,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    return: @"
+        "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same := 0\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -2132,8 +2132,8 @@
         "SF_symmetricDifference_stable"
       ],
       "definition": "FxStdSets",
-      "characters": 491,
-      "sha256": "88532ec36ab46b86c3dd3c9229a07934eac84445e42e8228aa066b37b43107d6",
+      "characters": 483,
+      "sha256": "ffbe361df8ea5f74a31b5edfafe5f02bd7e5f422a19cafb6d9403e4853fd9eb1",
       "family": "default",
       "call": {
         "target": "FxStdSets\\symmetricDifference",
@@ -2143,7 +2143,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\symmetricDifference",
+        "target": "StandardOperands\\const\\@\\symmetricDifference",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -2155,7 +2155,7 @@
         "declared_inputs": [
           "@: first",
           "@: second",
-          "@: same 0"
+          "@: same := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -2177,7 +2177,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    return: @"
+        "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same := 0\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -2207,8 +2207,8 @@
         "SF_isSubset_empty"
       ],
       "definition": "FxStdSubset",
-      "characters": 163,
-      "sha256": "abf159b88bbe7131217f1d0dc3f416e070c5b04712a406ecaa428f6269a86553",
+      "characters": 165,
+      "sha256": "fbafb43a0c295b437b9edd8817dd8b3008f48f5505e42211d8a3b59086af3c2d",
       "family": "default",
       "call": {
         "target": "FxStdSubset\\isSubset",
@@ -2218,7 +2218,7 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\isSubset",
+        "target": "StandardOperands\\const\\@\\isSubset",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -2230,7 +2230,7 @@
         "declared_inputs": [
           "@: first",
           "@: second",
-          "@: same 0"
+          "@: same := 0"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -2252,7 +2252,7 @@
           "SequenceStep"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxStdSubset:\n    @: first\n    @: second\n    @: same 0\n    return: int"
+        "source_declaration": "FxStdSubset:\n    @: first\n    @: second\n    @: same := 0\n    return: int"
       },
       "runtime_status": "NOT_RUN"
     }

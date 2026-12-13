@@ -23,10 +23,10 @@ Publisher:
         sendEvent(destination := stock, quantity := quantity)
 
 Consumer:
-    int: total 0
+    int: total := 0
     int: quantity
     receiveEvent:
-        node\total += quantity
+        node\int\total += quantity
 ```
 
 sendEvent(destination:Message-ref,quantity:int)→без результата — supplied адаптер существующего Message send/post; он создаёт отдельное письмо с сформированными аргументами и доставляет receiveEvent в последовательный turn адресата. Audit и Stock — два отдельно созданных исполняемых Message из Consumer.

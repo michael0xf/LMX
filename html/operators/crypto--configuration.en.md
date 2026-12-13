@@ -43,8 +43,8 @@ Completion operations close an exchange or release resources owned by an object.
   Call `crypto_cleanup` once and compare the status with the one expected for this case.
 
   ```lm2
-  crypto\apr_util\apr_status_t: observed crypto\apr_util\crypto_cleanup(f)
-  int: matched observed = expectedStatus
+  crypto\apr_util\apr_status_t: observed := crypto\apr_util\crypto_cleanup(f)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -246,8 +246,8 @@ The following methods operate on the selected family’s state and data.
   Save the address returned by `mbedtls_low_level_strerr` and check it before accessing the data.
 
   ```lm2
-  const: @char: address crypto\mbedtls\mbedtls_low_level_strerr(error_code)
-  int: hasAddress address != 0
+  const: @char: address := crypto\mbedtls\mbedtls_low_level_strerr(error_code)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -735,9 +735,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Check whether this build includes the feature named by `feature`, for example `MBEDTLS_AES_C`.
 
   ```lm2
-  int: status crypto\mbedtls\mbedtls_version_check_feature(feature)
-  int: present status = 0
-  int: checkUnavailable status = -2
+  int: status := crypto\mbedtls\mbedtls_version_check_feature(feature)
+  int: present := status = 0
+  int: checkUnavailable := status = -2
   ```
 
   Zero confirms the feature is present. A result of −1 means it is absent. A result of −2 means this build lacks feature checking.
@@ -1040,7 +1040,7 @@ An Mbed TLS version occupies four bytes. Release 3.6.7 has the value `0x03060700
 MbedMajorVersion:
     return: uint
     run:
-        uint: version crypto\mbedtls\mbedtls_version_get_number()
+        uint: version := crypto\mbedtls\mbedtls_version_get_number()
         return: version >> 24
 ```
 
@@ -1076,8 +1076,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Call `crypto_init` once and compare the status with the one expected for this case.
 
   ```lm2
-  crypto\apr_util\apr_status_t: observed crypto\apr_util\crypto_init(pool)
-  int: matched observed = expectedStatus
+  crypto\apr_util\apr_status_t: observed := crypto\apr_util\crypto_init(pool)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1189,9 +1189,9 @@ Creation and initialization prepare working state; reset returns it to the start
       run:
           [SodiumNative\crypto_auth_hmacsha256_KEYBYTES()]uchar: key
           [SodiumNative\crypto_auth_hmacsha256_BYTES()]uchar: tag
-          []uchar: message [97 109 111 117 110 116 61 49 48 0]
+          []uchar: message := [97 109 111 117 110 116 61 49 48 0]
           Standard\assert(crypto\libsodium\init() >= 0)
-          uint: i 0
+          uint: i := 0
           while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
               key[i] := i
               i += 1
@@ -1261,8 +1261,8 @@ Settings control subsequent work; a callback connects an event to an application
   Check whether `mbedtls_platform_set_exit` succeeded.
 
   ```lm2
-  int: status crypto\mbedtls\mbedtls_platform_set_exit(exit_func)
-  int: succeeded status = 0
+  int: status := crypto\mbedtls\mbedtls_platform_set_exit(exit_func)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

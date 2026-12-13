@@ -449,8 +449,8 @@
   Сравним результат `crypto_box_curve25519xsalsa20poly1305_boxzerobytes` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
-  int: atLeast16 measured >= 16
+  size_t: measured := crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -759,8 +759,8 @@
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_kx_seedbytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_kx_seedbytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_kx_seedbytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -1098,7 +1098,7 @@
           [32]uint8_t: leftKey
           [32]uint8_t: rightKey
           [32]uint8_t: zero
-          size_t: i 0
+          size_t: i := 0
           while: i < 32
               alice[i] := i + 1
               bob[i] := 64 - i
@@ -1108,7 +1108,7 @@
           crypto\crypto_x25519_public_key(@bobPublic[0] @bob[0])
           crypto\crypto_x25519(@left[0] @alice[0] @bobPublic[0])
           crypto\crypto_x25519(@right[0] @bob[0] @alicePublic[0])
-          int: ok crypto\crypto_verify32(@left[0] @right[0]) = 0 && crypto\crypto_verify32(@left[0] @zero[0]) != 0
+          int: ok := crypto\crypto_verify32(@left[0] @right[0]) = 0 && crypto\crypto_verify32(@left[0] @zero[0]) != 0
           crypto\crypto_blake2b(@leftKey[0] 32 @left[0] 32)
           crypto\crypto_blake2b(@rightKey[0] 32 @right[0] 32)
           if: crypto\crypto_verify32(@leftKey[0] @rightKey[0]) != 0
@@ -1302,8 +1302,8 @@
   Сверим ответ `mbedtls_dhm_get_len` с контрольным значением `expected` того же типа.
 
   ```lm2
-  size_t: observed crypto\mbedtls\mbedtls_dhm_get_len(ctx)
-  int: matches observed = expected
+  size_t: observed := crypto\mbedtls\mbedtls_dhm_get_len(ctx)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

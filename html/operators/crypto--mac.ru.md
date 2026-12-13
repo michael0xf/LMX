@@ -397,9 +397,9 @@ MAC — проверяемый код подлинности сообщения,
   Проверим `CMAC` без промежуточного вывода.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_cmac_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_cmac_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -1389,9 +1389,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
   Проверим `HMAC_DRBG` без промежуточного вывода.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_hmac_drbg_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_hmac_drbg_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -2312,9 +2312,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
   Проверим `POLY1305` без промежуточного вывода.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_poly1305_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_poly1305_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.

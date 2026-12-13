@@ -12,8 +12,8 @@ ZipChecksum:
     const: @uchar: bytes
     return: archive\miniz\mz_ulong
     run:
-        archive\miniz\mz_ulong: initial 0
-        size_t: count 9
+        archive\miniz\mz_ulong: initial := 0
+        size_t: count := 9
         return: archive\miniz\mz_crc32(initial bytes count)
 ```
 
@@ -910,8 +910,8 @@ archive\miniz\mz_deflateEnd(input_pStream)
 Compare the result of `mz_deflateEnd` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed archive\miniz\mz_deflateEnd(pStream)
-int: matches observed = expected
+int: observed := archive\miniz\mz_deflateEnd(pStream)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1151,8 +1151,8 @@ archive\miniz\mz_inflateEnd(input_pStream)
 Compare the result of `mz_inflateEnd` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed archive\miniz\mz_inflateEnd(pStream)
-int: matches observed = expected
+int: observed := archive\miniz\mz_inflateEnd(pStream)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1657,8 +1657,8 @@ archive\miniz\mz_zip_get_central_dir_size(input_pZip)
 Compare the result of `mz_zip_get_central_dir_size` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured archive\miniz\mz_zip_get_central_dir_size(pZip)
-int: atLeast16 measured >= 16
+size_t: measured := archive\miniz\mz_zip_get_central_dir_size(pZip)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -3285,28 +3285,28 @@ include: "../bindings/archive.lm2"
 MinizMemoryZip:
     return: int
     run:
-        []char: payload "mode=offline"
-        []char: entryName "config.txt\0"
-        []char: missingName "missing.txt\0"
+        []char: payload := "mode=offline"
+        []char: entryName := "config.txt\0"
+        []char: missingName := "missing.txt\0"
         archive\miniz\mz_zip_archive: writer
         archive\miniz\mz_zip_archive: reader
         Standard\memset(@writer 0 sizeof(writer))
         Standard\memset(@reader 0 sizeof(reader))
-        @: zipData 0
-        size_t: zipSize 0
+        @: zipData := 0
+        size_t: zipSize := 0
         if: archive\mz_zip_writer_init_heap(@writer 0 0) = 0
             return: 1
-        int: ok archive\mz_zip_writer_add_mem(@writer @entryName[0] @payload[0] 12 9)
+        int: ok := archive\mz_zip_writer_add_mem(@writer @entryName[0] @payload[0] 12 9)
         if: ok != 0
             ok := archive\mz_zip_writer_finalize_heap_archive(@writer @zipData @zipSize)
-        int: closed archive\mz_zip_writer_end(@writer)
+        int: closed := archive\mz_zip_writer_end(@writer)
         if: ok = 0 || closed = 0
             archive\mz_free(zipData)
             return: 1
         if: archive\mz_zip_reader_init_mem(@reader zipData zipSize 0) = 0
             archive\mz_free(zipData)
             return: 1
-        int: index archive\mz_zip_reader_locate_file(@reader @entryName[0] 0 0)
+        int: index := archive\mz_zip_reader_locate_file(@reader @entryName[0] 0 0)
         [12]char: restored
         ok := index >= 0
         if: ok != 0
@@ -3995,17 +3995,17 @@ MinizRawDeflate:
     run:
         [256]uchar: input
         [256]uchar: restored
-        size_t: i 0
+        size_t: i := 0
         while: i < 256
             input[i] := 0xaa
             if: i % 2 != 0
                 input[i] := 0x55
             i += 1
-        size_t: packedSize 0
-        @: packed archive\tdefl_compress_mem_to_heap(@input[0] 256 @packedSize 128)
+        size_t: packedSize := 0
+        @: packed := archive\tdefl_compress_mem_to_heap(@input[0] 256 @packedSize 128)
         if: packed = 0
             return: 1
-        size_t: decoded archive\tinfl_decompress_mem_to_mem(@restored[0] 256 packed packedSize 0)
+        size_t: decoded := archive\tinfl_decompress_mem_to_mem(@restored[0] 256 packed packedSize 0)
         archive\mz_free(packed)
         if: decoded != 256 || Standard\memcmp(@input[0] @restored[0] 256) != 0
             return: 1

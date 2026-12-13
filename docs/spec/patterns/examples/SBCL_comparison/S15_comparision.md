@@ -91,10 +91,10 @@ Example:
     int: capacity
     return: @
     run:
-        int: remainder n % capacity
-        int: full (n - remainder) / capacity
-        int: boxes full
-        int: unused 0
+        int: remainder := n % capacity
+        int: full := (n - remainder) / capacity
+        int: boxes := full
+        int: unused := 0
         if: remainder != 0
             boxes += 1
             unused := capacity - remainder
@@ -111,8 +111,8 @@ Example:
     int: capacity
     return: @
     run:
-        int: remainder n % capacity
-        int: full (n - remainder) / capacity
+        int: remainder := n % capacity
+        int: full := (n - remainder) / capacity
         return: (full; remainder; full + (remainder != 0); (capacity - remainder) % capacity)
 ```
 

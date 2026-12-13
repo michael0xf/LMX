@@ -434,8 +434,8 @@ Choose a salt and computation costs; verify a stored string representation using
   Compare the result of `crypto_pwhash_strbytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured crypto\libsodium\crypto_pwhash_strbytes()
-  int: atLeast16 measured >= 16
+  size_t: measured := crypto\libsodium\crypto_pwhash_strbytes()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -857,8 +857,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Compare the result of `crypto_pwhash_argon2i_strbytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured crypto\libsodium\crypto_pwhash_argon2i_strbytes()
-  int: atLeast16 measured >= 16
+  size_t: measured := crypto\libsodium\crypto_pwhash_argon2i_strbytes()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1511,8 +1511,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Call `psa_key_derivation_get_capacity` once and compare the status with the one expected for this case.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_key_derivation_get_capacity(operation capacity)
-  int: matched observed = expectedStatus
+  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_key_derivation_get_capacity(operation capacity)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2543,8 +2543,8 @@ Extract obtains an intermediate key; expand produces the requested output length
   How much space does a hexadecimal display of `crypto_kdf_hkdf_sha256_keybytes()` bytes take?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -3184,8 +3184,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
   Compare the result of `crypto_pwhash_scryptsalsa208sha256_strbytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
-  int: atLeast16 measured >= 16
+  size_t: measured := crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -3635,8 +3635,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Call `psa_crypto_driver_pake_get_peer_len` once and compare the status with the one expected for this case.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
-  int: matched observed = expectedStatus
+  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -4761,9 +4761,9 @@ These families derive key material according to the parameters of their format a
   Run the PKCS5 self-test quietly.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_pkcs5_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_pkcs5_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.

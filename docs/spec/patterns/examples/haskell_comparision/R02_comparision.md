@@ -12,14 +12,14 @@
 
 ```lmx
 Pair:
-    int: first 2
-    int: second 7
+    int: first := 2
+    int: second := 7
 
 StreamProbe:
     return: int
     run:
-        int: a 0
-        int: b 0
+        int: a := 0
+        int: b := 0
         (a b) := (copy(@Pair))
         return: a * 10 + b
 ```

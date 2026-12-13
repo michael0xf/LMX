@@ -27,7 +27,7 @@ Example:
         return: none()
     run:
         throws: copy(@half\throws)
-        @: result half()
+        @: result := half()
         if: result\present = 0
             return: result
         return: half(\result\value)

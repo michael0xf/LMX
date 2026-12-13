@@ -224,8 +224,8 @@
   Сверим ответ `stb_mod_eucl` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed image\stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
-  int: matches observed = expected
+  int: observed := image\stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -279,9 +279,9 @@
 PositiveRemainder:
     return: int
     run:
-        int: dividend -7
-        int: divisor 3
-        int: quotient image\stb\stb_div_eucl(dividend divisor)
+        int: dividend := -7
+        int: divisor := 3
+        int: quotient := image\stb\stb_div_eucl(dividend divisor)
         return: dividend - quotient * divisor
 ```
 
@@ -336,8 +336,8 @@ PositiveRemainder:
   Сохраним адрес, возвращённый `spng_strerror`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address image\libspng\spng_strerror(err)
-  int: hasAddress address != 0
+  const: @char: address := image\libspng\spng_strerror(err)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -994,8 +994,8 @@ PositiveRemainder:
   Сравним результат `njGetHeight` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured image\nanojpeg\njGetHeight()
-  int: atLeast16 measured >= 16
+  int: measured := image\nanojpeg\njGetHeight()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1080,9 +1080,9 @@ PositiveRemainder:
           Standard\assert(image\nanojpeg\njDecode(@SystemsFixtures\jpeg[0] length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
           Standard\assert(image\nanojpeg\njGetWidth() = 8 && image\nanojpeg\njGetHeight() = 8 && image\nanojpeg\njIsColor() = 0)
           Standard\assert(image\nanojpeg\njGetImageSize() = 64)
-          @uchar: pixels image\nanojpeg\njGetImage()
+          @uchar: pixels := image\nanojpeg\njGetImage()
           Standard\assert(pixels != 0)
-          int: i 0
+          int: i := 0
           while: i < 64
               Standard\assert(pixels[i] = 128)
               i += 1
@@ -1145,13 +1145,13 @@ PositiveRemainder:
   MoreSystemsSpngDecode:
       return: int
       run:
-          @image\libspng\spng_ctx: context image\libspng\spng_ctx_new(0)
+          @image\libspng\spng_ctx: context := image\libspng\spng_ctx_new(0)
           Standard\assert(context != 0)
           Standard\assert(image\libspng\spng_set_png_buffer(context @SystemsFixtures\png[0] length(SystemsFixtures\png)) = 0)
-          size_t: size 0
+          size_t: size := 0
           Standard\assert(image\libspng\spng_decoded_image_size(context SpngNative\SPNG_FMT_RGBA8() @size) = 0 && size = 8)
           [8]uchar: pixels
-          []uchar: expected [255 0 0 255 0 255 0 128]
+          []uchar: expected := [255 0 0 255 0 255 0 128]
           Standard\assert(image\libspng\spng_decode_image(context @pixels[0] 8 SpngNative\SPNG_FMT_RGBA8() 0) = 0)
           Standard\assert(Standard\memcmp(@pixels[0] @expected[0] 8) = 0)
           image\libspng\spng_ctx_free(context)
@@ -1694,7 +1694,7 @@ PositiveRemainder:
 ImageCentre:
     return: int
     run:
-        int: width image\nanojpeg\njGetWidth()
+        int: width := image\nanojpeg\njGetWidth()
         return: width / 2
 ```
 
@@ -1751,8 +1751,8 @@ ImageCentre:
   Сохраним адрес, возвращённый `stb_include_string`, и проверим его перед обращением к данным.
 
   ```lm2
-  @char: address image\stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
-  int: hasAddress address != 0
+  @char: address := image\stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2029,8 +2029,8 @@ ImageCentre:
   Сохраним ответ `stbi_is_hdr` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  int: flag image\stb\stbi_is_hdr(filename)
+  int: matches := 0
+  int: flag := image\stb\stbi_is_hdr(filename)
   if: flag
       matches += 1
   ```
@@ -2103,8 +2103,8 @@ SelectIcon:
     @image\libnsbmp\ico_collection: icons
     return: @image\libnsbmp\bmp_image
     run:
-        uint16_t: width 32
-        uint16_t: height 32
+        uint16_t: width := 32
+        uint16_t: height := 32
         return: image\libnsbmp\ico_find(icons width height)
 ```
 
@@ -2139,8 +2139,8 @@ SelectIcon:
   Сохраним адрес, возвращённый `strkey`, и проверим его перед обращением к данным.
 
   ```lm2
-  @char: address image\stb\strkey(n)
-  int: hasAddress address != 0
+  @char: address := image\stb\strkey(n)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

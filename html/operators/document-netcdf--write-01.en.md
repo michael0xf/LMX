@@ -866,8 +866,8 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
   Check whether `ncmpi_mput_var_int` succeeded.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_mput_var_int(ncid num varids buf)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_mput_var_int(ncid num varids buf)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1354,8 +1354,8 @@ The index contains one coordinate for each variable dimension.
   Check whether `nc_put_var1` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_put_var1(ncid varid indexp op)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_put_var1(ncid varid indexp op)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -2006,8 +2006,8 @@ start specifies the origin; count gives the number of elements along each axis.
   Check whether `nc_put_vara` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_put_vara(ncid varid startp countp op)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_put_vara(ncid varid startp countp op)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -2643,8 +2643,8 @@ stride selects the distance between adjacent elements along each file dimension.
   Check whether `nc_put_vars` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_put_vars(ncid varid startp countp stridep op)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_put_vars(ncid varid startp countp stridep op)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -3283,8 +3283,8 @@ imap specifies per-axis element spacing in memory, separately from file strides.
   Compare the result of `NC_NOTNC3_put_varm` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed document\netcdf\netcdf\NC_NOTNC3_put_varm(ncid varid start edges stride imapp value0 memtype)
-  int: matches observed = expected
+  int: observed := document\netcdf\netcdf\NC_NOTNC3_put_varm(ncid varid start edges stride imapp value0 memtype)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3936,8 +3936,8 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
   Check whether `nc_put_var` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_put_var(ncid varid op)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_put_var(ncid varid op)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -4014,7 +4014,7 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
           int: file
           int: dimension
           int: variable
-          [3]int: input [5, 10, 15]
+          [3]int: input := [5, 10, 15]
           [3]int: output
           Standard\assert(document\netcdf\nc_create("readings.nc", NetcdfNative\NC_CLOBBER(), @file) = NetcdfNative\NC_NOERR())
           Standard\assert(document\netcdf\nc_def_dim(file, "sample", 3, @dimension) = NetcdfNative\NC_NOERR())
@@ -4633,8 +4633,8 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
   Check whether `nc_put_vlen_element` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_put_vlen_element(ncid typeid1 vlen_element len data)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_put_vlen_element(ncid typeid1 vlen_element len data)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

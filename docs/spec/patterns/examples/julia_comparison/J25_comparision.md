@@ -51,12 +51,12 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@sys\resize\throws)
-        @: info FxSeqInfo\get(xs)
-        @: out FxSeqAllocate\make(info\arrayType, length(xs))
-        int: used 0
-        int: i 0
+        @: info := FxSeqInfo\get(xs)
+        @: out := FxSeqAllocate\make(info\arrayType, length(xs))
+        int: used := 0
+        int: i := 0
         while: i < length(xs)
-            @: value gain * xs[i] + bias
+            @: value := gain * xs[i] + bias
             if: value >= limit
                 out[used] := value
                 used += 1
@@ -78,7 +78,7 @@ Example:
     return: @
     run:
         throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws) copy(@`>=`\throws) copy(@compress\throws)
-        @: calibrated fuse(gain * xs + bias)
+        @: calibrated := fuse(gain * xs + bias)
         return: compress(calibrated, calibrated >= limit)
 ```
 

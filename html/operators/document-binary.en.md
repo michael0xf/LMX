@@ -379,8 +379,8 @@ A context connects a format to byte input, output storage and error handling. CM
   Record the answer from `pb_validate_utf8` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\nanopb\pb_validate_utf8(s)
+  int: matches := 0
+  native_bool: flag := document\binary\nanopb\pb_validate_utf8(s)
   if: flag
       matches += 1
   ```
@@ -1007,8 +1007,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Compare the result of `mpack_tree_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\binary\mpack\mpack_tree_size(tree)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\binary\mpack\mpack_tree_size(tree)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

@@ -71,13 +71,13 @@ When position selects a square Structure with no matrix operation as an index or
 Accepted source forms, with the results of the slice contract:
 
 ```lmx
-[8]int: a [0 1 2 3 4 5 6 7]
-int: flag 1
-@: selected a[flag ? 1 : 2:6]
+[8]int: a := [0 1 2 3 4 5 6 7]
+int: flag := 1
+@: selected := a[flag ? 1 : 2:6]
 # [1 2 3 4 5]
-@: alternating a[::2]
+@: alternating := a[::2]
 # [0 2 4 6]
-@: reversed a[::-1]
+@: reversed := a[::-1]
 # [7 6 5 4 3 2 1 0]
 ```
 
@@ -180,7 +180,7 @@ Run each pair from the same initial state. Compare its selected method and argum
 | Same-named occurrence number | D has the fields `field=10, a=100, field=20, field=30, b=200, field=40, field=50, field=60` in order. `D\[5]field`, `D\[myIndex()]field` and the explicit call with index 5 select 60 at physical slot 7. A write through the selected place changes the sixth occurrence. `D\field` is ambiguous; `D\[6]field` is absent even though physical slot 6 exists. An outside variable of the same name does not affect NAME. |
 | Occurrence expression effects | Two calls to `myIndex()` return 0 and 5. Observe reads of 10 and 60 with two evaluations. Repeat writes and address-taking. A skipped branch makes zero calls. An evaluation error propagates before writing. |
 | Slice | For `v[startFn():stopFn():stepFn()]`, obtain the source, start, stop and step once each, in order. A failing `stopFn()` prevents `stepFn()`. Read the backing after the effects of the bounds. Cover omissions, `[::2]`, `[::-1]` against `[:-1:-1]`, a zero stride and the overlapping `v[::-1] := v`. |
-| Value, TYPE and declaration | `[]` gives an empty Array; `[arr2]` gives one element. `[]T` has an unknown extent, `[0]T` a zero extent and `[](2)T` two axes. Both `[]int: v` and `[]int: v []` have an Array instance descriptor; neither is uninitialized. Contrast `[3]int: v`, whose fixed storage is allocated immediately without capacity, and `@[]int: p`, whose TYPE descriptors exist without creating a target Array instance. In `[rows() + 1][cols()]int: a makeValues()`, parsing makes no calls, and consumption evaluates each demanded expression once. Cover compatible groups and the ambiguous initializer under the [Array contract](ARRAY_STORAGE.en.md). |
+| Value, TYPE and declaration | `[]` gives an empty Array; `[arr2]` gives one element. `[]T` has an unknown extent, `[0]T` a zero extent and `[](2)T` two axes. Both `[]int: v` and `[]int: v := []` have an Array instance descriptor; neither is uninitialized. Contrast `[3]int: v`, whose fixed storage is allocated immediately without capacity, and `@[]int: p`, whose TYPE descriptors exist without creating a target Array instance. In `[rows() + 1][cols()]int: a := makeValues()`, parsing makes no calls, and consumption evaluates each demanded expression once. Cover compatible groups and the ambiguous initializer under the [Array contract](ARRAY_STORAGE.en.md). |
 | Place and access chain | In `[2][2][2]int`, linear index 5 and `[1][0][1]` select the same place. Compare with successive `\` steps in a Structure, `plane[i][:]`, and `v[-1]` against `v[-1:]`. Do not execute an invalid physical access in native L2. |
 | Recognition and configuration | Test full designators in `A [\] B`, `A [/] B`, `A [*] B` and `A [**] n`. Distinguish axis-rule, slice and conditional colons. Compare `A [*: 1:0] B` with `A [*: f():f2(args)] B` when the calls return 1 and 0. Check one `*` designator, two full axis expressions including `f2`'s arguments, and one relation token. Both counters stay at zero during parsing. On demand, each call executes once under the selected method's contract, and the result matches the constant form. Apply the same checks to explicitly grouped axis expressions and to a computed named actual. |
 | Method and result | For `A=[1 2; 3 4]` and `B=[5 6; 7 8]`, the bracket product and the explicit call give `[19 22; 43 50]`. Elementwise `A * B` gives `[5 12; 21 32]`. Explicit `()` gives an outer product with 16 elements. Test `A [*: -> 1,0] B` without a contract, `1:0`, `0=0`, `0*0`, unary reduction and explicit depth. A user designator with a path or exact name takes both forms through its declared profile. |

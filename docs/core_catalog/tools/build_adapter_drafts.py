@@ -609,7 +609,7 @@ def source_locations(text):
             locations[path] = number
             stack.append((indent, match[1]))
         else:
-            match = re.match(r"(?:@[^:]+:\s+|)([A-Za-z_]\w*)(?:\s+::|\s+[A-Za-z_]\w*\\)", body)
+            match = re.match(r"(?:@[^:]+:\s+|)([A-Za-z_]\w*)(?:\s+::|\s+(?::=\s+)?[A-Za-z_]\w*\\)", body)
             if match:
                 path = "\\".join([name for _, name in stack] + [match[1]])
                 if path in locations:
@@ -623,7 +623,7 @@ def read_binding_policy(text):
     choices, priorities = {}, {"math": ("sdl",)}
     seen_priorities = set()
     for line in text.splitlines():
-        match = re.fullmatch(r"    @: (choice|libraryPriority)\d+ (.*)", line)
+        match = re.fullmatch(r"    @: (choice|libraryPriority)\d+ (?::= )?(.*)", line)
         if not match:
             continue
         path, value = catalog.NativeReader(match[2]).read()
@@ -643,9 +643,9 @@ def read_binding_policy(text):
 
 def binding_policy_text(choices, priorities):
     lines = ["C99DefaultBindings:"]
-    lines += ["    @: libraryPriority" + str(i) + " " + catalog.native((path, tuple(libraries)))
+    lines += ["    @: libraryPriority" + str(i) + " := " + catalog.native((path, tuple(libraries)))
               for i, (path, libraries) in enumerate(sorted(priorities.items()))]
-    lines += ["    @: choice" + str(i) + " " + catalog.native(row)
+    lines += ["    @: choice" + str(i) + " := " + catalog.native(row)
               for i, row in enumerate(sorted(choices))]
     return "\n".join(lines) + "\n"
 
@@ -742,7 +742,7 @@ def public_aliases(entries, unavailable, choices, priorities, occupied=None):
 
 
 def alias_source_line(path, alias):
-    return "@" + alias["signature"] + ": " + path.rsplit("\\", 1)[-1] + " " + alias["target"]
+    return "@" + alias["signature"] + ": " + path.rsplit("\\", 1)[-1] + " := " + alias["target"]
 
 
 def binding_routes(entries, unavailable):
@@ -937,7 +937,7 @@ def grouped_sources(root, components, plans_by_component, project=None):
         for name, (signature_path, body_path) in sorted(methods.items()):
             if name in target["children"]:
                 raise ValueError("Alias shadows native DATA group: " + library_path + "\\" + name)
-            target["after"].append("@" + signature_path.rsplit("\\", 1)[1] + ": " + name + " " + body_path)
+            target["after"].append("@" + signature_path.rsplit("\\", 1)[1] + ": " + name + " := " + body_path)
 
     policy_path = root / "bindings/defaults.lmx"
     if not policy_path.exists():

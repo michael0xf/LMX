@@ -12,7 +12,7 @@ EntryFitsBuffer:
     @archive\kuba_zip\struct_zip_t: archiveFile
     return: int
     run:
-        ulonglong: size archive\kuba_zip\zip_entry_size(archiveFile)
+        ulonglong: size := archive\kuba_zip\zip_entry_size(archiveFile)
         return: size <= 4
 ```
 
@@ -406,8 +406,8 @@ archive\kuba_zip\zip_entry_close(input_zip)
 Check whether `zip_entry_close` succeeded.
 
 ```lm2
-int: status archive\kuba_zip\zip_entry_close(zip)
-int: succeeded status = 0
+int: status := archive\kuba_zip\zip_entry_close(zip)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -470,8 +470,8 @@ archive\kuba_zip\zip_entry_comp_size(input_zip)
 Compare the result of `zip_entry_comp_size` with a threshold of 16, including the boundary.
 
 ```lm2
-ulonglong: measured archive\kuba_zip\zip_entry_comp_size(zip)
-int: atLeast16 measured >= 16
+ulonglong: measured := archive\kuba_zip\zip_entry_comp_size(zip)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -1371,7 +1371,7 @@ include: "../bindings/standard.lm2"
 KubaZipEntry:
     return: int
     run:
-        @archive\kuba_zip\struct_zip_t: zipArchive archive\zip_open("notes.zip", 6, 'w')
+        @archive\kuba_zip\struct_zip_t: zipArchive := archive\zip_open("notes.zip", 6, 'w')
         [6]char: text
         Standard\memset(@text[0], 0, 6)
         Standard\assert(zipArchive != 0)

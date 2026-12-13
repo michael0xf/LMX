@@ -8,7 +8,7 @@ Each example is an independent program. Its external invocation is shown beside 
 
 A method's parent structure is its DATA; the method body is CODE. DATA contains shared fields and the `return` description. CODE locals belong to an individual call. The [binding rules](../LMX_semantics.en.md#retained-data-frame) explain how long shared data remains available.
 
-A reference allows an action to be selected while the program runs. `@: selected @twice` stores the method, `selected := @thrice` changes the choice, and `selected(...)` invokes it. [References and signatures](../LMX_semantics.en.md#fn-signature).
+A reference allows an action to be selected while the program runs. `@: selected := @twice` stores the method, `selected := @thrice` changes the choice, and `selected(...)` invokes it. [References and signatures](../LMX_semantics.en.md#fn-signature).
 
 Indentation establishes nesting. A blank line closes the open ordinary blocks to the root; `---` can explicitly end an inner structure while its enclosing structure continues. Blank lines in the listings therefore have meaning. [Block boundaries](../LMX_grammar.en.md#levels).
 
@@ -43,7 +43,7 @@ One provider repeatedly returns references to the same settings object.
 
 ```lmx
 Settings:
-    int: value 0
+    int: value := 0
     return: @
     get:
         return: Settings
@@ -51,10 +51,10 @@ Settings:
 Demo:
     return: int
     run:
-        @: first Settings\get()
-        @: second Settings\get()
-        first\value := 7
-        return: second\value
+        @: first := Settings\get()
+        @: second := Settings\get()
+        first\int\value := 7
+        return: second\int\value
 ```
 **Invocation:** `Demo\run()`. **Expected result: 7.**
 
@@ -94,21 +94,21 @@ Frame:
         return: value + button\render()
 
 Light:
-    int: theme 1
+    int: theme := 1
     return: @
     button:
-        return: derive(@Button, (int: value theme))
+        return: derive(@Button, (int: value := theme))
     frame:
-        return: derive(@Frame, (int: value theme * 10))
+        return: derive(@Frame, (int: value := theme * 10))
 
-Dark: merge(@Light, (int: theme 2))
+Dark: merge(@Light, (int: theme := 2))
 
 Client:
     @: factory
     return: int
     render:
-        @: button factory\button()
-        @: frame factory\frame()
+        @: button := factory\button()
+        @: frame := factory\frame()
         return: frame\render(button := button)
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
@@ -149,23 +149,23 @@ Frame:
 Light:
     return: @
     button:
-        return: (merge(@Button, (int: value 1)))
+        return: (merge(@Button, (int: value := 1)))
     frame:
-        return: (merge(@Frame, (int: value 10)))
+        return: (merge(@Frame, (int: value := 10)))
 
 Dark:
     return: @
     button:
-        return: (merge(@Button, (int: value 2)))
+        return: (merge(@Button, (int: value := 2)))
     frame:
-        return: (merge(@Frame, (int: value 20)))
+        return: (merge(@Frame, (int: value := 20)))
 
 Client:
     @: factory
     return: int
     render:
-        @: button factory\button()
-        @: frame factory\frame()
+        @: button := factory\button()
+        @: frame := factory\frame()
         return: frame\render()
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
@@ -185,8 +185,8 @@ Repeated requests for a kind return one shared object; each use supplies its own
 glyphs:
     int: kind
     return: @
-    immutable: thin: int: width 2
-    immutable: thick: int: width 3
+    immutable: thin: int: width := 2
+    immutable: thick: int: width := 3
     get:
         if: kind = 0
             return: thin
@@ -198,9 +198,9 @@ glyphs:
         render:
             return: glyph\width * 10 + position
         demo:
-            @: first get(0)
-            @: second get(0)
-            @: third get(1)
+            @: first := get(0)
+            @: second := get(0)
+            @: third := get(1)
             return: render(first 3) + render(second 7) + render(third 1)
 ```
 **Invocation:** `glyphs\drawing\demo()`. **Expected result: 81.**
@@ -224,8 +224,8 @@ The final return now belongs to demo CODE. Its previous indentation placed it in
 glyphs:
     int: kind
     return: @
-    immutable: thin: int: width 2
-    immutable: thick: int: width 3
+    immutable: thin: int: width := 2
+    immutable: thick: int: width := 3
     get:
         if: kind = 0
             return: thin
@@ -237,9 +237,9 @@ glyphs:
         render:
             return: glyph\width * 10 + position
         demo:
-            @: first get(0)
-            @: second get(0)
-            @: third get(1)
+            @: first := get(0)
+            @: second := get(0)
+            @: third := get(1)
         return: render(first 3) + render(second 7) + render(third 1)
 ```
 ## 22. Mediator
@@ -255,30 +255,30 @@ Two components report their actions to a mediator; only the mediator determines 
 ```lmx
 Room:
     control:
-        int: enabled 0
+        int: enabled := 0
         toggle:
-            node\enabled := 1 - node\enabled
+            node\int\enabled := 1 - node\int\enabled
             notify(event := 1)
     ---
     fan:
-        int: running 0
+        int: running := 0
         stop:
-            node\running := 0
+            node\int\running := 0
             notify(event := 2)
     ---
     int: event
     notify:
         if: event = 1
-            fan\running := control\enabled
+            fan\int\running := control\int\enabled
         if: event = 2
-            control\enabled := 0
+            control\int\enabled := 0
 
 Demo:
     return: int
     run:
-        @: room (merge(@Room, ()))
+        @: room := (merge(@Room, ()))
         room\control\toggle()
-        int: first room\fan\running
+        int: first := room\fan\running
         room\fan\stop()
         return: first * 10 + room\control\enabled
 ```
@@ -323,7 +323,7 @@ operands:
 
 `calculate(2)` evaluates `(2 + 3) + 2 = 7`; `calculate(5)` evaluates `(5 + 3) + 5 = 13`; `demo` adds the results. Both methods use the nested `example` group as DATA. That group sees `add` lexically, so no separate import is needed. The DATA of `add` itself is `operands`.
 
-`sys\OPERANDS_TEMPLATE` declares the arguments of a two-sided operator: `left`, `depth` and `right`. The body of `add` reads the values `\left` and `\right` and sums them. `PRIORITY` determines grouping order, while `return` describes the result.
+The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument.
 
 A whole group can be an argument: in `(a b) op (c d)`, the operator receives two groups and decides how to read them. Occurrences are selected before their demanded values are evaluated. This also allows an operation to receive a writable place or an unevaluated form. [Operator rules](../EXPRESSION_GROUPING.md).
 
@@ -333,10 +333,11 @@ A whole group can be an argument: in `(a b) op (c d)`, the operator receives two
 ```lmx
 sys:
     OPERANDS_TEMPLATE:
+        lmx: T
         @: left
-        int: depth
+        operatorPriority: "+"
         @: right
-        const: int: PRIORITY priority("+")
+        required: left right
 ```
 The template uses general `@` references rather than constraining the arguments to `int`. Inside `sys`, the priority method is available as `priority("+")`. The template supplies no `return`: the concrete result is declared once in the application's `operands` as `return: int`. No repeated DATA declaration needs overriding, and no special copy rule is introduced.
 

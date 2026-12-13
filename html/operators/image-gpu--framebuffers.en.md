@@ -162,8 +162,8 @@ For example, one pass renders a scene into a texture and a second pass samples t
   Record the answer from `SetRenderTarget` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\SetRenderTarget(renderer texture)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\SetRenderTarget(renderer texture)
   if: flag
       matches += 1
   ```
@@ -2490,8 +2490,8 @@ For example, one pass renders a scene into a texture and a second pass samples t
   Record the answer from `sfb_resize` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sokol\sfb_resize(fb desc)
+  int: matches := 0
+  native_bool: flag := image\gpu\sokol\sfb_resize(fb desc)
   if: flag
       matches += 1
   ```

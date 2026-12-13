@@ -531,28 +531,28 @@
   MinizMemoryZip:
       return: int
       run:
-          []char: payload "mode=offline"
-          []char: entryName "config.txt\0"
-          []char: missingName "missing.txt\0"
+          []char: payload := "mode=offline"
+          []char: entryName := "config.txt\0"
+          []char: missingName := "missing.txt\0"
           archive\miniz\mz_zip_archive: writer
           archive\miniz\mz_zip_archive: reader
           Standard\memset(@writer 0 sizeof(writer))
           Standard\memset(@reader 0 sizeof(reader))
-          @: zipData 0
-          size_t: zipSize 0
+          @: zipData := 0
+          size_t: zipSize := 0
           if: archive\mz_zip_writer_init_heap(@writer 0 0) = 0
               return: 1
-          int: ok archive\mz_zip_writer_add_mem(@writer @entryName[0] @payload[0] 12 9)
+          int: ok := archive\mz_zip_writer_add_mem(@writer @entryName[0] @payload[0] 12 9)
           if: ok != 0
               ok := archive\mz_zip_writer_finalize_heap_archive(@writer @zipData @zipSize)
-          int: closed archive\mz_zip_writer_end(@writer)
+          int: closed := archive\mz_zip_writer_end(@writer)
           if: ok = 0 || closed = 0
               archive\mz_free(zipData)
               return: 1
           if: archive\mz_zip_reader_init_mem(@reader zipData zipSize 0) = 0
               archive\mz_free(zipData)
               return: 1
-          int: index archive\mz_zip_reader_locate_file(@reader @entryName[0] 0 0)
+          int: index := archive\mz_zip_reader_locate_file(@reader @entryName[0] 0 0)
           [12]char: restored
           ok := index >= 0
           if: ok != 0
@@ -795,14 +795,14 @@
   MinizipEntry:
       return: int
       run:
-          archive\minizip\zipFile: writer archive\zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
+          archive\minizip\zipFile: writer := archive\zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
           [3]char: text
           Standard\memset(@text[0], 0, 3)
           Standard\assert(writer != 0)
           Standard\assert(archive\zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative\Z_DEFLATED(), 6) = MinizipNative\ZIP_OK())
           Standard\assert(archive\zipWriteInFileInZip(writer, "42", 2) = MinizipNative\ZIP_OK())
           Standard\assert(archive\zipCloseFileInZip(writer) = MinizipNative\ZIP_OK() && archive\zipClose(writer, 0) = MinizipNative\ZIP_OK())
-          archive\minizip\unzFile: reader archive\unzOpen("value.zip")
+          archive\minizip\unzFile: reader := archive\unzOpen("value.zip")
           Standard\assert(reader != 0)
           Standard\assert(archive\unzLocateFile(reader, "value.txt", 1) = MinizipNative\UNZ_OK() && archive\unzOpenCurrentFile(reader) = MinizipNative\UNZ_OK())
           Standard\assert(archive\unzReadCurrentFile(reader, @text[0], 2) = 2 && Standard\strcmp(@text[0], "42") = 0)
@@ -991,8 +991,8 @@
   Проверим, успешно ли завершился вызов `zip_entry_close`.
 
   ```lm2
-  int: status archive\kuba_zip\zip_entry_close(zip)
-  int: succeeded status = 0
+  int: status := archive\kuba_zip\zip_entry_close(zip)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1368,7 +1368,7 @@
   KubaZipEntry:
       return: int
       run:
-          @archive\kuba_zip\struct_zip_t: zipArchive archive\zip_open("notes.zip", 6, 'w')
+          @archive\kuba_zip\struct_zip_t: zipArchive := archive\zip_open("notes.zip", 6, 'w')
           [6]char: text
           Standard\memset(@text[0], 0, 6)
           Standard\assert(zipArchive != 0)
@@ -2003,8 +2003,8 @@ EndOfArchive:
   Сравним результат `zip_entry_comp_size` с порогом 16, включая саму границу.
 
   ```lm2
-  ulonglong: measured archive\kuba_zip\zip_entry_comp_size(zip)
-  int: atLeast16 measured >= 16
+  ulonglong: measured := archive\kuba_zip\zip_entry_comp_size(zip)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2277,8 +2277,8 @@ SameEntryName:
     const: @char: second
     return: int
     run:
-        int: mode 2
-        int: order archive\minizip\unzStringFileNameCompare(first second mode)
+        int: mode := 2
+        int: order := archive\minizip\unzStringFileNameCompare(first second mode)
         return: order = 0
 ```
 
@@ -2300,7 +2300,7 @@ EntryFitsBuffer:
     @archive\kuba_zip\struct_zip_t: archiveFile
     return: int
     run:
-        ulonglong: size archive\kuba_zip\zip_entry_size(archiveFile)
+        ulonglong: size := archive\kuba_zip\zip_entry_size(archiveFile)
         return: size <= 4
 ```
 
@@ -2411,8 +2411,8 @@ EntryFitsBuffer:
   Сравним результат `mz_zip_get_central_dir_size` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured archive\miniz\mz_zip_get_central_dir_size(pZip)
-  int: atLeast16 measured >= 16
+  size_t: measured := archive\miniz\mz_zip_get_central_dir_size(pZip)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3278,7 +3278,7 @@ EntryFitsBuffer:
       run:
           archive\microtar\mtar_t: tar
           archive\microtar\mtar_header_t: header
-          []char: text "milk, bread"
+          []char: text := "milk, bread"
           [12]char: restored
           Standard\memset(@restored[0] 0 12)
           Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())
@@ -3743,8 +3743,8 @@ EntryFitsBuffer:
   Сверим ответ `unzClose` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed archive\minizip\unzClose(file)
-  int: matches observed = expected
+  int: observed := archive\minizip\unzClose(file)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5294,8 +5294,8 @@ EntryFitsBuffer:
   Сверим ответ `LZ4F_tell` с контрольным значением `expected` того же типа.
 
   ```lm2
-  ulonglong: observed archive\lz4\LZ4F_tell(lz4fRead)
-  int: matches observed = expected
+  ulonglong: observed := archive\lz4\LZ4F_tell(lz4fRead)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

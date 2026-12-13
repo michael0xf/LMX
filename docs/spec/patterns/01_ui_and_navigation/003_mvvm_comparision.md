@@ -14,24 +14,24 @@
 
 ```lmx
 Screen:
-    int: shown 0
+    int: shown := 0
     int: value
     show:
-        node\shown := value
+        node\int\shown := value
 
 ViewModel:
-    int: count 0
+    int: count := 0
     int: value
-    @: changed @Screen\show
+    @: changed := @Screen\show
     set:
-        node\count := value
-        changed(value := node\count * 2)
+        node\int\count := value
+        changed(value := node\int\count * 2)
 
 Demo:
     return: int
     run:
         ViewModel\set(value := 6)
-        return: Screen\shown
+        return: Screen\int\shown
 ```
 
 Вызов `Demo\run()`. changed — явно передаваемая связь, а не встроенное автоматическое наблюдение произвольного графа.

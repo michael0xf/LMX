@@ -522,8 +522,8 @@ net\event\libevent\bufferevent_get_input(input_bufev)
 Save the address returned by `bufferevent_get_input` and check it before accessing the data.
 
 ```lm2
-@net\event\libevent\struct_evbuffer: address net\event\libevent\bufferevent_get_input(bufev)
-int: hasAddress address != 0
+@net\event\libevent\struct_evbuffer: address := net\event\libevent\bufferevent_get_input(bufev)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3844,8 +3844,8 @@ net\event\libevent\evbuffer_get_contiguous_space(input_buf)
 Compare the result of `evbuffer_get_contiguous_space` with a reference value `expected` of the same type.
 
 ```lm2
-size_t: observed net\event\libevent\evbuffer_get_contiguous_space(buf)
-int: matches observed = expected
+size_t: observed := net\event\libevent\evbuffer_get_contiguous_space(buf)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3972,13 +3972,13 @@ include: "../bindings/extensions/network_extra_libevent.lm2"
 MoreSystemsEventSplitLines:
     return: int
     run:
-        @net\event\libevent\struct_evbuffer: buffer net\event\libevent\evbuffer_new()
+        @net\event\libevent\struct_evbuffer: buffer := net\event\libevent\evbuffer_new()
         Standard\assert(buffer != 0)
         Standard\assert(net\event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
-        size_t: length 0
+        size_t: length := 0
         Standard\assert(net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
         Standard\assert(net\event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
-        @char: line net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+        @char: line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
         Standard\assert(line != 0 && length = 5 && Standard\strcmp(line "alpha") = 0)
         Standard\free(line)
         line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
@@ -4961,8 +4961,8 @@ net\event\libevent\evconnlistener_enable(input_lev)
 Compare the result of `evconnlistener_enable` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\event\libevent\evconnlistener_enable(lev)
-int: matches observed = expected
+int: observed := net\event\libevent\evconnlistener_enable(lev)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5104,8 +5104,8 @@ net\event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags 
 Save the address returned by `evconnlistener_new` and check it before accessing the data.
 
 ```lm2
-@net\event\libevent\struct_evconnlistener: address net\event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
-int: hasAddress address != 0
+@net\event\libevent\struct_evconnlistener: address := net\event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5453,8 +5453,8 @@ net\event\libevent\evdns_base_count_nameservers(input_base)
 Compare the result of `evdns_base_count_nameservers` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured net\event\libevent\evdns_base_count_nameservers(base)
-int: atLeast16 measured >= 16
+int: measured := net\event\libevent\evdns_base_count_nameservers(base)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -7346,8 +7346,8 @@ net\event\libevent\evdns_server_request_drop(input_req)
 Compare the result of `evdns_server_request_drop` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\event\libevent\evdns_server_request_drop(req)
-int: matches observed = expected
+int: observed := net\event\libevent\evdns_server_request_drop(req)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -8316,8 +8316,8 @@ net\event\libevent\base_get_num_events(input_arg1 input_arg2)
 Compare the result of `base_get_num_events` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured net\event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
-int: atLeast16 measured >= 16
+int: measured := net\event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -10099,8 +10099,8 @@ net\event\libevent\get_version()
 Save the address returned by `get_version` and check it before accessing the data.
 
 ```lm2
-const: @char: address net\event\libevent\get_version()
-int: hasAddress address != 0
+const: @char: address := net\event\libevent\get_version()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -10757,8 +10757,8 @@ net\event\libevent\remove_timer(input_ev)
 Check whether `remove_timer` succeeded.
 
 ```lm2
-int: status net\event\libevent\remove_timer(ev)
-int: succeeded status = 0
+int: status := net\event\libevent\remove_timer(ev)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -13286,8 +13286,8 @@ net\event\libevent\evhttp_request_is_owned(input_req)
 Record the answer from `evhttp_request_is_owned` and count true results.
 
 ```lm2
-int: matches 0
-int: flag net\event\libevent\evhttp_request_is_owned(req)
+int: matches := 0
+int: flag := net\event\libevent\evhttp_request_is_owned(req)
 if: flag
     matches += 1
 ```
@@ -15265,8 +15265,8 @@ net\event\libevent\evrpc_hook_get_connection(input_ctx)
 Save the address returned by `evrpc_hook_get_connection` and check it before accessing the data.
 
 ```lm2
-@net\event\libevent\struct_evhttp_connection: address net\event\libevent\evrpc_hook_get_connection(ctx)
-int: hasAddress address != 0
+@net\event\libevent\struct_evhttp_connection: address := net\event\libevent\evrpc_hook_get_connection(ctx)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -15309,8 +15309,8 @@ net\event\libevent\evrpc_init(input_server)
 Save the address returned by `evrpc_init` and check it before accessing the data.
 
 ```lm2
-@net\event\libevent\struct_evrpc_base: address net\event\libevent\evrpc_init(server)
-int: hasAddress address != 0
+@net\event\libevent\struct_evrpc_base: address := net\event\libevent\evrpc_init(server)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -15360,8 +15360,8 @@ net\event\libevent\evrpc_make_request(input_ctx)
 Check whether `evrpc_make_request` succeeded.
 
 ```lm2
-int: status net\event\libevent\evrpc_make_request(ctx)
-int: succeeded status = 0
+int: status := net\event\libevent\evrpc_make_request(ctx)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -16776,8 +16776,8 @@ net\event\libevent\evthread_make_base_notifiable(input_base)
 Check whether `evthread_make_base_notifiable` succeeded.
 
 ```lm2
-int: status net\event\libevent\evthread_make_base_notifiable(base)
-int: succeeded status = 0
+int: status := net\event\libevent\evthread_make_base_notifiable(base)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -17068,8 +17068,8 @@ net\event\libevent\evutil_closesocket(input_sock)
 Check whether `evutil_closesocket` succeeded.
 
 ```lm2
-int: status net\event\libevent\evutil_closesocket(sock)
-int: succeeded status = 0
+int: status := net\event\libevent\evutil_closesocket(sock)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -17113,8 +17113,8 @@ net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
 Compare the result of `evutil_configure_monotonic_time` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\event\libevent\evutil_configure_monotonic_time(timer flags)
-int: matches observed = expected
+int: observed := net\event\libevent\evutil_configure_monotonic_time(timer flags)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -17641,8 +17641,8 @@ net\event\libevent\evutil_make_socket_nonblocking(input_sock)
 Check whether `evutil_make_socket_nonblocking` succeeded.
 
 ```lm2
-int: status net\event\libevent\evutil_make_socket_nonblocking(sock)
-int: succeeded status = 0
+int: status := net\event\libevent\evutil_make_socket_nonblocking(sock)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -17805,8 +17805,8 @@ net\event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
 Check whether `evutil_parse_sockaddr_port` succeeded.
 
 ```lm2
-int: status net\event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
-int: succeeded status = 0
+int: status := net\event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -18170,8 +18170,8 @@ net\event\libevent\evutil_socket_geterror(input_sock)
 Compare the result of `evutil_socket_geterror` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\event\libevent\evutil_socket_geterror(sock)
-int: matches observed = expected
+int: observed := net\event\libevent\evutil_socket_geterror(sock)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

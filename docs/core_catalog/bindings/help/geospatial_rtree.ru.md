@@ -140,8 +140,8 @@ geo\rtree\rtree_delete(input_tr input_min input_max input_data)
 Сохраним ответ `rtree_delete` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag geo\rtree\rtree_delete(tr min max data)
+int: matches := 0
+native_bool: flag := geo\rtree\rtree_delete(tr min max data)
 if: flag
     matches += 1
 ```
@@ -514,17 +514,17 @@ include: "../bindings/extensions/geospatial_rtree.lm2"
 RectangleSearch:
     return: int
     run:
-        @geo\rtree\struct_rtree: tree geo\rtree_new()
+        @geo\rtree\struct_rtree: tree := geo\rtree_new()
         Standard\assert(tree != 0)
-        [2]double: amin [0, 0]
-        [2]double: amax [1, 1]
-        [2]double: bmin [3, 3]
-        [2]double: bmax [4, 4]
-        [2]double: qmin [0.5, 0.5]
-        [2]double: qmax [1.5, 1.5]
-        int: first 7
-        int: second 9
-        [2]int: result [0, 0]
+        [2]double: amin := [0, 0]
+        [2]double: amax := [1, 1]
+        [2]double: bmin := [3, 3]
+        [2]double: bmax := [4, 4]
+        [2]double: qmin := [0.5, 0.5]
+        [2]double: qmax := [1.5, 1.5]
+        int: first := 7
+        int: second := 9
+        [2]int: result := [0, 0]
         Standard\assert(geo\rtree_insert(tree @amin[0] @amax[0] @first))
         Standard\assert(geo\rtree_insert(tree @bmin[0] @bmax[0] @second))
         Standard\assert(geo\rtree_count(tree) = 2)

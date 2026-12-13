@@ -58,8 +58,8 @@
   MonocypherBlake2bStream:
       return: int
       run:
-          []uint8_t: message [97 98 99]
-          []uint8_t: expected [0xbd 0xdd 0x81 0x3c 0x63 0x42 0x39 0x72 0x31 0x71 0xef 0x3f 0xee 0x98 0x57 0x9b 0x94 0x96 0x4e 0x3b 0xb1 0xcb 0x3e 0x42 0x72 0x62 0xc8 0xc0 0x68 0xd5 0x23 0x19]
+          []uint8_t: message := [97 98 99]
+          []uint8_t: expected := [0xbd 0xdd 0x81 0x3c 0x63 0x42 0x39 0x72 0x31 0x71 0xef 0x3f 0xee 0x98 0x57 0x9b 0x94 0x96 0x4e 0x3b 0xb1 0xcb 0x3e 0x42 0x72 0x62 0xc8 0xc0 0x68 0xd5 0x23 0x19]
           [32]uint8_t: direct
           [32]uint8_t: streamed
           crypto\monocypher\crypto_blake2b_ctx: state
@@ -446,8 +446,8 @@
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_generichash_bytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_generichash_bytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_generichash_bytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -967,8 +967,8 @@
   Сверим ответ `mbedtls_md_get_size_from_type` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uchar: observed crypto\mbedtls\mbedtls_md_get_size_from_type(md_type)
-  int: matches observed = expected
+  uchar: observed := crypto\mbedtls\mbedtls_md_get_size_from_type(md_type)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1892,8 +1892,8 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_hash_sha256_bytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_hash_sha256_bytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_hash_sha256_bytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -2604,8 +2604,8 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_hash_sha3256_bytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_hash_sha3256_bytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_hash_sha3256_bytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -3083,8 +3083,8 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_shorthash_siphash24_bytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_shorthash_siphash24_bytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_shorthash_siphash24_bytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -3203,8 +3203,8 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   Сравним результат `crypto_xof_shake128_blockbytes` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured crypto\libsodium\crypto_xof_shake128_blockbytes()
-  int: atLeast16 measured >= 16
+  size_t: measured := crypto\libsodium\crypto_xof_shake128_blockbytes()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3905,9 +3905,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   Проверим `MD5` без промежуточного вывода.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_md5_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_md5_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -4181,9 +4181,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   Проверим `SHA1` без промежуточного вывода.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_sha1_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_sha1_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -4352,8 +4352,8 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_core_keccak1600_statebytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_core_keccak1600_statebytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_core_keccak1600_statebytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.

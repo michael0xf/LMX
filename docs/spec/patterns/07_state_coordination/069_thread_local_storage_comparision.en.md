@@ -14,11 +14,11 @@ An OS-thread affinity promise cannot be transferred to Message. In Java, the val
 
 ```lmx
 CounterMessage:
-    int: count 0
+    int: count := 0
     return: int
     next:
-        node\count += 1
-        return: node\count
+        node\int\count += 1
+        return: node\int\count
 ```
 
 In LMX a single owner receives [messages](../MESSAGE_HTTP_PROFILE.md) and processes them one at a time. Only that owner can change the data.

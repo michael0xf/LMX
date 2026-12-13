@@ -417,8 +417,8 @@ document\markup\expat\XML_GetCurrentByteCount64(input_parser)
 Compare the result of `XML_GetCurrentByteCount64` with a threshold of 16, including the boundary.
 
 ```lm2
-uint64_t: measured document\markup\expat\XML_GetCurrentByteCount64(parser)
-int: atLeast16 measured >= 16
+uint64_t: measured := document\markup\expat\XML_GetCurrentByteCount64(parser)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -940,8 +940,8 @@ document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
 Compare the result of `XML_GetSpecifiedAttributeCount` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured document\markup\expat\XML_GetSpecifiedAttributeCount(parser)
-int: atLeast16 measured >= 16
+int: measured := document\markup\expat\XML_GetSpecifiedAttributeCount(parser)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -1078,7 +1078,7 @@ include: "../bindings/extensions/xlsxio_expat.lm2"
 ExpatEvents:
     return: int
     run:
-        document\markup\expat\XML_Parser: parser document\markup\XML_ParserCreate(0)
+        document\markup\expat\XML_Parser: parser := document\markup\XML_ParserCreate(0)
         ExpatNative\Events: events
         Standard\memset(@events, 0, sizeof(events))
         Standard\assert(parser != 0)

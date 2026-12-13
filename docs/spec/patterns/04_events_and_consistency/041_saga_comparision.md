@@ -14,31 +14,31 @@
 
 ```lmx
 SagaMessage:
-    int: phase 0
+    int: phase := 0
     int: kind
     int: ok
     @: transport
     handle:
-        int: action 0
-        if: kind = 0 && node\phase = 0
+        int: action := 0
+        if: kind = 0 && node\int\phase = 0
             action := 1
-        if: kind = 1 && node\phase = 1
+        if: kind = 1 && node\int\phase = 1
             if: ok
                 action := 2
             else:
                 action := 4
         ---
-        if: kind = 2 && node\phase = 2
+        if: kind = 2 && node\int\phase = 2
             if: ok
                 action := 5
             else:
                 action := 3
         ---
-        if: kind = 3 && node\phase = 3 && ok
+        if: kind = 3 && node\int\phase = 3 && ok
             action := 4
         if: action != 0
-            node\phase := action
-            node\transport\publish(action)
+            node\int\phase := action
+            node\@\transport\publish(action)
 ```
 
 SagaMessage — отдельный владелец. kind=0 start,1 reserved,2 charged,3 released; ok=0/1. transport.publish(action) посылает обычный Message с saga-id и командой участнику. Номера действий описаны в общей фикстуре: 1 reserve,2 charge,3 release,4 failed,5 done.

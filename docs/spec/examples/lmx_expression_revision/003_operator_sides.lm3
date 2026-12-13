@@ -1,29 +1,23 @@
-Binary:
-    @int: left
-    int: depth
-    @int: right
-    const: int: PRIORITY sys\priority("+")
-    return: int
-    apply:
-        return: \left + \right
-
-Prefix:
-    int: depth
-    @int: right
-    const: int: PRIORITY sys\priority("+")
-    return: int
-    apply:
-        return: -\right
-
-Suffix:
-    @int: left
-    int: depth
-    const: int: PRIORITY sys\priority("+")
-    return: int
-    apply:
-        return: \left * 2
+operators:
+    lmx: T
+    T: left
+    operatorPriority: "*"
+    T: right
+    return: T
+    acceleration:
+        if: left = nil
+            required: right
+            return: right / 2
+        else:
+            return: left * 2
 
 Example:
-    return: int
+    return: []int
     run:
-        return: (1 Binary\apply 2) + (Prefix\apply 3) + (4 Suffix\apply)
+        import: operators
+        int: prefix := acceleration 8
+        int: suffix := 8 acceleration
+        int: both := 8 acceleration 3
+        int: zero := 0 acceleration 8
+        int: again := acceleration 8
+        return: [prefix suffix both zero again]

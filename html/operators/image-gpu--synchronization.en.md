@@ -262,8 +262,8 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
   Record the answer from `WaitForGPUIdle` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\WaitForGPUIdle(device)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\WaitForGPUIdle(device)
   if: flag
       matches += 1
   ```
@@ -1321,8 +1321,8 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
   Record the answer from `FlushRenderer` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\FlushRenderer(renderer)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\FlushRenderer(renderer)
   if: flag
       matches += 1
   ```

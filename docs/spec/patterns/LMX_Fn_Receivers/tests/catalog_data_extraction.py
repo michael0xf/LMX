@@ -19,7 +19,7 @@ class OwnerDataExtraction(unittest.TestCase):
     return: @
     before:
         throws: Failure
-        dynamic: int: local 0
+        dynamic: int: local := 0
         if: local = 0
             throw: Failure()
         return: first
@@ -36,7 +36,7 @@ class OwnerDataExtraction(unittest.TestCase):
             self.assertNotIn(forbidden, data['source_declaration'])
 
     def test_method_order_and_header_position_do_not_change_contract(self):
-        a = '    first:\n        int: local 1\n        return: local\n'
+        a = '    first:\n        int: local := 1\n        return: local\n'
         b = '    second:\n        throws: Failure\n        throw: Failure()\n'
         header = '    dynamic: @: value\n    required: value\n    return: @\n'
         expected = owner_data('Owner:\n' + header + a + b)
@@ -48,16 +48,16 @@ class OwnerDataExtraction(unittest.TestCase):
     dynamic:
         @: value
         helper:
-            dynamic: int: hidden 1
+            dynamic: int: hidden := 1
             throws: Failure
             return: hidden
-        const: int: READY 1
+        const: int: READY := 1
     const:
-        int: PRIORITY 1
+        int: LIMIT := 1
     Nested:
         int: notAnInput
     run:
-        int: local 2
+        int: local := 2
 ''')
         self.assertEqual(data['declared_inputs'], ['@: value'])
         self.assertNotIn('hidden', data['source_declaration'])
@@ -91,6 +91,25 @@ class OwnerDataExtraction(unittest.TestCase):
         self.assertEqual(data['declared_inputs'], ['dynamic: int: x'])
         self.assertEqual(data['computed_type_inputs'], [])
 
+    def test_operator_separator_is_metadata_and_preserves_source_order(self):
+        data = owner_data('''Owner:
+    lmx: Common
+    Common: previous
+    operatorPriority: "*"
+    Common: next
+    int: depth
+    required: next
+    return: Common
+    run:
+        required: previous
+        return: previous
+''')
+        self.assertEqual(data['declared_inputs'],
+                         ['lmx: Common', 'Common: previous', 'Common: next', 'int: depth'])
+        self.assertEqual(data['required'], ['next'])
+        self.assertIn('operatorPriority: "*"', data['source_declaration'])
+        self.assertEqual(data['result_declaration'], 'Common')
+
     def test_no_return_and_no_copy_is_void(self):
         self.assertEqual(owner_data('Owner:\n    run:\n        return\n')
                          ['result_declaration'], 'void')
@@ -98,10 +117,10 @@ class OwnerDataExtraction(unittest.TestCase):
     def test_real_catalogue_has_no_code_as_input(self):
         rows = json.loads((ROOT / 'catalog.json').read_text())
         expected = {
-            r'RxOptionalOperand\optional': ['@: left', 'int: depth'],
+            r'RxOptionalOperand\optional': ['lmx: T', '@: left'],
             r'FxStdCut\drop': ['@: items', 'int: count'],
-            r'FxTextTrim\trimEnd': ['[]char: text', '[]char: chars " \\t\\r\\n\\v\\f"',
-                                     '@: predicate 0', '@: same 0'],
+            r'FxTextTrim\trimEnd': ['[]char: text', '[]char: chars := " \\t\\r\\n\\v\\f"',
+                                     '@: predicate := 0', '@: same := 0'],
         }
         seen = set()
         for row in rows:

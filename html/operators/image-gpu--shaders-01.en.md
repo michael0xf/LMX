@@ -49,8 +49,8 @@ A shader describes one processing stage; a program combines stages. Uniforms car
   Save the address returned by `CreateGPUShader` and check it before accessing the data.
 
   ```lm2
-  @image\gpu\sdl\SDL_GPUShader: address image\gpu\sdl\CreateGPUShader(device createinfo)
-  int: hasAddress address != 0
+  @image\gpu\sdl\SDL_GPUShader: address := image\gpu\sdl\CreateGPUShader(device createinfo)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -741,8 +741,8 @@ A shader describes one processing stage; a program combines stages. Uniforms car
   Record the answer from `SetGPURenderStateFragmentUniforms` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\SetGPURenderStateFragmentUniforms(state slot_index data length)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\SetGPURenderStateFragmentUniforms(state slot_index data length)
   if: flag
       matches += 1
   ```

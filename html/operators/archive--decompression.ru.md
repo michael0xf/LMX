@@ -176,9 +176,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   Подберём кольцевой буфер для блоков до 64 КиБ.
 
   ```lm2
-  int: blockBytes 65536
-  int: bufferBytes archive\lz4\decoderRingBufferSize(blockBytes)
-  int: usable bufferBytes > 0
+  int: blockBytes := 65536
+  int: bufferBytes := archive\lz4\decoderRingBufferSize(blockBytes)
+  int: usable := bufferBytes > 0
   ```
 
   Ноль сигнализирует об ошибке. Положительный результат задаёт минимальный размер буфера в байтах.
@@ -564,8 +564,8 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   Сохраним адрес, возвращённый `createStreamDecode`, и проверим его перед обращением к данным.
 
   ```lm2
-  @archive\lz4\LZ4_streamDecode_t: address archive\lz4\createStreamDecode()
-  int: hasAddress address != 0
+  @archive\lz4\LZ4_streamDecode_t: address := archive\lz4\createStreamDecode()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1434,8 +1434,8 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   Сверим ответ `inflateSetDictionary` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed archive\zlib\inflateSetDictionary(strm dictionary dictLength)
-  int: matches observed = expected
+  int: observed := archive\zlib\inflateSetDictionary(strm dictionary dictLength)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2015,8 +2015,8 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   Сверим ответ `mz_inflateEnd` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed archive\miniz\mz_inflateEnd(pStream)
-  int: matches observed = expected
+  int: observed := archive\miniz\mz_inflateEnd(pStream)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3111,8 +3111,8 @@ PendingOutput:
   Сверим ответ `inflate` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed archive\zlib\inflate(strm flush)
-  int: matches observed = expected
+  int: observed := archive\zlib\inflate(strm flush)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

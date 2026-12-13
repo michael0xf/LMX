@@ -12,7 +12,7 @@ IsNonblocking:
     @net\ssh\libssh2\LIBSSH2_SESSION: session
     return: int
     run:
-        int: blocking net\ssh\libssh2\session_get_blocking(session)
+        int: blocking := net\ssh\libssh2\session_get_blocking(session)
         return: blocking = 0
 ```
 
@@ -263,8 +263,8 @@ net\ssh\libssh2\agent_get_identity_path(input_agent)
 Save the address returned by `agent_get_identity_path` and check it before accessing the data.
 
 ```lm2
-const: @char: address net\ssh\libssh2\agent_get_identity_path(agent)
-int: hasAddress address != 0
+const: @char: address := net\ssh\libssh2\agent_get_identity_path(agent)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -318,8 +318,8 @@ net\ssh\libssh2\agent_init(input_session)
 Save the address returned by `agent_init` and check it before accessing the data.
 
 ```lm2
-@net\ssh\libssh2\LIBSSH2_AGENT: address net\ssh\libssh2\agent_init(session)
-int: hasAddress address != 0
+@net\ssh\libssh2\LIBSSH2_AGENT: address := net\ssh\libssh2\agent_init(session)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -794,8 +794,8 @@ net\ssh\libssh2\channel_eof(input_channel)
 Compare the result of `channel_eof` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\ssh\libssh2\channel_eof(channel)
-int: matches observed = expected
+int: observed := net\ssh\libssh2\channel_eof(channel)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1030,8 +1030,8 @@ net\ssh\libssh2\channel_free(input_channel)
 Compare the result of `channel_free` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\ssh\libssh2\channel_free(channel)
-int: matches observed = expected
+int: observed := net\ssh\libssh2\channel_free(channel)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2263,15 +2263,15 @@ include: "../bindings/extensions/systems_libssh2.lm2"
 MoreSystemsSshKnownHost:
     return: int
     run:
-        []char: key "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
-        []char: line "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
+        []char: key := "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
+        []char: line := "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
         Standard\assert(net\ssh\libssh2\init(0) = 0)
-        @net\ssh\libssh2\LIBSSH2_SESSION: session SshNative\createSession()
+        @net\ssh\libssh2\LIBSSH2_SESSION: session := SshNative\createSession()
         Standard\assert(session != 0)
-        @net\ssh\libssh2\LIBSSH2_KNOWNHOSTS: hosts net\ssh\libssh2\knownhost_init(session)
+        @net\ssh\libssh2\LIBSSH2_KNOWNHOSTS: hosts := net\ssh\libssh2\knownhost_init(session)
         Standard\assert(hosts != 0)
         Standard\assert(net\ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative\LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
-        int: flags SshNative\LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative\LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative\LIBSSH2_KNOWNHOST_KEY_ED25519()
+        int: flags := SshNative\LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative\LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative\LIBSSH2_KNOWNHOST_KEY_ED25519()
         Standard\assert(net\ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_MATCH())
         Standard\assert(net\ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
         net\ssh\libssh2\knownhost_free(hosts)
@@ -3459,8 +3459,8 @@ net\ssh\libssh2\publickey_shutdown(input_pkey)
 Compare the result of `publickey_shutdown` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\ssh\libssh2\publickey_shutdown(pkey)
-int: matches observed = expected
+int: observed := net\ssh\libssh2\publickey_shutdown(pkey)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3706,8 +3706,8 @@ net\ssh\libssh2\session_banner_get(input_session)
 Save the address returned by `session_banner_get` and check it before accessing the data.
 
 ```lm2
-const: @char: address net\ssh\libssh2\session_banner_get(session)
-int: hasAddress address != 0
+const: @char: address := net\ssh\libssh2\session_banner_get(session)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3751,8 +3751,8 @@ net\ssh\libssh2\session_banner_set(input_session input_banner)
 Compare the result of `session_banner_set` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\ssh\libssh2\session_banner_set(session banner)
-int: matches observed = expected
+int: observed := net\ssh\libssh2\session_banner_set(session banner)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4024,8 +4024,8 @@ net\ssh\libssh2\session_free(input_session)
 Compare the result of `session_free` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\ssh\libssh2\session_free(session)
-int: matches observed = expected
+int: observed := net\ssh\libssh2\session_free(session)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4214,8 +4214,8 @@ net\ssh\libssh2\session_handshake(input_session input_sock)
 Check whether `session_handshake` succeeded.
 
 ```lm2
-int: status net\ssh\libssh2\session_handshake(session sock)
-int: succeeded status = 0
+int: status := net\ssh\libssh2\session_handshake(session sock)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -4925,8 +4925,8 @@ net\ssh\libssh2\sftp_get_channel(input_sftp)
 Save the address returned by `sftp_get_channel` and check it before accessing the data.
 
 ```lm2
-@net\ssh\libssh2\LIBSSH2_CHANNEL: address net\ssh\libssh2\sftp_get_channel(sftp)
-int: hasAddress address != 0
+@net\ssh\libssh2\LIBSSH2_CHANNEL: address := net\ssh\libssh2\sftp_get_channel(sftp)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4989,8 +4989,8 @@ net\ssh\libssh2\sftp_init(input_session)
 Save the address returned by `sftp_init` and check it before accessing the data.
 
 ```lm2
-@net\ssh\libssh2\LIBSSH2_SFTP: address net\ssh\libssh2\sftp_init(session)
-int: hasAddress address != 0
+@net\ssh\libssh2\LIBSSH2_SFTP: address := net\ssh\libssh2\sftp_init(session)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5492,8 +5492,8 @@ net\ssh\libssh2\sftp_shutdown(input_sftp)
 Compare the result of `sftp_shutdown` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\ssh\libssh2\sftp_shutdown(sftp)
-int: matches observed = expected
+int: observed := net\ssh\libssh2\sftp_shutdown(sftp)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5644,8 +5644,8 @@ net\ssh\libssh2\sftp_tell(input_handle)
 Compare the result of `sftp_tell` with a reference value `expected` of the same type.
 
 ```lm2
-size_t: observed net\ssh\libssh2\sftp_tell(handle)
-int: matches observed = expected
+size_t: observed := net\ssh\libssh2\sftp_tell(handle)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5909,8 +5909,8 @@ net\ssh\libssh2\userauth_authenticated(input_session)
 Compare the result of `userauth_authenticated` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed net\ssh\libssh2\userauth_authenticated(session)
-int: matches observed = expected
+int: observed := net\ssh\libssh2\userauth_authenticated(session)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6333,8 +6333,8 @@ net\ssh\libssh2\version(input_req_version_num)
 Save the address returned by `version` and check it before accessing the data.
 
 ```lm2
-const: @char: address net\ssh\libssh2\version(req_version_num)
-int: hasAddress address != 0
+const: @char: address := net\ssh\libssh2\version(req_version_num)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -6378,8 +6378,8 @@ net\ssh\libssh2\session_init_ex(input_my_alloc input_my_free input_my_realloc in
 After initializing libssh2, create an SSH session using its default allocator. Pass three null function pointers and a null context.
 
 ```lm2
-@net\ssh\libssh2\LIBSSH2_SESSION: session net\ssh\libssh2\session_init_ex(0 0 0 0)
-int: created session != 0
+@net\ssh\libssh2\LIBSSH2_SESSION: session := net\ssh\libssh2\session_init_ex(0 0 0 0)
+int: created := session != 0
 ```
 
 A nonzero address means the session exists. Connecting to a server is a separate step. Call session_free when finished.

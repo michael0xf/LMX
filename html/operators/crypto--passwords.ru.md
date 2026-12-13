@@ -431,8 +431,8 @@
   Сравним результат `crypto_pwhash_strbytes` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured crypto\libsodium\crypto_pwhash_strbytes()
-  int: atLeast16 measured >= 16
+  size_t: measured := crypto\libsodium\crypto_pwhash_strbytes()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -854,8 +854,8 @@
   Сравним результат `crypto_pwhash_argon2i_strbytes` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured crypto\libsodium\crypto_pwhash_argon2i_strbytes()
-  int: atLeast16 measured >= 16
+  size_t: measured := crypto\libsodium\crypto_pwhash_argon2i_strbytes()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1499,8 +1499,8 @@
   Вызовем `psa_key_derivation_get_capacity` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_key_derivation_get_capacity(operation capacity)
-  int: matched observed = expectedStatus
+  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_key_derivation_get_capacity(operation capacity)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2307,8 +2307,8 @@ Extract получает промежуточный ключ, expand строи�
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_kdf_hkdf_sha256_keybytes()` байтов?
 
   ```lm2
-  size_t: bytes crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
-  size_t: hexDigits bytes * 2
+  size_t: bytes := crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
+  size_t: hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -2943,8 +2943,8 @@ Extract получает промежуточный ключ, expand строи�
   Сравним результат `crypto_pwhash_scryptsalsa208sha256_strbytes` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
-  int: atLeast16 measured >= 16
+  size_t: measured := crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3382,8 +3382,8 @@ Extract получает промежуточный ключ, expand строи�
   Вызовем `psa_crypto_driver_pake_get_peer_len` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
-  int: matched observed = expectedStatus
+  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -4320,9 +4320,9 @@ Extract получает промежуточный ключ, expand строи�
   Проверим `PKCS5` без промежуточного вывода.
 
   ```lm2
-  int: verbose 0
-  int: status crypto\mbedtls\mbedtls_pkcs5_self_test(verbose)
-  int: passed status = 0
+  int: verbose := 0
+  int: status := crypto\mbedtls\mbedtls_pkcs5_self_test(verbose)
+  int: passed := status = 0
   ```
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.

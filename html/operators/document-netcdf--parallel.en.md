@@ -525,8 +525,8 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   Check whether `ncmpi_sync_numrecs` succeeded.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_sync_numrecs(ncid)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_sync_numrecs(ncid)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -594,8 +594,8 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   Check whether `ncmpi_inq_buffer_size` succeeded.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_inq_buffer_size(ncid buf_size)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_inq_buffer_size(ncid buf_size)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -756,8 +756,8 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   Compare the result of `ncaux_parse_provenance` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed document\netcdf\netcdf\ncaux_parse_provenance(ncprop pairsp)
-  int: matches observed = expected
+  int: observed := document\netcdf\netcdf\ncaux_parse_provenance(ncprop pairsp)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1030,8 +1030,8 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   Check whether `ncmpi_inq_malloc_size` succeeded.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_inq_malloc_size(size)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_inq_malloc_size(size)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

@@ -20,7 +20,7 @@
 | [009_conditional_bound.lm3](009_conditional_bound.lm3), `flag` | 1 → `[1 3 5]`; 0 → `[2 4]` |
 | [010_slice_zero_step.lm3](010_slice_zero_step.lm3) | `SequenceStep`; исходный массив не изменён |
 
-В таблице квадратные скобки обозначают значения массива. В исходнике массив объявляют с типом, например `[]int: nums [...]`.
+В таблице квадратные скобки обозначают значения массива. В исходнике массив объявляют с типом, например `[]int: nums := [0 1 2]`.
 Хотя выполняется только одна ветвь, в `throws` метода учитываются возможные отказы обеих ветвей.
 
 В срезе отрицательный шаг задаёт обратный порядок. Отдельное обращение `nums[-1]` недопустимо.
@@ -41,7 +41,7 @@ AuthorSlices:
     return: @
     run:
         throws: copy(@slice\throws)
-        []int: nums [0 1 2 3 4 5 6]
+        []int: nums := [0 1 2 3 4 5 6]
         return: (nums[::2]; nums[::-1]; nums[-3:]; nums[:-2]; nums[5:1:-1])
 ```
 
@@ -52,7 +52,7 @@ SliceOmission:
     return: @
     run:
         throws: copy(@slice\throws)
-        []int: nums [0 1 2 3 4 5 6]
+        []int: nums := [0 1 2 3 4 5 6]
         return: (nums[::-1]; nums[:-1:-1]; nums[100:-100:-2])
 ```
 
@@ -95,7 +95,7 @@ OverlapReverse:
     return: @
     run:
         throws: copy(@slice\throws) copy(@`:=`\throws)
-        []int: nums [0 1 2 3 4 5 6]
+        []int: nums := [0 1 2 3 4 5 6]
         nums[::-1] := nums
         return: nums
 ```
@@ -107,9 +107,9 @@ GroupRotation:
     return: @
     run:
         throws: copy(@`:=`\throws)
-        int: a 1
-        int: b 2
-        int: c 3
+        int: a := 1
+        int: b := 2
+        int: c := 3
         (a b c) := (b c a)
         return: (a b c)
 ```
@@ -120,9 +120,9 @@ GroupRotation:
 PointerNeighbor:
     return: int
     run:
-        []int: values [10 20 30]
+        []int: values := [10 20 30]
         L2:
-            @int: p @values[1]
+            @int: p := @values[1]
             return: \(p - 1)
 ```
 
@@ -145,7 +145,7 @@ ConditionalBound:
     return: @
     run:
         throws: copy(@slice\throws)
-        []int: nums [0 1 2 3 4 5 6]
+        []int: nums := [0 1 2 3 4 5 6]
         return: nums[flag ? 1 : 2:6:2]
 ```
 
@@ -156,7 +156,7 @@ ZeroSliceStep:
     return: @
     run:
         throws: copy(@slice\throws)
-        []int: nums [0 1 2]
+        []int: nums := [0 1 2]
         return: nums[::0]
 ```
 

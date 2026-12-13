@@ -111,8 +111,8 @@ ProportionalResponse:
     @control\pid\PIDController: controller
     return: float
     run:
-        float: desired 3.0
-        float: actual 1.0
+        float: desired := 3.0
+        float: actual := 1.0
         return: control\pid\PIDController_Update(controller desired actual)
 ```
 

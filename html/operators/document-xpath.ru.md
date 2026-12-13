@@ -350,8 +350,8 @@ XPath вычисляется относительно контекста док�
   Измерим отклонение результата `xmlXPathStringEvalNumber` от опорного значения `reference`.
 
   ```lm2
-  double: observed document\xpath\libxml2\xmlXPathStringEvalNumber(str)
-  double: difference observed - reference
+  double: observed := document\xpath\libxml2\xmlXPathStringEvalNumber(str)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -464,8 +464,8 @@ XPath вычисляется относительно контекста док�
   Измерим отклонение результата `xmlXPathCastNodeToNumber` от опорного значения `reference`.
 
   ```lm2
-  double: observed document\xpath\libxml2\xmlXPathCastNodeToNumber(givenNode)
-  double: difference observed - reference
+  double: observed := document\xpath\libxml2\xmlXPathCastNodeToNumber(givenNode)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1393,8 +1393,8 @@ XPath работает с boolean, числами, строками и набо�
   Сохраним адрес, возвращённый `xmlXPathCastNumberToString`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xpath\libxml2\xmlChar: address document\xpath\libxml2\xmlXPathCastNumberToString(val)
-  int: hasAddress address != 0
+  @document\xpath\libxml2\xmlChar: address := document\xpath\libxml2\xmlXPathCastNumberToString(val)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1879,8 +1879,8 @@ XPath работает с boolean, числами, строками и набо�
   Сохраним адрес, возвращённый `xmlXPathPopString`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xpath\libxml2\xmlChar: address document\xpath\libxml2\xmlXPathPopString(ctxt)
-  int: hasAddress address != 0
+  @document\xpath\libxml2\xmlChar: address := document\xpath\libxml2\xmlXPathPopString(ctxt)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2425,8 +2425,8 @@ XPath работает с boolean, числами, строками и набо�
   Измерим отклонение результата `xmlXPathPopNumber` от опорного значения `reference`.
 
   ```lm2
-  double: observed document\xpath\libxml2\xmlXPathPopNumber(ctxt)
-  double: difference observed - reference
+  double: observed := document\xpath\libxml2\xmlXPathPopNumber(ctxt)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2946,8 +2946,8 @@ XPath работает с boolean, числами, строками и набо�
   Сохраним ответ `xmlXPathIsInf` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  int: flag document\xpath\libxml2\xmlXPathIsInf(val)
+  int: matches := 0
+  int: flag := document\xpath\libxml2\xmlXPathIsInf(val)
   if: flag
       matches += 1
   ```

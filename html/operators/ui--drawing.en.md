@@ -1158,8 +1158,8 @@ Commands are collected in a buffer that the renderer consumes.
   Save the address returned by `nk_window_get_canvas` and check it before accessing the data.
 
   ```lm2
-  @ui\nuklear\struct_nk_command_buffer: address ui\nuklear\nk_window_get_canvas(ctx)
-  int: hasAddress address != 0
+  @ui\nuklear\struct_nk_command_buffer: address := ui\nuklear\nk_window_get_canvas(ctx)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1326,8 +1326,8 @@ Text is supplied with its output region and selected appearance.
   Record the answer from `nk_link_text_no_underline` and count true results.
 
   ```lm2
-  int: matches 0
-  ui\nuklear\nk_bool: flag ui\nuklear\nk_link_text_no_underline(inputStructNkContext1 title len align)
+  int: matches := 0
+  ui\nuklear\nk_bool: flag := ui\nuklear\nk_link_text_no_underline(inputStructNkContext1 title len align)
   if: flag
       matches += 1
   ```
@@ -1459,8 +1459,8 @@ These variants supply an image or symbol together with the usual widget data.
   Record the answer from `nk_button_image` and count true results.
 
   ```lm2
-  int: matches 0
-  ui\nuklear\nk_bool: flag ui\nuklear\nk_button_image(inputStructNkContext1 img)
+  int: matches := 0
+  ui\nuklear\nk_bool: flag := ui\nuklear\nk_button_image(inputStructNkContext1 img)
   if: flag
       matches += 1
   ```
@@ -2487,8 +2487,8 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
   Record the answer from `nk_nine_slice_is_sub9slice` and count true results.
 
   ```lm2
-  int: matches 0
-  int: flag ui\nuklear\nk_nine_slice_is_sub9slice(img)
+  int: matches := 0
+  int: flag := ui\nuklear\nk_nine_slice_is_sub9slice(img)
   if: flag
       matches += 1
   ```

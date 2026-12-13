@@ -905,8 +905,8 @@ document\sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
 Save the address returned by `xlsxioread_sheetlist_next` and check it before accessing the data.
 
 ```lm2
-@document\sheet\xlsxio\DLL_EXPORT_XLSXIO_const_XLSXIOCHAR: address document\sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle)
-int: hasAddress address != 0
+@document\sheet\xlsxio\DLL_EXPORT_XLSXIO_const_XLSXIOCHAR: address := document\sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1097,7 +1097,7 @@ include: "../bindings/extensions/xlsxio_xlsxio.lm2"
 XlsxioCells:
     return: int
     run:
-        document\sheet\xlsxio\xlsxiowriter: writer document\sheet\xlsxiowrite_open("values.xlsx", "Measures")
+        document\sheet\xlsxio\xlsxiowriter: writer := document\sheet\xlsxiowrite_open("values.xlsx", "Measures")
         int64_t: first
         int64_t: second
         Standard\assert(writer != 0)
@@ -1105,9 +1105,9 @@ XlsxioCells:
         document\sheet\xlsxiowrite_add_cell_int(writer, 30)
         document\sheet\xlsxiowrite_next_row(writer)
         Standard\assert(document\sheet\xlsxiowrite_close(writer) = 0)
-        document\sheet\xlsxio\xlsxioreader: reader document\sheet\xlsxioread_open("values.xlsx")
+        document\sheet\xlsxio\xlsxioreader: reader := document\sheet\xlsxioread_open("values.xlsx")
         Standard\assert(reader != 0)
-        document\sheet\xlsxio\xlsxioreadersheet: worksheet document\sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative\XLSXIOREAD_SKIP_EMPTY_ROWS())
+        document\sheet\xlsxio\xlsxioreadersheet: worksheet := document\sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative\XLSXIOREAD_SKIP_EMPTY_ROWS())
         Standard\assert(worksheet != 0 && document\sheet\xlsxioread_sheet_next_row(worksheet))
         Standard\assert(document\sheet\xlsxioread_sheet_next_cell_int(worksheet, @first) && first = 12)
         Standard\assert(document\sheet\xlsxioread_sheet_next_cell_int(worksheet, @second) && second = 30)

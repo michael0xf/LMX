@@ -1828,8 +1828,8 @@
   Сохраним ответ `mp_int_is_odd` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag number\bigint\imath\mp_int_is_odd(z)
+  int: matches := 0
+  native_bool: flag := number\bigint\imath\mp_int_is_odd(z)
   if: flag
       matches += 1
   ```
@@ -2069,7 +2069,7 @@ PositiveInteger:
     number\bigint\imath\mp_int: integerValue
     return: int
     run:
-        int: sign number\bigint\imath\mp_int_compare_zero(integerValue)
+        int: sign := number\bigint\imath\mp_int_compare_zero(integerValue)
         return: sign > 0
 ```
 
@@ -3033,9 +3033,9 @@ PositiveInteger:
   ExactFractionSum:
       return: int
       run:
-          number\bigint\imath\mp_rat: a number\bigint\mp_rat_alloc()
-          number\bigint\imath\mp_rat: b number\bigint\mp_rat_alloc()
-          number\bigint\imath\mp_rat: sum number\bigint\mp_rat_alloc()
+          number\bigint\imath\mp_rat: a := number\bigint\mp_rat_alloc()
+          number\bigint\imath\mp_rat: b := number\bigint\mp_rat_alloc()
+          number\bigint\imath\mp_rat: sum := number\bigint\mp_rat_alloc()
           Standard\assert(a != 0 && b != 0 && sum != 0)
           [32]char: text
           Standard\assert(number\bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
@@ -4107,8 +4107,8 @@ PositiveInteger:
   Сохраним ответ `mp_int_divisible_value` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag number\bigint\imath\mp_int_divisible_value(a v)
+  int: matches := 0
+  native_bool: flag := number\bigint\imath\mp_int_divisible_value(a v)
   if: flag
       matches += 1
   ```
@@ -4992,7 +4992,7 @@ PositiveInteger:
 PrimalityRounds:
     return: int
     run:
-        int: bitCount 2048
+        int: bitCount := 2048
         return: number\bigint\libtommath\prime_rabin_miller_trials(bitCount)
 ```
 
@@ -5742,8 +5742,8 @@ PrimalityRounds:
   Сравним результат `sbin_size` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured number\bigint\libtommath\sbin_size(a)
-  int: atLeast16 measured >= 16
+  size_t: measured := number\bigint\libtommath\sbin_size(a)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

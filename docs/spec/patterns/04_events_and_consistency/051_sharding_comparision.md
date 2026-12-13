@@ -22,7 +22,7 @@ RouterMessage:
         throws: Shard
         if: id < 0 || length(targets) = 0
             throw: Shard()
-        int: index id % length(targets)
+        int: index := id % length(targets)
         return: transport\get(targets[index], id)
 ```
 

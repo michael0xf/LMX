@@ -379,8 +379,8 @@ Reading returns data and the length actually received; handle end of input and e
   Record the answer from `ReadS8` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\sdl\ReadS8(src givenValue)
+  int: matches := 0
+  native_bool: flag := io\sdl\ReadS8(src givenValue)
   if: flag
       matches += 1
   ```
@@ -705,8 +705,8 @@ Writing sends prepared data and reports how much of the operation completed.
   Record the answer from `FlushIO` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\sdl\FlushIO(context)
+  int: matches := 0
+  native_bool: flag := io\sdl\FlushIO(context)
   if: flag
       matches += 1
   ```
@@ -1479,7 +1479,7 @@ Opening selects a source or destination and creates state for subsequent operati
       @io\sdl\SDL_IOStream: stream
       return: int
       run:
-          io\sdl\Sint64: bytes io\sdl\GetIOSize(stream)
+          io\sdl\Sint64: bytes := io\sdl\GetIOSize(stream)
           return: bytes >= 12
   ```
 
@@ -2186,8 +2186,8 @@ The following methods operate on the selected family’s state and data.
   Record the answer from `SaveFile` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\sdl\SaveFile(file data datasize)
+  int: matches := 0
+  native_bool: flag := io\sdl\SaveFile(file data datasize)
   if: flag
       matches += 1
   ```
@@ -2369,8 +2369,8 @@ No arguments. Creates an AsyncIO queue for submitting operations and receiving t
   Save the address returned by `CreateAsyncIOQueue` and check it before accessing the data.
 
   ```lm2
-  @io\sdl\SDL_AsyncIOQueue: address io\sdl\CreateAsyncIOQueue()
-  int: hasAddress address != 0
+  @io\sdl\SDL_AsyncIOQueue: address := io\sdl\CreateAsyncIOQueue()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2491,8 +2491,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Record the answer from `GetAsyncIOResult` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag io\sdl\GetAsyncIOResult(queue outcome)
+  int: matches := 0
+  native_bool: flag := io\sdl\GetAsyncIOResult(queue outcome)
   if: flag
       matches += 1
   ```

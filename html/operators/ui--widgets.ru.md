@@ -383,8 +383,8 @@
   Сохраним ответ `nk_button_pop_behavior` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  ui\nuklear\nk_bool: flag ui\nuklear\nk_button_pop_behavior(inputStructNkContext1)
+  int: matches := 0
+  ui\nuklear\nk_bool: flag := ui\nuklear\nk_button_pop_behavior(inputStructNkContext1)
   if: flag
       matches += 1
   ```
@@ -506,9 +506,9 @@
   Покажем числовое поле с шагом 0,5. Перерисовывать зависимый график нужно только при изменении значения.
 
   ```lm2
-  ui\microui\mu_Real: step 0.5
-  int: flags ui\microui\mu_number_ex(ctx amount step format options)
-  int: redraw flags = 4
+  ui\microui\mu_Real: step := 0.5
+  int: flags := ui\microui\mu_number_ex(ctx amount step format options)
+  int: redraw := flags = 4
   ```
 
   При изменении числа перетаскиванием функция устанавливает флаг `MU_RES_CHANGE` со значением 4. Тогда `redraw` равно 1.
@@ -1375,8 +1375,8 @@
   Измерим отклонение результата `nk_widget_width` от опорного значения `reference`.
 
   ```lm2
-  float: observed ui\nuklear\nk_widget_width(inputStructNkContext1)
-  float: difference observed - reference
+  float: observed := ui\nuklear\nk_widget_width(inputStructNkContext1)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

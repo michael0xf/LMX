@@ -21,7 +21,7 @@ FxApply:
     return: @
     apply:
         throws: copy(@FxThrows\call)
-        @: outcome FxTry\attempt(operation := operation, args := args)
+        @: outcome := FxTry\attempt(operation := operation, args := args)
         if: outcome\ok = 0
             throw: FxCallFailure(outcome)
         return: outcome\value

@@ -11,7 +11,7 @@ The file holds an IEEE binary16 value. Decode bit pattern `0x3E00` as a float.
 DecodeHalf:
     return: float
     run:
-        uint16_t: bits 0x3E00
+        uint16_t: bits := 0x3E00
         return: number\float\fp16\lmx_fp16_ieee_to_float(bits)
 ```
 
@@ -205,8 +205,8 @@ include: "../bindings/number.lm2"
 HalfPrecisionStorage:
     return: int
     run:
-        uint16_t: stored number\float\fp16_ieee_from_fp32_value(1.5)
-        float: restored number\float\fp16_ieee_to_fp32_value(stored)
+        uint16_t: stored := number\float\fp16_ieee_from_fp32_value(1.5)
+        float: restored := number\float\fp16_ieee_to_fp32_value(stored)
         Standard\assert(stored = 0x3E00)
         Standard\assert(restored = 1.5)
         Standard\puts("binary16 = 0x3E00; restored = 1.5")
@@ -288,8 +288,8 @@ number\float\fp16\fp16_ieee_to_fp32_value(input_h)
 Read a 16-bit IEEE 754 pixel value as a float.
 
 ```lm2
-uint16_t: bits 0x3800
-float: intensity number\float\fp16\fp16_ieee_to_fp32_value(bits)
+uint16_t: bits := 0x3800
+float: intensity := number\float\fp16\fp16_ieee_to_fp32_value(bits)
 ```
 
 The pattern 0x3800 represents 0.5, half of full intensity.

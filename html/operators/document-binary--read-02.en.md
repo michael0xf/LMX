@@ -196,8 +196,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Record the answer from `mpack_expect_map_or_nil` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\mpack\mpack_expect_map_or_nil(reader count)
+  int: matches := 0
+  native_bool: flag := document\binary\mpack\mpack_expect_map_or_nil(reader count)
   if: flag
       matches += 1
   ```
@@ -1204,8 +1204,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Record the answer from `pb_decode_bool` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\nanopb\pb_decode_bool(stream dest)
+  int: matches := 0
+  native_bool: flag := document\binary\nanopb\pb_decode_bool(stream dest)
   if: flag
       matches += 1
   ```
@@ -1708,8 +1708,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Save the address returned by `mpack_read_bytes_alloc` and check it before accessing the data.
 
   ```lm2
-  @char: address document\binary\mpack\mpack_read_bytes_alloc(reader count)
-  int: hasAddress address != 0
+  @char: address := document\binary\mpack\mpack_read_bytes_alloc(reader count)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3118,8 +3118,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Record the answer from `pb_skip_field` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\nanopb\pb_skip_field(stream wire_type)
+  int: matches := 0
+  native_bool: flag := document\binary\nanopb\pb_skip_field(stream wire_type)
   if: flag
       matches += 1
   ```

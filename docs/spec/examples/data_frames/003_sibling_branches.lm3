@@ -1,5 +1,5 @@
 Branches:
-    int: score 0
+    int: score := 0
     return: int
     Left:
         Deep:

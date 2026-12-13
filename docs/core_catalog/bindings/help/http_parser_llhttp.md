@@ -227,8 +227,8 @@ include: "../bindings/extensions/llhttp.lm2"
 HttpRequestInPieces:
     return: int
     run:
-        []char: first "GET /status HTTP/1.1\r\nHo"
-        []char: second "st: localhost\r\n\r\n"
+        []char: first := "GET /status HTTP/1.1\r\nHo"
+        []char: second := "st: localhost\r\n\r\n"
         net\http\llhttp\llhttp_t: parser
         net\http\llhttp\llhttp_settings_t: settings
         net\http\llhttp_settings_init(@settings)
@@ -396,8 +396,8 @@ include: "../bindings/extensions/llhttp.lm2"
 HttpInvalidLength:
     return: int
     run:
-        []char: bad "POST / HTTP/1.1\r\nHost: local\r\nContent-Length: cats\r\n\r\n"
-        []char: good "GET / HTTP/1.1\r\nHost: local\r\n\r\n"
+        []char: bad := "POST / HTTP/1.1\r\nHost: local\r\nContent-Length: cats\r\n\r\n"
+        []char: good := "GET / HTTP/1.1\r\nHost: local\r\n\r\n"
         net\http\llhttp\llhttp_t: parser
         net\http\llhttp\llhttp_settings_t: settings
         net\http\llhttp_settings_init(@settings)
@@ -633,20 +633,20 @@ include: "../bindings/extensions/llhttp.lm2"
 HttpChunkedResponse:
     return: int
     run:
-        []char: message "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n"
+        []char: message := "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n"
         net\http\llhttp\llhttp_t: parser
         net\http\llhttp\llhttp_settings_t: settings
         net\http\llhttp_settings_init(@settings)
         net\http\llhttp_init(@parser LlhttpNative\HTTP_RESPONSE() @settings)
-        size_t: count length(message)
-        size_t: i 0
+        size_t: count := length(message)
+        size_t: i := 0
         while: i < count
             if: net\http\llhttp_execute(@parser @message[i] 1) != LlhttpNative\HPE_OK()
                 return: 1
             i += 1
         if: net\http\llhttp_get_status_code(@parser) != 200
             return: 1
-        []char: following "HTTP/1.1 204 No Content\r\n\r\n"
+        []char: following := "HTTP/1.1 204 No Content\r\n\r\n"
         if: net\http\llhttp_execute(@parser @following[0] length(following)) != LlhttpNative\HPE_OK()
             return: 1
         if: net\http\llhttp_get_status_code(@parser) != 204
@@ -693,8 +693,8 @@ net\http\llhttp\llhttp_get_type(input_parser)
 Compare the result of `llhttp_get_type` with a reference value `expected` of the same type.
 
 ```lm2
-uint8_t: observed net\http\llhttp\llhttp_get_type(parser)
-int: matches observed = expected
+uint8_t: observed := net\http\llhttp\llhttp_get_type(parser)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -840,8 +840,8 @@ net\http\llhttp\llhttp_method_name(input_method)
 Save the address returned by `llhttp_method_name` and check it before accessing the data.
 
 ```lm2
-const: @char: address net\http\llhttp\llhttp_method_name(method)
-int: hasAddress address != 0
+const: @char: address := net\http\llhttp\llhttp_method_name(method)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

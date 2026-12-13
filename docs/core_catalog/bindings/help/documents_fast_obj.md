@@ -94,8 +94,8 @@ image\scene\fast_obj\fast_obj_read(input_path)
 Save the address returned by `fast_obj_read` and check it before accessing the data.
 
 ```lm2
-@image\scene\fast_obj\fastObjMesh: address image\scene\fast_obj\fast_obj_read(path)
-int: hasAddress address != 0
+@image\scene\fast_obj\fastObjMesh: address := image\scene\fast_obj\fast_obj_read(path)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -118,12 +118,12 @@ include: "../bindings/standard.lm2"
 FastObjTriangle:
     return: int
     run:
-        []char: obj "v 0 0 0\nv 2 0 0\nv 0 3 0\nf 1 2 3\n\0"
-        @Standard\File: file Standard\fopen("triangle.obj", "wb")
+        []char: obj := "v 0 0 0\nv 2 0 0\nv 0 3 0\nf 1 2 3\n\0"
+        @Standard\File: file := Standard\fopen("triangle.obj", "wb")
         Standard\assert(file != 0)
         Standard\assert(Standard\fwrite(@obj[0], 1, Standard\strlen(@obj[0]), file) = Standard\strlen(@obj[0]))
         Standard\assert(Standard\fclose(file) = 0)
-        @image\scene\fast_obj\fastObjMesh: mesh image\scene\fast_obj_read("triangle.obj")
+        @image\scene\fast_obj\fastObjMesh: mesh := image\scene\fast_obj_read("triangle.obj")
         Standard\assert(mesh != 0 && mesh\face_count = 1 && mesh\face_vertices[0] = 3)
         Standard\assert(mesh\indices[0]\p = 1 && mesh\indices[1]\p = 2 && mesh\indices[2]\p = 3)
         Standard\assert(mesh\positions[6] = 2 && mesh\positions[10] = 3)

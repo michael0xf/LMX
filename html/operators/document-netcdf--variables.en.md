@@ -432,8 +432,8 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   Check whether `nc_rename_var` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_rename_var(ncid varid name)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_rename_var(ncid varid name)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -2349,8 +2349,8 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   Check whether `ncmpi_inq_num_fix_vars` succeeded.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(ncid nvarsp)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(ncid nvarsp)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

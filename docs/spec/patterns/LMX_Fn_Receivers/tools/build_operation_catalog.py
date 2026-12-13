@@ -45,18 +45,18 @@ assert len({x['name'] for x in definitions}) == len(definitions)
 assert len({x['old'] for x in migration['entries']}) == migration['baseline_count']
 assert {x['new'] for x in migration['entries']} <= {x['name'] for x in definitions}
 rows = []
-operands = ['# Prepared ordinary-value forms. Built once in the actor/library', '# context before grouping; actual algorithms remain in the original methods.', '', 'StandardOperands:', '    const:']
-public = ['# Canonical receiver projections. Complete family/role publication uses', '# PublishedFamilies and PUBLICATION_CONTRACT.md; this const projection', '# alone does not choose between semantic families or input roles.', 'fun:', '    const:']
+operands = ['# Prepared ordinary-value forms. Built once in the actor/library', '# context before grouping; actual algorithms remain in the original methods.', '', 'StandardOperands:', '    const:', '        @:']
+public = ['# Canonical receiver projections. Complete family/role publication uses', '# PublishedFamilies and PUBLICATION_CONTRACT.md; this const projection', '# alone does not choose between semantic families or input roles.', 'fun:', '    const:', '        @:']
 families = ['# Explicit ordinary graph data for actor-context family publication.', '# Role, declared semantic family and full requirements select the same body.', '# This is not a callable kind, definition-order fallback or runtime registry.', '', 'PublishedFamilies:']
 for index, d in enumerate(definitions, 1):
     name = d['name']
     first = d['variants'][0]
     for variant in d['variants']:
         variant['implementation_contract'] = contract(variant['api'])
-    row = {'id':index, 'name':name, 'public_name':name, 'api':first['api'], 'source':first['source'], 'signature':d['signature'], 'scope':d['scope'], 'status':'BODY_WITH_BRIDGE', 'implementation_layer':'core', 'availability':'source_and_publication_contract', 'namespace_root':'fun\\const', 'lmx_executed':False, 'forms':d['forms'], 'variants':d['variants']}
+    row = {'id':index, 'name':name, 'public_name':name, 'api':first['api'], 'source':first['source'], 'signature':d['signature'], 'scope':d['scope'], 'status':'BODY_WITH_BRIDGE', 'implementation_layer':'core', 'availability':'source_and_publication_contract', 'namespace_root':'fun\\const\\@', 'lmx_executed':False, 'forms':d['forms'], 'variants':d['variants']}
     row['former_name'] = next((e['old'] for e in migration['entries'] if e['new']==name), None)
     rows.append(row)
-    public.append('        @: '+spell(name)+' @'+first['api'])
+    public.append('            '+spell(name)+' := @'+first['api'])
     if index > 1:
         families.append('    ---')
     families.append('    '+spell(name)+':')
@@ -64,8 +64,8 @@ for index, d in enumerate(definitions, 1):
         assert (R/variant['source']).is_file(), variant
         if variant['operand']['route']=='asOperand':
             field = variant['operand']['target'].split('\\')[-1]
-            operands.append('        @: '+field+' FxAsOperand\\asOperand(@'+variant['api']+', sys\\priority("+"))')
-        families += ['        '+variant['family']+':', '            @: call @'+variant['call']['target'], '            @: operand '+('' if variant['operand']['route']=='asOperand' else '@')+variant['operand']['target']]
+            operands.append('            '+field+' := FxAsOperand\\asOperand(@'+variant['api']+', sys\\priority("+"))')
+        families += ['        '+variant['family']+':', '            @: call := @'+variant['call']['target'], '            @: operand := '+('' if variant['operand']['route']=='asOperand' else '@')+variant['operand']['target']]
 write_lmx(R/'src/public.lmx', public)
 write_lmx(R/'src/public_operands.lmx', operands)
 write_lmx(R/'src/public_families.lmx', families)
@@ -73,7 +73,7 @@ write_lmx(R/'src/public_families.lmx', families)
 lines = ['# Canonical library operations and their two forms', '',
     f'{len(rows)} canonical names. Every input export is accounted for in [the migration inventory](CANONICAL_MIGRATION.json). Former names are not callable aliases.', '',
     'Both forms use the same algorithms and real owner DATA. Complete family/role binding, adaptive capture and exact result projection are defined in [PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md).', '',
-    'Operator shapes are infix `left/depth/right`, prefix `depth/right`, and suffix `left/depth`; bilateral matching precedes unilateral matching. `right` is one argument, possibly a whole group. Grouping selects occurrences without execution; consumer roles determine value, place or unevaluated consumption. Every obtained nonoperator `lmx`, including computed results, expands through the common mechanism; explicit `@Struct` passes the structure whole. The only ready common property is `PRIORITY`. Optional depth, maximum zero in common Map, exact results and PD01 integration retain their documented contracts.', '',
+    'One template starts with a `lmx` input for the common operation type. `operatorPriority` separates at most one input per side. Presence determines the use at each occurrence, subject to `required`. A missing side receives `nil` and stays unsupplied. A group takes one position. Only an explicit modifier supplies the final named `depth`. Grouping selects occurrences without execution. Consumer roles govern value, place and unevaluated use. Exact results and PD01 retain their documented contracts.', '',
     '| Name | Ordinary form | Implementations and operand form |', '| --- | --- | --- |']
 for row in rows:
     variants = '; '.join(f"**{v['family']}** [{markdown_code(v['api'])}]({v['source']}) → {markdown_code(v['operand']['target'])} ({v['operand']['route']})" for v in row['variants'])

@@ -19,10 +19,10 @@ SamePlace:
     @double: area
     return: geo\geodesic\double_GEOD_DLL
     run:
-        double: latA 0.0
-        double: lonA 0.0
-        double: latB 0.0
-        double: lonB 0.0
+        double: latA := 0.0
+        double: lonA := 0.0
+        double: latB := 0.0
+        double: lonB := 0.0
         return: geo\geodesic\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)
 ```
 
@@ -591,11 +591,11 @@ GeodesicEquatorRoundtrip:
     return: int
     run:
         geo\geodesic\struct_geod_geodesic: earth
-        double: distance 0.0
-        double: bearing 0.0
-        double: endBearing 0.0
-        double: latitude 0.0
-        double: longitude 0.0
+        double: distance := 0.0
+        double: bearing := 0.0
+        double: endBearing := 0.0
+        double: latitude := 0.0
+        double: longitude := 0.0
         geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
         geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
         Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
@@ -966,18 +966,18 @@ include: "../bindings/math.lm2"
 GeodesicSphericalTriangle:
     return: int
     run:
-        double: radius 6371000.0
-        double: pi 3.14159265358979323846
+        double: radius := 6371000.0
+        double: pi := 3.14159265358979323846
         geo\geodesic\struct_geod_geodesic: sphere
         geo\geodesic\struct_geod_polygon: triangle
-        double: area 0.0
-        double: perimeter 0.0
+        double: area := 0.0
+        double: perimeter := 0.0
         geo\geod_init(@sphere radius 0.0)
         geo\geod_polygon_init(@triangle 0)
         geo\geod_polygon_addpoint(@sphere @triangle 0.0 0.0)
         geo\geod_polygon_addpoint(@sphere @triangle 0.0 90.0)
         geo\geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
-        geo\geodesic\unsigned_GEOD_DLL: vertices geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
+        geo\geodesic\unsigned_GEOD_DLL: vertices := geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
         Standard\assert(vertices = 3)
         Standard\assert(math\fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
         Standard\assert(math\fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)

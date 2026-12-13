@@ -11,8 +11,8 @@ Use a level-three Clenshaw–Curtis rule for two-dimensional integration. First 
 GridPoints:
     return: int
     run:
-        int: level 3
-        int: nodes math\integrate\sparse_grid_hw\lmx_sparse_cce_order(level)
+        int: level := 3
+        int: nodes := math\integrate\sparse_grid_hw\lmx_sparse_cce_order(level)
         return: nodes * nodes
 ```
 
@@ -133,8 +133,8 @@ math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(input_l)
 Compare the result of `lmx_sparse_ccl_order` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(l)
-int: matches observed = expected
+int: observed := math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(l)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -465,10 +465,10 @@ GaussianQuadrature:
     run:
         [3]double: x
         [3]double: w
-        double: value 0
-        double: mass 0
+        double: value := 0
+        double: mass := 0
         math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
-        int: i 0
+        int: i := 0
         while: i < 3
             value := value + w[i] * x[i] * x[i] * x[i] * x[i]
             mass := mass + w[i]
@@ -1134,8 +1134,8 @@ math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(input_rule_order input_dim 
 Compare the result of `lmx_sparse_nwspgr_size` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(rule_order dim k)
-int: atLeast16 measured >= 16
+int: measured := math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(rule_order dim k)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

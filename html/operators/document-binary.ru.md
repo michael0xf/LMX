@@ -370,8 +370,8 @@
   Сохраним ответ `pb_validate_utf8` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\nanopb\pb_validate_utf8(s)
+  int: matches := 0
+  native_bool: flag := document\binary\nanopb\pb_validate_utf8(s)
   if: flag
       matches += 1
   ```
@@ -968,8 +968,8 @@ MPack может разобрать сообщение в дерево и пре
   Сравним результат `mpack_tree_size` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured document\binary\mpack\mpack_tree_size(tree)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\binary\mpack\mpack_tree_size(tree)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

@@ -108,8 +108,8 @@ Writer последовательно открывает и закрывает �
   Сохраним адрес, возвращённый `xmlNewTextWriterFilename`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\xmlTextWriter: address document\xml\libxml2\xmlNewTextWriterFilename(uri compression)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlTextWriter: address := document\xml\libxml2\xmlNewTextWriterFilename(uri compression)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1242,8 +1242,8 @@ Writer последовательно открывает и закрывает �
   Сверим ответ `xmlC14NDocSaveTo` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed document\xml\libxml2\xmlC14NDocSaveTo(doc nodes mode inclusive_ns_prefixes with_comments buf)
-  int: matches observed = expected
+  int: observed := document\xml\libxml2\xmlC14NDocSaveTo(doc nodes mode inclusive_ns_prefixes with_comments buf)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2122,8 +2122,8 @@ Writer последовательно открывает и закрывает �
   Сохраним адрес, возвращённый `xmlSaveToFilename`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\xmlSaveCtxt: address document\xml\libxml2\xmlSaveToFilename(filename encoding options)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlSaveCtxt: address := document\xml\libxml2\xmlSaveToFilename(filename encoding options)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2509,8 +2509,8 @@ Writer последовательно открывает и закрывает �
   Сравним результат `xmlOutputBufferGetSize` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured document\xml\libxml2\xmlOutputBufferGetSize(givenOut)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\xml\libxml2\xmlOutputBufferGetSize(givenOut)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

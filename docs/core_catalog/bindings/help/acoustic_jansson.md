@@ -11,10 +11,10 @@ The application needs Jansson 2.15.1 or later. Compare the loaded version with t
 HasRequiredJansson:
     return: int
     run:
-        int: major 2
-        int: minor 15
-        int: patch 1
-        int: order document\json\jansson\jansson_version_cmp(major minor patch)
+        int: major := 2
+        int: minor := 15
+        int: patch := 1
+        int: order := document\json\jansson\jansson_version_cmp(major minor patch)
         return: order >= 0
 ```
 
@@ -481,8 +481,8 @@ document\json\jansson\array_size(input_array)
 Compare the result of `array_size` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured document\json\jansson\array_size(array)
-int: atLeast16 measured >= 16
+size_t: measured := document\json\jansson\array_size(array)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -630,16 +630,16 @@ include: "../bindings/document.lm2"
 JanssonDeepCopy:
     return: int
     run:
-        []char: settingsJson "{\"settings\":{\"retries\":3}}\0"
-        []char: settingsKey "settings\0"
-        []char: retriesKey "retries\0"
-        @document\json\jansson\json_t: original document\json\loads(@settingsJson[0], 0, 0)
+        []char: settingsJson := "{\"settings\":{\"retries\":3}}\0"
+        []char: settingsKey := "settings\0"
+        []char: retriesKey := "retries\0"
+        @document\json\jansson\json_t: original := document\json\loads(@settingsJson[0], 0, 0)
         Standard\assert(original != 0)
-        @document\json\jansson\json_t: copy document\json\deep_copy(original)
+        @document\json\jansson\json_t: copy := document\json\deep_copy(original)
         Standard\assert(copy != 0)
-        @document\json\jansson\json_t: settings document\json\object_get(copy, @settingsKey[0])
+        @document\json\jansson\json_t: settings := document\json\object_get(copy, @settingsKey[0])
         Standard\assert(settings != 0)
-        @document\json\jansson\json_t: replacement document\json\integer(7)
+        @document\json\jansson\json_t: replacement := document\json\integer(7)
         Standard\assert(replacement != 0)
         Standard\assert(document\json\object_set_new(settings, @retriesKey[0], replacement) = 0)
         Standard\assert(document\json\integer_value(document\json\object_get(document\json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
@@ -1371,15 +1371,15 @@ include: "../bindings/extensions/jansson.lm2"
 JanssonStrictDecode:
     return: int
     run:
-        []char: duplicateKeysJson "{\"mode\":\"safe\",\"mode\":\"fast\"}\0"
-        []char: validJson "{\"name\":\"\\u03b1\",\"count\":42}\0"
-        []char: nameKey "name\0"
-        []char: countKey "count\0"
-        @document\json\jansson\json_t: invalid document\json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+        []char: duplicateKeysJson := "{\"mode\":\"safe\",\"mode\":\"fast\"}\0"
+        []char: validJson := "{\"name\":\"\\u03b1\",\"count\":42}\0"
+        []char: nameKey := "name\0"
+        []char: countKey := "count\0"
+        @document\json\jansson\json_t: invalid := document\json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
         Standard\assert(invalid = 0)
-        @document\json\jansson\json_t: root document\json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+        @document\json\jansson\json_t: root := document\json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
         Standard\assert(root != 0)
-        const: @char: name document\json\string_value(document\json\object_get(root, @nameKey[0]))
+        const: @char: name := document\json\string_value(document\json\object_get(root, @nameKey[0]))
         Standard\assert(name != 0 && Standard\strcmp(name, "α") = 0)
         Standard\assert(document\json\integer_value(document\json\object_get(root, @countKey[0])) = 42)
         Standard\assert(Standard\strcmp(name "α") = 0)
@@ -2254,8 +2254,8 @@ document\json\jansson\object_size(input_object)
 Compare the result of `object_size` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured document\json\jansson\object_size(object)
-int: atLeast16 measured >= 16
+size_t: measured := document\json\jansson\object_size(object)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

@@ -683,8 +683,8 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Check the HDF5 status after `H5Gget_num_objs`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -4647,8 +4647,8 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Check the HDF5 status after `H5Odecr_refcount`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Odecr_refcount(object_id)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Odecr_refcount(object_id)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -7268,8 +7268,8 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Check the HDF5 status after `H5LTfind_attribute`.
 
   ```lm2
-  document\hdf5\hdf5\H5HL_DLL_herr_t: status document\hdf5\hdf5\H5LTfind_attribute(loc_id name)
-  int: failed status < 0
+  document\hdf5\hdf5\H5HL_DLL_herr_t: status := document\hdf5\hdf5\H5LTfind_attribute(loc_id name)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -9513,8 +9513,8 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Save the address returned by `H5resize_memory` and check it before accessing the data.
 
   ```lm2
-  @: address document\hdf5\hdf5\H5resize_memory(mem size)
-  int: hasAddress address != 0
+  @: address := document\hdf5\hdf5\H5resize_memory(mem size)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

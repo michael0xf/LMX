@@ -4690,8 +4690,8 @@ document\hdf5\hdf5\H5Dget_num_chunks(input_dset_id input_fspace_id input_nchunks
 Check the HDF5 status after `H5Dget_num_chunks`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Dget_num_chunks(dset_id fspace_id nchunks)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Dget_num_chunks(dset_id fspace_id nchunks)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -6080,8 +6080,8 @@ document\hdf5\hdf5\H5Dvlen_reclaim(input_type_id input_space_id input_dxpl_id in
 Check the HDF5 status after `H5Dvlen_reclaim`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Dvlen_reclaim(type_id space_id dxpl_id buf)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Dvlen_reclaim(type_id space_id dxpl_id buf)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -6333,14 +6333,14 @@ include: "../bindings/extensions/scientific_formats_hdf5.lm2"
 Hdf5Dataset:
     return: int
     run:
-        [1]document\hdf5\hdf5\hsize_t: dimensions [3]
-        [3]int: input [2, 4, 8]
+        [1]document\hdf5\hdf5\hsize_t: dimensions := [3]
+        [3]int: input := [2, 4, 8]
         [3]int: output
-        document\hdf5\hdf5\hid_t: file document\hdf5\H5Fcreate("samples.h5", Hdf5Native\H5F_ACC_TRUNC(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+        document\hdf5\hdf5\hid_t: file := document\hdf5\H5Fcreate("samples.h5", Hdf5Native\H5F_ACC_TRUNC(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
         Standard\assert(file >= 0)
-        document\hdf5\hdf5\hid_t: space document\hdf5\H5Screate_simple(1, @dimensions[0], 0)
+        document\hdf5\hdf5\hid_t: space := document\hdf5\H5Screate_simple(1, @dimensions[0], 0)
         Standard\assert(space >= 0)
-        document\hdf5\hdf5\hid_t: dataset document\hdf5\H5Dcreate2(file, "samples", Hdf5Native\H5T_STD_I32LE(), space, Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+        document\hdf5\hdf5\hid_t: dataset := document\hdf5\H5Dcreate2(file, "samples", Hdf5Native\H5T_STD_I32LE(), space, Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
         Standard\assert(dataset >= 0)
         Standard\assert(document\hdf5\H5Dwrite(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @input[0]) >= 0)
         Standard\assert(document\hdf5\H5Dclose(dataset) >= 0 && document\hdf5\H5Sclose(space) >= 0 && document\hdf5\H5Fclose(file) >= 0)
@@ -9636,8 +9636,8 @@ document\hdf5\hdf5\H5FDonion_get_revision_count(input_filename input_fapl_id inp
 Check the HDF5 status after `H5FDonion_get_revision_count`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -13083,8 +13083,8 @@ document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(input_file_id)
 Check the HDF5 status after `H5Freset_mdc_hit_rate_stats`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -14644,8 +14644,8 @@ document\hdf5\hdf5\H5Gget_num_objs(input_loc_id input_num_objs)
 Check the HDF5 status after `H5Gget_num_objs`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -15866,8 +15866,8 @@ image\hdf5\hdf5\H5IMis_image(input_loc_id input_dset_name)
 Check the HDF5 status after `H5IMis_image`.
 
 ```lm2
-image\hdf5\hdf5\H5HL_DLL_herr_t: status image\hdf5\hdf5\H5IMis_image(loc_id dset_name)
-int: failed status < 0
+image\hdf5\hdf5\H5HL_DLL_herr_t: status := image\hdf5\hdf5\H5IMis_image(loc_id dset_name)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -16265,8 +16265,8 @@ image\hdf5\hdf5\H5IMunlink_palette(input_loc_id input_image_name input_pal_name)
 Check the HDF5 status after `H5IMunlink_palette`.
 
 ```lm2
-image\hdf5\hdf5\H5HL_DLL_herr_t: status image\hdf5\hdf5\H5IMunlink_palette(loc_id image_name pal_name)
-int: failed status < 0
+image\hdf5\hdf5\H5HL_DLL_herr_t: status := image\hdf5\hdf5\H5IMunlink_palette(loc_id image_name pal_name)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -17939,8 +17939,8 @@ document\hdf5\hdf5\H5LTfind_attribute(input_loc_id input_name)
 Check the HDF5 status after `H5LTfind_attribute`.
 
 ```lm2
-document\hdf5\hdf5\H5HL_DLL_herr_t: status document\hdf5\hdf5\H5LTfind_attribute(loc_id name)
-int: failed status < 0
+document\hdf5\hdf5\H5HL_DLL_herr_t: status := document\hdf5\hdf5\H5LTfind_attribute(loc_id name)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -24453,8 +24453,8 @@ document\hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
 Check the HDF5 status after `H5Mget_count`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -25436,8 +25436,8 @@ document\hdf5\hdf5\H5Odecr_refcount(input_object_id)
 Check the HDF5 status after `H5Odecr_refcount`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Odecr_refcount(object_id)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Odecr_refcount(object_id)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -29166,8 +29166,8 @@ document\hdf5\hdf5\H5PLsize(input_num_paths)
 Check the HDF5 status after `H5PLsize`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5PLsize(num_paths)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5PLsize(num_paths)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -29817,8 +29817,8 @@ document\hdf5\hdf5\H5PTis_varlen(input_table_id)
 Check the HDF5 status after `H5PTis_varlen`.
 
 ```lm2
-document\hdf5\hdf5\H5HL_DLL_herr_t: status document\hdf5\hdf5\H5PTis_varlen(table_id)
-int: failed status < 0
+document\hdf5\hdf5\H5HL_DLL_herr_t: status := document\hdf5\hdf5\H5PTis_varlen(table_id)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -31698,8 +31698,8 @@ document\hdf5\hdf5\H5Pget_char_encoding(input_plist_id input_encoding)
 Check the HDF5 status after `H5Pget_char_encoding`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pget_char_encoding(plist_id encoding)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pget_char_encoding(plist_id encoding)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -33124,8 +33124,8 @@ document\hdf5\hdf5\H5Pget_external_count(input_plist_id)
 Compare the result of `H5Pget_external_count` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured document\hdf5\hdf5\H5Pget_external_count(plist_id)
-int: atLeast16 measured >= 16
+int: measured := document\hdf5\hdf5\H5Pget_external_count(plist_id)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -36476,8 +36476,8 @@ document\hdf5\hdf5\H5Pget_size(input_id input_name input_size)
 Check the HDF5 status after `H5Pget_size`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pget_size(id name size)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pget_size(id name size)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -36571,8 +36571,8 @@ document\hdf5\hdf5\H5Pget_small_data_block_size(input_fapl_id input_size)
 Check the HDF5 status after `H5Pget_small_data_block_size`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pget_small_data_block_size(fapl_id size)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pget_small_data_block_size(fapl_id size)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -37400,8 +37400,8 @@ document\hdf5\hdf5\H5Pget_vol_id(input_plist_id input_vol_id)
 Check the HDF5 status after `H5Pget_vol_id`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pget_vol_id(plist_id vol_id)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pget_vol_id(plist_id vol_id)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -41376,8 +41376,8 @@ document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(input_dxpl_id input_num_chunk_
 Check the HDF5 status after `H5Pset_dxpl_mpio_chunk_opt_num`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(dxpl_id num_chunk_per_proc)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(dxpl_id num_chunk_per_proc)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -45527,8 +45527,8 @@ document\hdf5\hdf5\H5Pset_hyper_vector_size(input_plist_id input_size)
 Check the HDF5 status after `H5Pset_hyper_vector_size`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pset_hyper_vector_size(plist_id size)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pset_hyper_vector_size(plist_id size)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -48146,8 +48146,8 @@ document\hdf5\hdf5\H5Pset_sieve_buf_size(input_fapl_id input_size)
 Check the HDF5 status after `H5Pset_sieve_buf_size`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pset_sieve_buf_size(fapl_id size)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pset_sieve_buf_size(fapl_id size)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -53453,8 +53453,8 @@ document\table\hdf5\H5TBAget_title(input_loc_id input_table_title)
 Check the HDF5 status after `H5TBAget_title`.
 
 ```lm2
-document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBAget_title(loc_id table_title)
-int: failed status < 0
+document\table\hdf5\H5HL_DLL_herr_t: status := document\table\hdf5\H5TBAget_title(loc_id table_title)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -53731,8 +53731,8 @@ document\table\hdf5\H5TBdelete_record(input_loc_id input_dset_name input_start i
 Check the HDF5 status after `H5TBdelete_record`.
 
 ```lm2
-document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBdelete_record(loc_id dset_name start nrecords)
-int: failed status < 0
+document\table\hdf5\H5HL_DLL_herr_t: status := document\table\hdf5\H5TBdelete_record(loc_id dset_name start nrecords)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -54440,8 +54440,8 @@ document\table\hdf5\H5TBwrite_records(input_loc_id input_dset_name input_start i
 Check the HDF5 status after `H5TBwrite_records`.
 
 ```lm2
-document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBwrite_records(loc_id dset_name start nrecords type_size field_offset dst_sizes buf)
-int: failed status < 0
+document\table\hdf5\H5HL_DLL_herr_t: status := document\table\hdf5\H5TBwrite_records(loc_id dset_name start nrecords type_size field_offset dst_sizes buf)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -54553,8 +54553,8 @@ document\hdf5\hdf5\H5TSmutex_get_attempt_count(input_count)
 Check the HDF5 status after `H5TSmutex_get_attempt_count`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5TSmutex_get_attempt_count(count)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5TSmutex_get_attempt_count(count)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -57458,8 +57458,8 @@ document\hdf5\hdf5\H5Tget_size(input_type_id)
 Compare the result of `H5Tget_size` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured document\hdf5\hdf5\H5Tget_size(type_id)
-int: atLeast16 measured >= 16
+size_t: measured := document\hdf5\hdf5\H5Tget_size(type_id)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -59558,8 +59558,8 @@ document\hdf5\hdf5\H5VLblob_optional(input_obj input_connector_id input_blob_id 
 Check the HDF5 status after `H5VLblob_optional`.
 
 ```lm2
-document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
-int: failed status < 0
+document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
+int: failed := status < 0
 ```
 
 Negative values indicate an error. Zero and positive values pass this check.
@@ -62329,8 +62329,8 @@ document\hdf5\hdf5\H5VLobject(input_obj_id)
 Save the address returned by `H5VLobject` and check it before accessing the data.
 
 ```lm2
-@: address document\hdf5\hdf5\H5VLobject(obj_id)
-int: hasAddress address != 0
+@: address := document\hdf5\hdf5\H5VLobject(obj_id)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -64976,8 +64976,8 @@ document\hdf5\hdf5\H5resize_memory(input_mem input_size)
 Save the address returned by `H5resize_memory` and check it before accessing the data.
 
 ```lm2
-@: address document\hdf5\hdf5\H5resize_memory(mem size)
-int: hasAddress address != 0
+@: address := document\hdf5\hdf5\H5resize_memory(mem size)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

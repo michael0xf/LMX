@@ -614,10 +614,10 @@ MatrixProduct:
   ThreeTapSmoothing:
       return: int
       run:
-          [3]float: weights [0.25, 0.5, 0.25]
-          [3]float: samples [2, 4, 6]
+          [3]float: weights := [0.25, 0.5, 0.25]
+          [3]float: samples := [2, 4, 6]
           float: result
-          audio\dsp\liquid_dsp\dotprod_rrrf: filter audio\dsp\dotprod_rrrf_create(@weights[0] 3)
+          audio\dsp\liquid_dsp\dotprod_rrrf: filter := audio\dsp\dotprod_rrrf_create(@weights[0] 3)
           Standard\assert(filter != 0)
           Standard\assert(audio\dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
           Standard\assert(result = 4)
@@ -914,8 +914,8 @@ MatrixProduct:
   Сверим ответ `liquid_compare_float` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\liquid_compare_float(_a _b)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\liquid_compare_float(_a _b)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1362,8 +1362,8 @@ MatrixProduct:
   Сверим ответ `liquid_vlog` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\liquid_vlog(_q _level _file _line _format _ap)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\liquid_vlog(_q _level _file _line _format _ap)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1868,9 +1868,9 @@ MatrixProduct:
   В каждой из двух строк матрицы хранятся три измерения. Поменяем строки местами в том же буфере.
 
   ```lm2
-  uint: rows 2
-  uint: columns 3
-  int: status audio\dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
+  uint: rows := 2
+  uint: columns := 3
+  int: status := audio\dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
   ```
 
   При нулевом коде первые три элемента `readings` содержат бывшую вторую строку, а следующие три — первую.
@@ -3484,9 +3484,9 @@ MatrixProduct:
   В матрице комплексных чисел из трёх строк и двух столбцов поменяем местами первую и последнюю строки.
 
   ```lm2
-  uint: rows 3
-  uint: columns 2
-  int: status audio\dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)
+  uint: rows := 3
+  uint: columns := 2
+  int: status := audio\dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)
   ```
 
   Строки нумеруются с нуля. После обмена строк 0 и 2 средняя строка остаётся на месте. Ноль в `status` означает успех.
@@ -3681,8 +3681,8 @@ MatrixProduct:
   Измерим отклонение результата `poly_val` от опорного значения `reference`.
 
   ```lm2
-  double: observed audio\dsp\liquid_dsp\poly_val(_p _k _x)
-  double: difference observed - reference
+  double: observed := audio\dsp\liquid_dsp\poly_val(_p _k _x)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -4416,10 +4416,10 @@ MatrixProduct:
   Выясним, квадратная ли разреженная матрица. Передадим два адреса для количества строк и столбцов.
 
   ```lm2
-  uint: rows 0
-  uint: columns 0
-  int: status audio\dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
-  int: square status = 0 && rows = columns
+  uint: rows := 0
+  uint: columns := 0
+  int: status := audio\dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
+  int: square := status = 0 && rows = columns
   ```
 
   Размеры попадают в `rows` и `columns`. Если запрос успешен и числа равны, `square` равно 1.

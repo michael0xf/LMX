@@ -224,9 +224,9 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   Для фильтра с шириной перехода 0,1 зададим подавление 60 дБ.
 
   ```lm2
-  float: transition 0.1
-  float: attenuation 60.0
-  uint: taps audio\dsp\liquid_dsp\estimate_req_filter_len(transition attenuation)
+  float: transition := 0.1
+  float: attenuation := 60.0
+  uint: taps := audio\dsp\liquid_dsp\estimate_req_filter_len(transition attenuation)
   ```
 
   В `taps` получим оценку числа коэффициентов фильтра.
@@ -634,8 +634,8 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   Сравним результат `firdecim_cccf_get_decim_rate` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\firdecim_cccf_get_decim_rate(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\firdecim_cccf_get_decim_rate(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1325,8 +1325,8 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   Сравним результат `firfarrow_crcf_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\firfarrow_crcf_get_length(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\firfarrow_crcf_get_length(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1944,8 +1944,8 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   Сравним результат `firfilt_cccf_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\firfilt_cccf_get_length(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\firfilt_cccf_get_length(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3434,8 +3434,8 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   Сравним результат `firinterp_cccf_get_sub_len` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -5303,8 +5303,8 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   Подадим по одному комплексному символу из каждого канала на вход банка фильтров. В `outputSamples` отведено по одному месту на канал.
 
   ```lm2
-  int: status audio\dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(bank channelSymbols outputSamples)
-  int: ready status = 0
+  int: status := audio\dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(bank channelSymbols outputSamples)
+  int: ready := status = 0
   ```
 
   При нулевом коде в `outputSamples` лежит очередной блок отсчётов объединённого сигнала.
@@ -5591,8 +5591,8 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   Сравним результат `firpfbchr_crcf_get_decim_rate` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

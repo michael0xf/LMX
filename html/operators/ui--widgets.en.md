@@ -383,8 +383,8 @@ A button reports activation, while a toggle edits selection state.
   Record the answer from `nk_button_pop_behavior` and count true results.
 
   ```lm2
-  int: matches 0
-  ui\nuklear\nk_bool: flag ui\nuklear\nk_button_pop_behavior(inputStructNkContext1)
+  int: matches := 0
+  ui\nuklear\nk_bool: flag := ui\nuklear\nk_button_pop_behavior(inputStructNkContext1)
   if: flag
       matches += 1
   ```
@@ -506,9 +506,9 @@ A widget defines the range and step for editing a value.
   Display a number field with step 0.5. Redraw the related graph only if the value changes.
 
   ```lm2
-  ui\microui\mu_Real: step 0.5
-  int: flags ui\microui\mu_number_ex(ctx amount step format options)
-  int: redraw flags = 4
+  ui\microui\mu_Real: step := 0.5
+  int: flags := ui\microui\mu_number_ex(ctx amount step format options)
+  int: redraw := flags = 4
   ```
 
   Dragging to a new value sets `MU_RES_CHANGE`, which has value 4. This makes `redraw` equal to 1.
@@ -1399,8 +1399,8 @@ Queries read widget bounds and interaction; settings control whether it is enabl
   Measure how far the result of `nk_widget_width` lies from `reference`.
 
   ```lm2
-  float: observed ui\nuklear\nk_widget_width(inputStructNkContext1)
-  float: difference observed - reference
+  float: observed := ui\nuklear\nk_widget_width(inputStructNkContext1)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

@@ -11,7 +11,7 @@
 BsonSeriesTwo:
     return: int
     run:
-        int: major document\bson\mongo_c_driver\bson_get_major_version()
+        int: major := document\bson\mongo_c_driver\bson_get_major_version()
         return: major = 2
 ```
 
@@ -636,8 +636,8 @@ db\document\mongo_c_driver\bcon_ensure_double(input__t)
 Измерим отклонение результата `bcon_ensure_double` от опорного значения `reference`.
 
 ```lm2
-double: observed db\document\mongo_c_driver\bcon_ensure_double(_t)
-double: difference observed - reference
+double: observed := db\document\mongo_c_driver\bcon_ensure_double(_t)
+double: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1364,8 +1364,8 @@ document\bson\mongo_c_driver\bson_append_array_end(input_bson input_child)
 Сохраним ответ `bson_append_array_end` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag document\bson\mongo_c_driver\bson_append_array_end(bson child)
+int: matches := 0
+native_bool: flag := document\bson\mongo_c_driver\bson_append_array_end(bson child)
 if: flag
     matches += 1
 ```
@@ -2048,7 +2048,7 @@ include: "../bindings/standard.lm2"
 BsonDocument:
     return: int
     run:
-        @document\bson\mongo_c_driver\bson_t: sensorDocument document\bson\bson_new()
+        @document\bson\mongo_c_driver\bson_t: sensorDocument := document\bson\bson_new()
         document\bson\mongo_c_driver\bson_iter_t: field
         uint32_t: length
         Standard\assert(sensorDocument != 0)
@@ -2056,7 +2056,7 @@ BsonDocument:
         Standard\assert(document\bson\bson_append_int32(sensorDocument, "rate", -1, 42))
         Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "rate") && document\bson\bson_iter_int32(@field) = 42)
         Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "name"))
-        const: @char: name document\bson\bson_iter_utf8(@field, @length)
+        const: @char: name := document\bson\bson_iter_utf8(@field, @length)
         Standard\assert(length = 5 && Standard\strcmp(name, "north") = 0)
         document\bson\bson_destroy(sensorDocument)
         Standard\puts("BSON sensor north: rate 42")
@@ -2261,8 +2261,8 @@ document\bson\mongo_c_driver\bson_append_null(input_bson input_key input_key_len
 Сохраним ответ `bson_append_null` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag document\bson\mongo_c_driver\bson_append_null(bson key key_length)
+int: matches := 0
+native_bool: flag := document\bson\mongo_c_driver\bson_append_null(bson key key_length)
 if: flag
     matches += 1
 ```
@@ -3724,8 +3724,8 @@ document\bson\mongo_c_driver\bson_array_builder_append_null(input_bab)
 Сохраним ответ `bson_array_builder_append_null` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag document\bson\mongo_c_driver\bson_array_builder_append_null(bab)
+int: matches := 0
+native_bool: flag := document\bson\mongo_c_driver\bson_array_builder_append_null(bab)
 if: flag
     matches += 1
 ```
@@ -4638,10 +4638,10 @@ document\bson\mongo_c_driver\bson_check_version(input_required_major input_requi
 Программа рассчитывает на libbson версии 1.20.0 или новее.
 
 ```lm2
-int: major 1
-int: minor 20
-int: patch 0
-native_bool: compatible document\bson\mongo_c_driver\bson_check_version(major minor patch)
+int: major := 1
+int: minor := 20
+int: patch := 0
+native_bool: compatible := document\bson\mongo_c_driver\bson_check_version(major minor patch)
 ```
 
 Проверить версию можно один раз перед обработкой документов.
@@ -5447,8 +5447,8 @@ document\bson\mongo_c_driver\bson_get_version()
 Сохраним адрес, возвращённый `bson_get_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address document\bson\mongo_c_driver\bson_get_version()
-int: hasAddress address != 0
+const: @char: address := document\bson\mongo_c_driver\bson_get_version()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5700,8 +5700,8 @@ document\bson\mongo_c_driver\bson_isspace(input_c)
 Сохраним ответ `bson_isspace` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag document\bson\mongo_c_driver\bson_isspace(c)
+int: matches := 0
+native_bool: flag := document\bson\mongo_c_driver\bson_isspace(c)
 if: flag
     matches += 1
 ```
@@ -5988,8 +5988,8 @@ document\bson\mongo_c_driver\bson_iter_bool_unsafe(input_iter)
 Сохраним ответ `bson_iter_bool_unsafe` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag document\bson\mongo_c_driver\bson_iter_bool_unsafe(iter)
+int: matches := 0
+native_bool: flag := document\bson\mongo_c_driver\bson_iter_bool_unsafe(iter)
 if: flag
     matches += 1
 ```
@@ -6911,8 +6911,8 @@ document\bson\mongo_c_driver\bson_iter_next(input_iter)
 Сохраним ответ `bson_iter_next` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag document\bson\mongo_c_driver\bson_iter_next(iter)
+int: matches := 0
+native_bool: flag := document\bson\mongo_c_driver\bson_iter_next(iter)
 if: flag
     matches += 1
 ```
@@ -8546,8 +8546,8 @@ document\bson\mongo_c_driver\bson_oid_equal_unsafe(input_oid1 input_oid2)
 Сохраним ответ `bson_oid_equal_unsafe` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag document\bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 oid2)
+int: matches := 0
+native_bool: flag := document\bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 oid2)
 if: flag
     matches += 1
 ```
@@ -9410,8 +9410,8 @@ document\bson\mongo_c_driver\bson_sized_new(input_size)
 Сохраним адрес, возвращённый `bson_sized_new`, и проверим его перед обращением к данным.
 
 ```lm2
-@document\bson\mongo_c_driver\bson_t: address document\bson\mongo_c_driver\bson_sized_new(size)
-int: hasAddress address != 0
+@document\bson\mongo_c_driver\bson_t: address := document\bson\mongo_c_driver\bson_sized_new(size)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -9484,8 +9484,8 @@ document\bson\mongo_c_driver\bson_steal(input_dst input_src)
 Сохраним ответ `bson_steal` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag document\bson\mongo_c_driver\bson_steal(dst src)
+int: matches := 0
+native_bool: flag := document\bson\mongo_c_driver\bson_steal(dst src)
 if: flag
     matches += 1
 ```
@@ -9875,8 +9875,8 @@ document\bson\mongo_c_driver\bson_utf8_escape_for_json(input_utf8 input_utf8_len
 Сохраним адрес, возвращённый `bson_utf8_escape_for_json`, и проверим его перед обращением к данным.
 
 ```lm2
-@char: address document\bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 utf8_len)
-int: hasAddress address != 0
+@char: address := document\bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 utf8_len)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -10009,8 +10009,8 @@ document\bson\mongo_c_driver\bson_utf8_validate(input_utf8 input_utf8_len input_
 Сохраним ответ `bson_utf8_validate` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag document\bson\mongo_c_driver\bson_utf8_validate(utf8 utf8_len allow_null)
+int: matches := 0
+native_bool: flag := document\bson\mongo_c_driver\bson_utf8_validate(utf8 utf8_len allow_null)
 if: flag
     matches += 1
 ```
@@ -10647,8 +10647,8 @@ document\bson\mongo_c_driver\bson_vector_int8_const_view_init(input_view_out inp
 Сохраним ответ `bson_vector_int8_const_view_init` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag document\bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out binary_data binary_data_len)
+int: matches := 0
+native_bool: flag := document\bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out binary_data binary_data_len)
 if: flag
     matches += 1
 ```
@@ -10877,8 +10877,8 @@ document\bson\mongo_c_driver\bson_vector_int8_view_length(input_view)
 Сравним результат `bson_vector_int8_view_length` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured document\bson\mongo_c_driver\bson_vector_int8_view_length(view)
-int: atLeast16 measured >= 16
+size_t: measured := document\bson\mongo_c_driver\bson_vector_int8_view_length(view)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -10952,8 +10952,8 @@ document\bson\mongo_c_driver\bson_vector_int8_view_read(input_view input_values_
 Сохраним ответ `bson_vector_int8_view_read` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag document\bson\mongo_c_driver\bson_vector_int8_view_read(view values_out element_count vector_offset_elements)
+int: matches := 0
+native_bool: flag := document\bson\mongo_c_driver\bson_vector_int8_view_read(view values_out element_count vector_offset_elements)
 if: flag
     matches += 1
 ```
@@ -12483,8 +12483,8 @@ db\document\mongo_c_driver\mcd_rpc_header_get_message_length(input_rpc)
 Сравним результат `mcd_rpc_header_get_message_length` с порогом 16, включая саму границу.
 
 ```lm2
-int32_t: measured db\document\mongo_c_driver\mcd_rpc_header_get_message_length(rpc)
-int: atLeast16 measured >= 16
+int32_t: measured := db\document\mongo_c_driver\mcd_rpc_header_get_message_length(rpc)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -14200,8 +14200,8 @@ db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(inpu
 Сравним результат `mcd_rpc_op_kill_cursors_get_number_of_cursor_ids` с порогом 16, включая саму границу.
 
 ```lm2
-int32_t: measured db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc)
-int: atLeast16 measured >= 16
+int32_t: measured := db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -14372,8 +14372,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(input_rpc)
 Сравним результат `mcd_rpc_op_msg_get_sections_count` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(rpc)
-int: atLeast16 measured >= 16
+size_t: measured := db\document\mongo_c_driver\mcd_rpc_op_msg_get_sections_count(rpc)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -15134,8 +15134,8 @@ db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(input_rpc)
 Сравним результат `mcd_rpc_op_query_get_number_to_skip` с порогом 16, включая саму границу.
 
 ```lm2
-int32_t: measured db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(rpc)
-int: atLeast16 measured >= 16
+int32_t: measured := db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(rpc)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -16412,8 +16412,8 @@ db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(input_event)
 Сверим ответ `mongoc_apm_command_failed_get_duration` с контрольным значением `expected` того же типа.
 
 ```lm2
-int64_t: observed db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(event)
-int: matches observed = expected
+int64_t: observed := db\document\mongo_c_driver\mongoc_apm_command_failed_get_duration(event)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -19112,8 +19112,8 @@ db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(
 Сохраним ответ `mongoc_bulk_operation_get_bypass_document_validation` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(bulk)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(bulk)
 if: flag
     matches += 1
 ```
@@ -21717,8 +21717,8 @@ db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(input_self)
 Сверим ответ `mongoc_bulkwriteresult_deletedcount` с контрольным значением `expected` того же типа.
 
 ```lm2
-int64_t: observed db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(self)
-int: matches observed = expected
+int64_t: observed := db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(self)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -21817,8 +21817,8 @@ db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(input_self)
 Сверим ответ `mongoc_bulkwriteresult_insertedcount` с контрольным значением `expected` того же типа.
 
 ```lm2
-int64_t: observed db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(self)
-int: matches observed = expected
+int64_t: observed := db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(self)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -21889,8 +21889,8 @@ db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(input_self)
 Сверим ответ `mongoc_bulkwriteresult_matchedcount` с контрольным значением `expected` того же типа.
 
 ```lm2
-int64_t: observed db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(self)
-int: matches observed = expected
+int64_t: observed := db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(self)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -22512,8 +22512,8 @@ db\document\mongo_c_driver\mongoc_client_enable_auto_encryption(input_client inp
 Сохраним ответ `mongoc_client_enable_auto_encryption` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_client_enable_auto_encryption(client opts givenError)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_client_enable_auto_encryption(client opts givenError)
 if: flag
     matches += 1
 ```
@@ -24600,8 +24600,8 @@ db\document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(input_cl
 Сохраним ответ `mongoc_client_encryption_get_key_by_alt_name` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(client_encryption keyaltname key_doc givenError)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(client_encryption keyaltname key_doc givenError)
 if: flag
     matches += 1
 ```
@@ -25225,8 +25225,8 @@ db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(input_client)
 Сохраним адрес, возвращённый `mongoc_client_get_crypt_shared_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(client)
-int: hasAddress address != 0
+const: @char: address := db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(client)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -25696,8 +25696,8 @@ db\document\mongo_c_driver\mongoc_client_get_uri(input_client)
 Сохраним адрес, возвращённый `mongoc_client_get_uri`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @db\document\mongo_c_driver\mongoc_uri_t: address db\document\mongo_c_driver\mongoc_client_get_uri(client)
-int: hasAddress address != 0
+const: @db\document\mongo_c_driver\mongoc_uri_t: address := db\document\mongo_c_driver\mongoc_client_get_uri(client)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -26781,8 +26781,8 @@ db\document\mongo_c_driver\mongoc_client_session_get_dirty(input_session)
 Сохраним ответ `mongoc_client_session_get_dirty` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_client_session_get_dirty(session)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_client_session_get_dirty(session)
 if: flag
     matches += 1
 ```
@@ -28406,8 +28406,8 @@ db\document\mongo_c_driver\mongoc_collection_find_with_opts(input_collection inp
 Сохраним адрес, возвращённый `mongoc_collection_find_with_opts`, и проверим его перед обращением к данным.
 
 ```lm2
-@db\document\mongo_c_driver\mongoc_cursor_t: address db\document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
-int: hasAddress address != 0
+@db\document\mongo_c_driver\mongoc_cursor_t: address := db\document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -28760,8 +28760,8 @@ db\document\mongo_c_driver\mongoc_collection_insert_one(input_collection input_d
 Сохраним ответ `mongoc_collection_insert_one` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_collection_insert_one(collection document opts reply givenError)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_collection_insert_one(collection document opts reply givenError)
 if: flag
     matches += 1
 ```
@@ -30337,8 +30337,8 @@ db\document\mongo_c_driver\mongoc_database_drop(input_database input_error)
 Сохраним ответ `mongoc_database_drop` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_database_drop(database givenError)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_database_drop(database givenError)
 if: flag
     matches += 1
 ```
@@ -30679,8 +30679,8 @@ db\document\mongo_c_driver\mongoc_database_has_collection(input_database input_n
 Сохраним ответ `mongoc_database_has_collection` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_database_has_collection(database name givenError)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_database_has_collection(database name givenError)
 if: flag
     matches += 1
 ```
@@ -31058,8 +31058,8 @@ db\document\mongo_c_driver\mongoc_error_has_label(input_reply input_label)
 Сохраним ответ `mongoc_error_has_label` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_error_has_label(reply label)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_error_has_label(reply label)
 if: flag
     matches += 1
 ```
@@ -31163,8 +31163,8 @@ db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_valid
 Сохраним ответ `mongoc_find_and_modify_opts_get_bypass_document_validation` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(opts)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(opts)
 if: flag
     matches += 1
 ```
@@ -31713,8 +31713,8 @@ db\document\mongo_c_driver\mongoc_get_version()
 Сохраним адрес, возвращённый `mongoc_get_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address db\document\mongo_c_driver\mongoc_get_version()
-int: hasAddress address != 0
+const: @char: address := db\document\mongo_c_driver\mongoc_get_version()
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -32765,8 +32765,8 @@ db\document\mongo_c_driver\mongoc_gridfs_file_save(input_file)
 Сохраним ответ `mongoc_gridfs_file_save` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_gridfs_file_save(file)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_gridfs_file_save(file)
 if: flag
     matches += 1
 ```
@@ -33883,8 +33883,8 @@ db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(input_params)
 Проверим, совпадает ли числовая версия с сохранённой в `expectedVersion`.
 
 ```lm2
-int32_t: versionCode db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(params)
-int: sameVersion versionCode = expectedVersion
+int32_t: versionCode := db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(params)
+int: sameVersion := versionCode = expectedVersion
 ```
 
 При несовпадении у нас есть оба номера версии, их можно вывести вместе.
@@ -34457,8 +34457,8 @@ db\document\mongo_c_driver\mongoc_read_concern_is_default(input_read_concern)
 Сохраним ответ `mongoc_read_concern_is_default` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_read_concern_is_default(read_concern)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_read_concern_is_default(read_concern)
 if: flag
     matches += 1
 ```
@@ -34772,8 +34772,8 @@ db\document\mongo_c_driver\mongoc_read_prefs_is_valid(input_read_prefs)
 Сохраним ответ `mongoc_read_prefs_is_valid` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_read_prefs_is_valid(read_prefs)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_read_prefs_is_valid(read_prefs)
 if: flag
     matches += 1
 ```
@@ -35795,8 +35795,8 @@ db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(input_opts)
 Сохраним ответ `mongoc_session_opts_get_snapshot` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(opts)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(opts)
 if: flag
     matches += 1
 ```
@@ -36109,8 +36109,8 @@ db\document\mongo_c_driver\mongoc_socket_check_closed(input_sock)
 Сохраним ответ `mongoc_socket_check_closed` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_socket_check_closed(sock)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_socket_check_closed(sock)
 if: flag
     matches += 1
 ```
@@ -36650,8 +36650,8 @@ db\document\mongo_c_driver\mongoc_stream_check_closed(input_stream)
 Сохраним ответ `mongoc_stream_check_closed` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_stream_check_closed(stream)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_stream_check_closed(stream)
 if: flag
     matches += 1
 ```
@@ -37821,8 +37821,8 @@ db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(in
 Сравним результат `mongoc_structured_log_opts_get_max_document_length` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(opts)
-int: atLeast16 measured >= 16
+size_t: measured := db\document\mongo_c_driver\mongoc_structured_log_opts_get_max_document_length(opts)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -38231,8 +38231,8 @@ db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(input
 Сохраним ответ `mongoc_topology_description_has_writable_server` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(td)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(td)
 if: flag
     matches += 1
 ```
@@ -39028,8 +39028,8 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(input_uri input_option 
 Сохраним ответ `mongoc_uri_get_option_as_bool` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(uri option fallback)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(uri option fallback)
 if: flag
     matches += 1
 ```
@@ -40857,8 +40857,8 @@ db\document\mongo_c_driver\mongoc_write_concern_is_valid(input_write_concern)
 Сохраним ответ `mongoc_write_concern_is_valid` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag db\document\mongo_c_driver\mongoc_write_concern_is_valid(write_concern)
+int: matches := 0
+native_bool: flag := db\document\mongo_c_driver\mongoc_write_concern_is_valid(write_concern)
 if: flag
     matches += 1
 ```

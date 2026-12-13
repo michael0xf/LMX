@@ -10,24 +10,24 @@
 
 ```lmx
 Source:
-    dynamic: int: y 5
+    dynamic: int: y := 5
     methods:
         int: x
         return: int
         contextual:
             return: x + y
         lexical:
-            @: owner parent()
+            @: owner := parent()
             return: x + owner\dynamic\y
 
 BindingProbe:
     return: int
     run:
-        @: copied (merge(@Source, ()))
+        @: copied := (merge(@Source, ()))
         Source\dynamic\y := 8
-        int: y 25
-        int: a copied\methods\contextual(1)
-        int: b copied\methods\lexical(1)
+        int: y := 25
+        int: a := copied\methods\contextual(1)
+        int: b := copied\methods\lexical(1)
         return: a * 100 + b
 ```
 
@@ -37,22 +37,22 @@ BindingProbe:
 
 ```lmx
 Source:
-    dynamic: int: y 5
+    dynamic: int: y := 5
     methods:
         int: x
         return: int
         contextual:
             return: x + y
         lexical:
-            @: owner parent()
+            @: owner := parent()
             return: x + owner\dynamic\y
 
 BindingProbe:
     return: int
     run:
-        @: copied (merge(@Source, ()))
+        @: copied := (merge(@Source, ()))
         Source\dynamic\y := 8
-        int: y 25
+        int: y := 25
         return: copied\methods\contextual(1) * 100 + copied\methods\lexical(1)
 ```
 

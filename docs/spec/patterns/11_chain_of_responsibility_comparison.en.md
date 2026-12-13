@@ -13,8 +13,8 @@ The call `chain\demo()` returns **5**.
 ```lmx
 chain:
     int: value
-    @: first @negative
-    @: second @even
+    @: first := @negative
+    @: second := @even
     return: int
     negative:
         if: value < 0
@@ -25,12 +25,12 @@ chain:
             return: 2
         return: 0
     dispatch:
-        int: result first(value)
+        int: result := first(value)
         if: result
             return: result
         return: second(value)
     demo:
-        int: result dispatch(-2)
+        int: result := dispatch(-2)
         result += dispatch(4)
         result += dispatch(3)
         result += dispatch(-2, @even, @negative)

@@ -508,8 +508,8 @@
   Сохраним ответ `RenderDebugText` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\RenderDebugText(renderer x y str)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\RenderDebugText(renderer x y str)
   if: flag
       matches += 1
   ```
@@ -945,8 +945,8 @@
   Сравним результат `GetNumGPUDrivers` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured image\gpu\sdl\GetNumGPUDrivers()
-  int: atLeast16 measured >= 16
+  int: measured := image\gpu\sdl\GetNumGPUDrivers()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1200,8 +1200,8 @@
   Сохраним ответ `sg_isvalid` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sokol\sg_isvalid()
+  int: matches := 0
+  native_bool: flag := image\gpu\sokol\sg_isvalid()
   if: flag
       matches += 1
   ```

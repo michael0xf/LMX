@@ -67,10 +67,9 @@ def expected_files():
 Справа стоит `[arr2]`, массив из одного элемента. Операция `+` требует одинаковых длин.
 [Разбор примера](../README.md) показывает, где возникает несовпадение.
 """
-    outputs[SPEC / "validation/array_expression_examples_20261202_v5.json"] = json.dumps({
+    outputs[SPEC / "validation/array_expression_examples_20261213.json"] = json.dumps({
         "revision": metadata["revision"], "status": "SOURCE_MD_SYNC_PASS",
-        "review_archive": "LMX-2-Dec-2026-5.tar.gz",
-        "historical_reports": ["validation/array_expression_examples_20261130.json"],
+        "historical_reports": ["validation/array_expression_examples_20261202_v5.json", "validation/array_expression_examples_20261130.json"],
         "scope": "Additive Array-expression examples; no production execution",
         "examples": len(cases), "places": len(places), "cases": reports,
     }, ensure_ascii=False, indent=2) + "\n"

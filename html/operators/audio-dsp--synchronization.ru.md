@@ -1147,8 +1147,8 @@
   Сравним результат `qdsync_cccf_get_seq_len` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\qdsync_cccf_get_seq_len(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\qdsync_cccf_get_seq_len(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1936,8 +1936,8 @@
   Сравним результат `eqlms_cccf_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\eqlms_cccf_get_length(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\eqlms_cccf_get_length(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2993,10 +2993,10 @@
   Добавим к пакету из 64 символов опорные сигналы с интервалом 8.
 
   ```lm2
-  uint: payload 64
-  uint: spacing 8
-  uint: pilots audio\dsp\liquid_dsp\qpilot_num_pilots(payload spacing)
-  uint: total payload + pilots
+  uint: payload := 64
+  uint: spacing := 8
+  uint: pilots := audio\dsp\liquid_dsp\qpilot_num_pilots(payload spacing)
+  uint: total := payload + pilots
   ```
 
   Размер полного кадра учитывает и данные, и опорные символы.
@@ -3531,8 +3531,8 @@
   Измерим отклонение результата `symsync_crcf_get_rate` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\symsync_crcf_get_rate(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\symsync_crcf_get_rate(_q)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -4196,8 +4196,8 @@
   Измерим отклонение результата `symtrack_cccf_get_bandwidth` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\symtrack_cccf_get_bandwidth(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\symtrack_cccf_get_bandwidth(_q)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

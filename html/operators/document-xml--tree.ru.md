@@ -958,8 +958,8 @@
   Сохраним адрес, возвращённый `xmlNewTextLen`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\xmlNode: address document\xml\libxml2\xmlNewTextLen(content len)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlNode: address := document\xml\libxml2\xmlNewTextLen(content len)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1005,8 +1005,8 @@
   Сохраним адрес, возвращённый `xmlAddChild`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\xmlNode: address document\xml\libxml2\xmlAddChild(parent cur)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlNode: address := document\xml\libxml2\xmlAddChild(parent cur)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1841,8 +1841,8 @@
   Проверим, успешно ли завершился вызов `xmlNodeAddContentLen`.
 
   ```lm2
-  int: status document\xml\libxml2\xmlNodeAddContentLen(cur content len)
-  int: succeeded status = 0
+  int: status := document\xml\libxml2\xmlNodeAddContentLen(cur content len)
+  int: succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -2725,8 +2725,8 @@
   Сохраним адрес, возвращённый `xmlBufferCreateSize`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\xmlBuffer: address document\xml\libxml2\xmlBufferCreateSize(size)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlBuffer: address := document\xml\libxml2\xmlBufferCreateSize(size)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

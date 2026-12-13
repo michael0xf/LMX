@@ -231,8 +231,8 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   Parse an INI buffer of known length. Send each name and value to the handler and keep the first line number that reports an error.
 
   ```lm2
-  int: status document\config\inih\ini_parse_string_length(source byteCount handler context)
-  int: errorLine 0
+  int: status := document\config\inih\ini_parse_string_length(source byteCount handler context)
+  int: errorLine := 0
   if: status > 0
       errorLine := status
   ```
@@ -411,17 +411,17 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   YamlSequence:
       return: int
       run:
-          []char: input "- red\n- blue\n\0"
+          []char: input := "- red\n- blue\n\0"
           document\config\libyaml\yaml_parser_t: parser
           document\config\libyaml\yaml_document_t: yamlDocument
           Standard\assert(document\config\yaml_parser_initialize(@parser))
           document\config\yaml_parser_set_input_string(@parser, (cast: (const: @uchar) @input[0]), 13)
           Standard\assert(document\config\yaml_parser_load(@parser, @yamlDocument))
-          @document\config\libyaml\yaml_node_t: root document\config\yaml_document_get_root_node(@yamlDocument)
+          @document\config\libyaml\yaml_node_t: root := document\config\yaml_document_get_root_node(@yamlDocument)
           Standard\assert(root != 0 && root\type = YamlNative\YAML_SEQUENCE_NODE())
           Standard\assert(YamlNative\sequenceLength(root) = 2)
-          @document\config\libyaml\yaml_node_t: first document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[0])
-          @document\config\libyaml\yaml_node_t: second document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[1])
+          @document\config\libyaml\yaml_node_t: first := document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[0])
+          @document\config\libyaml\yaml_node_t: second := document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[1])
           Standard\assert(first\type = YamlNative\YAML_SCALAR_NODE() && second\type = YamlNative\YAML_SCALAR_NODE())
           Standard\assert(Standard\strcmp((cast: (const: @char) first\data\scalar\value), "red") = 0)
           Standard\assert(Standard\strcmp((cast: (const: @char) second\data\scalar\value), "blue") = 0)
@@ -834,21 +834,21 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   TomlArray:
       return: int
       run:
-          []char: weightsKey "weights\0"
-          []char: sourceBytes "weights = [3, 5, 8]\n\0"
-          const: @char: source @sourceBytes[0]
-          @char: configuration Standard\malloc(Standard\strlen(source) + 1)
-          @char: error Standard\malloc(200)
+          []char: weightsKey := "weights\0"
+          []char: sourceBytes := "weights = [3, 5, 8]\n\0"
+          const: @char: source := @sourceBytes[0]
+          @char: configuration := Standard\malloc(Standard\strlen(source) + 1)
+          @char: error := Standard\malloc(200)
           Standard\assert(configuration != 0 && error != 0)
           Standard\strcpy(configuration, source)
-          @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
+          @document\config\tomlc99\toml_table_t: root := document\config\toml_parse(configuration, error, 200)
           Standard\assert(root != 0)
-          @document\config\tomlc99\toml_array_t: weights document\config\toml_array_in(root, @weightsKey[0])
+          @document\config\tomlc99\toml_array_t: weights := document\config\toml_array_in(root, @weightsKey[0])
           Standard\assert(weights != 0)
-          int: count document\config\toml_array_nelem(weights)
-          int64_t: total 0
-          int64_t: value 0
-          int: i 0
+          int: count := document\config\toml_array_nelem(weights)
+          int64_t: total := 0
+          int64_t: value := 0
+          int: i := 0
           while: i < count
               Standard\assert(document\config\toml_rtoi(document\config\toml_raw_at(weights, i), @value) = 0)
               total := total + value
@@ -1070,8 +1070,8 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   Save the address returned by `yaml_get_version_string` and check it before accessing the data.
 
   ```lm2
-  const: @char: address document\config\libyaml\yaml_get_version_string()
-  int: hasAddress address != 0
+  const: @char: address := document\config\libyaml\yaml_get_version_string()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1093,7 +1093,7 @@ Check whether 20 nested YAML levels fit within the parser’s depth limit.
 DepthWithinLimit:
     return: int
     run:
-        int: limit document\config\libyaml\yaml_get_max_nest_level()
+        int: limit := document\config\libyaml\yaml_get_max_nest_level()
         return: limit >= 20
 ```
 
@@ -1579,8 +1579,8 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   Save the address returned by `toml_array_key` and check it before accessing the data.
 
   ```lm2
-  const: @char: address document\config\tomlc99\toml_array_key(arr)
-  int: hasAddress address != 0
+  const: @char: address := document\config\tomlc99\toml_array_key(arr)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2065,15 +2065,15 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   TomlOwnedString:
       return: int
       run:
-          []char: titleKey "title\0"
-          []char: sourceBytes "title = \"Line\\nTwo\"\n\0"
-          const: @char: source @sourceBytes[0]
-          @char: configuration Standard\malloc(Standard\strlen(source) + 1)
-          @char: error Standard\malloc(200)
-          @char: title 0
+          []char: titleKey := "title\0"
+          []char: sourceBytes := "title = \"Line\\nTwo\"\n\0"
+          const: @char: source := @sourceBytes[0]
+          @char: configuration := Standard\malloc(Standard\strlen(source) + 1)
+          @char: error := Standard\malloc(200)
+          @char: title := 0
           Standard\assert(configuration != 0 && error != 0)
           Standard\strcpy(configuration, source)
-          @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
+          @document\config\tomlc99\toml_table_t: root := document\config\toml_parse(configuration, error, 200)
           Standard\assert(root != 0)
           Standard\assert(document\config\toml_rtos(document\config\toml_raw_in(root, @titleKey[0]), @title) = 0)
           Standard\assert(title != 0)
@@ -2213,21 +2213,21 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   TomlServer:
       return: int
       run:
-          []char: sectionName "server\0"
-          []char: portKey "port\0"
-          []char: enabledKey "enabled\0"
-          []char: sourceBytes "[server]\nport = 8080\nenabled = true\n\0"
-          const: @char: source @sourceBytes[0]
-          @char: configuration Standard\malloc(Standard\strlen(source) + 1)
-          @char: error Standard\malloc(200)
+          []char: sectionName := "server\0"
+          []char: portKey := "port\0"
+          []char: enabledKey := "enabled\0"
+          []char: sourceBytes := "[server]\nport = 8080\nenabled = true\n\0"
+          const: @char: source := @sourceBytes[0]
+          @char: configuration := Standard\malloc(Standard\strlen(source) + 1)
+          @char: error := Standard\malloc(200)
           Standard\assert(configuration != 0 && error != 0)
           Standard\strcpy(configuration, source)
-          @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
+          @document\config\tomlc99\toml_table_t: root := document\config\toml_parse(configuration, error, 200)
           Standard\assert(root != 0)
-          @document\config\tomlc99\toml_table_t: server document\config\toml_table_in(root, @sectionName[0])
+          @document\config\tomlc99\toml_table_t: server := document\config\toml_table_in(root, @sectionName[0])
           Standard\assert(server != 0)
-          int64_t: port 0
-          int: enabled 0
+          int64_t: port := 0
+          int: enabled := 0
           Standard\assert(document\config\toml_rtoi(document\config\toml_raw_in(server, @portKey[0]), @port) = 0)
           Standard\assert(document\config\toml_rtob(document\config\toml_raw_in(server, @enabledKey[0]), @enabled) = 0)
           Standard\assert(port = 8080 && enabled = 1)

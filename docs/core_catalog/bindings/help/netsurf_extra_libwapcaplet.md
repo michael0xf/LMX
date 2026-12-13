@@ -13,7 +13,7 @@ SharedName:
     @@text\libwapcaplet\lwc_string: result
     return: text\libwapcaplet\lwc_error
     run:
-        size_t: length 3
+        size_t: length := 3
         return: text\libwapcaplet\lwc_intern_string(letters length result)
 ```
 
@@ -99,7 +99,7 @@ WapcapletIntern:
         @text\libwapcaplet\lwc_string: first
         @text\libwapcaplet\lwc_string: again
         @text\libwapcaplet\lwc_string: upper
-        native_bool: equal false
+        native_bool: equal := false
         Standard\assert(text\lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
         Standard\assert(text\lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
         Standard\assert(text\lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())

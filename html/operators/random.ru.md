@@ -899,8 +899,8 @@ FirstDraw:
   Сверим ответ `pcg32_random` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint32_t: observed random\pcg_c\pcg32_random()
-  int: matches observed = expected
+  uint32_t: observed := random\pcg_c\pcg32_random()
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1010,8 +1010,8 @@ FirstDraw:
   Сверим ответ `pcg_mcg_16_rxs_m_8_random_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1285,8 +1285,8 @@ FirstDraw:
   Сверим ответ `pcg_oneseq_16_rxs_m_8_random_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1648,8 +1648,8 @@ FirstDraw:
   Сверим ответ `pcg_setseq_16_rxs_m_8_random_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1839,7 +1839,7 @@ FirstDraw:
           [6]uint32_t: sequence
           random\pcg_setseq_64_srandom_r(@first 42 54)
           random\pcg_setseq_64_srandom_r(@second 42 54)
-          int: i 0
+          int: i := 0
           while: i < 6
               sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
               Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
@@ -2033,8 +2033,8 @@ FirstDraw:
   Сверим ответ `pcg_unique_16_rxs_m_8_random_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_unique_16_rxs_m_8_random_r(rng)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_unique_16_rxs_m_8_random_r(rng)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2287,8 +2287,8 @@ FirstDraw:
   Измерим отклонение результата `randf` от опорного значения `reference`.
 
   ```lm2
-  float: observed random\sdl\randf()
-  float: difference observed - reference
+  float: observed := random\sdl\randf()
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2454,11 +2454,11 @@ FirstDraw:
           random\xoshiro\lmx_rng: b
           random\lmx_rng_seed(@a 2026)
           random\lmx_rng_seed(@b 2026)
-          double: first 0
-          int: i 0
+          double: first := 0
+          int: i := 0
           while: i < 8
-              double: x random\lmx_rng_uniform(@a)
-              double: y random\lmx_rng_uniform(@b)
+              double: x := random\lmx_rng_uniform(@a)
+              double: y := random\lmx_rng_uniform(@b)
               Standard\assert(x = y && x >= 0 && x < 1)
               if: i = 0
                   first := x
@@ -2491,8 +2491,8 @@ FirstDraw:
   Получим номер грани игрального кубика.
 
   ```lm2
-  uint32_t: sides 6
-  uint32_t: face random\pcg_c\pcg32_boundedrand(sides) + 1
+  uint32_t: sides := 6
+  uint32_t: face := random\pcg_c\pcg32_boundedrand(sides) + 1
   ```
 
   Вызов даёт число от 0 до 5. После прибавления единицы доступны грани 1–6.
@@ -2605,8 +2605,8 @@ FirstDraw:
   Сверим ответ `pcg_mcg_16_rxs_m_8_boundedrand_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng bound)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng bound)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2881,8 +2881,8 @@ FirstDraw:
   Сверим ответ `pcg_oneseq_16_rxs_m_8_boundedrand_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng bound)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng bound)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3237,8 +3237,8 @@ FirstDraw:
   Сверим ответ `pcg_setseq_16_rxs_m_8_boundedrand_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng bound)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng bound)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3424,11 +3424,11 @@ FirstDraw:
       return: int
       run:
           random\pcg_c\struct_pcg_state_setseq_64: generator
-          [6]uint32_t: expected [4, 4, 3, 2, 2, 5]
+          [6]uint32_t: expected := [4, 4, 3, 2, 2, 5]
           random\pcg_setseq_64_srandom_r(@generator 42 54)
-          int: i 0
+          int: i := 0
           while: i < 6
-              uint32_t: face 1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6)
+              uint32_t: face := 1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6)
               Standard\assert(face >= 1)
               Standard\assert(face <= 6)
               Standard\assert(face = expected[i])
@@ -3623,8 +3623,8 @@ FirstDraw:
   Сверим ответ `pcg_unique_16_rxs_m_8_boundedrand_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4486,10 +4486,10 @@ FirstDraw:
   SobolSquareSamples:
       return: int
       run:
-          int: seed 0
+          int: seed := 0
           [2]float: point
-          [8]float: expected [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
-          int: i 0
+          [8]float: expected := [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
+          int: i := 0
           while: i < 4
               random\lmx_sobol_i4_sobol(2 @seed @point[0])
               Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
@@ -4517,8 +4517,8 @@ FirstDraw:
   Сохраним адрес, возвращённый `lmx_sobol_i4_sobol_generate`, и проверим его перед обращением к данным.
 
   ```lm2
-  @float: address random\sobol\lmx_sobol_i4_sobol_generate(m n skip)
-  int: hasAddress address != 0
+  @float: address := random\sobol\lmx_sobol_i4_sobol_generate(m n skip)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -4764,7 +4764,7 @@ FirstDraw:
 BitWidth:
     return: int
     run:
-        int: number 1024
+        int: number := 1024
         return: random\sobol\lmx_sobol_i4_bit_hi1(number)
 ```
 
@@ -5409,9 +5409,9 @@ BitWidth:
   Выберем случайный номер места в ряду из двенадцати кресел. Нумерация начинается с единицы.
 
   ```lm2
-  uint32_t: seats 12
-  uint32_t: index random\libsodium\randombytes_uniform(seats)
-  uint32_t: seat index + 1
+  uint32_t: seats := 12
+  uint32_t: index := random\libsodium\randombytes_uniform(seats)
+  uint32_t: seat := index + 1
   ```
 
   Верхняя граница исключена, поэтому `index` лежит между 0 и 11. После прибавления единицы получим номер от 1 до 12.
@@ -5668,8 +5668,8 @@ BitWidth:
   Сверим ответ `pcg_output_rxs_m_16_8` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint8_t: observed random\pcg_c\pcg_output_rxs_m_16_8(state)
-  int: matches observed = expected
+  uint8_t: observed := random\pcg_c\pcg_output_rxs_m_16_8(state)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -6087,7 +6087,7 @@ BitWidth:
 OutputWord:
     return: uint32_t
     run:
-        uint32_t: state 42
+        uint32_t: state := 42
         return: random\pcg_c\pcg_output_rxs_m_xs_32_32(state)
 ```
 

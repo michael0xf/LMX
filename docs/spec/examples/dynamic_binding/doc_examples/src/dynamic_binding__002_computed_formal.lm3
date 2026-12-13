@@ -7,11 +7,11 @@ ComputedInput:
 RunComputedActual:
     return: int
     run:
-        int: x 100
+        int: x := 100
         return: ComputedInput\read(7)
 
 RunComputedSource:
     return: int
     run:
-        int: x 12
+        int: x := 12
         return: ComputedInput\read()

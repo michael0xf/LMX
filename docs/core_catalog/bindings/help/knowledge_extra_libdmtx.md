@@ -501,8 +501,8 @@ image\barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
 Compare the result of `dmtxDecodeGetProp` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\barcode\libdmtx\dmtxDecodeGetProp(dec prop)
-int: matches observed = expected
+int: observed := image\barcode\libdmtx\dmtxDecodeGetProp(dec prop)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -720,8 +720,8 @@ image\barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
 Measure how far the result of `dmtxDistanceFromRay2` lies from `reference`.
 
 ```lm2
-double: observed image\barcode\libdmtx\dmtxDistanceFromRay2(r q)
-double: difference observed - reference
+double: observed := image\barcode\libdmtx\dmtxDistanceFromRay2(r q)
+double: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -813,16 +813,16 @@ include: "../bindings/extensions/knowledge_extra_libdmtx.lm2"
 DmtxRoundtrip:
     return: int
     run:
-        []char: input "box-42\0"
-        @image\barcode\libdmtx\DmtxEncode: encoder image\barcode\dmtxEncodeCreate()
+        []char: input := "box-42\0"
+        @image\barcode\libdmtx\DmtxEncode: encoder := image\barcode\dmtxEncodeCreate()
         Standard\assert(encoder != 0)
         Standard\assert(image\barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
-        @image\barcode\libdmtx\DmtxDecode: decoder image\barcode\dmtxDecodeCreate(encoder\image, 1)
+        @image\barcode\libdmtx\DmtxDecode: decoder := image\barcode\dmtxDecodeCreate(encoder\image, 1)
         Standard\assert(decoder != 0)
-        image\barcode\libdmtx\DmtxTime: limit image\barcode\dmtxTimeAdd(image\barcode\dmtxTimeNow(), 2000)
-        @image\barcode\libdmtx\DmtxRegion: region image\barcode\dmtxRegionFindNext(decoder, @limit)
+        image\barcode\libdmtx\DmtxTime: limit := image\barcode\dmtxTimeAdd(image\barcode\dmtxTimeNow(), 2000)
+        @image\barcode\libdmtx\DmtxRegion: region := image\barcode\dmtxRegionFindNext(decoder, @limit)
         Standard\assert(region != 0)
-        @image\barcode\libdmtx\DmtxMessage: message image\barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
+        @image\barcode\libdmtx\DmtxMessage: message := image\barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
         Standard\assert(message != 0 && message\outputIdx = 6 && Standard\memcmp(message\output, @input[0], 6) = 0)
         Standard\assert(image\barcode\dmtxMessageDestroy(@message) = DmtxNative\DmtxPass())
         Standard\assert(image\barcode\dmtxRegionDestroy(@region) = DmtxNative\DmtxPass())
@@ -949,8 +949,8 @@ image\barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
 Compare the result of `dmtxEncodeGetProp` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\barcode\libdmtx\dmtxEncodeGetProp(enc prop)
-int: matches observed = expected
+int: observed := image\barcode\libdmtx\dmtxEncodeGetProp(enc prop)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1028,8 +1028,8 @@ image\barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
 Compare the result of `dmtxGetBlockDataSize` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured image\barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx blockIdx)
-int: atLeast16 measured >= 16
+int: measured := image\barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx blockIdx)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -1345,8 +1345,8 @@ image\barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
 Compare the result of `dmtxImageGetProp` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\barcode\libdmtx\dmtxImageGetProp(img prop)
-int: matches observed = expected
+int: observed := image\barcode\libdmtx\dmtxImageGetProp(img prop)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2529,8 +2529,8 @@ image\barcode\libdmtx\dmtxTimeExceeded(input_timeout)
 Compare the result of `dmtxTimeExceeded` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\barcode\libdmtx\dmtxTimeExceeded(timeout)
-int: matches observed = expected
+int: observed := image\barcode\libdmtx\dmtxTimeExceeded(timeout)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2758,8 +2758,8 @@ image\barcode\libdmtx\dmtxVector2Norm(input_v)
 The vector edge along a barcode has components 3 and 4. Normalize it to unit length.
 
 ```lm2
-double: original image\barcode\libdmtx\dmtxVector2Norm(edge)
-int: usable original > 0.0
+double: original := image\barcode\libdmtx\dmtxVector2Norm(edge)
+int: usable := original > 0.0
 ```
 
 The function returns the original length of 5. The vector now holds 0.6 and 0.8.
@@ -2926,8 +2926,8 @@ image\barcode\libdmtx\dmtxVersion()
 Save the address returned by `dmtxVersion` and check it before accessing the data.
 
 ```lm2
-@char: address image\barcode\libdmtx\dmtxVersion()
-int: hasAddress address != 0
+@char: address := image\barcode\libdmtx\dmtxVersion()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

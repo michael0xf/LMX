@@ -25,7 +25,7 @@ MoreSystemsCanardFrame:
         node\user_context := @bus
         node\tx\fd := 0
         Standard\assert(net\can\libcanard\canard_set_node_id(@node 11))
-        []uchar: payload [10 20 30]
+        []uchar: payload := [10 20 30]
         CanardNative\Payload: data
         data\bytes\size := 3
         data\bytes\data := @payload[0]

@@ -103,8 +103,8 @@
   Сверим ответ `hybrd1` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed math\fit\cminpack\hybrd1(fcn_nn p n x fvec tol wa lwa)
-  int: matches observed = expected
+  int: observed := math\fit\cminpack\hybrd1(fcn_nn p n x fvec tol wa lwa)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -127,10 +127,10 @@
   NonlinearSquareRoot:
       return: int
       run:
-          [1]double: x [1]
+          [1]double: x := [1]
           [1]double: residual
           [8]double: work
-          int: status math\fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+          int: status := math\fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
           Standard\assert(status = 1)
           Standard\assert(math\fabs(x[0] - math\sqrt(2.0)) < 1e-10)
           Standard\assert(math\fabs(residual[0]) < 1e-12)
@@ -360,10 +360,10 @@
   FitCalibrationLine:
       return: int
       run:
-          [2]double: parameters [0, 0]
+          [2]double: parameters := [0, 0]
           math\fit\cmpfit\mp_result: result
           Standard\memset(@result 0 sizeof(result))
-          int: status math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+          int: status := math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
           Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
           Standard\assert(math\fabs(parameters[0] - 1) < 1e-9 && math\fabs(parameters[1] - 2) < 1e-9)
           Standard\assert(result\bestnorm < 1e-18)
@@ -390,8 +390,8 @@ MissingResidualFunction:
     @math\fit\cmpfit\mp_result: report
     return: int
     run:
-        int: samples 1
-        int: parameterCount 1
+        int: samples := 1
+        int: parameterCount := 1
         return: math\fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
 ```
 
@@ -494,8 +494,8 @@ MissingResidualFunction:
   Узнаем расстояние от единицы до следующего большего числа выбранного машинного формата.
 
   ```lm2
-  int: parameter 1
-  double: epsilon math\fit\cminpack\dpmpar(parameter)
+  int: parameter := 1
+  double: epsilon := math\fit\cminpack\dpmpar(parameter)
   ```
 
   Для стандартной двойной точности получим около 2,22 × 10⁻¹⁶.
@@ -674,7 +674,7 @@ ResidualLength:
     const: @double: residuals
     return: double
     run:
-        int: count 2
+        int: count := 2
         return: math\fit\cminpack\enorm(count residuals)
 ```
 

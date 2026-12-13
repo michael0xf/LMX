@@ -70,12 +70,12 @@ TypeRef — адрес канонической структуры описан�
 У динамического Array при `capacity=length` дополнительное описание резервной ёмкости не требуется; у фиксированного Array capacity отсутствует независимо от длины. Наличие осей само по себе не возвращает обязательный второй физический дескриптор каждому Array. Расширенный контекст конкретного представления организуется обычной структурой LMX; его наличие не меняет число полей основного заголовка.
 
 ```lmx
-[2][3]int: matrix [1 2 3; 4 5 6]
-[][3]int: sameShape [1 2 3 4 5 6]
+[2][3]int: matrix := [1 2 3; 4 5 6]
+[][3]int: sameShape := [1 2 3 4 5 6]
 [rows][cols]real: runtimeSizedMatrix
 [](rankValue)int: dimensional
-[]int: dense [1 2 3]
-@: free [1 2 3]
+[]int: dense := [1 2 3]
+@: free := [1 2 3]
 ```
 
 Это текущая префиксная форма конструкторов типа. Выражения внутри размеров и динамического ранга разбираются общим парсером. Тип элемента следует за префиксами массива, а полное требование типа предшествует двоеточию.
@@ -107,8 +107,8 @@ s_{K-1}=1,\qquad s_i=d_{i+1}s_{i+1}.
 Самостоятельный [1 2 3] остаётся обычным массивным значением со своим конструкторным договором. Любая безымянная группа также является LMX-структурой и массивом; её конструктор, тип элементов и договор потребителя сохраняются. Например:
 
 ```lmx
-@: loose [1 2 3]
-[]int: dense [1 2 3]
+@: loose := [1 2 3]
+[]int: dense := [1 2 3]
 loose + 10
 dense + 10
 ```
@@ -167,16 +167,27 @@ A .(1)[*] B
 
 ### 3.2. Передача и значение по умолчанию
 
-Инфиксный шаблон объявляет left, depth, right; префиксный — depth, right; суффиксный — left, depth. Сначала проверяется двусторонний шаблон. Каждая сторона — один actual, возможно целая группа или Array. depth явно задаётся модификатором или остаётся отсутствующим; число не кодируется в имени операции. Пример DATA инфиксного транспорта:
+Первый вход оператора имеет тип `lmx` и получает общий тип операции. До разделителя `operatorPriority` после этого входа можно объявить одну левую сторону, после разделителя — одну правую. Имена и типы сторон задаёт автор. Группа или массив занимает одну позицию. Способ применения определяется на месте по поданным сторонам и ограничениям `required`.
 
 ```lmx
-ExpressionActuals:
-    @: left
+DepthProbe:
+    lmx: T
+    T: left
+    operatorPriority: "+"
+    T: right
     int: depth
-    @: right
+    required: right depth
+    return: int
+    apply:
+        return: depth
+
+int: x := 10
+int: both := x .(1 + 1)DepthProbe\apply 20
+int: prefix := .(2)DepthProbe\apply 20
+int: direct := DepthProbe\apply(type(x), x, 20, depth := 2)
 ```
 
-Это DATA-шаблон транспорта, а не полное объявление `OPERANDS_TEMPLATE`. Он не задаёт требуемость всех полей, приоритет или поведение метода. **Отсутствие actual depth сохраняется как отсутствие** и не заменяется глобальным числом 0. Неинициализированное поле не читается как число.
+Общий тип определяют по обычным правилам операции с учётом поданных сторон. Например, `int` с `double` даёт `double` в обоих порядках. Первый неявный аргумент `someLmx` подставляют в первый вход. Внутренний счётчик слева уже равен 1, внешний пока равен 0. Далее подставляют имеющиеся стороны с обычным приведением. Только явный модификатор добавляет последним именованный `depth := val`.
 
 Наличие модификатора определяется actual подготовленного вхождения. Необъявленная у prefix/suffix сторона не создаётся как пустой Array. Чужое поле depth во внешнем динамическом контексте само по себе не создаёт модификатор. Написанное выражение вычисляется один раз по востребованности в обычном исходном контексте; метод может использовать динамические данные для собственного default. Дополнительный depthPresent и числовой маркер отсутствия не вводятся.
 
@@ -195,11 +206,11 @@ ExpressionActuals:
 Для A и B формы `(2,2)`:
 
 ```lmx
-@: components A * B
-@: sameComponents A .(0)* B
-@: explicitComponents A .(2)* B
-@: rowDots A .(1)[*] B
-@: matrixProduct A [*] B
+@: components := A * B
+@: sameComponents := A .(0)* B
+@: explicitComponents := A .(2)* B
+@: rowDots := A .(1)[*] B
+@: matrixProduct := A [*] B
 ```
 
 Первые три формы умножают элементы. Четвёртая передаёт пары строк векторному произведению и возвращает два числа. Пятая вызывает целостное матричное произведение. `A .(1)* B` не становится скрытым row-dot и не получает повторный автоматический scalar Map; без отдельного допуска Array у базового `*` это ошибка. `A .(3)* B` для этих двумерных входов — ошибка глубины.
@@ -256,54 +267,54 @@ Frame без осей означает одно применение. Нулев
 ```lmx
 IndexDefaults:
     roles:
-        []char: left "value"
-        []char: right "value"
+        []char: left := "value"
+        []char: right := "value"
     result:
-        []char: assembly "declared"
+        []char: assembly := "declared"
     numeric:
-        []char: order "lexicographic"
-        int: reassociate 0
-        int: contractFma 0
-        int: changePrecision 0
+        []char: order := "lexicographic"
+        int: reassociate := 0
+        int: contractFma := 0
+        int: changePrecision := 0
     laws:
-        int: associative 0
-        int: commutative 0
-        int: distributive 0
+        int: associative := 0
+        int: commutative := 0
+        int: distributive := 0
     effects:
-        int: repeatEvaluation 0
-        int: skipEvaluation 0
+        int: repeatEvaluation := 0
+        int: skipEvaluation := 0
 
 ProductProfile:
     copy(@IndexDefaults)
-    @: kernel `*`
-    @: reduce `+`
+    @: kernel := `*`
+    @: reduce := `+`
     accumulation:
-        []char: start "identity"
-        []char: empty "identity"
+        []char: start := "identity"
+        []char: empty := "identity"
 
 MinPlusProfile:
     copy(@IndexDefaults)
-    @: kernel `+`
-    @: reduce min
+    @: kernel := `+`
+    @: reduce := min
     accumulation:
-        []char: start "first"
-        []char: empty "error"
+        []char: start := "first"
+        []char: empty := "error"
 
 BooleanProductProfile:
     copy(@IndexDefaults)
-    @: kernel `&`
-    @: reduce `|`
+    @: kernel := `&`
+    @: reduce := `|`
     accumulation:
-        []char: start "identity"
-        []char: empty "identity"
+        []char: start := "identity"
+        []char: empty := "identity"
 
 Gf2ProductProfile:
     copy(@IndexDefaults)
-    @: kernel `&`
-    @: reduce `^`
+    @: kernel := `&`
+    @: reduce := `^`
     accumulation:
-        []char: start "identity"
-        []char: empty "identity"
+        []char: start := "identity"
+        []char: empty := "identity"
 ```
 
 Числовой/типовой договор выбранных `+`, `|`, `^` предоставляет identity. Если его нет, профиль не считается заполненным. В частности, `BooleanProductProfile` получает смысл Boolean-произведения для отдельных допустимых битов; для произвольных машинных слов это иной, побитовой договор.
@@ -498,7 +509,7 @@ A .(1)[*: 2:1] B
 
 **Уточнение приоритета степени от 2026-11-27:** `sys\priority("**") = 131 = max(110, 130) + 1` — минимальное целое строго выше уровня умножения `110` и порога аргумента унарных `+`/`-`, равного `130`. Производный правый минимум тоже равен `131`, поэтому `a ** b ** c` группируется как `a ** (b ** c)`. Число само по себе не кодирует ассоциативность: равный уровень допускается в RHS существующей общей политикой связывания. [Полный вывод и граница реализации](EXPRESSION_ALGORITHM.md#power-priority). Поэлементная степень, `.(depth)**` и `[**]` сохраняют уровень `131` и правую группировку; `**=` остаётся на уровне присваивания. Получаются `2 ** 3 ** 2 = 512`, `2 * 3 ** 2 = 18`, `2 ** 3 * 4 = 32`; прежние `-2 ** 2` → `-(2 ** 2)` и `2 ** -2` → `2 ** (-2)` сохраняются. Типовой и числовой допуск, включая договор целой матричной степени, применяется после группировки; правоассоциативность не обещает допустимость любых матричных цепочек.
 
-Инфиксный операнд имеет ровно объявленные left/depth/right, prefix — depth/right, suffix — left/depth. right всегда один аргумент; группа не превращает его в набор соседних actual. Бинарное A [op] B не переписывается неявно в префиксное [op] A B. Для префиксной операции нужен соответствующий односторонний шаблон, для n-арного метода — его обычная форма вызова.
+`A [op] B` подаёт по одному операнду с каждой стороны. Соседние вхождения после B остаются в исходном потоке. Для префиксного употребления метод должен допускать пропуск левого входа. Для передачи нескольких логических аргументов используют явную группу по договору метода или обычный вызов.
 
 <a id="reduction-contract"></a>
 ## 6. Редукции, аккумуляторы и численные правила
@@ -513,16 +524,16 @@ A .(1)[*: 2:1] B
 
 ```lmx
 AccumulatorPolicy:
-    []char: start "identity"
-    []char: empty "identity"
-    []char: order "lexicographic"
-    int: shareMutableState 0
+    []char: start := "identity"
+    []char: empty := "identity"
+    []char: order := "lexicographic"
+    int: shareMutableState := 0
 
 FirstPolicy:
-    []char: start "first"
-    []char: empty "error"
-    []char: order "lexicographic"
-    int: shareMutableState 0
+    []char: start := "first"
+    []char: empty := "error"
+    []char: order := "lexicographic"
+    int: shareMutableState := 0
 ```
 
 Иные настройки заполняют обычные поля `identity`, `seed`, `cloneSeed`, `makeState`, `finish`. Их отсутствие не маскируется числом 0.
@@ -842,8 +853,8 @@ C_{ij}=\sum_{t=0}^{k-1}A_{it}B_{tj},\qquad C:(m,n).
 Вектор B означает одну колонку правых частей; временная ось длины 1 удаляется из результата. Значения не сопрягаются.
 
 ```lmx
-[2][2]double: A [2 1; 0 3]
-[2][2]double: B [5 8; 9 12]
+[2][2]double: A := [2 1; 0 3]
+[2][2]double: B := [5 8; 9 12]
 
 return: A [\] B
 # [1 2; 3 4]
@@ -867,8 +878,8 @@ return: A [\] B
 Вектор A означает одну строку правых частей, без комплексного сопряжения.
 
 ```lmx
-[2][2]double: A [2 7; 6 15]
-[2][2]double: B [2 1; 0 3]
+[2][2]double: A := [2 7; 6 15]
+[2][2]double: B := [2 1; 0 3]
 
 return: A [/] B
 # [1 2; 3 4]
@@ -1314,8 +1325,8 @@ X=\arg\min_Y\|AY-B\|_F.
 При LU учитываются перестановка строк и фазы диагонали U; логарифмы модулей накапливаются без предварительного произведения диагонали. Иначе overflow/underflow уже вычисленного `det` уничтожил бы смысл операции. Сама факторизация также должна сохранять заявленную численную область; `slogdet` не обещает безусловной устойчивости любого backend. Нулевой элемент диагонали U в завершённом разложении обрабатывается явно без неоговорённого `log(0)`. Близость к вырожденности не определяется SVD-порогом из `rank`: ненулевой вычисленный определитель не обнуляется только из-за этого порога. Для complex это пара «фаза, действительный логарифм модуля», а не главный комплексный логарифм определителя.
 
 ```lmx
-[2][2]double: A [2 0; 0 -3]
-@: determinantParts math\linear\slogdet(A)
+[2][2]double: A := [2 0; 0 -3]
+@: determinantParts := math\linear\slogdet(A)
 # determinantParts\sign = -1
 # determinantParts\logAbsDet = ln(6)
 ```
@@ -1328,12 +1339,12 @@ X=\arg\min_Y\|AY-B\|_F.
 LU/Cholesky и другие факторизации могут публиковать обычный метод `solve` в своей Structure результата. Это метод конкретного значения факторов, а не новый глобальный оператор или новый вид Array. Вызов `factors\solve(factors rhs)` использует уже полученные факторы и сохраняет уравнение `A X=rhs`; он не запускает факторизацию заново для каждой правой части.
 
 ```lmx
-[2][2]double: A [2 0; 0 3]
-[2]double: B [2 6]
-[2][2]double: C [4 2; 3 6]
-@: factors math\linear\lu(A)
-@: firstSolution factors\solve(factors B)
-@: secondSolution factors\solve(factors C)
+[2][2]double: A := [2 0; 0 3]
+[2]double: B := [2 6]
+[2][2]double: C := [4 2; 3 6]
+@: factors := math\linear\lu(A)
+@: firstSolution := factors\solve(factors B)
+@: secondSolution := factors\solve(factors C)
 # firstSolution: [1 2]
 # secondSolution: [2 1; 1 2]
 ```
@@ -1562,17 +1573,17 @@ TypeRef продолжает обозначать тип. Параметры к�
 
 ```lmx
 ArrayViewFields:
-    @: source 0
-    @: owner 0
-    @: sourceRegion 0
-    @: shape 0
-    @: strides 0
-    int: offset 0
-    int: writable 0
-    []char: addressUnit "element"
-    []char: lifetime "retained"
-    []char: reallocation "reject"
-    @: read 0
+    @: source := 0
+    @: owner := 0
+    @: sourceRegion := 0
+    @: shape := 0
+    @: strides := 0
+    int: offset := 0
+    int: writable := 0
+    []char: addressUnit := "element"
+    []char: lifetime := "retained"
+    []char: reallocation := "reject"
+    @: read := 0
 
 ArrayViewContext:
     @: baseParent
@@ -1582,11 +1593,11 @@ ArrayViewContext:
     @: shape
     @: strides
     @: read
-    int: offset 0
+    int: offset := 0
     return: @
     make:
         throws: copy(@merge\throws) copy(@`:=`\throws)
-        @: context (merge(baseParent, @ArrayViewFields))
+        @: context := (merge(baseParent, @ArrayViewFields))
         context\source := source
         context\owner := owner
         context\sourceRegion := sourceRegion
@@ -1651,9 +1662,9 @@ Array `A := B` копирует элементы в прежнее storage A. Д
 Пример для матрицы `2 × 3`, строки длины 3 и столбца `2 × 1`:
 
 ~~~lmx
-[2][3]int: matrix [0 0 0; 0 0 0]
-[3]int: row [10 20 30]
-[2][1]int: column [100; 200]
+[2][3]int: matrix := [0 0 0; 0 0 0]
+[3]int: row := [10 20 30]
+[2][1]int: column := [100; 200]
 
 matrix[:][:] .: row
 # matrix: [10 20 30; 10 20 30]
@@ -1718,14 +1729,14 @@ values[:] .: values[0:1]
 
 ```lmx
 FuseMinimum:
-    int: scalar 1
-    int: map 1
-    int: mapReduce 0
-    int: contractionMap 0
-    int: streamingWrite 0
-    int: preserveScalarTypes 1
-    int: preserveDemand 1
-    int: reassociate 0
+    int: scalar := 1
+    int: map := 1
+    int: mapReduce := 0
+    int: contractionMap := 0
+    int: streamingWrite := 0
+    int: preserveScalarTypes := 1
+    int: preserveDemand := 1
+    int: reassociate := 0
 ```
 
 Поля фиксируют реально поддержанный набор. Установка `mapReduce` в 1 сама по себе не создаёт алгоритм: capability публикуется после подключения и проверки реализации.
@@ -1798,15 +1809,16 @@ result := fuse(A * B + C)
 Действует решение 8 декабря ([журнал](../../LMX_blog/2026-12-08-square-meaning-at-compile.md); грамматика 5.7). Каждую `[` читает общий парсер, как любую область; парсеру нужно только имя `[`. Что означает квадратная Structure — операцию, индекс или срез, — решает по графу семантический анализ при компиляции или интерпретации; построение чистого графа этого не решает. `{…}` целиком читает тот же общий парсер. Двоеточие тернарного выражения и двоеточия среза различает тот же семантический анализ; `::` в срезе — два разделителя.
 
 ### 11.2. Нормализация формы применения
+| Вхождение | Порядок подачи | Пропуск при двух объявленных сторонах |
+| --- | --- | --- |
+| `op b` | `someLmx`, `b` справа | слева `nil` |
+| `a op` | `someLmx`, `a` слева | справа `nil` |
+| `a op b` | `someLmx`, `a`, `b` | нет |
+| `a .(n)op (b c)` | `someLmx`, `a`, группа `(b c)`, `depth := n` | нет |
 
-| Форма | Переданные входы |
-| --- | --- |
-| `a op b` | infix: left=a, depth отсутствует, right=b |
-| `op a` | prefix: depth отсутствует, right=a |
-| `a op` | suffix: left=a, depth отсутствует |
-| `(a b) op (c d)` | infix: left — целая группа (a b), right — целая группа (c d) |
+Для каждого применения объявленная, но пропущенная сторона получает `nil` и остаётся неподанной для `required`. Явный числовой ноль имеет адрес собственной записи. Пустая группа также считается поданным аргументом. Правый операнд при пропуске левого сохраняет своё место.
 
-Двусторонний шаблон проверяется первым; отдельные унарные операции имеют свои односторонние шаблоны. Группировщик выбирает вхождения без исполнения. Бинарная операция получает один left и один right, каждый по договору метода. Ссылка на данные сохраняет самостоятельную группу, включая вычисленный структурный результат. Пробел между S1 и S2 в `1 + 2 + S1 S2 + 4` отделяет два Expression; их результаты образуют LMX-группу из двух элементов. Ни один массив не поставляет недостающий операнд в другой. Невостребованные выражения не выполняются ради определения их роли.
+Группировщик выбирает вхождения без исполнения. Ссылка на данные сохраняет самостоятельную группу, включая вычисленный структурный результат. В `1 + 2 + S1 S2 + 4` граница между ссылками отделяет два Expression. Их результаты образуют группу из двух элементов.
 
 ### 11.3. Общая подготовка
 
@@ -2055,11 +2067,11 @@ A [+: 1:0; reduce := max] B     # [9 10; 11 12]
 Полный пример для отдельных битов:
 
 ```lmx
-[2][2]int: A [1 1; 0 1]
-[2][2]int: B [1 0; 1 1]
-@: booleanProduct A [&: 1:0; reduce := `|`] B
+[2][2]int: A := [1 1; 0 1]
+[2][2]int: B := [1 0; 1 1]
+@: booleanProduct := A [&: 1:0; reduce := `|`] B
 # [1 1; 1 1]
-@: gf2Product A [&: 1:0; reduce := `^`] B
+@: gf2Product := A [&: 1:0; reduce := `^`] B
 # [0 1; 1 1]
 ```
 
@@ -2109,13 +2121,13 @@ A [/: 1:0; reduce := `+`] B     # сумма скалярных A[i,k] / B[k,j]
 Пусть выбранный профиль `=` сравнивает идентичность адресуемого значения и возвращает 0/1. В этом примере сами элементы P и Q имеют ссылочный тип; равные содержимые x и y не делают их адреса одинаковыми:
 
 ```lmx
-int: x 7
-int: y 7
-@int: p @x
-@int: q @y
-[3]@int: P [p q p]
-[2]@int: Q [q p]
-@: sameAddress P [=: ()] Q
+int: x := 7
+int: y := 7
+@int: p := @x
+@int: q := @y
+[3]@int: P := [p q p]
+[2]@int: Q := [q p]
+@: sameAddress := P [=: ()] Q
 # [0 1; 1 0; 0 1]
 ```
 

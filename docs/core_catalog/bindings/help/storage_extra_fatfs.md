@@ -14,7 +14,7 @@ ReadShortFile:
     @fs\fatfs\UINT: bytesRead
     return: fs\fatfs\FRESULT
     run:
-        fs\fatfs\UINT: capacity 4
+        fs\fatfs\UINT: capacity := 4
         return: fs\fatfs\f_read(file buffer capacity bytesRead)
 ```
 
@@ -1339,7 +1339,7 @@ FatfsMemoryDisk:
         [4096]uint8_t: work
         [6]char: output
         Standard\memset(@output[0], 0, 6)
-        uint: transferred 0
+        uint: transferred := 0
         options\fmt := FatfsNative\FM_FAT() | FatfsNative\FM_SFD()
         FatfsNative\resetMemoryDisk()
         Standard\assert(fs\f_mkfs("0:", @options, @work[0], 4096) = FatfsNative\FR_OK())

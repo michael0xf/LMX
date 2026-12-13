@@ -14,7 +14,7 @@ ExponentialDecay:
     @double: time
     return: int
     run:
-        double: finish 1.0
+        double: finish := 1.0
         return: math\ode\liblsoda\lsoda(solver value time finish)
 ```
 
@@ -72,9 +72,9 @@ math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
 Continue the same solver from time 1 to time 2.
 
 ```lm2
-double: nextTime 2.0
-int: status math\ode\liblsoda\lsoda(solver value time nextTime)
-int: reached status = 2
+double: nextTime := 2.0
+int: status := math\ode\liblsoda\lsoda(solver value time nextTime)
+int: reached := status = 2
 ```
 
 Check the status before reading the updated value. Status 2 makes the next sample available.
@@ -101,10 +101,10 @@ ExponentialDecay:
         math\ode\liblsoda\struct_lsoda_opt_t: options
         Standard\memset(@context 0 sizeof(context))
         Standard\memset(@options 0 sizeof(options))
-        [1]double: rtol [1e-9]
-        [1]double: atol [1e-11]
-        [1]double: state [1]
-        double: time 0
+        [1]double: rtol := [1e-9]
+        [1]double: atol := [1e-11]
+        [1]double: state := [1]
+        double: time := 0
         context\function := LsodaNative\decayDerivative()
         context\neq := 1
         context\state := 1
@@ -276,8 +276,8 @@ math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
 Compare the result of `lsoda_prepare` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed math\ode\liblsoda\lsoda_prepare(ctx opt)
-int: matches observed = expected
+int: observed := math\ode\liblsoda\lsoda_prepare(ctx opt)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

@@ -89,8 +89,8 @@ Execute продвигает разбор, а запросы состояния 
   HttpRequestInPieces:
       return: int
       run:
-          []char: first "GET /status HTTP/1.1\r\nHo"
-          []char: second "st: localhost\r\n\r\n"
+          []char: first := "GET /status HTTP/1.1\r\nHo"
+          []char: second := "st: localhost\r\n\r\n"
           net\http\llhttp\llhttp_t: parser
           net\http\llhttp\llhttp_settings_t: settings
           net\http\llhttp_settings_init(@settings)
@@ -158,20 +158,20 @@ Execute продвигает разбор, а запросы состояния 
   HttpChunkedResponse:
       return: int
       run:
-          []char: message "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n"
+          []char: message := "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n"
           net\http\llhttp\llhttp_t: parser
           net\http\llhttp\llhttp_settings_t: settings
           net\http\llhttp_settings_init(@settings)
           net\http\llhttp_init(@parser LlhttpNative\HTTP_RESPONSE() @settings)
-          size_t: count length(message)
-          size_t: i 0
+          size_t: count := length(message)
+          size_t: i := 0
           while: i < count
               if: net\http\llhttp_execute(@parser @message[i] 1) != LlhttpNative\HPE_OK()
                   return: 1
               i += 1
           if: net\http\llhttp_get_status_code(@parser) != 200
               return: 1
-          []char: following "HTTP/1.1 204 No Content\r\n\r\n"
+          []char: following := "HTTP/1.1 204 No Content\r\n\r\n"
           if: net\http\llhttp_execute(@parser @following[0] length(following)) != LlhttpNative\HPE_OK()
               return: 1
           if: net\http\llhttp_get_status_code(@parser) != 204
@@ -202,8 +202,8 @@ Execute продвигает разбор, а запросы состояния 
   Сохраним адрес, возвращённый `llhttp_method_name`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address net\http\llhttp\llhttp_method_name(method)
-  int: hasAddress address != 0
+  const: @char: address := net\http\llhttp\llhttp_method_name(method)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -597,8 +597,8 @@ Execute продвигает разбор, а запросы состояния 
   HttpInvalidLength:
       return: int
       run:
-          []char: bad "POST / HTTP/1.1\r\nHost: local\r\nContent-Length: cats\r\n\r\n"
-          []char: good "GET / HTTP/1.1\r\nHost: local\r\n\r\n"
+          []char: bad := "POST / HTTP/1.1\r\nHost: local\r\nContent-Length: cats\r\n\r\n"
+          []char: good := "GET / HTTP/1.1\r\nHost: local\r\n\r\n"
           net\http\llhttp\llhttp_t: parser
           net\http\llhttp\llhttp_settings_t: settings
           net\http\llhttp_settings_init(@settings)
@@ -872,8 +872,8 @@ Execute продвигает разбор, а запросы состояния 
   Сверим ответ `llhttp_get_type` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint8_t: observed net\http\llhttp\llhttp_get_type(parser)
-  int: matches observed = expected
+  uint8_t: observed := net\http\llhttp\llhttp_get_type(parser)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

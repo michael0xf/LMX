@@ -11,8 +11,8 @@ Bits 0 and 2 are set in a saved decimal status word, giving the value 5. Mask 1 
 SavedFlag:
     return: uint32_t
     run:
-        uint32_t: status 5
-        uint32_t: mask 1
+        uint32_t: status := 5
+        uint32_t: mask := 1
         return: number\decimal\decnumber\decContextTestSavedStatus(status mask)
 ```
 
@@ -447,8 +447,8 @@ number\decimal\decnumber\decContextTestEndian(input_arg1)
 Compare the result of `decContextTestEndian` with a reference value `expected` of the same type.
 
 ```lm2
-int32_t: observed number\decimal\decnumber\decContextTestEndian(inputUint8T1)
-int: matches observed = expected
+int32_t: observed := number\decimal\decnumber\decContextTestEndian(inputUint8T1)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -521,8 +521,8 @@ number\decimal\decnumber\decContextTestStatus(input_arg1 input_arg2)
 Compare the result of `decContextTestStatus` with a reference value `expected` of the same type.
 
 ```lm2
-uint32_t: observed number\decimal\decnumber\decContextTestStatus(inputDecContext1 inputUint32T2)
-int: matches observed = expected
+uint32_t: observed := number\decimal\decnumber\decContextTestStatus(inputDecContext1 inputUint32T2)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -728,8 +728,8 @@ number\decimal\decnumber\decDoubleCanonical(input_arg1 input_arg2)
 Save the address returned by `decDoubleCanonical` and check it before accessing the data.
 
 ```lm2
-@number\decimal\decnumber\decDouble: address number\decimal\decnumber\decDoubleCanonical(inputDecDouble1 inputDecDouble2)
-int: hasAddress address != 0
+@number\decimal\decnumber\decDouble: address := number\decimal\decnumber\decDoubleCanonical(inputDecDouble1 inputDecDouble2)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2301,8 +2301,8 @@ number\decimal\decnumber\decDoubleOr(input_arg1 input_arg2 input_arg3 input_arg4
 Save the address returned by `decDoubleOr` and check it before accessing the data.
 
 ```lm2
-@number\decimal\decnumber\decDouble: address number\decimal\decnumber\decDoubleOr(inputDecDouble1 inputDecDouble2 inputDecDouble3 inputDecContext4)
-int: hasAddress address != 0
+@number\decimal\decnumber\decDouble: address := number\decimal\decnumber\decDoubleOr(inputDecDouble1 inputDecDouble2 inputDecDouble3 inputDecContext4)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3140,8 +3140,8 @@ number\decimal\decnumber\decDoubleVersion()
 Save the address returned by `decDoubleVersion` and check it before accessing the data.
 
 ```lm2
-const: @char: address number\decimal\decnumber\decDoubleVersion()
-int: hasAddress address != 0
+const: @char: address := number\decimal\decnumber\decDoubleVersion()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3215,8 +3215,8 @@ number\decimal\decnumber\decDoubleZero(input_arg1)
 Save the address returned by `decDoubleZero` and check it before accessing the data.
 
 ```lm2
-@number\decimal\decnumber\decDouble: address number\decimal\decnumber\decDoubleZero(inputDecDouble1)
-int: hasAddress address != 0
+@number\decimal\decnumber\decDouble: address := number\decimal\decnumber\decDoubleZero(inputDecDouble1)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4607,8 +4607,8 @@ number\decimal\decnumber\decNumberReduce(input_arg1 input_arg2 input_arg3)
 Save the address returned by `decNumberReduce` and check it before accessing the data.
 
 ```lm2
-@number\decimal\decnumber\decNumber: address number\decimal\decnumber\decNumberReduce(inputDecNumber1 inputDecNumber2 inputDecContext3)
-int: hasAddress address != 0
+@number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decNumberReduce(inputDecNumber1 inputDecNumber2 inputDecContext3)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5164,8 +5164,8 @@ number\decimal\decnumber\decNumberTrim(input_arg1)
 Save the address returned by `decNumberTrim` and check it before accessing the data.
 
 ```lm2
-@number\decimal\decnumber\decNumber: address number\decimal\decnumber\decNumberTrim(inputDecNumber1)
-int: hasAddress address != 0
+@number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decNumberTrim(inputDecNumber1)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5269,8 +5269,8 @@ number\decimal\decnumber\decNumberZero(input_arg1)
 Save the address returned by `decNumberZero` and check it before accessing the data.
 
 ```lm2
-@number\decimal\decnumber\decNumber: address number\decimal\decnumber\decNumberZero(inputDecNumber1)
-int: hasAddress address != 0
+@number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decNumberZero(inputDecNumber1)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5482,8 +5482,8 @@ number\decimal\decnumber\decQuadCanonical(input_arg1 input_arg2)
 Save the address returned by `decQuadCanonical` and check it before accessing the data.
 
 ```lm2
-@number\decimal\decnumber\decQuad: address number\decimal\decnumber\decQuadCanonical(inputDecQuad1 inputDecQuad2)
-int: hasAddress address != 0
+@number\decimal\decnumber\decQuad: address := number\decimal\decnumber\decQuadCanonical(inputDecQuad1 inputDecQuad2)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7023,8 +7023,8 @@ number\decimal\decnumber\decQuadOr(input_arg1 input_arg2 input_arg3 input_arg4)
 Save the address returned by `decQuadOr` and check it before accessing the data.
 
 ```lm2
-@number\decimal\decnumber\decQuad: address number\decimal\decnumber\decQuadOr(inputDecQuad1 inputDecQuad2 inputDecQuad3 inputDecContext4)
-int: hasAddress address != 0
+@number\decimal\decnumber\decQuad: address := number\decimal\decnumber\decQuadOr(inputDecQuad1 inputDecQuad2 inputDecQuad3 inputDecContext4)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7831,8 +7831,8 @@ number\decimal\decnumber\decQuadVersion()
 Save the address returned by `decQuadVersion` and check it before accessing the data.
 
 ```lm2
-const: @char: address number\decimal\decnumber\decQuadVersion()
-int: hasAddress address != 0
+const: @char: address := number\decimal\decnumber\decQuadVersion()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7906,8 +7906,8 @@ number\decimal\decnumber\decQuadZero(input_arg1)
 Save the address returned by `decQuadZero` and check it before accessing the data.
 
 ```lm2
-@number\decimal\decnumber\decQuad: address number\decimal\decnumber\decQuadZero(inputDecQuad1)
-int: hasAddress address != 0
+@number\decimal\decnumber\decQuad: address := number\decimal\decnumber\decQuadZero(inputDecQuad1)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -8483,8 +8483,8 @@ number\decimal\decnumber\decSingleVersion()
 Save the address returned by `decSingleVersion` and check it before accessing the data.
 
 ```lm2
-const: @char: address number\decimal\decnumber\decSingleVersion()
-int: hasAddress address != 0
+const: @char: address := number\decimal\decnumber\decSingleVersion()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -8525,8 +8525,8 @@ number\decimal\decnumber\decSingleZero(input_arg1)
 Save the address returned by `decSingleZero` and check it before accessing the data.
 
 ```lm2
-@number\decimal\decnumber\decSingle: address number\decimal\decnumber\decSingleZero(inputDecSingle1)
-int: hasAddress address != 0
+@number\decimal\decnumber\decSingle: address := number\decimal\decnumber\decSingleZero(inputDecSingle1)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -8730,8 +8730,8 @@ number\decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
 Save the address returned by `decimal128ToNumber` and check it before accessing the data.
 
 ```lm2
-@number\decimal\decnumber\decNumber: address number\decimal\decnumber\decimal128ToNumber(inputDecimal1281 inputDecNumber2)
-int: hasAddress address != 0
+@number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decimal128ToNumber(inputDecimal1281 inputDecNumber2)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -8804,8 +8804,8 @@ number\decimal\decnumber\decimal32Canonical(input_arg1 input_arg2)
 Save the address returned by `decimal32Canonical` and check it before accessing the data.
 
 ```lm2
-@number\decimal\decnumber\decimal32: address number\decimal\decnumber\decimal32Canonical(inputDecimal321 inputDecimal322)
-int: hasAddress address != 0
+@number\decimal\decnumber\decimal32: address := number\decimal\decnumber\decimal32Canonical(inputDecimal321 inputDecimal322)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -8916,8 +8916,8 @@ number\decimal\decnumber\decimal32IsCanonical(input_arg1)
 Record the answer from `decimal32IsCanonical` and count true results.
 
 ```lm2
-int: matches 0
-uint32_t: flag number\decimal\decnumber\decimal32IsCanonical(inputDecimal321)
+int: matches := 0
+uint32_t: flag := number\decimal\decnumber\decimal32IsCanonical(inputDecimal321)
 if: flag
     matches += 1
 ```
@@ -8992,8 +8992,8 @@ number\decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
 Save the address returned by `decimal32ToNumber` and check it before accessing the data.
 
 ```lm2
-@number\decimal\decnumber\decNumber: address number\decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
-int: hasAddress address != 0
+@number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -9228,8 +9228,8 @@ number\decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
 Save the address returned by `decimal64ToNumber` and check it before accessing the data.
 
 ```lm2
-@number\decimal\decnumber\decNumber: address number\decimal\decnumber\decimal64ToNumber(inputDecimal641 inputDecNumber2)
-int: hasAddress address != 0
+@number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decimal64ToNumber(inputDecimal641 inputDecNumber2)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

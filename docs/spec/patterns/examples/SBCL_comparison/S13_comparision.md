@@ -59,7 +59,7 @@ read-scaled читает текущий scale без отдельного арг
 
 ```lmx
 Reading:
-    dynamic: int: scale 2
+    dynamic: int: scale := 2
     dynamic: value
     Eval:
         return: int

@@ -486,8 +486,8 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
   Buffer `utf` starts with the Cyrillic letter “я” in UTF-8. Find the byte length of its first character.
 
   ```lm2
-  int: bytes document\xml\libxml2\xmlUTF8Size(utf)
-  int: twoBytes bytes = 2
+  int: bytes := document\xml\libxml2\xmlUTF8Size(utf)
+  int: twoBytes := bytes = 2
   ```
 
   The letter “я” occupies two bytes. A result of −1 is an error and cannot be used as a length.
@@ -1098,8 +1098,8 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   Save the address returned by `xmlGetEncodingAlias` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\XML_DEPRECATED_const_char: address document\xml\libxml2\xmlGetEncodingAlias(alias)
-  int: hasAddress address != 0
+  @document\xml\libxml2\XML_DEPRECATED_const_char: address := document\xml\libxml2\xmlGetEncodingAlias(alias)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1605,8 +1605,8 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   Save the address returned by `xmlCharStrdup` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\xmlChar: address document\xml\libxml2\xmlCharStrdup(cur)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlChar: address := document\xml\libxml2\xmlCharStrdup(cur)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

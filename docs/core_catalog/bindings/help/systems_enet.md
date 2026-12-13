@@ -1083,8 +1083,8 @@ include: "../bindings/extensions/systems_enet.lm2"
 MoreSystemsEnetPacketResize:
     return: int
     run:
-        []uchar: first [1 2 3 4]
-        @net\enet\ENetPacket: packet net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
+        []uchar: first := [1 2 3 4]
+        @net\enet\ENetPacket: packet := net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
         Standard\assert(packet != 0 && packet\dataLength = 4)
         Standard\assert(net\enet\enet_packet_resize(packet 6) = 0)
         Standard\assert(packet\dataLength = 6 && Standard\memcmp(packet\data @first[0] 4) = 0)
@@ -1164,8 +1164,8 @@ net\enet\enet_packet_resize(input_arg1 input_arg2)
 Check whether `enet_packet_resize` succeeded.
 
 ```lm2
-int: status net\enet\enet_packet_resize(inputENetPacket1 inputSizeT2)
-int: succeeded status = 0
+int: status := net\enet\enet_packet_resize(inputENetPacket1 inputSizeT2)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1619,8 +1619,8 @@ net\enet\enet_peer_receive(input_arg1 input_channelID)
 Save the address returned by `enet_peer_receive` and check it before accessing the data.
 
 ```lm2
-@net\enet\ENetPacket: address net\enet\enet_peer_receive(inputENetPeer1 channelID)
-int: hasAddress address != 0
+@net\enet\ENetPacket: address := net\enet\enet_peer_receive(inputENetPeer1 channelID)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1937,8 +1937,8 @@ net\enet\enet_protocol_command_size(input_arg1)
 Compare the result of `enet_protocol_command_size` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured net\enet\enet_protocol_command_size(inputEnetUint81)
-int: atLeast16 measured >= 16
+size_t: measured := net\enet\enet_protocol_command_size(inputEnetUint81)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

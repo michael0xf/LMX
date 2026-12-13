@@ -11,7 +11,7 @@ Size a Base64 destination for three input bytes, including the terminating zero.
 Base64Capacity:
     return: int
     run:
-        int: sourceBytes 3
+        int: sourceBytes := 3
         return: document\binary\apr_util\base64_encode_len(sourceBytes)
 ```
 
@@ -483,8 +483,8 @@ seq\apr_util\brigade_length(input_bb input_read_all input_length)
 Call `brigade_length` once and compare the status with the one expected for this case.
 
 ```lm2
-seq\apr_util\apr_status_t: observed seq\apr_util\brigade_length(bb read_all length)
-int: matched observed = expectedStatus
+seq\apr_util\apr_status_t: observed := seq\apr_util\brigade_length(bb read_all length)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1317,8 +1317,8 @@ seq\apr_util\bucket_eos_make(input_b)
 Save the address returned by `bucket_eos_make` and check it before accessing the data.
 
 ```lm2
-@seq\apr_util\apr_bucket: address seq\apr_util\bucket_eos_make(b)
-int: hasAddress address != 0
+@seq\apr_util\apr_bucket: address := seq\apr_util\bucket_eos_make(b)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2706,8 +2706,8 @@ crypto\apr_util\crypto_cleanup(input_f)
 Call `crypto_cleanup` once and compare the status with the one expected for this case.
 
 ```lm2
-crypto\apr_util\apr_status_t: observed crypto\apr_util\crypto_cleanup(f)
-int: matched observed = expectedStatus
+crypto\apr_util\apr_status_t: observed := crypto\apr_util\crypto_cleanup(f)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3006,8 +3006,8 @@ crypto\apr_util\crypto_init(input_pool)
 Call `crypto_init` once and compare the status with the one expected for this case.
 
 ```lm2
-crypto\apr_util\apr_status_t: observed crypto\apr_util\crypto_init(pool)
-int: matched observed = expectedStatus
+crypto\apr_util\apr_status_t: observed := crypto\apr_util\crypto_init(pool)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -4501,8 +4501,8 @@ db\sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
 Compare the result of `dbd_transaction_mode_get` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed db\sql\apr_util\dbd_transaction_mode_get(driver trans)
-int: matches observed = expected
+int: observed := db\sql\apr_util\dbd_transaction_mode_get(driver trans)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4657,8 +4657,8 @@ db\apr_util\dbm_delete(input_dbm input_key)
 Call `dbm_delete` once and compare the status with the one expected for this case.
 
 ```lm2
-db\apr_util\apr_status_t: observed db\apr_util\dbm_delete(dbm key)
-int: matched observed = expectedStatus
+db\apr_util\apr_status_t: observed := db\apr_util\dbm_delete(dbm key)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -5256,8 +5256,8 @@ os\apr_util\ldap_is_ldap_url(input_url)
 Record the answer from `ldap_is_ldap_url` and count true results.
 
 ```lm2
-int: matches 0
-int: flag os\apr_util\ldap_is_ldap_url(url)
+int: matches := 0
+int: flag := os\apr_util\ldap_is_ldap_url(url)
 if: flag
     matches += 1
 ```
@@ -5585,8 +5585,8 @@ hash\apr_util\md4_init(input_context)
 Call `md4_init` once and compare the status with the one expected for this case.
 
 ```lm2
-hash\apr_util\apr_status_t: observed hash\apr_util\md4_init(context)
-int: matched observed = expectedStatus
+hash\apr_util\apr_status_t: observed := hash\apr_util\md4_init(context)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -6213,8 +6213,8 @@ db\apr_util\memcache_find_server_hash(input_mc input_hash)
 Save the address returned by `memcache_find_server_hash` and check it before accessing the data.
 
 ```lm2
-@db\apr_util\apr_memcache_server_t: address db\apr_util\memcache_find_server_hash(mc hash)
-int: hasAddress address != 0
+@db\apr_util\apr_memcache_server_t: address := db\apr_util\memcache_find_server_hash(mc hash)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -6953,8 +6953,8 @@ seq\apr_util\queue_size(input_queue)
 Compare the result of `queue_size` with a threshold of 16, including the boundary.
 
 ```lm2
-uint: measured seq\apr_util\queue_size(queue)
-int: atLeast16 measured >= 16
+uint: measured := seq\apr_util\queue_size(queue)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -7355,8 +7355,8 @@ db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
 Save the address returned by `redis_find_server_hash` and check it before accessing the data.
 
 ```lm2
-@db\redis\apr_util\apr_redis_server_t: address db\redis\apr_util\redis_find_server_hash(rc hash)
-int: hasAddress address != 0
+@db\redis\apr_util\apr_redis_server_t: address := db\redis\apr_util\redis_find_server_hash(rc hash)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -8201,8 +8201,8 @@ os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
 Save the address returned by `rmm_addr_get` and check it before accessing the data.
 
 ```lm2
-@: address os\memory\apr_util\rmm_addr_get(rmm entity)
-int: hasAddress address != 0
+@: address := os\memory\apr_util\rmm_addr_get(rmm entity)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -8313,8 +8313,8 @@ os\memory\apr_util\rmm_destroy(input_rmm)
 Call `rmm_destroy` once and compare the status with the one expected for this case.
 
 ```lm2
-os\memory\apr_util\apr_status_t: observed os\memory\apr_util\rmm_destroy(rmm)
-int: matched observed = expectedStatus
+os\memory\apr_util\apr_status_t: observed := os\memory\apr_util\rmm_destroy(rmm)
+int: matched := observed = expectedStatus
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -9301,8 +9301,8 @@ text\search\apr_util\strmatch(input_pattern input_s input_slen)
 Save the address returned by `strmatch` and check it before accessing the data.
 
 ```lm2
-const: @char: address text\search\apr_util\strmatch(pattern s slen)
-int: hasAddress address != 0
+const: @char: address := text\search\apr_util\strmatch(pattern s slen)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -9345,8 +9345,8 @@ text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
 Save the address returned by `strmatch_precompile` and check it before accessing the data.
 
 ```lm2
-const: @text\search\apr_util\apr_strmatch_pattern: address text\search\apr_util\strmatch_precompile(p s case_sensitive)
-int: hasAddress address != 0
+const: @text\search\apr_util\apr_strmatch_pattern: address := text\search\apr_util\strmatch_precompile(p s case_sensitive)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -10239,13 +10239,13 @@ MoreSystemsApuUriComponents:
     return: int
     run:
         Standard\assert(os\apr\initialize() = AprUtilNative\APR_SUCCESS())
-        @os\memory\apr\apr_pool_t: pool 0
+        @os\memory\apr\apr_pool_t: pool := 0
         Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative\APR_SUCCESS())
         net\apr_util\apr_uri_t: parts
         Standard\assert(net\apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative\APR_SUCCESS())
         Standard\assert(Standard\strcmp(parts\hostname "example.test") = 0 && parts\port = 8443)
         Standard\assert(Standard\strcmp(parts\path "/a") = 0 && Standard\strcmp(parts\query "x=1") = 0)
-        @char: publicUrl net\apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
+        @char: publicUrl := net\apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
         Standard\assert(publicUrl != 0 && Standard\strcmp(publicUrl "https://example.test:8443/a") = 0)
         os\memory\apr\pool_destroy(pool)
         os\apr\terminate()
@@ -11200,10 +11200,10 @@ os\apr_util\ldap_get_option(input_pool input_ldap input_option input_outvalue in
 Read the protocol version of an active OpenLDAP session. Option code 0x0011 denotes LDAP_OPT_PROTOCOL_VERSION.
 
 ```lm2
-int: version 0
+int: version := 0
 @os\apr_util\apr_ldap_err_t: detail
-int: status os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
-int: usesV3 status = 0 && version = 3
+int: status := os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
+int: usesV3 := status = 0 && version = 3
 ```
 
 A successful read on an LDAP version 3 session gives 1. On error inspect detail for diagnostics.
@@ -11244,8 +11244,8 @@ Find the LDAP toolkit used by this build. Supply an active APR memory pool and s
 
 ```lm2
 @os\apr_util\apr_ldap_err_t: info
-int: status os\apr_util\ldap_info(pool, @info)
-int: ready status = 0 && info != 0
+int: status := os\apr_util\ldap_info(pool, @info)
+int: ready := status = 0 && info != 0
 ```
 
 On success the reason field names the toolkit. Read it before clearing the pool.
@@ -11291,7 +11291,7 @@ Prepare a connection to the server named by the C string host. For LDAP over TLS
 ```lm2
 @os\apr_util\LDAP: connection
 @os\apr_util\apr_ldap_err_t: detail
-int: status os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
+int: status := os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
 ```
 
 Status 0 means the handle is ready. Authentication with the directory is a separate step.
@@ -11330,8 +11330,8 @@ os\apr_util\ldap_rebind_init(input_pool)
 A directory may refer a client to a different server. Prepare the reauthentication table before starting worker threads.
 
 ```lm2
-os\apr_util\apr_status_t: status os\apr_util\ldap_rebind_init(servicePool)
-int: ready status = 0
+os\apr_util\apr_status_t: status := os\apr_util\ldap_rebind_init(servicePool)
+int: ready := status = 0
 ```
 
 Zero means success. Keep servicePool alive for as long as workers use the table.
@@ -11374,9 +11374,9 @@ os\apr_util\ldap_set_option(input_pool input_ldap input_option input_invalue inp
 Select protocol version 3 for an existing OpenLDAP session. Pass the address of 3 for option LDAP_OPT_PROTOCOL_VERSION.
 
 ```lm2
-int: version 3
+int: version := 3
 @os\apr_util\apr_ldap_err_t: detail
-int: status os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
+int: status := os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
 ```
 
 Status 0 means the session accepted the selected version. On failure check the reason reported through detail.
@@ -11413,8 +11413,8 @@ os\apr_util\ldap_ssl_deinit()
 Close all LDAP connections before restarting the service, then finish using its TLS subsystem.
 
 ```lm2
-int: status os\apr_util\ldap_ssl_deinit()
-int: finished status = 0
+int: status := os\apr_util\ldap_ssl_deinit()
+int: finished := status = 0
 ```
 
 On success finished is 1. Platforms that need no separate cleanup also return status 0.
@@ -11457,8 +11457,8 @@ Initialize LDAP support for TLS without supplying a certificate file at this sta
 
 ```lm2
 @os\apr_util\apr_ldap_err_t: detail
-int: status os\apr_util\ldap_ssl_init(pool 0 0, @detail)
-int: initialized status = 0
+int: status := os\apr_util\ldap_ssl_init(pool 0 0, @detail)
+int: initialized := status = 0
 ```
 
 Status 0 confirms initialization. Server certificate verification also requires trusted certificate authorities.

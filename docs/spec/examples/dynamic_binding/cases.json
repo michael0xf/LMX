@@ -1,8 +1,8 @@
 {
-  "revision": "2026-12-05",
+  "revision": "2026-12-13",
   "parser_execution": "NOT_RUN",
   "production_execution": "NOT_RUN",
-  "computed_type_contract": "dynamic:x is a complete declaration; a formal in actual DATA/parent, own local in CODE; no separate non-dynamic computed-type declaration",
+  "computed_type_contract": "dynamic: x gives a formal in DATA or a local in CODE and allows contextual lookup. T: x and type(sample): x specify a type without enabling dynamic lookup.",
   "cases": [
     {
       "id": "dynamic_binding__001_typed_own",
@@ -122,7 +122,7 @@
         "value": 5
       },
       "negative": false,
-      "note": "Чтение выбранного caller-place не требует dynamic у source. Принимающее внешнее x разрешает lookup; caller обычный int:x5."
+      "note": "У вызывающего объявлено int: x := 5. Для получения значения достаточно разрешения dynamic у получателя."
     },
     {
       "id": "dynamic_binding__007_source_write_permission_02",
@@ -151,14 +151,14 @@
     {
       "id": "dynamic_binding__008_frame_value_binding_02",
       "source": "008_frame_value_binding.lm3",
-      "title": "Лексический общий DATA не требует dynamic",
+      "title": "Лексическое автозаполнение без dynamic",
       "entrypoint": "LexicalFrameValue\\run()",
       "inputs": [],
       "expected": {
         "value": 7
       },
       "negative": false,
-      "note": "read и run используют активный DATA LexicalFrameValue. После value:=7 read() читает готовое кадровое значение без actual и без dynamic; исходный граф по-прежнему uninit."
+      "note": "У read и run собственные входы value. Вызов read() получает от run текущее число 7. В графе исходное объявление остаётся без значения."
     },
     {
       "id": "dynamic_binding__008_frame_value_binding_03",
@@ -186,6 +186,6 @@
     }
   ],
   "source_write_contract": "Unmarked source permits reads and own-place filling. Direct dynamic writing to the selected caller place requires source dynamic and the ordinary corresponding lexical write rules. Own copies and explicit paths/references keep ordinary rules; calls, namespace/frame and resolver are unchanged.",
-  "shared_data_followup": "2026-11-30: these autofill examples use distinct DATA owners. Reusing an already active DATA follows the common retained-frame rule; ordinary argument processing repeats and CODE locals remain separate.",
+  "shared_data_followup": "Each call owns its inputs. Lexical autofill reads a current value. A free name reaches its active lexical owner.",
   "omitted_actual_contract": "Allowed binding can supply an omitted argument from an available frame source; lexical DATA needs no dynamic, contextual caller lookup requires receiving dynamic. A source declaration without initializer remains uninit in the clean graph; frame assignment and argument binding do not publish it."
 }

@@ -1814,8 +1814,8 @@ Query хранит результат измерения GPU, например �
   Сравним результат `sg_query_buffer_size` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured image\gpu\sokol\sg_query_buffer_size(buf)
-  int: atLeast16 measured >= 16
+  size_t: measured := image\gpu\sokol\sg_query_buffer_size(buf)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2734,8 +2734,8 @@ Query хранит результат измерения GPU, например �
   Сохраним ответ `sg_stats_enabled` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sokol\sg_stats_enabled()
+  int: matches := 0
+  native_bool: flag := image\gpu\sokol\sg_stats_enabled()
   if: flag
       matches += 1
   ```

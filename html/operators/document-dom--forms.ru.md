@@ -111,8 +111,8 @@
   Вызовем `dom_html_form_element_get_length` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_form_element_get_length(ele len)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_form_element_get_length(ele len)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1084,8 +1084,8 @@
   Вызовем `dom_html_input_element_set_size` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_input_element_set_size(input size)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_input_element_set_size(input size)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1984,8 +1984,8 @@
   Вызовем `dom_html_select_element_set_size` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_select_element_set_size(ele size)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_select_element_set_size(ele size)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2225,8 +2225,8 @@
   Вызовем `dom_html_text_area_element_get_rows` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -2587,8 +2587,8 @@
   Вызовем `dom_html_label_element_get_form` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_label_element_get_form(ele form)
-  int: matched observed = expectedStatus
+  document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_label_element_get_form(ele form)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.

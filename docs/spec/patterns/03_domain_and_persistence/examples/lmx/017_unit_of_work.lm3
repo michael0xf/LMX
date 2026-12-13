@@ -4,15 +4,15 @@ Work:
     int: id
     int: cents
     mark:
-        node\dirty\set(id cents)
+        node\@\dirty\set(id cents)
     writeAll:
-        @: rows node\dirty\entries()
-        int: i 0
+        @: rows := node\@\dirty\entries()
+        int: i := 0
         while: i < length(rows)
-            @: row rows[i]
-            node\db\upsert(row\id row\cents)
+            @: row := rows[i]
+            node\@\db\upsert(row\int\id row\int\cents)
             i += 1
     ---
     flush:
-        node\db\atomic(body := writeAll)
-        node\dirty\clear()
+        node\@\db\atomic(body := writeAll)
+        node\@\dirty\clear()

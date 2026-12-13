@@ -14,7 +14,7 @@ ReadHeading:
     @: events
     return: int
     run:
-        document\markup\md4c\MD_SIZE: length 3
+        document\markup\md4c\MD_SIZE: length := 3
         return: document\markup\md4c\md_parse(markdown length parser events)
 ```
 
@@ -122,7 +122,7 @@ include: "../bindings/extensions/documents_md4c.lm2"
 Md4CHtml:
     return: int
     run:
-        []char: markdown "Hello **world** & friends.\n\0"
+        []char: markdown := "Hello **world** & friends.\n\0"
         Md4cNative\OutputBuffer: output
         Standard\memset(@output, 0, sizeof(output))
         Standard\assert(document\markup\md_html(@markdown[0], (cast: (document\markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative\outputCallback(), @output, 0, 0) = 0)

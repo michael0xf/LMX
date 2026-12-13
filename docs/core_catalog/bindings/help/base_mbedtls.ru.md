@@ -11,7 +11,7 @@
 MbedMajorVersion:
     return: uint
     run:
-        uint: version crypto\mbedtls\mbedtls_version_get_number()
+        uint: version := crypto\mbedtls\mbedtls_version_get_number()
         return: version >> 24
 ```
 
@@ -593,9 +593,9 @@ crypto\mbedtls\mbedtls_aes_self_test(input_verbose)
 Проверим `AES` без промежуточного вывода.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_aes_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_aes_self_test(verbose)
+int: passed := status = 0
 ```
 
 Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -1681,8 +1681,8 @@ crypto\mbedtls\mbedtls_asn1_get_len(input_p input_end input_len)
 Проверим, успешно ли завершился вызов `mbedtls_asn1_get_len`.
 
 ```lm2
-int: status crypto\mbedtls\mbedtls_asn1_get_len(p end len)
-int: succeeded status = 0
+int: status := crypto\mbedtls\mbedtls_asn1_get_len(p end len)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -2333,8 +2333,8 @@ crypto\mbedtls\mbedtls_asn1_write_len(input_p input_start input_len)
 Сверим ответ `mbedtls_asn1_write_len` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed crypto\mbedtls\mbedtls_asn1_write_len(p start len)
-int: matches observed = expected
+int: observed := crypto\mbedtls\mbedtls_asn1_write_len(p start len)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2882,18 +2882,18 @@ include: "../bindings/extensions/base_mbedtls.lm2"
 MoreSystemsMbedtlsBase64:
     return: int
     run:
-        []uchar: binary [0 255 65]
+        []uchar: binary := [0 255 65]
         [5]uchar: encoded
         [3]uchar: restored
-        size_t: required 0
-        size_t: written 0
+        size_t: required := 0
+        size_t: written := 0
         Standard\assert(crypto\mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = MbedtlsNative\MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
         Standard\assert(required = 5)
         Standard\assert(crypto\mbedtls\mbedtls_base64_encode(@encoded[0] 5 @written @binary[0] 3) = 0)
         Standard\assert(written = 4 && Standard\memcmp(@encoded[0] "AP9B" 5) = 0)
         Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @encoded[0] 4) = 0)
         Standard\assert(written = 3 && Standard\memcmp(@restored[0] @binary[0] 3) = 0)
-        []uchar: invalid [65 36 57 66]
+        []uchar: invalid := [65 36 57 66]
         Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = MbedtlsNative\MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
         Standard\puts("Base64: 00 FF 41 -> AP9B -> 00 FF 41")
         return: 0
@@ -3279,9 +3279,9 @@ crypto\mbedtls\mbedtls_camellia_self_test(input_verbose)
 Проверим `CAMELLIA` без промежуточного вывода.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_camellia_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_camellia_self_test(verbose)
+int: passed := status = 0
 ```
 
 Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -3628,9 +3628,9 @@ crypto\mbedtls\mbedtls_ccm_self_test(input_verbose)
 Проверим `CCM` без промежуточного вывода.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_ccm_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_ccm_self_test(verbose)
+int: passed := status = 0
 ```
 
 Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -5448,8 +5448,8 @@ crypto\mbedtls\mbedtls_cipher_get_iv_size(input_ctx)
 Сверим ответ `mbedtls_cipher_get_iv_size` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed crypto\mbedtls\mbedtls_cipher_get_iv_size(ctx)
-int: matches observed = expected
+int: observed := crypto\mbedtls\mbedtls_cipher_get_iv_size(ctx)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -6015,8 +6015,8 @@ crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(input_info)
 Сверим ответ `mbedtls_cipher_info_has_variable_iv_size` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
-int: matches observed = expected
+int: observed := crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -6697,9 +6697,9 @@ crypto\mbedtls\mbedtls_cmac_self_test(input_verbose)
 Проверим `CMAC` без промежуточного вывода.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_cmac_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_cmac_self_test(verbose)
+int: passed := status = 0
 ```
 
 Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -7249,8 +7249,8 @@ crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(input_ctx input_len)
 Проверим, успешно ли завершился вызов `mbedtls_ctr_drbg_set_nonce_len`.
 
 ```lm2
-int: status crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
-int: succeeded status = 0
+int: status := crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -8203,9 +8203,9 @@ crypto\mbedtls\mbedtls_des_self_test(input_verbose)
 Проверим `DES` без промежуточного вывода.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_des_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_des_self_test(verbose)
+int: passed := status = 0
 ```
 
 Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -8484,8 +8484,8 @@ crypto\mbedtls\mbedtls_dhm_get_len(input_ctx)
 Сверим ответ `mbedtls_dhm_get_len` с контрольным значением `expected` того же типа.
 
 ```lm2
-size_t: observed crypto\mbedtls\mbedtls_dhm_get_len(ctx)
-int: matches observed = expected
+size_t: observed := crypto\mbedtls\mbedtls_dhm_get_len(ctx)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -9796,8 +9796,8 @@ crypto\mbedtls\mbedtls_ecdsa_can_do(input_gid)
 Сверим ответ `mbedtls_ecdsa_can_do` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed crypto\mbedtls\mbedtls_ecdsa_can_do(gid)
-int: matches observed = expected
+int: observed := crypto\mbedtls\mbedtls_ecdsa_can_do(gid)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -12189,8 +12189,8 @@ crypto\mbedtls\mbedtls_ecp_is_zero(input_pt)
 Сверим ответ `mbedtls_ecp_is_zero` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed crypto\mbedtls\mbedtls_ecp_is_zero(pt)
-int: matches observed = expected
+int: observed := crypto\mbedtls\mbedtls_ecp_is_zero(pt)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -15083,9 +15083,9 @@ crypto\mbedtls\mbedtls_hmac_drbg_self_test(input_verbose)
 Проверим `HMAC_DRBG` без промежуточного вывода.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_hmac_drbg_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_hmac_drbg_self_test(verbose)
+int: passed := status = 0
 ```
 
 Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -16062,8 +16062,8 @@ crypto\mbedtls\mbedtls_low_level_strerr(input_error_code)
 Сохраним адрес, возвращённый `mbedtls_low_level_strerr`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address crypto\mbedtls\mbedtls_low_level_strerr(error_code)
-int: hasAddress address != 0
+const: @char: address := crypto\mbedtls\mbedtls_low_level_strerr(error_code)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -16355,9 +16355,9 @@ crypto\mbedtls\mbedtls_md5_self_test(input_verbose)
 Проверим `MD5` без промежуточного вывода.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_md5_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_md5_self_test(verbose)
+int: passed := status = 0
 ```
 
 Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -16761,8 +16761,8 @@ crypto\mbedtls\mbedtls_md_get_size_from_type(input_md_type)
 Сверим ответ `mbedtls_md_get_size_from_type` с контрольным значением `expected` того же типа.
 
 ```lm2
-uchar: observed crypto\mbedtls\mbedtls_md_get_size_from_type(md_type)
-int: matches observed = expected
+uchar: observed := crypto\mbedtls\mbedtls_md_get_size_from_type(md_type)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -17759,9 +17759,9 @@ crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(input_verbose)
 Проверим `MEMORY_BUFFER_ALLOC` без промежуточного вывода.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
+int: passed := status = 0
 ```
 
 Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -18029,8 +18029,8 @@ crypto\mbedtls\mbedtls_mpi_bitlen(input_X)
 Сверим ответ `mbedtls_mpi_bitlen` с контрольным значением `expected` того же типа.
 
 ```lm2
-size_t: observed crypto\mbedtls\mbedtls_mpi_bitlen(X)
-int: matches observed = expected
+size_t: observed := crypto\mbedtls\mbedtls_mpi_bitlen(X)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -18841,8 +18841,8 @@ crypto\mbedtls\mbedtls_mpi_lset(input_X input_z)
 Проверим, успешно ли завершился вызов `mbedtls_mpi_lset`.
 
 ```lm2
-int: status crypto\mbedtls\mbedtls_mpi_lset(X z)
-int: succeeded status = 0
+int: status := crypto\mbedtls\mbedtls_mpi_lset(X z)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -19649,8 +19649,8 @@ crypto\mbedtls\mbedtls_mpi_size(input_X)
 Сверим ответ `mbedtls_mpi_size` с контрольным значением `expected` того же типа.
 
 ```lm2
-size_t: observed crypto\mbedtls\mbedtls_mpi_size(X)
-int: matches observed = expected
+size_t: observed := crypto\mbedtls\mbedtls_mpi_size(X)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -20365,8 +20365,8 @@ net\mbedtls\mbedtls_net_poll(input_ctx input_rw input_timeout)
 Сверим ответ `mbedtls_net_poll` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\mbedtls\mbedtls_net_poll(ctx rw timeout)
-int: matches observed = expected
+int: observed := net\mbedtls\mbedtls_net_poll(ctx rw timeout)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -20549,8 +20549,8 @@ net\mbedtls\mbedtls_net_set_block(input_ctx)
 Проверим, успешно ли завершился вызов `mbedtls_net_set_block`.
 
 ```lm2
-int: status net\mbedtls\mbedtls_net_set_block(ctx)
-int: succeeded status = 0
+int: status := net\mbedtls\mbedtls_net_set_block(ctx)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -20744,9 +20744,9 @@ crypto\mbedtls\mbedtls_nist_kw_self_test(input_verbose)
 Проверим `NIST_KW` без промежуточного вывода.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_nist_kw_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_nist_kw_self_test(verbose)
+int: passed := status = 0
 ```
 
 Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -21035,8 +21035,8 @@ crypto\mbedtls\mbedtls_oid_get_cipher_alg(input_oid input_cipher_alg)
 Проверим, успешно ли завершился вызов `mbedtls_oid_get_cipher_alg`.
 
 ```lm2
-int: status crypto\mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
-int: succeeded status = 0
+int: status := crypto\mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -21246,8 +21246,8 @@ crypto\mbedtls\mbedtls_oid_get_numeric_string(input_buf input_size input_oid)
 Сверим ответ `mbedtls_oid_get_numeric_string` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed crypto\mbedtls\mbedtls_oid_get_numeric_string(buf size oid)
-int: matches observed = expected
+int: observed := crypto\mbedtls\mbedtls_oid_get_numeric_string(buf size oid)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -22306,8 +22306,8 @@ crypto\mbedtls\mbedtls_pk_get_len(input_ctx)
 Сверим ответ `mbedtls_pk_get_len` с контрольным значением `expected` того же типа.
 
 ```lm2
-size_t: observed crypto\mbedtls\mbedtls_pk_get_len(ctx)
-int: matches observed = expected
+size_t: observed := crypto\mbedtls\mbedtls_pk_get_len(ctx)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -23984,9 +23984,9 @@ crypto\mbedtls\mbedtls_pkcs5_self_test(input_verbose)
 Проверим `PKCS5` без промежуточного вывода.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_pkcs5_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_pkcs5_self_test(verbose)
+int: passed := status = 0
 ```
 
 Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -24325,8 +24325,8 @@ crypto\mbedtls\mbedtls_platform_set_calloc_free(input_calloc_func input_free_fun
 Сверим ответ `mbedtls_platform_set_calloc_free` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
-int: matches observed = expected
+int: observed := crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -24369,8 +24369,8 @@ crypto\mbedtls\mbedtls_platform_set_exit(input_exit_func)
 Проверим, успешно ли завершился вызов `mbedtls_platform_set_exit`.
 
 ```lm2
-int: status crypto\mbedtls\mbedtls_platform_set_exit(exit_func)
-int: succeeded status = 0
+int: status := crypto\mbedtls\mbedtls_platform_set_exit(exit_func)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -25078,9 +25078,9 @@ crypto\mbedtls\mbedtls_poly1305_self_test(input_verbose)
 Проверим `POLY1305` без промежуточного вывода.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_poly1305_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_poly1305_self_test(verbose)
+int: passed := status = 0
 ```
 
 Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -25314,8 +25314,8 @@ crypto\mbedtls\mbedtls_psa_get_random(input_p_rng input_output input_output_size
 Проверим, успешно ли завершился вызов `mbedtls_psa_get_random`.
 
 ```lm2
-int: status crypto\mbedtls\mbedtls_psa_get_random(p_rng output output_size)
-int: succeeded status = 0
+int: status := crypto\mbedtls\mbedtls_psa_get_random(p_rng output output_size)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -26365,8 +26365,8 @@ crypto\mbedtls\mbedtls_rsa_get_len(input_ctx)
 Сверим ответ `mbedtls_rsa_get_len` с контрольным значением `expected` того же типа.
 
 ```lm2
-size_t: observed crypto\mbedtls\mbedtls_rsa_get_len(ctx)
-int: matches observed = expected
+size_t: observed := crypto\mbedtls\mbedtls_rsa_get_len(ctx)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -27748,9 +27748,9 @@ crypto\mbedtls\mbedtls_sha1_self_test(input_verbose)
 Проверим `SHA1` без промежуточного вывода.
 
 ```lm2
-int: verbose 0
-int: status crypto\mbedtls\mbedtls_sha1_self_test(verbose)
-int: passed status = 0
+int: verbose := 0
+int: status := crypto\mbedtls\mbedtls_sha1_self_test(verbose)
+int: passed := status = 0
 ```
 
 Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
@@ -29022,8 +29022,8 @@ net\tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_sessi
 Проверим, успешно ли завершился вызов `mbedtls_ssl_cache_remove`.
 
 ```lm2
-int: status net\tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
-int: succeeded status = 0
+int: status := net\tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -29171,8 +29171,8 @@ net\tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
 Сверим ответ `mbedtls_ssl_check_pending` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed net\tls\mbedtls\mbedtls_ssl_check_pending(ssl)
-int: matches observed = expected
+int: observed := net\tls\mbedtls\mbedtls_ssl_check_pending(ssl)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -29343,8 +29343,8 @@ net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
 Сверим ответ `mbedtls_ssl_ciphersuite_get_cipher_key_bitlen` с контрольным значением `expected` того же типа.
 
 ```lm2
-size_t: observed net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
-int: matches observed = expected
+size_t: observed := net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -30793,8 +30793,8 @@ net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
 Проверим, успешно ли завершился вызов `mbedtls_ssl_conf_max_frag_len`.
 
 ```lm2
-int: status net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
-int: succeeded status = 0
+int: status := net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -31269,8 +31269,8 @@ net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_ident
 Проверим, успешно ли завершился вызов `mbedtls_ssl_conf_psk_opaque`.
 
 ```lm2
-int: status net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
-int: succeeded status = 0
+int: status := net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -33507,8 +33507,8 @@ net\tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
 Сохраним адрес, возвращённый `mbedtls_ssl_get_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
-int: hasAddress address != 0
+const: @char: address := net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -33761,8 +33761,8 @@ net\tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
 Сохраним ответ `mbedtls_ssl_is_handshake_over` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-int: flag net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
+int: matches := 0
+int: flag := net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
 if: flag
     matches += 1
 ```
@@ -34119,8 +34119,8 @@ net\tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
 Сверим ответ `mbedtls_ssl_session_get_id_len` с контрольным значением `expected` того же типа.
 
 ```lm2
-size_t: observed net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
-int: matches observed = expected
+size_t: observed := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -34292,8 +34292,8 @@ net\tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
 Проверим, успешно ли завершился вызов `mbedtls_ssl_session_reset`.
 
 ```lm2
-int: status net\tls\mbedtls\mbedtls_ssl_session_reset(ssl)
-int: succeeded status = 0
+int: status := net\tls\mbedtls\mbedtls_ssl_session_reset(ssl)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -34895,8 +34895,8 @@ net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
 Проверим, успешно ли завершился вызов `mbedtls_ssl_set_hs_ecjpake_password_opaque`.
 
 ```lm2
-int: status net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
-int: succeeded status = 0
+int: status := net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -35039,8 +35039,8 @@ net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
 Проверим, успешно ли завершился вызов `mbedtls_ssl_set_hs_psk_opaque`.
 
 ```lm2
-int: status net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
-int: succeeded status = 0
+int: status := net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -35143,8 +35143,8 @@ net\tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
 Проверим, успешно ли завершился вызов `mbedtls_ssl_set_session`.
 
 ```lm2
-int: status net\tls\mbedtls\mbedtls_ssl_set_session(ssl session)
-int: succeeded status = 0
+int: status := net\tls\mbedtls\mbedtls_ssl_set_session(ssl session)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -36167,9 +36167,9 @@ crypto\mbedtls\mbedtls_version_check_feature(input_feature)
 Узнаем, включена ли в сборку возможность, имя которой передано в `feature`, например `MBEDTLS_AES_C`.
 
 ```lm2
-int: status crypto\mbedtls\mbedtls_version_check_feature(feature)
-int: present status = 0
-int: checkUnavailable status = -2
+int: status := crypto\mbedtls\mbedtls_version_check_feature(feature)
+int: present := status = 0
+int: checkUnavailable := status = -2
 ```
 
 Ноль подтверждает наличие возможности. Код −1 означает, что её нет. При −2 сама проверка не входит в сборку.
@@ -36515,8 +36515,8 @@ crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(input_chain input_path)
 Проверим, успешно ли завершился вызов `mbedtls_x509_crl_parse_file`.
 
 ```lm2
-int: status crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
-int: succeeded status = 0
+int: status := crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -36829,8 +36829,8 @@ crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
 Сохраним ответ `mbedtls_x509_crt_is_revoked` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-int: flag crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
+int: matches := 0
+int: flag := crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
 if: flag
     matches += 1
 ```
@@ -37540,8 +37540,8 @@ crypto\certificate\mbedtls\mbedtls_x509_csr_info(input_buf input_size input_pref
 Сверим ответ `mbedtls_x509_csr_info` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed crypto\certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
-int: matches observed = expected
+int: observed := crypto\certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -37926,8 +37926,8 @@ crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(input_san_buf inp
 Проверим, успешно ли завершился вызов `mbedtls_x509_parse_subject_alt_name`.
 
 ```lm2
-int: status crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
-int: succeeded status = 0
+int: status := crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -38172,8 +38172,8 @@ crypto\certificate\mbedtls\mbedtls_x509_time_is_past(input_to)
 Сохраним ответ `mbedtls_x509_time_is_past` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-int: flag crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to)
+int: matches := 0
+int: flag := crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to)
 if: flag
     matches += 1
 ```
@@ -38832,8 +38832,8 @@ crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(inpu
 Проверим, успешно ли завершился вызов `mbedtls_x509write_crt_set_subject_key_identifier`.
 
 ```lm2
-int: status crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
-int: succeeded status = 0
+int: status := crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
+int: succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -39955,8 +39955,8 @@ crypto\mbedtls\psa_aead_set_lengths(input_operation input_ad_length input_plaint
 Вызовем `psa_aead_set_lengths` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
-int: matched observed = expectedStatus
+crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -41147,8 +41147,8 @@ crypto\mbedtls\psa_close_key(input_handle)
 Вызовем `psa_close_key` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_close_key(handle)
-int: matched observed = expectedStatus
+crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_close_key(handle)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -41433,8 +41433,8 @@ crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(input_inputs input_peer_len)
 Вызовем `psa_crypto_driver_pake_get_peer_len` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
-int: matched observed = expectedStatus
+crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -41910,8 +41910,8 @@ crypto\mbedtls\psa_generate_key(input_attributes input_key)
 Вызовем `psa_generate_key` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_generate_key(attributes key)
-int: matched observed = expectedStatus
+crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_generate_key(attributes key)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -42107,8 +42107,8 @@ crypto\mbedtls\psa_generate_random(input_output input_output_size)
 Вызовем `psa_generate_random` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_generate_random(output output_size)
-int: matched observed = expectedStatus
+crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_generate_random(output output_size)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -43365,8 +43365,8 @@ crypto\mbedtls\psa_key_derivation_get_capacity(input_operation input_capacity)
 Вызовем `psa_key_derivation_get_capacity` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_key_derivation_get_capacity(operation capacity)
-int: matched observed = expectedStatus
+crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_key_derivation_get_capacity(operation capacity)
+int: matched := observed = expectedStatus
 ```
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -44283,8 +44283,8 @@ crypto\mbedtls\psa_key_id_is_builtin(input_key_id)
 Сохраним ответ `psa_key_id_is_builtin` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-int: flag crypto\mbedtls\psa_key_id_is_builtin(key_id)
+int: matches := 0
+int: flag := crypto\mbedtls\psa_key_id_is_builtin(key_id)
 if: flag
     matches += 1
 ```
@@ -46902,8 +46902,8 @@ crypto\mbedtls\psa_sign_hash_get_num_ops(input_operation)
 Сравним результат `psa_sign_hash_get_num_ops` с порогом 16, включая саму границу.
 
 ```lm2
-uint32_t: measured crypto\mbedtls\psa_sign_hash_get_num_ops(operation)
-int: atLeast16 measured >= 16
+uint32_t: measured := crypto\mbedtls\psa_sign_hash_get_num_ops(operation)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -47500,9 +47500,9 @@ crypto\mbedtls\session_id_bytes(input_session)
 Узнаем, сколько символов займёт идентификатор сеанса в шестнадцатеричной записи.
 
 ```lm2
-const: @uchar: data crypto\mbedtls\session_id_bytes(session)
-size_t: used net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
-size_t: digits used * 2
+const: @uchar: data := crypto\mbedtls\session_id_bytes(session)
+size_t: used := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+size_t: digits := used * 2
 ```
 
 В буфере 32 байта, но длина может быть меньше. При длине 12 достаточно 24 знаков. При нулевой длине читать `data` не нужно.

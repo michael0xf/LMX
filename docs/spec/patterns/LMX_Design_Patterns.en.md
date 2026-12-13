@@ -24,7 +24,7 @@ Each example is an independent program. Its external invocation is shown beside 
 
 A method's parent structure is its DATA; the method body is CODE. DATA contains shared fields and the `return` description. CODE locals belong to an individual call. The [binding rules](../LMX_semantics.en.md#retained-data-frame) explain how long shared data remains available.
 
-A reference allows an action to be selected while the program runs. `@: selected @twice` stores the method, `selected := @thrice` changes the choice, and `selected(...)` invokes it. [References and signatures](../LMX_semantics.en.md#fn-signature).
+A reference allows an action to be selected while the program runs. `@: selected := @twice` stores the method, `selected := @thrice` changes the choice, and `selected(...)` invokes it. [References and signatures](../LMX_semantics.en.md#fn-signature).
 
 Indentation establishes nesting. A blank line closes the open ordinary blocks to the root; `---` can explicitly end an inner structure while its enclosing structure continues. Blank lines in the listings therefore have meaning. [Block boundaries](../LMX_grammar.en.md#levels).
 
@@ -54,27 +54,27 @@ cycles:
             body()
 
 numbers:
-    int: position 0
+    int: position := 0
     return: int
     next:
         throws: Stop
-        if: node\position >= 3
+        if: node\int\position >= 3
             throw: Stop()
-        node\position += 1
-        return: node\position
+        node\int\position += 1
+        return: node\int\position
     demo:
-        node\position := 0
-        int: total 0
-        cycles\iterate: int: item numbers\next()
+        node\int\position := 0
+        int: total := 0
+        cycles\iterate: int: item := numbers\next()
             item *= 2
             total += item
         return: total
 ```
 **Call:** `numbers\demo()`. **Expected result: 12.**
 
-`node\position` selects the stored field of `numbers`, so successive calls to `next` observe the updated position. `demo` resets it and creates a new local `total`. Repeating the demonstration therefore gives the same result.
+`node\int\position` selects the stored field of `numbers`, so successive calls to `next` observe the updated position. `demo` resets it and creates a new local `total`. Repeating the demonstration therefore gives the same result.
 
-The loop receives the declaration `int: item numbers\next()` and a body that uses `item`. Calling `iteration()` executes that declaration; `body()` then doubles the value and adds it to the total. Each part has one role: `next` defines the sequence, `iterate` controls traversal, and the supplied body processes each item.
+The loop receives the declaration `int: item := numbers\next()` and a body that uses `item`. Calling `iteration()` executes that declaration; `body()` then doubles the value and adds it to the total. Each part has one role: `next` defines the sequence, `iterate` controls traversal, and the supplied body processes each item.
 
 After values 1, 2 and 3, the next request raises `Stop`. The handler ends the loop. Because it covers the whole iteration, a `Stop` raised by the supplied body also ends traversal.
 
@@ -93,7 +93,7 @@ Strategy lets the caller choose how a value will be computed.
 ```lmx
 strategy:
     int: value
-    @: operation @twice
+    @: operation := @twice
     return: int
     twice:
         return: value * 2
@@ -102,8 +102,8 @@ strategy:
     apply:
         return: operation(value)
     demo:
-        @: selected @twice
-        int: first apply(5 selected)
+        @: selected := @twice
+        int: first := apply(5 selected)
         selected := @thrice
         return: first + apply(5 selected)
 ```
@@ -111,7 +111,7 @@ strategy:
 
 `apply(5 selected)` fills two shared DATA fields: `value` receives 5, and `operation` receives the selected method. The call `operation(value)` passes the number to that method. Each arithmetic method uses only `value`, although the other DATA fields remain available.
 
-`@: selected @twice` stores a reference without invoking it, so the first `apply` returns 10. After `selected := @thrice`, the same call form returns 15. Their sum is 25: the chosen algorithm changes while the consumer `apply` stays the same.
+`@: selected := @twice` stores a reference without invoking it, so the first `apply` returns 10. After `selected := @thrice`, the same call form returns 15. Their sum is 25: the chosen algorithm changes while the consumer `apply` stays the same.
 
 **The default operation.** A new independent `apply(5)` uses `twice`. Within an active shared DATA, omitting the argument preserves the last explicitly supplied `operation`. A same-named CODE local does not replace that field. This follows the general [argument and DATA-frame rules](../LMX_semantics.en.md#retained-data-frame).
 
@@ -129,27 +129,27 @@ A factory method separates constructing an object from using it.
 
 ```lmx
 Product:
-    int: payload 0
+    int: payload := 0
     return: int
     read:
         return: payload
     create:
         return: Product
         small:
-            Product\payload := 10
+            Product\int\payload := 10
             return: (merge(@Product, ()))
         large:
-            Product\payload := 20
+            Product\int\payload := 20
             return: (merge(@Product, ()))
 
 add1:
-    @: product @Product
+    @: product := @Product
     return: int
     execute:
         return: product\read() + 1
     demo:
         import: Product
-        int: first execute(create\small())
+        int: first := execute(create\small())
         return: first + execute(create\large())
 ```
 **Call:** `add1\demo()`. **Expected result: 32.**
@@ -216,24 +216,24 @@ An observer receives an event and decides what to remember about it.
 ```lmx
 observer:
     int: value
-    int: last 0
-    int: total 0
-    @: first @remember
-    @: second @accumulate
+    int: last := 0
+    int: total := 0
+    @: first := @remember
+    @: second := @accumulate
     return: int
     remember:
-        node\last := value
+        node\int\last := value
     accumulate:
-        node\total += value
+        node\int\total += value
     notify:
         first(value)
         second(value)
     demo:
-        node\last := 0
-        node\total := 0
+        node\int\last := 0
+        node\int\total := 0
         notify(3)
         notify(8)
-        return: node\total
+        return: node\int\total
 ```
 **Call:** `observer\demo()`. **Expected result: 11.**
 
@@ -294,23 +294,23 @@ Command gives an action a value that can be stored and passed to an invoker.
 
 ```lmx
 CommandState:
-    int: value 0
+    int: value := 0
 
 commands:
     @: state
-    @: command @add_two
+    @: command := @add_two
     return: int
     add_two:
-        state\value += 2
+        state\int\value += 2
     twice:
-        state\value *= 2
+        state\int\value *= 2
     invoke:
         command(state)
     demo:
-        @: state (int: value 0)
+        @: state := (int: value := 0)
         invoke(state)
         invoke(state, @twice)
-        return: state\value
+        return: state\int\value
 ```
 **Call:** `commands\demo()`. **Expected result: 4.**
 
@@ -350,7 +350,7 @@ pipeline:
         value := prepare(value)
         return: finish(value)
     demo:
-        int: first execute(4, @increment, @twice)
+        int: first := execute(4, @increment, @twice)
         return: first + execute(4, @increment, @square)
 ```
 **Call:** `pipeline\demo()`. **Expected result: 35.**
@@ -387,7 +387,7 @@ Nodes:
         throw: NoAction()
     on_pair: copy(@on_number)
     Number:
-        int: value 3
+        int: value := 3
         return: int
         accept:
             throws: NoAction
@@ -395,8 +395,8 @@ Nodes:
             return: on_number()
     ---
     Pair:
-        int: left 4
-        int: right 5
+        int: left := 4
+        int: right := 5
         return: int
         accept:
             throws: NoAction
@@ -412,7 +412,7 @@ Actions:
         dynamic: left right
         return: left + right
     demo:
-        int: result 0
+        int: result := 0
         result := Nodes\Number\accept()
         result += Nodes\Pair\accept()
         catch:

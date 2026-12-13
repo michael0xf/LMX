@@ -25,12 +25,12 @@ ProducerMessage:
 
 ConsumerMessage:
     int: value
-    int: total 0
+    int: total := 0
     @: sink
     accept:
-        node\total += value
+        node\int\total += value
     finish:
-        sink\write(node\total)
+        sink\write(node\int\total)
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.

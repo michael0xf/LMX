@@ -11,9 +11,9 @@ Map index −7 into a ring of three slots. Euclidean division gives a remainder 
 PositiveRemainder:
     return: int
     run:
-        int: dividend -7
-        int: divisor 3
-        int: quotient image\stb\stb_div_eucl(dividend divisor)
+        int: dividend := -7
+        int: divisor := 3
+        int: quotient := image\stb\stb_div_eucl(dividend divisor)
         return: dividend - quotient * divisor
 ```
 
@@ -644,8 +644,8 @@ image\stb\stb_include_string(input_str input_inject input_path_to_includes input
 Save the address returned by `stb_include_string` and check it before accessing the data.
 
 ```lm2
-@char: address image\stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
-int: hasAddress address != 0
+@char: address := image\stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -876,8 +876,8 @@ image\stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
 Compare the result of `stb_mod_eucl` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
-int: matches observed = expected
+int: observed := image\stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1202,8 +1202,8 @@ math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity i
 Measure how far the result of `stb_perlin_turbulence_noise3` lies from `reference`.
 
 ```lm2
-float: observed math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
-float: difference observed - reference
+float: observed := math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1278,8 +1278,8 @@ image\stb\stbcc_grid_sizeof()
 Compare the result of `stbcc_grid_sizeof` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured image\stb\stbcc_grid_sizeof()
-int: atLeast16 measured >= 16
+size_t: measured := image\stb\stbcc_grid_sizeof()
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -2882,8 +2882,8 @@ image\stb\stbi_is_hdr(input_filename)
 Record the answer from `stbi_is_hdr` and count true results.
 
 ```lm2
-int: matches 0
-int: flag image\stb\stbi_is_hdr(filename)
+int: matches := 0
+int: flag := image\stb\stbi_is_hdr(filename)
 if: flag
     matches += 1
 ```
@@ -4373,8 +4373,8 @@ image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial
 Save the address returned by `stbi_zlib_decode_malloc_guesssize` and check it before accessing the data.
 
 ```lm2
-@char: address image\stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
-int: hasAddress address != 0
+@char: address := image\stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4514,8 +4514,8 @@ image\stb\stbir_build_samplers(input_resize)
 Compare the result of `stbir_build_samplers` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\stb\stbir_build_samplers(resize)
-int: matches observed = expected
+int: observed := image\stb\stbir_build_samplers(resize)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4718,8 +4718,8 @@ image\stb\stbir_resize_extended(input_resize)
 Compare the result of `stbir_resize_extended` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\stb\stbir_resize_extended(resize)
-int: matches observed = expected
+int: observed := image\stb\stbir_resize_extended(resize)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5466,8 +5466,8 @@ image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 Compare the result of `stbiw_convert_wchar_to_utf8` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed image\stb\stbiw_convert_wchar_to_utf8(buffer bufferlen input)
-int: matches observed = expected
+int: observed := image\stb\stbiw_convert_wchar_to_utf8(buffer bufferlen input)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5559,7 +5559,7 @@ StbPackAtlas:
         image\stb\stbrp_context: context
         [8]image\stb\stbrp_node: nodes
         [4]image\stb\stbrp_rect: items
-        int: i 0
+        int: i := 0
         while: i < 4
             items[i]\id := i
             items[i]\w := 4
@@ -5575,9 +5575,9 @@ StbPackAtlas:
         while: i < 4
             if: items[i]\was_packed = 0 || items[i]\x + items[i]\w > 8 || items[i]\y + items[i]\h > 8
                 return: 1
-            int: j 0
+            int: j := 0
             while: j < i
-                int: separate items[i]\x + items[i]\w <= items[j]\x || items[j]\x + items[j]\w <= items[i]\x || items[i]\y + items[i]\h <= items[j]\y || items[j]\y + items[j]\h <= items[i]\y
+                int: separate := items[i]\x + items[i]\w <= items[j]\x || items[j]\x + items[j]\w <= items[i]\x || items[i]\y + items[i]\h <= items[j]\y || items[j]\y + items[j]\h <= items[i]\y
                 if: separate = 0
                     return: 1
                 j += 1
@@ -8204,8 +8204,8 @@ text\font\stb\stbtt_GetKerningTableLength(input_info)
 Compare the result of `stbtt_GetKerningTableLength` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured text\font\stb\stbtt_GetKerningTableLength(info)
-int: atLeast16 measured >= 16
+int: measured := text\font\stb\stbtt_GetKerningTableLength(info)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -8248,8 +8248,8 @@ text\font\stb\stbtt_GetNumberOfFonts(input_data)
 Compare the result of `stbtt_GetNumberOfFonts` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured text\font\stb\stbtt_GetNumberOfFonts(data)
-int: atLeast16 measured >= 16
+int: measured := text\font\stb\stbtt_GetNumberOfFonts(data)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -9983,8 +9983,8 @@ image\stb\strkey(input_n)
 Save the address returned by `strkey` and check it before accessing the data.
 
 ```lm2
-@char: address image\stb\strkey(n)
-int: hasAddress address != 0
+@char: address := image\stb\strkey(n)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

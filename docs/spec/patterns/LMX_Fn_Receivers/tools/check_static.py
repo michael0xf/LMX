@@ -102,9 +102,8 @@ def main():
         errors.append('obsolete active receiver remains')
     if re.search(r'(?m)^\s*copy:\s*sys\\OPERANDS_TEMPLATE\s*$', source):
         errors.append('undocumented system operand template remains')
-    for match in re.finditer(r'(?m)^([ \t]*)copy: FxPreparedOperands\n([^\n]*)', source):
-        if not re.fullmatch(re.escape(match[1]) + r'const: int: PRIORITY sys\\priority\("(?:\+|<=)"\)', match[2]):
-            errors.append('prepared operand lacks its explicit ready priority at source offset ' + str(match.start()))
+    if not re.search(r'FxPreparedOperands:\s+lmx: T\s+@: left\s+operatorPriority: "\+"\s+@: right\s+required: left right', source):
+        errors.append('shared binary operator DATA lacks common type, separator or side requirements')
 
     catalog = json.loads((ROOT / 'catalog.json').read_text(encoding='utf-8'))
     migration = json.loads((ROOT / 'CANONICAL_MIGRATION.json').read_text())
@@ -162,14 +161,14 @@ def main():
         if not (ROOT / row['source']).is_file():
             errors.append('missing catalog source '+row['source'])
     public=(ROOT/'src/public.lmx').read_text()
-    if 'fun:\n    const:\n' not in public:
+    if 'fun:\n    const:\n        @:\n' not in public:
         errors.append('core exports must be root constants under one const block')
-    if re.search(r'^\s*@:\s+fn\s',public,re.M):
+    if re.search(r'^\s*fn\s*:=',public,re.M):
         errors.append('removed public fn alias remains')
     for row in catalog:
-        if '        @: '+spell(row['name'])+' @'+row['api'] not in public:
+        if '            '+spell(row['name'])+' := @'+row['api'] not in public:
             errors.append('missing constant export '+row['name'])
-    public_names = [decode(n) for n in re.findall(r'^        @: ('+IDENT+r') ', public, re.M)]
+    public_names = [decode(n) for n in re.findall(r'^            ('+IDENT+r') ', public, re.M)]
     if set(public_names) != {row['name'] for row in catalog}:
         errors.append('public constant names differ from the canonical catalogue')
     if len(public_names) != len(set(public_names)):
@@ -204,7 +203,7 @@ def main():
                    'indentation-defined block boundaries', 'qualified root coverage',
                    'single-file assembly equality', 'complete unique callable/operand catalog coverage and canonical word/symbol names',
                    'no active obsolete receiver', 'two current assignment examples',
-                   'ordinary copied operand data with explicit ready priorities; no undocumented system template',
+                   'one common type, one priority separator and ordinary side requirements; no undocumented system template',
                    'exact documented provider dependencies'],
         'limitations': ['does not implement full LMX grammar or name lookup',
                         'does not prove type admission, parent links or execution',

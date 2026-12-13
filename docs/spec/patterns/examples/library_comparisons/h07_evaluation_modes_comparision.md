@@ -16,9 +16,9 @@ Complete entry definitions, with no omitted branch:
 
 ```lmx
 FxLazyState:
-    @: operation 0
-    int: status 0
-    @: value 0
+    @: operation := 0
+    int: status := 0
+    @: value := 0
 
 FxLazyEngine:
     @: state
@@ -26,21 +26,21 @@ FxLazyEngine:
     return: @
     run:
         throws: FxCallFailure FxKernelFailure FxLazyCycle FxTypeToken
-        @: activeState state
-        @: activeFrame frame
-        if: activeState\status = 2
-            return: activeState\value
-        if: activeState\status = 1
+        @: activeState := state
+        @: activeFrame := frame
+        if: activeState\int\status = 2
+            return: activeState\@\value
+        if: activeState\int\status = 1
             throw: FxLazyCycle()
-        int: completed 0
+        int: completed := 0
         finally:
             if: completed = 0
-                activeState\status := 0
+                activeState\int\status := 0
         ---
-        activeState\status := 1
-        @: result FxFrameApply\apply(activeFrame)
-        activeState\value := result
-        activeState\status := 2
+        activeState\int\status := 1
+        @: result := FxFrameApply\apply(activeFrame)
+        activeState\@\value := result
+        activeState\int\status := 2
         completed := 1
         return: result
 
@@ -49,11 +49,11 @@ FxOnce:
     return: @
     once:
         throws: copy(@FxThrows\adapter)
-        @: info FxKernel\signature(subject := operation)
-        @: contract FxSignatures\make(info\inputTypes info\resultType)
-        @: state (@: operation 0; int: status 0; @: value 0)
-        state\operation := operation
-        @: failures FxFailures\union(info\throws, ("FxLazyCycle"))
+        @: info := FxKernel\signature(subject := operation)
+        @: contract := FxSignatures\make(info\inputTypes info\resultType)
+        @: state := (@: operation := 0; int: status := 0; @: value := 0)
+        state\@\operation := operation
+        @: failures := FxFailures\union(info\throws, ("FxLazyCycle"))
         return: FxWrap\make(contract, @FxLazyEngine\run, state, failures, FxFullPolicy\make(operation))
 
 FxLazy:
@@ -61,7 +61,7 @@ FxLazy:
     return: @
     lazy:
         throws: copy(@FxThrows\adapter)
-        @: info FxKernel\signature(subject := operation)
+        @: info := FxKernel\signature(subject := operation)
         if: length(info\inputTypes) != 0
             throw: FxArity()
         return: FxOnce\once(operation := operation)

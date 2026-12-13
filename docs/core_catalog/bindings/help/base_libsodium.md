@@ -11,7 +11,7 @@ A record holds 100 data bytes and an AEGIS-128L authentication tag. Ask the libr
 TaggedSize:
     return: size_t
     run:
-        size_t: tagLength crypto\libsodium\crypto_aead_aegis128l_abytes()
+        size_t: tagLength := crypto\libsodium\crypto_aead_aegis128l_abytes()
         return: tagLength + 100
 ```
 
@@ -263,8 +263,8 @@ crypto\libsodium\crypto_aead_aegis128l_keybytes()
 How much space does a hexadecimal display of `crypto_aead_aegis128l_keybytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_aead_aegis128l_keybytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_aead_aegis128l_keybytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -415,8 +415,8 @@ crypto\libsodium\crypto_aead_aegis256_abytes()
 How much space does a hexadecimal display of `crypto_aead_aegis256_abytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_aead_aegis256_abytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_aead_aegis256_abytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -1817,8 +1817,8 @@ crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
 How much space does a hexadecimal display of `crypto_aead_chacha20poly1305_keybytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -4245,8 +4245,8 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
 Compare the result of `crypto_box_curve25519xsalsa20poly1305_boxzerobytes` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
-int: atLeast16 measured >= 16
+size_t: measured := crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -5202,8 +5202,8 @@ crypto\libsodium\crypto_box_sealbytes()
 Compare the result of `crypto_box_sealbytes` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured crypto\libsodium\crypto_box_sealbytes()
-int: atLeast16 measured >= 16
+size_t: measured := crypto\libsodium\crypto_box_sealbytes()
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -5516,8 +5516,8 @@ crypto\libsodium\crypto_core_ed25519_is_valid_point(input_p)
 Record the answer from `crypto_core_ed25519_is_valid_point` and count true results.
 
 ```lm2
-int: matches 0
-int: flag crypto\libsodium\crypto_core_ed25519_is_valid_point(p)
+int: matches := 0
+int: flag := crypto\libsodium\crypto_core_ed25519_is_valid_point(p)
 if: flag
     matches += 1
 ```
@@ -6349,8 +6349,8 @@ crypto\libsodium\crypto_core_keccak1600_statebytes()
 How much space does a hexadecimal display of `crypto_core_keccak1600_statebytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_core_keccak1600_statebytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_core_keccak1600_statebytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -6541,8 +6541,8 @@ crypto\libsodium\crypto_core_ristretto255_is_valid_point(input_p)
 Record the answer from `crypto_core_ristretto255_is_valid_point` and count true results.
 
 ```lm2
-int: matches 0
-int: flag crypto\libsodium\crypto_core_ristretto255_is_valid_point(p)
+int: matches := 0
+int: flag := crypto\libsodium\crypto_core_ristretto255_is_valid_point(p)
 if: flag
     matches += 1
 ```
@@ -7893,8 +7893,8 @@ crypto\libsodium\crypto_generichash_bytes()
 How much space does a hexadecimal display of `crypto_generichash_bytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_generichash_bytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_generichash_bytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -8374,8 +8374,8 @@ crypto\libsodium\crypto_hash_sha256_bytes()
 How much space does a hexadecimal display of `crypto_hash_sha256_bytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_hash_sha256_bytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_hash_sha256_bytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -8567,8 +8567,8 @@ crypto\libsodium\crypto_hash_sha3256_bytes()
 How much space does a hexadecimal display of `crypto_hash_sha3256_bytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_hash_sha3256_bytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_hash_sha3256_bytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -9090,8 +9090,8 @@ crypto\libsodium\crypto_ipcrypt_bytes()
 How much space does a hexadecimal display of `crypto_ipcrypt_bytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_ipcrypt_bytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_ipcrypt_bytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -10275,8 +10275,8 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
 How much space does a hexadecimal display of `crypto_kdf_hkdf_sha256_keybytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -11297,8 +11297,8 @@ crypto\libsodium\crypto_kem_seedbytes()
 How much space does a hexadecimal display of `crypto_kem_seedbytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_kem_seedbytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_kem_seedbytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -11846,8 +11846,8 @@ crypto\libsodium\crypto_kx_seedbytes()
 How much space does a hexadecimal display of `crypto_kx_seedbytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_kx_seedbytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_kx_seedbytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -13226,8 +13226,8 @@ crypto\libsodium\crypto_pwhash_argon2i_strbytes()
 Compare the result of `crypto_pwhash_argon2i_strbytes` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured crypto\libsodium\crypto_pwhash_argon2i_strbytes()
-int: atLeast16 measured >= 16
+size_t: measured := crypto\libsodium\crypto_pwhash_argon2i_strbytes()
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -14917,8 +14917,8 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
 Compare the result of `crypto_pwhash_scryptsalsa208sha256_strbytes` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
-int: atLeast16 measured >= 16
+size_t: measured := crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -15120,8 +15120,8 @@ crypto\libsodium\crypto_pwhash_strbytes()
 Compare the result of `crypto_pwhash_strbytes` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured crypto\libsodium\crypto_pwhash_strbytes()
-int: atLeast16 measured >= 16
+size_t: measured := crypto\libsodium\crypto_pwhash_strbytes()
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -15528,8 +15528,8 @@ crypto\libsodium\crypto_scalarmult_ed25519_bytes()
 How much space does a hexadecimal display of `crypto_scalarmult_ed25519_bytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_scalarmult_ed25519_bytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_scalarmult_ed25519_bytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -16763,8 +16763,8 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
 How much space does a hexadecimal display of `crypto_secretstream_xchacha20poly1305_abytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -17401,8 +17401,8 @@ crypto\libsodium\crypto_shorthash_siphash24_bytes()
 How much space does a hexadecimal display of `crypto_shorthash_siphash24_bytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_shorthash_siphash24_bytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_shorthash_siphash24_bytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -17594,8 +17594,8 @@ crypto\libsodium\crypto_sign_bytes()
 How much space does a hexadecimal display of `crypto_sign_bytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_sign_bytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_sign_bytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -18914,8 +18914,8 @@ crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
 How much space does a hexadecimal display of `crypto_stream_chacha20_ietf_keybytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -19288,8 +19288,8 @@ crypto\libsodium\crypto_stream_keybytes()
 How much space does a hexadecimal display of `crypto_stream_keybytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_stream_keybytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_stream_keybytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -19691,8 +19691,8 @@ crypto\libsodium\crypto_stream_salsa208_keybytes()
 How much space does a hexadecimal display of `crypto_stream_salsa208_keybytes()` bytes take?
 
 ```lm2
-size_t: bytes crypto\libsodium\crypto_stream_salsa208_keybytes()
-size_t: hexDigits bytes * 2
+size_t: bytes := crypto\libsodium\crypto_stream_salsa208_keybytes()
+size_t: hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -20702,8 +20702,8 @@ crypto\libsodium\crypto_xof_shake128_blockbytes()
 Compare the result of `crypto_xof_shake128_blockbytes` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured crypto\libsodium\crypto_xof_shake128_blockbytes()
-int: atLeast16 measured >= 16
+size_t: measured := crypto\libsodium\crypto_xof_shake128_blockbytes()
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -21927,9 +21927,9 @@ random\libsodium\randombytes_uniform(input_upper_bound)
 Pick a seat in a row of twelve, with seat numbers starting at one.
 
 ```lm2
-uint32_t: seats 12
-uint32_t: index random\libsodium\randombytes_uniform(seats)
-uint32_t: seat index + 1
+uint32_t: seats := 12
+uint32_t: index := random\libsodium\randombytes_uniform(seats)
+uint32_t: seat := index + 1
 ```
 
 The upper bound is exclusive, so `index` ranges from 0 to 11. Adding one gives a seat number from 1 to 12.
@@ -22340,9 +22340,9 @@ MoreSystemsSodiumAuthentication:
     run:
         [SodiumNative\crypto_auth_hmacsha256_KEYBYTES()]uchar: key
         [SodiumNative\crypto_auth_hmacsha256_BYTES()]uchar: tag
-        []uchar: message [97 109 111 117 110 116 61 49 48 0]
+        []uchar: message := [97 109 111 117 110 116 61 49 48 0]
         Standard\assert(crypto\libsodium\init() >= 0)
-        uint: i 0
+        uint: i := 0
         while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
             key[i] := i
             i += 1

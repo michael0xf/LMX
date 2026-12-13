@@ -54,13 +54,13 @@ Example:
     run:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@sys\resize\throws) copy(@FxValueSame\test\throws) SequenceSize
         FxSeqInfo\get(batches)
-        int: kind []@
-        int: uniform 1
-        bigint: count 0
-        int: i 0
+        int: kind := []@
+        int: uniform := 1
+        bigint: count := 0
+        int: i := 0
         while: i < length(batches)
-            @: part FxSeqRead\read(batches i)
-            @: info FxSeqInfo\get(part)
+            @: part := FxSeqRead\read(batches i)
+            @: info := FxSeqInfo\get(part)
             if: i = 0
                 kind := info\arrayType
             if: info\dense = 0 || info\arrayType != kind
@@ -69,20 +69,20 @@ Example:
             i += 1
         if: uniform = 0
             kind := []@
-        @: out FxSeqAllocate\make(kind 0)
-        @: info FxSeqInfo\get(out)
+        @: out := FxSeqAllocate\make(kind 0)
+        @: info := FxSeqInfo\get(out)
         if: count > info\maxLength
             throw: SequenceSize()
-        int: size count
+        int: size := count
         sys\resize(out size)
-        int: at 0
+        int: at := 0
         i := 0
         while: i < length(batches)
-            @: part FxSeqRead\read(batches i)
-            int: j 0
+            @: part := FxSeqRead\read(batches i)
+            int: j := 0
             while: j < length(part)
-                @: item FxSeqRead\read(part j)
-                int: k 0
+                @: item := FxSeqRead\read(part j)
+                int: k := 0
                 while: k < at && FxValueSame\test(FxSeqRead\read(out k), item, 0) = 0
                     k += 1
                 if: k = at

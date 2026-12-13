@@ -81,8 +81,8 @@ include: "../bindings/extensions/sqlite3.lm2"
 SqliteVecDistance:
     return: int
     run:
-        @db\sql\sqlite3\sqlite3: database 0
-        @db\sql\sqlite3\sqlite3_stmt: query 0
+        @db\sql\sqlite3\sqlite3: database := 0
+        @db\sql\sqlite3\sqlite3_stmt: query := 0
         Standard\assert(db\sql\open(":memory:", @database) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative\SQLITE_OK())
@@ -129,8 +129,8 @@ db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pA
 Enable NumPy array support on an open SQLite connection. Pass pointers to the error message and SQLite API table.
 
 ```lm2
-int: status db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(connection errorMessage api)
-int: ready status = 0
+int: status := db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(connection errorMessage api)
+int: ready := status = 0
 ```
 
 A zero status means both the `vec_npy_file` function and the `vec_npy_each` module are registered on this connection.

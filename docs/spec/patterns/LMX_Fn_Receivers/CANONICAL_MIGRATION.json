@@ -778,7 +778,7 @@
       "new": "optional",
       "old_api": "RxRepeatOperands\\optional",
       "new_api": "RxOptionalOperand\\optional",
-      "argument_migration": "one logical pattern; suffix transport left/depth without a fabricated right input"
+      "argument_migration": "one logical pattern; common type then one required left operand without a fabricated right input"
     },
     {
       "old": "findFirst",

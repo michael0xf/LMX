@@ -479,8 +479,8 @@ A property list configures creation, access or data transfer. Choose its class, 
   Check the HDF5 status after `H5PTis_varlen`.
 
   ```lm2
-  document\hdf5\hdf5\H5HL_DLL_herr_t: status document\hdf5\hdf5\H5PTis_varlen(table_id)
-  int: failed status < 0
+  document\hdf5\hdf5\H5HL_DLL_herr_t: status := document\hdf5\hdf5\H5PTis_varlen(table_id)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -1725,8 +1725,8 @@ A property list configures creation, access or data transfer. Choose its class, 
   Check the HDF5 status after `H5Pset_dxpl_mpio_chunk_opt_num`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(dxpl_id num_chunk_per_proc)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(dxpl_id num_chunk_per_proc)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -3777,8 +3777,8 @@ A property list configures creation, access or data transfer. Choose its class, 
   Compare the result of `H5Pget_external_count` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured document\hdf5\hdf5\H5Pget_external_count(plist_id)
-  int: atLeast16 measured >= 16
+  int: measured := document\hdf5\hdf5\H5Pget_external_count(plist_id)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -7368,8 +7368,8 @@ A property list configures creation, access or data transfer. Choose its class, 
   Check the HDF5 status after `H5Pset_sieve_buf_size`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pset_sieve_buf_size(fapl_id size)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pset_sieve_buf_size(fapl_id size)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -7538,8 +7538,8 @@ A property list configures creation, access or data transfer. Choose its class, 
   Check the HDF5 status after `H5Pget_char_encoding`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pget_char_encoding(plist_id encoding)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pget_char_encoding(plist_id encoding)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -9628,8 +9628,8 @@ A property list configures creation, access or data transfer. Choose its class, 
   Check the HDF5 status after `H5Pget_small_data_block_size`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pget_small_data_block_size(fapl_id size)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pget_small_data_block_size(fapl_id size)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -12060,8 +12060,8 @@ A property list configures creation, access or data transfer. Choose its class, 
   Check the HDF5 status after `H5Pset_hyper_vector_size`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pset_hyper_vector_size(plist_id size)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pset_hyper_vector_size(plist_id size)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -12765,8 +12765,8 @@ A property list configures creation, access or data transfer. Choose its class, 
   Check the HDF5 status after `H5Pget_vol_id`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pget_vol_id(plist_id vol_id)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pget_vol_id(plist_id vol_id)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -14045,8 +14045,8 @@ A property list configures creation, access or data transfer. Choose its class, 
   Check the HDF5 status after `H5Pget_size`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pget_size(id name size)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Pget_size(id name size)
+  int: failed := status < 0
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.

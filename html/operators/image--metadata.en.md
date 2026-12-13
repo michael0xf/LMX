@@ -205,8 +205,8 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
   Compare the result of `lodepng_chunk_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured image\lodepng\lodepng_chunk_length(chunk)
-  int: atLeast16 measured >= 16
+  uint: measured := image\lodepng\lodepng_chunk_length(chunk)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -561,8 +561,8 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
   Save the address returned by `lodepng_error_text` and check it before accessing the data.
 
   ```lm2
-  const: @char: address image\lodepng\lodepng_error_text(code)
-  int: hasAddress address != 0
+  const: @char: address := image\lodepng\lodepng_error_text(code)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -683,8 +683,8 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
   Compare the result of `spng_get_bkgd` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed image\libspng\spng_get_bkgd(ctx bkgd)
-  int: matches observed = expected
+  int: observed := image\libspng\spng_get_bkgd(ctx bkgd)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

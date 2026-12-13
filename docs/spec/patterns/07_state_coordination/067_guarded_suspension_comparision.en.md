@@ -16,20 +16,20 @@ Cancellation of a wait, disappearance of a client, and repeated publish calls re
 ReadyMessage:
     int: requestId
     int: next
-    int: ready 0
-    int: value 0
+    int: ready := 0
+    int: value := 0
     @: waiters
     @: replies
     reply:
-        replies\send(requestId node\value)
+        replies\send(requestId node\int\value)
     awaitValue:
-        if: node\ready = 1
+        if: node\int\ready = 1
             reply()
             return
         waiters\push(requestId)
     publish:
-        node\value := next
-        node\ready := 1
+        node\int\value := next
+        node\int\ready := 1
         while: waiters\size() > 0
             reply(waiters\pop())
 ```

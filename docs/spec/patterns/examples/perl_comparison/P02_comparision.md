@@ -51,9 +51,9 @@ Example:
     return: @
     run:
         throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []int: out []
-        int: total 0
-        int: i 0
+        []int: out := []
+        int: total := 0
+        int: i := 0
         while: i < length(items)
             if: items[i] >= 0 && items[i] % 2 = 0
                 FxSeqPush\append(out, (items[i] record))
@@ -72,7 +72,7 @@ Example:
     return: @
     run:
         throws: copy(@compress\throws)
-        @: accepted compress(items, (items >= 0) * (items % 2 = 0))
+        @: accepted := compress(items, (items >= 0) * (items % 2 = 0))
         return: (accepted; (+ 0 copy(accepted)))
 ```
 

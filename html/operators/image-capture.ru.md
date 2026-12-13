@@ -50,8 +50,8 @@
   Сохраним адрес, возвращённый `AcquireCameraFrame`, и проверим его перед обращением к данным.
 
   ```lm2
-  @image\capture\sdl\SDL_Surface: address image\capture\sdl\AcquireCameraFrame(camera timestampNS)
-  int: hasAddress address != 0
+  @image\capture\sdl\SDL_Surface: address := image\capture\sdl\AcquireCameraFrame(camera timestampNS)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -523,8 +523,8 @@
   Сравним результат `GetNumCameraDrivers` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured image\capture\sdl\GetNumCameraDrivers()
-  int: atLeast16 measured >= 16
+  int: measured := image\capture\sdl\GetNumCameraDrivers()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

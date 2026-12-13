@@ -1422,10 +1422,10 @@ MoreSystemsWavMemory:
         format\channels := 1
         format\sampleRate := 8000
         format\bitsPerSample := 16
-        []short: samples [-1000 0 1000 2000]
+        []short: samples := [-1000 0 1000 2000]
         [4]short: restored
-        @: bytes 0
-        size_t: size 0
+        @: bytes := 0
+        size_t: size := 0
         Standard\assert(audio\dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
         Standard\assert(audio\dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
         Standard\assert(audio\dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())

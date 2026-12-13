@@ -12,7 +12,7 @@ MonoSource:
     const: @audio\cute_sound\cs_audio_source_t: recording
     return: int
     run:
-        int: channels audio\cute_sound\cs_get_channel_count(recording)
+        int: channels := audio\cute_sound\cs_get_channel_count(recording)
         return: channels = 1
 ```
 
@@ -354,8 +354,8 @@ audio\cute_sound\cs_load_ogg(input_path input_err)
 Save the address returned by `cs_load_ogg` and check it before accessing the data.
 
 ```lm2
-@audio\cute_sound\cs_audio_source_t: address audio\cute_sound\cs_load_ogg(path err)
-int: hasAddress address != 0
+@audio\cute_sound\cs_audio_source_t: address := audio\cute_sound\cs_load_ogg(path err)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -952,7 +952,7 @@ MoreSystemsCuteSoundWav:
     return: int
     run:
         audio\cute_sound\cs_error_t: error
-        @audio\cute_sound\cs_audio_source_t: source audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] length(SystemsFixtures\wav) @error)
+        @audio\cute_sound\cs_audio_source_t: source := audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] length(SystemsFixtures\wav) @error)
         Standard\assert(source != 0 && error = CuteSoundNative\CUTE_SOUND_ERROR_NONE())
         Standard\assert(audio\cute_sound\cs_get_sample_rate(source) = 8000 && audio\cute_sound\cs_get_channel_count(source) = 1)
         Standard\assert(audio\cute_sound\cs_get_sample_count(source) = 4)
@@ -1051,8 +1051,8 @@ audio\cute_sound\cs_set_global_pan(input_pan_0_to_1)
 Place the sound at the centre of the stereo field.
 
 ```lm2
-float: left 0.0
-float: right 1.0
+float: left := 0.0
+float: right := 1.0
 audio\cute_sound\cs_set_global_pan((left + right) / 2.0)
 ```
 
@@ -1288,8 +1288,8 @@ audio\cute_sound\cs_sound_get_pan(input_sound)
 Measure how far the result of `cs_sound_get_pan` lies from `reference`.
 
 ```lm2
-float: observed audio\cute_sound\cs_sound_get_pan(sound)
-float: difference observed - reference
+float: observed := audio\cute_sound\cs_sound_get_pan(sound)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1330,8 +1330,8 @@ audio\cute_sound\cs_sound_get_pitch(input_sound)
 Measure how far the result of `cs_sound_get_pitch` lies from `reference`.
 
 ```lm2
-float: observed audio\cute_sound\cs_sound_get_pitch(sound)
-float: difference observed - reference
+float: observed := audio\cute_sound\cs_sound_get_pitch(sound)
+float: difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.

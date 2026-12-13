@@ -107,8 +107,8 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   Save the address returned by `ParseWithLength` and check it before accessing the data.
 
   ```lm2
-  @document\json\cjson\cJSON: address document\json\cjson\ParseWithLength(givenValue buffer_length)
-  int: hasAddress address != 0
+  @document\json\cjson\cJSON: address := document\json\cjson\ParseWithLength(givenValue buffer_length)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -186,14 +186,14 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   JsmnIncremental:
       return: int
       run:
-          []char: inputBytes "{\"ok\":true,\"n\":7}\0"
-          const: @char: input @inputBytes[0]
+          []char: inputBytes := "{\"ok\":true,\"n\":7}\0"
+          const: @char: input := @inputBytes[0]
           document\json\jsmn\jsmn_parser: parser
-          @document\json\jsmn\jsmntok_t: tokens Standard\malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
+          @document\json\jsmn\jsmntok_t: tokens := Standard\malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
           Standard\assert(tokens != 0)
           document\json\jsmn_init(@parser)
           Standard\assert(document\json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative\JSMN_ERROR_PART())
-          int: count document\json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
+          int: count := document\json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
           Standard\assert(count = 5)
           Standard\free(tokens)
           Standard\assert(count = 5)
@@ -314,15 +314,15 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   JanssonStrictDecode:
       return: int
       run:
-          []char: duplicateKeysJson "{\"mode\":\"safe\",\"mode\":\"fast\"}\0"
-          []char: validJson "{\"name\":\"\\u03b1\",\"count\":42}\0"
-          []char: nameKey "name\0"
-          []char: countKey "count\0"
-          @document\json\jansson\json_t: invalid document\json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+          []char: duplicateKeysJson := "{\"mode\":\"safe\",\"mode\":\"fast\"}\0"
+          []char: validJson := "{\"name\":\"\\u03b1\",\"count\":42}\0"
+          []char: nameKey := "name\0"
+          []char: countKey := "count\0"
+          @document\json\jansson\json_t: invalid := document\json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
           Standard\assert(invalid = 0)
-          @document\json\jansson\json_t: root document\json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+          @document\json\jansson\json_t: root := document\json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
           Standard\assert(root != 0)
-          const: @char: name document\json\string_value(document\json\object_get(root, @nameKey[0]))
+          const: @char: name := document\json\string_value(document\json\object_get(root, @nameKey[0]))
           Standard\assert(name != 0 && Standard\strcmp(name, "α") = 0)
           Standard\assert(document\json\integer_value(document\json\object_get(root, @countKey[0])) = 42)
           Standard\assert(Standard\strcmp(name "α") = 0)
@@ -347,8 +347,8 @@ ReadJsonObject:
     @document\json\jsmn\jsmntok_t: tokens
     return: int
     run:
-        const: size_t: length 7
-        const: uint: capacity 3
+        const: size_t: length := 7
+        const: uint: capacity := 3
         return: document\json\jsmn\jsmn_parse(parser json length tokens capacity)
 ```
 
@@ -581,8 +581,8 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   Save the address returned by `AddNumberToObject` and check it before accessing the data.
 
   ```lm2
-  @document\json\cjson\cJSON: address document\json\cjson\AddNumberToObject(object name number)
-  int: hasAddress address != 0
+  @document\json\cjson\cJSON: address := document\json\cjson\AddNumberToObject(object name number)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1302,8 +1302,8 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   Compare the result of `object_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\json\jansson\object_size(object)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\json\jansson\object_size(object)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1814,15 +1814,15 @@ An array stores ordered values. An index selects an element and size counts elem
   JsonArrayTotal:
       return: int
       run:
-          []char: pricesJson "{\"prices\":[12,18,7]}\0"
-          []char: pricesKey "prices\0"
-          @document\json\cjson\cJSON: root document\json\Parse(@pricesJson[0])
+          []char: pricesJson := "{\"prices\":[12,18,7]}\0"
+          []char: pricesKey := "prices\0"
+          @document\json\cjson\cJSON: root := document\json\Parse(@pricesJson[0])
           Standard\assert(root != 0)
-          @document\json\cjson\cJSON: prices document\json\GetObjectItemCaseSensitive(root, @pricesKey[0])
+          @document\json\cjson\cJSON: prices := document\json\GetObjectItemCaseSensitive(root, @pricesKey[0])
           Standard\assert(document\json\IsArray(prices))
-          int: count document\json\GetArraySize(prices)
-          double: total 0
-          int: i 0
+          int: count := document\json\GetArraySize(prices)
+          double: total := 0
+          int: i := 0
           while: i < count
               total := total + document\json\GetNumberValue(document\json\GetArrayItem(prices, i))
               i := i + 1
@@ -2113,8 +2113,8 @@ An array stores ordered values. An index selects an element and size counts elem
   Compare the result of `array_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\json\jansson\array_size(array)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\json\jansson\array_size(array)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2137,7 +2137,7 @@ LastItemIndex:
     const: @document\json\cjson\cJSON: items
     return: int
     run:
-        int: length document\json\cjson\GetArraySize(items)
+        int: length := document\json\cjson\GetArraySize(items)
         return: length - 1
 ```
 
@@ -2409,8 +2409,8 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   The number node item stores a unit price of 12.5. Find the cost of three items.
 
   ```lm2
-  double: unitPrice document\json\cjson\GetNumberValue(item)
-  double: total 3.0 * unitPrice
+  double: unitPrice := document\json\cjson\GetNumberValue(item)
+  double: total := 3.0 * unitPrice
   ```
 
   The total is 37.5. Check the node type first because other types yield NaN.
@@ -3026,8 +3026,8 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   Save the address returned by `Print` and check it before accessing the data.
 
   ```lm2
-  @char: address document\json\cjson\Print(item)
-  int: hasAddress address != 0
+  @char: address := document\json\cjson\Print(item)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3126,17 +3126,17 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   JsonBuildRoundtrip:
       return: int
       run:
-          []char: nameKey "name\0"
-          []char: personName "Ada \"L.\"\0"
-          []char: tasksKey "tasks\0"
-          @document\json\cjson\cJSON: root document\json\CreateObject()
+          []char: nameKey := "name\0"
+          []char: personName := "Ada \"L.\"\0"
+          []char: tasksKey := "tasks\0"
+          @document\json\cjson\cJSON: root := document\json\CreateObject()
           Standard\assert(root != 0)
           Standard\assert(document\json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
           Standard\assert(document\json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
-          @char: encoded document\json\PrintUnformatted(root)
+          @char: encoded := document\json\PrintUnformatted(root)
           Standard\assert(encoded != 0)
           Standard\assert(Standard\strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
-          @document\json\cjson\cJSON: restored document\json\Parse(encoded)
+          @document\json\cjson\cJSON: restored := document\json\Parse(encoded)
           Standard\assert(restored != 0 && document\json\Compare(root, restored, 1))
           Standard\puts(encoded)
           document\json\Delete(restored)
@@ -3624,17 +3624,17 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   JsonPatch:
       return: int
       run:
-          []char: taskJson "{\"priority\":1,\"tags\":[\"todo\"]}\0"
-          []char: changesJson "[{\"op\":\"replace\",\"path\":\"/priority\",\"value\":3},{\"op\":\"add\",\"path\":\"/tags/-\",\"value\":\"review\"}]\0"
-          []char: priorityKey "priority\0"
-          []char: tagsKey "tags\0"
-          @document\json\cjson\cJSON: root document\json\Parse(@taskJson[0])
-          @document\json\cjson\cJSON: patch document\json\Parse(@changesJson[0])
+          []char: taskJson := "{\"priority\":1,\"tags\":[\"todo\"]}\0"
+          []char: changesJson := "[{\"op\":\"replace\",\"path\":\"/priority\",\"value\":3},{\"op\":\"add\",\"path\":\"/tags/-\",\"value\":\"review\"}]\0"
+          []char: priorityKey := "priority\0"
+          []char: tagsKey := "tags\0"
+          @document\json\cjson\cJSON: root := document\json\Parse(@taskJson[0])
+          @document\json\cjson\cJSON: patch := document\json\Parse(@changesJson[0])
           Standard\assert(root != 0 && patch != 0)
           Standard\assert(document\json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
           Standard\assert(document\json\GetNumberValue(document\json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
           Standard\assert(document\json\GetArraySize(document\json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
-          @char: encoded document\json\PrintUnformatted(root)
+          @char: encoded := document\json\PrintUnformatted(root)
           Standard\assert(encoded != 0)
           Standard\puts(encoded)
           document\json\free(encoded)
@@ -3697,8 +3697,8 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   Save the address returned by `cJSONUtils_GeneratePatches` and check it before accessing the data.
 
   ```lm2
-  @document\json\cjson\cJSON: address document\json\cjson\cJSONUtils_GeneratePatches(from to)
-  int: hasAddress address != 0
+  @document\json\cjson\cJSON: address := document\json\cjson\cJSONUtils_GeneratePatches(from to)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3850,16 +3850,16 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   JanssonDeepCopy:
       return: int
       run:
-          []char: settingsJson "{\"settings\":{\"retries\":3}}\0"
-          []char: settingsKey "settings\0"
-          []char: retriesKey "retries\0"
-          @document\json\jansson\json_t: original document\json\loads(@settingsJson[0], 0, 0)
+          []char: settingsJson := "{\"settings\":{\"retries\":3}}\0"
+          []char: settingsKey := "settings\0"
+          []char: retriesKey := "retries\0"
+          @document\json\jansson\json_t: original := document\json\loads(@settingsJson[0], 0, 0)
           Standard\assert(original != 0)
-          @document\json\jansson\json_t: copy document\json\deep_copy(original)
+          @document\json\jansson\json_t: copy := document\json\deep_copy(original)
           Standard\assert(copy != 0)
-          @document\json\jansson\json_t: settings document\json\object_get(copy, @settingsKey[0])
+          @document\json\jansson\json_t: settings := document\json\object_get(copy, @settingsKey[0])
           Standard\assert(settings != 0)
-          @document\json\jansson\json_t: replacement document\json\integer(7)
+          @document\json\jansson\json_t: replacement := document\json\integer(7)
           Standard\assert(replacement != 0)
           Standard\assert(document\json\object_set_new(settings, @retriesKey[0], replacement) = 0)
           Standard\assert(document\json\integer_value(document\json\object_get(document\json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
@@ -4085,8 +4085,8 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   Save the address returned by `Version` and check it before accessing the data.
 
   ```lm2
-  const: @char: address document\json\cjson\Version()
-  int: hasAddress address != 0
+  const: @char: address := document\json\cjson\Version()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -4437,10 +4437,10 @@ The application needs Jansson 2.15.1 or later. Compare the loaded version with t
 HasRequiredJansson:
     return: int
     run:
-        int: major 2
-        int: minor 15
-        int: patch 1
-        int: order document\json\jansson\jansson_version_cmp(major minor patch)
+        int: major := 2
+        int: minor := 15
+        int: patch := 1
+        int: order := document\json\jansson\jansson_version_cmp(major minor patch)
         return: order >= 0
 ```
 

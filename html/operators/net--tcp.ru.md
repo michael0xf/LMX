@@ -329,8 +329,8 @@ TCP предоставляет упорядоченный поток байто�
   Сохраним адрес, возвращённый `tcp_new`, и проверим его перед обращением к данным.
 
   ```lm2
-  @net\lwip\struct_tcp_pcb: address net\lwip\tcp_new()
-  int: hasAddress address != 0
+  @net\lwip\struct_tcp_pcb: address := net\lwip\tcp_new()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -985,8 +985,8 @@ TCP предоставляет упорядоченный поток байто�
   Вызовем `tcp_output` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  net\lwip\err_t: observed net\lwip\tcp_output(pcb)
-  int: matched observed = expectedStatus
+  net\lwip\err_t: observed := net\lwip\tcp_output(pcb)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1146,8 +1146,8 @@ TCP предоставляет упорядоченный поток байто�
   Вызовем `tcpip_callbackmsg_trycallback` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  net\lwip\err_t: observed net\lwip\tcpip_callbackmsg_trycallback(msg)
-  int: matched observed = expectedStatus
+  net\lwip\err_t: observed := net\lwip\tcpip_callbackmsg_trycallback(msg)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.

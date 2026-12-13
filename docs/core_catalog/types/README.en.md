@@ -246,7 +246,7 @@ Both calls below receive the same `source`. `Copy\setFirst` changes the first el
 ```lmx
 ArrayArgumentTransfer:
     Copy:
-        []int: intArr [0 0]
+        []int: intArr := [0 0]
         setFirst:
             intArr[0] := 77
     Borrow:
@@ -255,11 +255,11 @@ ArrayArgumentTransfer:
             intArr[0] := 99
     ---
     Seen:
-        int: copied 0
-        int: originalAfterCopy 0
-        int: originalAfterBorrow 0
+        int: copied := 0
+        int: originalAfterCopy := 0
+        int: originalAfterBorrow := 0
     run:
-        []int: source [10 20]
+        []int: source := [10 20]
         Copy\setFirst(source)
         Seen\copied := Copy\intArr[0]
         Seen\originalAfterCopy := source[0]

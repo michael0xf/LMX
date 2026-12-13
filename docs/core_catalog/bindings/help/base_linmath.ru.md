@@ -12,7 +12,7 @@ RoundTrip:
     const: math\linear\linmath\vec2: displacement
     return: float
     run:
-        float: distance math\linear\linmath\vec2_len(displacement)
+        float: distance := math\linear\linmath\vec2_len(displacement)
         return: distance * 2.0
 ```
 
@@ -324,9 +324,9 @@ LinmathTransformRoundtrip:
     run:
         math\linear\linmath\mat4x4: transform
         math\linear\linmath\mat4x4: inverse
-        math\linear\linmath\vec4: local [1.0, 2.0, 3.0, 1.0]
-        math\linear\linmath\vec4: world [0.0, 0.0, 0.0, 0.0]
-        math\linear\linmath\vec4: restored [0.0, 0.0, 0.0, 0.0]
+        math\linear\linmath\vec4: local := [1.0, 2.0, 3.0, 1.0]
+        math\linear\linmath\vec4: world := [0.0, 0.0, 0.0, 0.0]
+        math\linear\linmath\vec4: restored := [0.0, 0.0, 0.0, 0.0]
         math\linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
         math\linear\mat4x4_mul_vec4(world transform local)
         math\linear\mat4x4_invert(inverse transform)
@@ -335,7 +335,7 @@ LinmathTransformRoundtrip:
         Standard\assert(world[1] = 0.0)
         Standard\assert(world[2] = 8.0)
         Standard\assert(world[3] = 1.0)
-        int: i 0
+        int: i := 0
         while: i < 4
             Standard\assert(math\fabs(restored[i] - local[i]) < 1e-6)
             i := i + 1
@@ -1087,10 +1087,10 @@ include: "../bindings/math.lm2"
 LinmathQuaternionTurn:
     return: int
     run:
-        math\linear\linmath\vec3: axis [0.0, 0.0, 1.0]
-        math\linear\linmath\vec3: direction [1.0, 0.0, 0.0]
-        math\linear\linmath\vec3: turned [0.0, 0.0, 0.0]
-        math\linear\linmath\quat: rotation [0.0, 0.0, 0.0, 1.0]
+        math\linear\linmath\vec3: axis := [0.0, 0.0, 1.0]
+        math\linear\linmath\vec3: direction := [1.0, 0.0, 0.0]
+        math\linear\linmath\vec3: turned := [0.0, 0.0, 0.0]
+        math\linear\linmath\quat: rotation := [0.0, 0.0, 0.0, 1.0]
         math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
         math\linear\quat_mul_vec3(turned rotation direction)
         Standard\assert(math\fabs(turned[0]) < 1e-6)
@@ -1284,8 +1284,8 @@ math\linear\linmath\vec2_mul_inner(input_a input_b)
 Вектор движения step равен (−3, 2), единичное направление east равно (1, 0). Найдём составляющую движения на восток.
 
 ```lm2
-float: along math\linear\linmath\vec2_mul_inner(step east)
-int: westward along < 0.0
+float: along := math\linear\linmath\vec2_mul_inner(step east)
+int: westward := along < 0.0
 ```
 
 Проекция равна −3. Объект переместился на три единицы к западу.
@@ -1474,8 +1474,8 @@ math\linear\linmath\vec3_len(input_v)
 За две секунды объект сместился по трём осям на 2, 3 и 6 метров. Вектор shift хранит эти три числа.
 
 ```lm2
-float: metres math\linear\linmath\vec3_len(shift)
-float: speed metres / 2.0
+float: metres := math\linear\linmath\vec3_len(shift)
+float: speed := metres / 2.0
 ```
 
 Длина перемещения равна 7 м. При прямолинейном движении средняя скорость равна 3,5 м/с.
@@ -1588,17 +1588,17 @@ include: "../bindings/math.lm2"
 LinmathTriangleNormal:
     return: int
     run:
-        math\linear\linmath\vec3: a [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3: b [3.0, 0.0, 0.0]
-        math\linear\linmath\vec3: c [0.0, 4.0, 0.0]
-        math\linear\linmath\vec3: ab [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3: ac [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3: cross [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3: normal [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: a := [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: b := [3.0, 0.0, 0.0]
+        math\linear\linmath\vec3: c := [0.0, 4.0, 0.0]
+        math\linear\linmath\vec3: ab := [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: ac := [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: cross := [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: normal := [0.0, 0.0, 0.0]
         math\linear\linmath\vec3_sub(ab b a)
         math\linear\linmath\vec3_sub(ac c a)
         math\linear\vec3_mul_cross(cross ab ac)
-        float: area 0.5 * math\linear\vec3_len(cross)
+        float: area := 0.5 * math\linear\vec3_len(cross)
         Standard\assert(area > 0.0)
         math\linear\linmath\vec3_norm(normal cross)
         Standard\assert(area = 6.0)
@@ -1685,13 +1685,13 @@ include: "../bindings/math.lm2"
 LinmathUnitDirection:
     return: int
     run:
-        math\linear\linmath\vec3: start [1.0, 2.0, 3.0]
-        math\linear\linmath\vec3: target [4.0, 6.0, 3.0]
-        math\linear\linmath\vec3: difference [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3: direction [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3: step [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: start := [1.0, 2.0, 3.0]
+        math\linear\linmath\vec3: target := [4.0, 6.0, 3.0]
+        math\linear\linmath\vec3: difference := [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: direction := [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: step := [0.0, 0.0, 0.0]
         math\linear\linmath\vec3_sub(difference target start)
-        float: distance math\linear\vec3_len(difference)
+        float: distance := math\linear\vec3_len(difference)
         Standard\assert(distance > 0.0)
         math\linear\linmath\vec3_norm(direction difference)
         math\linear\linmath\vec3_scale(step direction 2.0)
@@ -1749,9 +1749,9 @@ include: "../bindings/math.lm2"
 LinmathReflection:
     return: int
     run:
-        math\linear\linmath\vec3: incoming [3.0, -4.0, 0.0]
-        math\linear\linmath\vec3: normal [0.0, 1.0, 0.0]
-        math\linear\linmath\vec3: reflected [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: incoming := [3.0, -4.0, 0.0]
+        math\linear\linmath\vec3: normal := [0.0, 1.0, 0.0]
+        math\linear\linmath\vec3: reflected := [0.0, 0.0, 0.0]
         math\linear\linmath\vec3_reflect(reflected incoming normal)
         Standard\assert(reflected[0] = 3.0)
         Standard\assert(reflected[1] = 4.0)
@@ -1914,8 +1914,8 @@ math\linear\linmath\vec4_len(input_v)
 Измерим отклонение результата `vec4_len` от опорного значения `reference`.
 
 ```lm2
-float: observed math\linear\linmath\vec4_len(v)
-float: difference observed - reference
+float: observed := math\linear\linmath\vec4_len(v)
+float: difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

@@ -16,7 +16,7 @@ CheckAudioHeader:
     @int: channels
     return: native_bool
     run:
-        int: length 8
+        int: length := 8
         return: audio\jo_mp1\jo_read_mp1(data length samples sampleCount rate channels)
 ```
 
@@ -102,13 +102,13 @@ MoreSystemsMp1SilentFrame:
         frame[0] := 0xff
         frame[1] := 0xff
         frame[2] := 0x40
-        @short: pcm 0
-        int: count 0
-        int: rate 0
-        int: channels 0
+        @short: pcm := 0
+        int: count := 0
+        int: rate := 0
+        int: channels := 0
         Standard\assert(audio\jo_mp1\jo_read_mp1(@frame[0] 136 @pcm @count @rate @channels))
         Standard\assert(pcm != 0 && count = 768 && rate = 44100 && channels = 2)
-        int: i 0
+        int: i := 0
         while: i < count
             Standard\assert(pcm[i] = 0)
             i += 1

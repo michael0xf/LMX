@@ -60,8 +60,8 @@ SDL_GetNumAllocations вызывается без аргументов и воз
   Сравним результат `GetNumAllocations` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured os\memory\sdl\GetNumAllocations()
-  int: atLeast16 measured >= 16
+  int: measured := os\memory\sdl\GetNumAllocations()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -158,8 +158,8 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   Сохраним адрес, возвращённый `aligned_alloc`, и проверим его перед обращением к данным.
 
   ```lm2
-  @os\memory\sdl\SDL_MALLOC_void: address os\memory\sdl\aligned_alloc(alignment size)
-  int: hasAddress address != 0
+  @os\memory\sdl\SDL_MALLOC_void: address := os\memory\sdl\aligned_alloc(alignment size)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -394,8 +394,8 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   Сохраним адрес, возвращённый `malloc`, и проверим его перед обращением к данным.
 
   ```lm2
-  @os\memory\sdl\SDL_MALLOC_void: address os\memory\sdl\malloc(size)
-  int: hasAddress address != 0
+  @os\memory\sdl\SDL_MALLOC_void: address := os\memory\sdl\malloc(size)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2034,14 +2034,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   MoreSystemsTlsfResize:
       return: int
       run:
-          @: storage Standard\malloc(8192)
+          @: storage := Standard\malloc(8192)
           Standard\assert(storage != 0)
-          os\memory\tlsf\tlsf_t: pool os\memory\tlsf\tlsf_create_with_pool(storage 8192)
+          os\memory\tlsf\tlsf_t: pool := os\memory\tlsf\tlsf_create_with_pool(storage 8192)
           Standard\assert(pool != 0)
-          @char: text os\memory\tlsf\tlsf_malloc(pool 16)
+          @char: text := os\memory\tlsf\tlsf_malloc(pool 16)
           Standard\assert(text != 0)
           Standard\memcpy(text "saved message" 14)
-          @char: larger os\memory\tlsf\tlsf_realloc(pool text 128)
+          @char: larger := os\memory\tlsf\tlsf_realloc(pool text 128)
           Standard\assert(larger != 0 && Standard\strcmp(larger "saved message") = 0)
           Standard\assert(os\memory\tlsf\tlsf_block_size(larger) >= 128)
           os\memory\tlsf\tlsf_free(pool larger)
@@ -2526,8 +2526,8 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   Сохраним ответ `SetMemoryFunctions` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\memory\sdl\SetMemoryFunctions(malloc_func calloc_func realloc_func free_func)
+  int: matches := 0
+  native_bool: flag := os\memory\sdl\SetMemoryFunctions(malloc_func calloc_func realloc_func free_func)
   if: flag
       matches += 1
   ```
@@ -2970,8 +2970,8 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   Сохраним адрес, возвращённый `rmm_addr_get`, и проверим его перед обращением к данным.
 
   ```lm2
-  @: address os\memory\apr_util\rmm_addr_get(rmm entity)
-  int: hasAddress address != 0
+  @: address := os\memory\apr_util\rmm_addr_get(rmm entity)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3215,8 +3215,8 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   Вызовем `rmm_destroy` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  os\memory\apr_util\apr_status_t: observed os\memory\apr_util\rmm_destroy(rmm)
-  int: matched observed = expectedStatus
+  os\memory\apr_util\apr_status_t: observed := os\memory\apr_util\rmm_destroy(rmm)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -3397,8 +3397,8 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
   Сравним результат `tlsf_size` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured os\memory\tlsf\tlsf_size()
-  int: atLeast16 measured >= 16
+  size_t: measured := os\memory\tlsf\tlsf_size()
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3464,8 +3464,8 @@ PoolAlignment:
   Сверим ответ `tlsf_check` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed os\memory\tlsf\tlsf_check(tlsf)
-  int: matches observed = expected
+  int: observed := os\memory\tlsf\tlsf_check(tlsf)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

@@ -11,8 +11,8 @@ Reserve four bytes for a block header before compressing ten bytes with LZ4.
 BlockWithHeader:
     return: int
     run:
-        int: sourceBytes 10
-        int: capacity archive\lz4\compressBound(sourceBytes)
+        int: sourceBytes := 10
+        int: capacity := archive\lz4\compressBound(sourceBytes)
         if: capacity = 0
             return: 0
         return: capacity + 4
@@ -72,8 +72,8 @@ archive\lz4\LZ4F_cctx_size(input_cctx)
 Compare the result of `LZ4F_cctx_size` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured archive\lz4\LZ4F_cctx_size(cctx)
-int: atLeast16 measured >= 16
+size_t: measured := archive\lz4\LZ4F_cctx_size(cctx)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -557,8 +557,8 @@ archive\lz4\LZ4F_compressionLevel_max()
 Compare the result of `LZ4F_compressionLevel_max` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed archive\lz4\LZ4F_compressionLevel_max()
-int: matches observed = expected
+int: observed := archive\lz4\LZ4F_compressionLevel_max()
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1775,8 +1775,8 @@ archive\lz4\LZ4F_tell(input_lz4fRead)
 Compare the result of `LZ4F_tell` with a reference value `expected` of the same type.
 
 ```lm2
-ulonglong: observed archive\lz4\LZ4F_tell(lz4fRead)
-int: matches observed = expected
+ulonglong: observed := archive\lz4\LZ4F_tell(lz4fRead)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2187,12 +2187,12 @@ Lz4HighCompression:
         [4200]char: fast
         [4200]char: dense
         [4096]char: restored
-        int: i 0
+        int: i := 0
         while: i < 4096
             input[i] := i % 37
             i += 1
-        int: fastSize archive\compress_default(@input[0] @fast[0] 4096 4200)
-        int: denseSize archive\compress_HC(@input[0] @dense[0] 4096 4200 12)
+        int: fastSize := archive\compress_default(@input[0] @fast[0] 4096 4200)
+        int: denseSize := archive\compress_HC(@input[0] @dense[0] 4096 4200 12)
         if: fastSize <= 0 || denseSize <= 0 || denseSize > fastSize
             return: 1
         if: archive\decompress_safe(@dense[0] @restored[0] denseSize 4096) != 4096
@@ -2467,16 +2467,16 @@ include: "../bindings/archive.lm2"
 Lz4BlockRoundtrip:
     return: int
     run:
-        []char: input "abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"
+        []char: input := "abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"
         [80]char: compressed
         [48]char: restored
         [8]char: tooSmall
         if: archive\compressBound(48) > 80
             return: 1
-        int: count archive\compress_default(@input[0] @compressed[0] 48 80)
+        int: count := archive\compress_default(@input[0] @compressed[0] 48 80)
         if: count <= 0
             return: 1
-        int: decoded archive\decompress_safe(@compressed[0] @restored[0] count 48)
+        int: decoded := archive\decompress_safe(@compressed[0] @restored[0] count 48)
         if: decoded != 48 || Standard\memcmp(@input[0] @restored[0] 48) != 0
             return: 1
         if: archive\decompress_safe(@compressed[0] @tooSmall[0] count 8) >= 0
@@ -2804,8 +2804,8 @@ archive\lz4\createStream()
 Save the address returned by `createStream` and check it before accessing the data.
 
 ```lm2
-@archive\lz4\LZ4_stream_t: address archive\lz4\createStream()
-int: hasAddress address != 0
+@archive\lz4\LZ4_stream_t: address := archive\lz4\createStream()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2846,8 +2846,8 @@ archive\lz4\createStreamDecode()
 Save the address returned by `createStreamDecode` and check it before accessing the data.
 
 ```lm2
-@archive\lz4\LZ4_streamDecode_t: address archive\lz4\createStreamDecode()
-int: hasAddress address != 0
+@archive\lz4\LZ4_streamDecode_t: address := archive\lz4\createStreamDecode()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2928,9 +2928,9 @@ archive\lz4\decoderRingBufferSize(input_maxBlockSize)
 Size a ring buffer for blocks up to 64 KiB.
 
 ```lm2
-int: blockBytes 65536
-int: bufferBytes archive\lz4\decoderRingBufferSize(blockBytes)
-int: usable bufferBytes > 0
+int: blockBytes := 65536
+int: bufferBytes := archive\lz4\decoderRingBufferSize(blockBytes)
+int: usable := bufferBytes > 0
 ```
 
 Zero signals an error. A positive result gives the minimum buffer size in bytes.
@@ -4690,8 +4690,8 @@ archive\lz4\XXH_versionNumber()
 Compare the version number with a previously recorded `expectedVersion`.
 
 ```lm2
-uint: versionCode archive\lz4\XXH_versionNumber()
-int: sameVersion versionCode = expectedVersion
+uint: versionCode := archive\lz4\XXH_versionNumber()
+int: sameVersion := versionCode = expectedVersion
 ```
 
 If they differ, both numbers remain available for display.

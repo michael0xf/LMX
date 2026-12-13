@@ -10,49 +10,52 @@ RxLogicalArguments:
         return: [left right]
 
 RxThenOperand:
+    lmx: T
     @: left
-    int: depth
+    operatorPriority: "+"
     @: right
-    const: int: PRIORITY sys\priority("+")
+    required: left right
     return: @
     then:
         throws: copy(@FxThrows\pattern)
         return: RxSequence\then(patterns := [left right])
 
 RxRepeatOperands:
+    lmx: T
     @: left
-    int: depth
+    operatorPriority: "*"
     @: right
-    const: int: PRIORITY sys\priority("*")
+    required: left right
     return: @
     times:
         throws: copy(@FxThrows\pattern)
-        int: count \right
+        int: count := \right
         return: RxRepeated\repeated(pattern := left, minimum := count, maximum := right)
     atLeast:
         throws: copy(@FxThrows\pattern)
-        int: count \right
+        int: count := \right
         return: RxRepeated\repeated(pattern := left, minimum := count)
     atMost:
         throws: copy(@FxThrows\pattern)
-        int: count \right
+        int: count := \right
         if: count < 0
             throw: PatternArgument()
         return: RxRepeated\repeated(pattern := left, maximum := right)
 
 # Genuine suffix: no right field and no fabricated empty right vector.
 RxOptionalOperand:
+    lmx: T
     @: left
-    int: depth
-    const: int: PRIORITY sys\priority("*")
+    operatorPriority: "*"
+    required: left
     return: @
     optional:
         throws: copy(@FxThrows\pattern)
         return: RxRepeated\repeated(pattern := left, maximum := 1)
 
 RxAlternativeDispatchResult:
-    int: handled 0
-    @: value 0
+    int: handled := 0
+    @: value := 0
 
 # Called inside the existing binary | body. A non-Pattern branch keeps that
 # body's original inputs, properties and VALUE/PLACE/RAW consumer contract.
@@ -62,9 +65,9 @@ RxAlternativeDispatch:
     return: @
     probe:
         throws: copy(@FxThrows\pattern)
-        @: out (int: handled 0; @: value 0)
+        @: out := (int: handled := 0; @: value := 0)
         if: RxIsPattern\test(value := left) = 0 && RxIsPattern\test(value := right) = 0
             return: out
-        out\value := RxChoice\choice(patterns := [left right])
-        out\handled := 1
+        out\@\value := RxChoice\choice(patterns := [left right])
+        out\int\handled := 1
         return: out

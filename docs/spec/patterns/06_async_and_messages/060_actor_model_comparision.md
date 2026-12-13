@@ -15,13 +15,13 @@
 ```lmx
 CounterMessage:
     int: delta
-    int: total 0
+    int: total := 0
     return: int
     add:
-        node\total += delta
+        node\int\total += delta
         return: read()
     read:
-        return: node\total
+        return: node\int\total
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.

@@ -28,16 +28,17 @@ operands:
 
 ### Какие данные получает операция
 
-Общий шаблон задаёт левый и правый аргументы, глубину обхода и приоритет. Тип результата объявлен в самой операции. [Как группируются выражения](../EXPRESSION_GROUPING.md).
+Первый вход `lmx` получает общий тип операции. `operatorPriority` разделяет левую и правую стороны, по одному аргументу с каждой стороны. Способ применения определяется присутствующими сторонами и `required`. Явный `depth` передают последним по имени.
 
 <!-- uncounted-code: kernel-reference -->
 ```lmx
 sys:
     OPERANDS_TEMPLATE:
+        lmx: T
         @: left
-        int: depth
+        operatorPriority: "+"
         @: right
-        const: int: PRIORITY priority("+")
+        required: left right
 ```
 
 ## 2. Python

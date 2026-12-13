@@ -30,14 +30,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "ValueMessage:\n    int: newValue\n    int: value 10\n    return: int\n    read:\n        return: node\\value\n    write:\n        node\\value := newValue\n        return: read()\n",
+          "code": "ValueMessage:\n    int: newValue\n    int: value := 10\n    return: int\n    read:\n        return: node\\int\\value\n    write:\n        node\\int\\value := newValue\n        return: read()\n",
           "notes_ru": "LMX реализует координацию через отдельный Message-владелец; методы вызываются адресованными письмами, mutable state меняется только на его полосе. Шаблон явно создаётся хостом как исполняемый Thread со своей ареной. MESSAGE_HTTP_PROFILE.md описывает запуск и общий post/HTTP контур; листинги являются ядрами протоколов, а не полными серверами. Все операции выполняются над одним владельцем. В LMX read/write — атомарные относительно других turns обращения к value; возвращается скалярная копия, а не mutable ссылка в чужую арену. В контрольных вариантах методы могут вызываться из разных потоков. write возвращает результат уже показанного read после записи; оба вызова остаются в одном turn владельца.",
           "notes_en": "LMX coordinates through a separate owner Message; methods are invoked by addressed mail and mutate state only on its lane. The host explicitly creates an executable Thread with its own arena. MESSAGE_HTTP_PROFILE.md describes launch and shared post/HTTP integration; listings are protocol cores, not complete servers. All operations address one owner. LMX read/write are atomic relative to other turns; results are scalar copies, not mutable references into a foreign arena. Control methods may be invoked from different threads. write returns the included read result after the write; both calls remain in the same owner turn.",
           "metrics": {
-            "characters": 107,
+            "characters": 117,
             "nonblank_lines": 9,
-            "utf8_bytes": 168,
-            "sha256": "131d6fbed1e2b6ff7a5215d96db487662664baf3176aee12e6fb163eb78e8601"
+            "utf8_bytes": 179,
+            "sha256": "84092531caa491cd6b6de3991e91eef6ffdc183e39af03adb1feba62cadcc361"
           }
         },
         {
@@ -104,14 +104,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "LazyMessage:\n    @: build\n    int: ready 0\n    int: value 0\n    return: int\n    get:\n        if: node\\ready = 0\n            node\\value := build()\n            node\\ready := 1\n        return: node\\value\n",
+          "code": "LazyMessage:\n    @: build\n    int: ready := 0\n    int: value := 0\n    return: int\n    get:\n        if: node\\int\\ready = 0\n            node\\int\\value := build()\n            node\\int\\ready := 1\n        return: node\\int\\value\n",
           "notes_ru": "LMX реализует координацию через отдельный Message-владелец; методы вызываются адресованными письмами, mutable state меняется только на его полосе. Шаблон явно создаётся хостом как исполняемый Thread со своей ареной. MESSAGE_HTTP_PROFILE.md описывает запуск и общий post/HTTP контур; листинги являются ядрами протоколов, а не полными серверами. build():int / IntSupplier / FnOnce — предоставленная синхронная factory, успешно возвращающая 42. Инициализация завершается в одном owner turn; factory не ждёт письма этому же занятому владельцу.",
           "notes_en": "LMX coordinates through a separate owner Message; methods are invoked by addressed mail and mutate state only on its lane. The host explicitly creates an executable Thread with its own arena. MESSAGE_HTTP_PROFILE.md describes launch and shared post/HTTP integration; listings are protocol cores, not complete servers. build():int / IntSupplier / FnOnce is a supplied synchronous factory successfully returning 42. Initialization completes within one owner turn; the factory does not wait for mail to that busy owner.",
           "metrics": {
-            "characters": 117,
+            "characters": 137,
             "nonblank_lines": 10,
-            "utf8_bytes": 201,
-            "sha256": "316649a391acd1b91f58493df704f60f0e0ee639b37e42bdb28e47c659910c15"
+            "utf8_bytes": 223,
+            "sha256": "730c92552371481552e8e53cedd97ee4d9549847a3cf75858a4adff3f8a372d4"
           }
         },
         {
@@ -176,14 +176,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "ReadyMessage:\n    int: requestId\n    int: next\n    int: ready 0\n    int: value 0\n    @: waiters\n    @: replies\n    reply:\n        replies\\send(requestId node\\value)\n    awaitValue:\n        if: node\\ready = 1\n            reply()\n            return\n        waiters\\push(requestId)\n    publish:\n        node\\value := next\n        node\\ready := 1\n        while: waiters\\size() > 0\n            reply(waiters\\pop())\n",
+          "code": "ReadyMessage:\n    int: requestId\n    int: next\n    int: ready := 0\n    int: value := 0\n    @: waiters\n    @: replies\n    reply:\n        replies\\send(requestId node\\int\\value)\n    awaitValue:\n        if: node\\int\\ready = 1\n            reply()\n            return\n        waiters\\push(requestId)\n    publish:\n        node\\int\\value := next\n        node\\int\\ready := 1\n        while: waiters\\size() > 0\n            reply(waiters\\pop())\n",
           "notes_ru": "LMX реализует координацию через отдельный Message-владелец; методы вызываются адресованными письмами, mutable state меняется только на его полосе. Шаблон явно создаётся хостом как исполняемый Thread со своей ареной. MESSAGE_HTTP_PROFILE.md описывает запуск и общий post/HTTP контур; листинги являются ядрами протоколов, а не полными серверами. waiters.push(int)/pop():int/size():int — owner-local FIFO логических ID запросов. replies.send(id:int,value:int):void — supplied reliable delivery конкретному живому ожидающему Message. ID — прикладной идентификатор этого явно выбранного deferred protocol, не замена корреляции штатного post. Нельзя блокировать owner на собственной очереди. Общий reply целиком показан и учтён: готовый запрос явно передаёт requestId, а publish передаёт очередной ID из FIFO позиционно. Это не добавляет ожидания и не меняет правило повторной публикации.",
           "notes_en": "LMX coordinates through a separate owner Message; methods are invoked by addressed mail and mutate state only on its lane. The host explicitly creates an executable Thread with its own arena. MESSAGE_HTTP_PROFILE.md describes launch and shared post/HTTP integration; listings are protocol cores, not complete servers. waiters.push(int)/pop():int/size():int is an owner-local FIFO of logical request IDs. replies.send(id:int,value:int):void is supplied reliable delivery to a specific live waiting Message. IDs belong to this explicitly selected deferred protocol, not a replacement for built-in post correlation. The owner must not block on its own queue. The complete counted reply body is shared: an already-ready request explicitly supplies requestId, while publish supplies each FIFO ID positionally. This adds no wait and does not change republishing policy.",
           "metrics": {
-            "characters": 252,
+            "characters": 272,
             "nonblank_lines": 19,
-            "utf8_bytes": 410,
-            "sha256": "8fd6105c2f79672f6082ddcb057b76f9fcc6e22525b2f5aef88cfc5375b85b5c"
+            "utf8_bytes": 432,
+            "sha256": "68846dfd1b7fb83099acb5fe79eb2893dfe0b0d50a18d5878773cb01d37b1b27"
           }
         },
         {
@@ -250,14 +250,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "SaveMessage:\n    int: busy 0\n    return: int\n    start:\n        if: node\\busy = 1\n            return: 0\n        node\\busy := 1\n        return: 1\n    finish:\n        node\\busy := 0\n        return: 1\n",
+          "code": "SaveMessage:\n    int: busy := 0\n    return: int\n    start:\n        if: node\\int\\busy = 1\n            return: 0\n        node\\int\\busy := 1\n        return: 1\n    finish:\n        node\\int\\busy := 0\n        return: 1\n",
           "notes_ru": "LMX реализует координацию через отдельный Message-владелец; методы вызываются адресованными письмами, mutable state меняется только на его полосе. Шаблон явно создаётся хостом как исполняемый Thread со своей ареной. MESSAGE_HTTP_PROFILE.md описывает запуск и общий post/HTTP контур; листинги являются ядрами протоколов, а не полными серверами. Листинг реализует admission gate; actual save запускает caller только после start=1 и вызывает finish ровно один раз после окончания. LMX длинная работа выполняется отдельным Message, а SaveMessage остаётся доступен для повторных запросов.",
           "notes_en": "LMX coordinates through a separate owner Message; methods are invoked by addressed mail and mutate state only on its lane. The host explicitly creates an executable Thread with its own arena. MESSAGE_HTTP_PROFILE.md describes launch and shared post/HTTP integration; listings are protocol cores, not complete servers. The listing implements an admission gate; the caller launches actual saving only after start succeeds and invokes finish exactly once on completion. LMX long work runs in another Message, leaving SaveMessage available for later requests.",
           "metrics": {
-            "characters": 106,
+            "characters": 120,
             "nonblank_lines": 11,
-            "utf8_bytes": 198,
-            "sha256": "7db0a1c240693c3d0d74916853e2ec36ca8e56fa06238fb445ede1972420be5a"
+            "utf8_bytes": 213,
+            "sha256": "c29559bac184aae370149212de483369a2f26768cdbc59ed6615c21bca44839b"
           }
         },
         {
@@ -322,14 +322,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "CounterMessage:\n    int: count 0\n    return: int\n    next:\n        node\\count += 1\n        return: node\\count\n",
+          "code": "CounterMessage:\n    int: count := 0\n    return: int\n    next:\n        node\\int\\count += 1\n        return: node\\int\\count\n",
           "notes_ru": "LMX реализует координацию через отдельный Message-владелец; методы вызываются адресованными письмами, mutable state меняется только на его полосе. Шаблон явно создаётся хостом как исполняемый Thread со своей ареной. MESSAGE_HTTP_PROFILE.md описывает запуск и общий post/HTTP контур; листинги являются ядрами протоколов, а не полными серверами. Хост создаёт два независимых CounterMessage. Он не использует node-предка как глобальное хранилище. Контрольный harness запускает A и B на разных threads; Java clear вызывается при завершении ограниченного request scope, если поток переиспользуется.",
           "notes_en": "LMX coordinates through a separate owner Message; methods are invoked by addressed mail and mutate state only on its lane. The host explicitly creates an executable Thread with its own arena. MESSAGE_HTTP_PROFILE.md describes launch and shared post/HTTP integration; listings are protocol cores, not complete servers. The host creates two independent CounterMessages; it does not use a lexical ancestor as global storage. The control harness runs A and B on separate threads; Java clear is used at request-scope completion when a worker thread is reused.",
           "metrics": {
-            "characters": 70,
+            "characters": 80,
             "nonblank_lines": 6,
-            "utf8_bytes": 110,
-            "sha256": "1bcde9e313dab6d5cb796c600422b3485c5412321f5dc131303c930d6834a478"
+            "utf8_bytes": 121,
+            "sha256": "4d7791f41d44f11c02e857b1c8a9306320c71121c5e2e6427aab3dfa9394905c"
           }
         },
         {
@@ -394,14 +394,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "AccountMessage:\n    int: amount\n    int: balance 10\n    return: int\n    withdraw:\n        if: amount < 0 || read() < amount\n            return: 0\n        node\\balance -= amount\n        return: 1\n    read:\n        return: node\\balance\n",
+          "code": "AccountMessage:\n    int: amount\n    int: balance := 10\n    return: int\n    withdraw:\n        if: amount < 0 || read() < amount\n            return: 0\n        node\\int\\balance -= amount\n        return: 1\n    read:\n        return: node\\int\\balance\n",
           "notes_ru": "LMX реализует координацию через отдельный Message-владелец; методы вызываются адресованными письмами, mutable state меняется только на его полосе. Шаблон явно создаётся хостом как исполняемый Thread со своей ареной. MESSAGE_HTTP_PROFILE.md описывает запуск и общий post/HTTP контур; листинги являются ядрами протоколов, а не полными серверами. Один AccountMessage получает оба withdraw через обычную почту. Инвариант полностью находится внутри handler, без ожидания внешнего ответа между проверкой и записью. Контрольные версии защищают весь метод одним монитором/Mutex. Проверка использует уже показанный read() как локальный вызов: между проверкой и списанием нет post или ожидания. При отрицательном amount короткое замыкание по-прежнему пропускает чтение баланса.",
           "notes_en": "LMX coordinates through a separate owner Message; methods are invoked by addressed mail and mutate state only on its lane. The host explicitly creates an executable Thread with its own arena. MESSAGE_HTTP_PROFILE.md describes launch and shared post/HTTP integration; listings are protocol cores, not complete servers. One AccountMessage receives both withdraw requests through ordinary mail. The entire invariant lives inside one handler with no external wait between check and write. Controls protect the whole method using a monitor/Mutex. The predicate uses the included read() as a local call: there is no post or wait between check and debit. Short-circuiting still skips the balance read for a negative amount.",
           "metrics": {
-            "characters": 143,
+            "characters": 153,
             "nonblank_lines": 11,
-            "utf8_bytes": 234,
-            "sha256": "517a58c82e424c1c3f645bdebb047cee79cd3d597b987e8af5c1cfb5770befc4"
+            "utf8_bytes": 245,
+            "sha256": "599ede0c8800507e654de593d33c911740cb22654b557d77222bdca9d4245595"
           }
         },
         {

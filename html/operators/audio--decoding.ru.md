@@ -706,7 +706,7 @@
       return: int
       run:
           audio\cute_sound\cs_error_t: error
-          @audio\cute_sound\cs_audio_source_t: source audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] length(SystemsFixtures\wav) @error)
+          @audio\cute_sound\cs_audio_source_t: source := audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] length(SystemsFixtures\wav) @error)
           Standard\assert(source != 0 && error = CuteSoundNative\CUTE_SOUND_ERROR_NONE())
           Standard\assert(audio\cute_sound\cs_get_sample_rate(source) = 8000 && audio\cute_sound\cs_get_channel_count(source) = 1)
           Standard\assert(audio\cute_sound\cs_get_sample_count(source) = 4)
@@ -1241,8 +1241,8 @@
   Сохраним адрес, возвращённый `cs_load_ogg`, и проверим его перед обращением к данным.
 
   ```lm2
-  @audio\cute_sound\cs_audio_source_t: address audio\cute_sound\cs_load_ogg(path err)
-  int: hasAddress address != 0
+  @audio\cute_sound\cs_audio_source_t: address := audio\cute_sound\cs_load_ogg(path err)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1795,7 +1795,7 @@
   MoreSystemsFlacSamples:
       return: int
       run:
-          @audio\dr_flac\drflac: decoder audio\dr_flac\drflac_open_memory(@SystemsFixtures\flac[0] length(SystemsFixtures\flac) 0)
+          @audio\dr_flac\drflac: decoder := audio\dr_flac\drflac_open_memory(@SystemsFixtures\flac[0] length(SystemsFixtures\flac) 0)
           Standard\assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
           [4]short: pcm
           Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
@@ -2233,8 +2233,8 @@
   Сохраним адрес, возвращённый `drflac_version_string`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address audio\dr_flac\drflac_version_string()
-  int: hasAddress address != 0
+  const: @char: address := audio\dr_flac\drflac_version_string()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2257,7 +2257,7 @@ RestartFlac:
     @audio\dr_flac\drflac: decoder
     return: audio\dr_flac\drflac_bool32
     run:
-        audio\dr_flac\drflac_uint64: firstFrame 0
+        audio\dr_flac\drflac_uint64: firstFrame := 0
         return: audio\dr_flac\drflac_seek_to_pcm_frame(decoder firstFrame)
 ```
 
@@ -2880,7 +2880,7 @@ RestartFlac:
   MoreSystemsMp3PcmQuantize:
       return: int
       run:
-          []float: samples [-1.0, -0.5, 0.0, 0.5, 1.0]
+          []float: samples := [-1.0, -0.5, 0.0, 0.5, 1.0]
           [5]short: pcm
           audio\dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
           Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
@@ -3182,10 +3182,10 @@ RestartFlac:
           audio\minimp3\mp3dec_frame_info_t: info
           [2304]short: pcm
           audio\minimp3\mp3dec_init(@decoder)
-          int: samples audio\minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
+          int: samples := audio\minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
           Standard\assert(samples = 1152 && info\channels = 2 && info\hz = 44100)
           Standard\assert(info\frame_bytes = 417)
-          int: i 0
+          int: i := 0
           while: i < samples * info\channels
               Standard\assert(pcm[i] = 0)
               i += 1
@@ -3342,7 +3342,7 @@ ReadMp3Frame:
     @audio\dr_mp3\drmp3dec_frame_info: information
     return: int
     run:
-        int: size 16
+        int: size := 16
         return: audio\dr_mp3\drmp3dec_decode_frame(decoder data size samples information)
 ```
 
@@ -3364,7 +3364,7 @@ DetectMp3:
     const: @uint8_t: bytes
     return: int
     run:
-        size_t: length 16
+        size_t: length := 16
         return: audio\minimp3\mp3dec_detect_buf(bytes length)
 ```
 
@@ -3404,8 +3404,8 @@ DetectMp3:
       @: output
       return: audio\miniaudio\ma_uint64
       run:
-          audio\miniaudio\ma_uint64: requested 256
-          audio\miniaudio\ma_bool32: loop 0
+          audio\miniaudio\ma_uint64: requested := 256
+          audio\miniaudio\ma_bool32: loop := 0
           return: audio\miniaudio\ma_audio_buffer_read_pcm_frames(clip output requested loop)
   ```
 
@@ -3465,7 +3465,7 @@ DetectMp3:
       @audio\miniaudio\ma_uint64: framesRead
       return: audio\miniaudio\ma_result
       run:
-          audio\miniaudio\ma_uint64: requested 480
+          audio\miniaudio\ma_uint64: requested := 480
           return: audio\miniaudio\ma_data_source_read_pcm_frames(source output requested framesRead)
   ```
 
@@ -3508,7 +3508,7 @@ DetectMp3:
       @audio\miniaudio\ma_uint64: count
       return: audio\miniaudio\ma_result
       run:
-          audio\miniaudio\ma_uint64: request 128
+          audio\miniaudio\ma_uint64: request := 128
           return: audio\miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(clip output request count)
   ```
 

@@ -14,22 +14,22 @@ ProjectionMessage получает события (seq=1,delta=10),(2,5),дуб�
 
 ```lmx
 ProjectionMessage:
-    int: total 0
-    int: last 0
+    int: total := 0
+    int: last := 0
     int: seq
     int: delta
     return: int
     apply:
         throws: Gap
-        if: seq <= node\last
+        if: seq <= node\int\last
             return: query()
-        if: seq != node\last + 1
+        if: seq != node\int\last + 1
             throw: Gap()
-        node\total += delta
-        node\last := seq
+        node\int\total += delta
+        node\int\last := seq
         return: query()
     query:
-        return: node\total
+        return: node\int\total
 ```
 
 Один Message владеет total/last. Параметры seq/delta приходят по Message или HTTP intake, apply изменяет только собственный граф. Возврат query не сканирует исходный журнал.

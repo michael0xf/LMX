@@ -1010,8 +1010,8 @@ number\float\softfloat\extF80_isSignalingNaN(input_arg1)
 Record the answer from `extF80_isSignalingNaN` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag number\float\softfloat\extF80_isSignalingNaN(inputExtFloat80T1)
+int: matches := 0
+native_bool: flag := number\float\softfloat\extF80_isSignalingNaN(inputExtFloat80T1)
 if: flag
     matches += 1
 ```
@@ -2688,8 +2688,8 @@ number\float\softfloat\f128_isSignalingNaN(input_arg1)
 Record the answer from `f128_isSignalingNaN` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag number\float\softfloat\f128_isSignalingNaN(inputFloat128T1)
+int: matches := 0
+native_bool: flag := number\float\softfloat\f128_isSignalingNaN(inputFloat128T1)
 if: flag
     matches += 1
 ```
@@ -3570,8 +3570,8 @@ number\float\softfloat\f16_isSignalingNaN(input_arg1)
 Record the answer from `f16_isSignalingNaN` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag number\float\softfloat\f16_isSignalingNaN(inputFloat16T1)
+int: matches := 0
+native_bool: flag := number\float\softfloat\f16_isSignalingNaN(inputFloat16T1)
 if: flag
     matches += 1
 ```
@@ -4510,8 +4510,8 @@ number\float\softfloat\f32_isSignalingNaN(input_arg1)
 Record the answer from `f32_isSignalingNaN` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag number\float\softfloat\f32_isSignalingNaN(inputFloat32T1)
+int: matches := 0
+native_bool: flag := number\float\softfloat\f32_isSignalingNaN(inputFloat32T1)
 if: flag
     matches += 1
 ```
@@ -5339,15 +5339,15 @@ include: "../bindings/extensions/numeric_extra_softfloat.lm2"
 IeeeAdditionFlags:
     return: int
     run:
-        uint_fast8_t: old_mode SoftFloatNative\roundingMode()
-        uint_fast8_t: old_flags SoftFloatNative\exceptionFlags()
+        uint_fast8_t: old_mode := SoftFloatNative\roundingMode()
+        uint_fast8_t: old_flags := SoftFloatNative\exceptionFlags()
         SoftFloatNative\setRoundingMode(SoftFloatNative\roundToNearestEven())
         SoftFloatNative\setExceptionFlags(0)
         number\float\softfloat\float64_t: a
         number\float\softfloat\float64_t: b
         a\v := 0x3ff8000000000000
         b\v := 0x4002000000000000
-        number\float\softfloat\float64_t: sum number\float\f64_add(a b)
+        number\float\softfloat\float64_t: sum := number\float\f64_add(a b)
         Standard\assert(sum\v = 0x400e000000000000 && SoftFloatNative\exceptionFlags() = 0)
         a\v := 0x3ff0000000000000
         b\v := 0x3ca0000000000000
@@ -5486,8 +5486,8 @@ number\float\softfloat\f64_isSignalingNaN(input_arg1)
 Record the answer from `f64_isSignalingNaN` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag number\float\softfloat\f64_isSignalingNaN(inputFloat64T1)
+int: matches := 0
+native_bool: flag := number\float\softfloat\f64_isSignalingNaN(inputFloat64T1)
 if: flag
     matches += 1
 ```

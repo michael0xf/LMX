@@ -103,10 +103,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   A Zstandard dictionary stores a header before its content. Compute the length of the data after that header.
 
   ```lm2
-  size_t: headerBytes archive\zstd\ZDICT_getDictHeaderSize(dictionary dictionaryBytes)
-  uint: failed archive\zstd\ZDICT_isError(headerBytes)
+  size_t: headerBytes := archive\zstd\ZDICT_getDictHeaderSize(dictionary dictionaryBytes)
+  uint: failed := archive\zstd\ZDICT_isError(headerBytes)
   if: failed = 0
-      size_t: contentBytes dictionaryBytes - headerBytes
+      size_t: contentBytes := dictionaryBytes - headerBytes
   ```
 
   Subtract the header length only after checking the result. For example, a 4,096-byte dictionary with a 128-byte header has 3,968 bytes left.
@@ -1236,8 +1236,8 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   Compare the result of `sizeof_CDict` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured archive\zstd\sizeof_CDict(cdict)
-  int: atLeast16 measured >= 16
+  size_t: measured := archive\zstd\sizeof_CDict(cdict)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1651,10 +1651,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   Locate the byte after the Zstandard frame header before reading the first block.
 
   ```lm2
-  size_t: headerBytes archive\zstd\frameHeaderSize(source sourceBytes)
-  uint: failed archive\zstd\isError(headerBytes)
+  size_t: headerBytes := archive\zstd\frameHeaderSize(source sourceBytes)
+  uint: failed := archive\zstd\isError(headerBytes)
   if: failed = 0
-      size_t: firstBlockOffset headerBytes
+      size_t: firstBlockOffset := headerBytes
   ```
 
   The offset is relative to the frame start. Too few input bytes yield an error code that cannot serve as an offset.
@@ -1761,18 +1761,18 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
           [512]uchar: input
           [600]uchar: packed
           [512]uchar: restored
-          size_t: i 0
+          size_t: i := 0
           while: i < 512
               input[i] := i % 17
               i += 1
-          size_t: count archive\zstd\compress(@packed[0] 600 @input[0] 512 3)
+          size_t: count := archive\zstd\compress(@packed[0] 600 @input[0] 512 3)
           if: archive\isError(count) != 0
               return: 1
           if: archive\getFrameContentSize(@packed[0] count) != 512
               return: 1
           if: archive\getFrameContentSize(@packed[0] 3) != ZstdNative\ZSTD_CONTENTSIZE_ERROR()
               return: 1
-          size_t: decoded archive\decompress(@restored[0] 512 @packed[0] count)
+          size_t: decoded := archive\decompress(@restored[0] 512 @packed[0] count)
           if: archive\isError(decoded) != 0 || decoded != 512
               return: 1
           if: Standard\memcmp(@input[0] @restored[0] 512) != 0
@@ -2088,8 +2088,8 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   Compare the result of `LZ4F_cctx_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured archive\lz4\LZ4F_cctx_size(cctx)
-  int: atLeast16 measured >= 16
+  size_t: measured := archive\lz4\LZ4F_cctx_size(cctx)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

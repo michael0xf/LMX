@@ -1,11 +1,11 @@
 State:
-    int: calls 0
+    int: calls := 0
 
 Square:
     int: value
     return: int
     run:
-        State\calls += 1
+        State\int\calls += 1
         return: value * value
 
 Keys:
@@ -20,7 +20,7 @@ Example:
     return: @
     run:
         throws: copy(@FxThrows\sequencefixture)
-        State\calls := 0
-        @: cached memoize(@Square\run, @Keys\same)
-        @: result map(items cached)
-        return: (result; State\calls)
+        State\int\calls := 0
+        @: cached := memoize(@Square\run, @Keys\same)
+        @: result := map(items cached)
+        return: (result; State\int\calls)

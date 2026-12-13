@@ -232,9 +232,9 @@ Design filters and process sample sequences.
   Set a transition width of 0.1 and 60 dB of attenuation.
 
   ```lm2
-  float: transition 0.1
-  float: attenuation 60.0
-  uint: taps audio\dsp\liquid_dsp\estimate_req_filter_len(transition attenuation)
+  float: transition := 0.1
+  float: attenuation := 60.0
+  uint: taps := audio\dsp\liquid_dsp\estimate_req_filter_len(transition attenuation)
   ```
 
   The estimated number of filter coefficients is stored in `taps`.
@@ -643,8 +643,8 @@ Design filters and process sample sequences.
   Compare the result of `firdecim_cccf_get_decim_rate` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\firdecim_cccf_get_decim_rate(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\firdecim_cccf_get_decim_rate(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1334,8 +1334,8 @@ Design filters and process sample sequences.
   Compare the result of `firfarrow_crcf_get_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\firfarrow_crcf_get_length(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\firfarrow_crcf_get_length(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1953,8 +1953,8 @@ Design filters and process sample sequences.
   Compare the result of `firfilt_cccf_get_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\firfilt_cccf_get_length(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\firfilt_cccf_get_length(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -3443,8 +3443,8 @@ Design filters and process sample sequences.
   Compare the result of `firinterp_cccf_get_sub_len` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -5312,8 +5312,8 @@ Design filters and process sample sequences.
   Feed one complex symbol from each channel into the filter bank. Reserve one output sample per channel in `outputSamples`.
 
   ```lm2
-  int: status audio\dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(bank channelSymbols outputSamples)
-  int: ready status = 0
+  int: status := audio\dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(bank channelSymbols outputSamples)
+  int: ready := status = 0
   ```
 
   A zero status means `outputSamples` holds the next block of samples for the combined signal.
@@ -5600,8 +5600,8 @@ Design filters and process sample sequences.
   Compare the result of `firpfbchr_crcf_get_decim_rate` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

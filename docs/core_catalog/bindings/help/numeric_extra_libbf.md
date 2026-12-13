@@ -13,7 +13,7 @@ AscendingPair:
     const: @number\real\libbf\bf_t: second
     return: int
     run:
-        int: order number\real\libbf\cmp(first second)
+        int: order := number\real\libbf\cmp(first second)
         return: order < 0
 ```
 
@@ -1083,8 +1083,8 @@ number\real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
 Compare the result of `get_fft_size` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured number\real\libbf\get_fft_size(pdpl pnb_mods len)
-int: atLeast16 measured >= 16
+int: measured := number\real\libbf\get_fft_size(pdpl pnb_mods len)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -1325,8 +1325,8 @@ number\real\libbf\is_nan(input_a)
 Compare the result of `is_nan` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed number\real\libbf\is_nan(a)
-int: matches observed = expected
+int: observed := number\real\libbf\is_nan(a)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2163,8 +2163,8 @@ number\real\libbf\resize(input_r input_len)
 Compare the result of `resize` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed number\real\libbf\resize(r len)
-int: matches observed = expected
+int: observed := number\real\libbf\resize(r len)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3162,8 +3162,8 @@ number\real\libbf\bfdec_get_int32(input_pres input_a)
 Compare the result of `bfdec_get_int32` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed number\real\libbf\bfdec_get_int32(pres a)
-int: matches observed = expected
+int: observed := number\real\libbf\bfdec_get_int32(pres a)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4039,8 +4039,8 @@ number\real\libbf\clz32(input_a)
 How many binary digits does 37 need? Subtract the leading zeros from the 32-bit word length.
 
 ```lm2
-uint: value 37
-int: digits 32 - number\real\libbf\clz32(value)
+uint: value := 37
+int: digits := 32 - number\real\libbf\clz32(value)
 ```
 
 The binary value 100101 takes six bits.

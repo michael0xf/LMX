@@ -12,7 +12,7 @@ HasThreeItems:
     @document\binary\mpack\mpack_tag_t: arrayTag
     return: int
     run:
-        uint32_t: count document\binary\mpack\mpack_tag_array_count(arrayTag)
+        uint32_t: count := document\binary\mpack\mpack_tag_array_count(arrayTag)
         return: count = 3
 ```
 
@@ -946,8 +946,8 @@ document\binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
 Record the answer from `mpack_expect_array_or_nil` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag document\binary\mpack\mpack_expect_array_or_nil(reader count)
+int: matches := 0
+native_bool: flag := document\binary\mpack\mpack_expect_array_or_nil(reader count)
 if: flag
     matches += 1
 ```
@@ -1311,8 +1311,8 @@ document\binary\mpack\mpack_expect_bool(input_reader)
 Record the answer from `mpack_expect_bool` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag document\binary\mpack\mpack_expect_bool(reader)
+int: matches := 0
+native_bool: flag := document\binary\mpack\mpack_expect_bool(reader)
 if: flag
     matches += 1
 ```
@@ -3194,8 +3194,8 @@ document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
 Record the answer from `mpack_expect_map_or_nil` and count true results.
 
 ```lm2
-int: matches 0
-native_bool: flag document\binary\mpack\mpack_expect_map_or_nil(reader count)
+int: matches := 0
+native_bool: flag := document\binary\mpack\mpack_expect_map_or_nil(reader count)
 if: flag
     matches += 1
 ```
@@ -5490,8 +5490,8 @@ document\binary\mpack\mpack_node_bin_size(input_node)
 Compare the result of `mpack_node_bin_size` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured document\binary\mpack\mpack_node_bin_size(givenNode)
-int: atLeast16 measured >= 16
+size_t: measured := document\binary\mpack\mpack_node_bin_size(givenNode)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -6969,13 +6969,13 @@ include: "../bindings/extensions/mpack.lm2"
 MpackRecord:
     return: int
     run:
-        []char: nameKey "name\0"
-        []char: personName "Ada\0"
-        []char: retriesKey "retries\0"
+        []char: nameKey := "name\0"
+        []char: personName := "Ada\0"
+        []char: retriesKey := "retries\0"
         document\binary\mpack\mpack_writer_t: writer
         document\binary\mpack\mpack_tree_t: tree
-        @char: data 0
-        size_t: bytes 0
+        @char: data := 0
+        size_t: bytes := 0
         document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
         document\binary\mpack_start_map(@writer, 2)
         document\binary\mpack_write_cstr(@writer, @nameKey[0])
@@ -6988,8 +6988,8 @@ MpackRecord:
         document\binary\mpack_tree_init_data(@tree, data, bytes)
         document\binary\mpack_tree_parse(@tree)
         Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
-        document\binary\mpack\mpack_node_t: root document\binary\mpack_tree_root(@tree)
-        document\binary\mpack\mpack_node_t: name document\binary\mpack_node_map_cstr(root, @nameKey[0])
+        document\binary\mpack\mpack_node_t: root := document\binary\mpack_tree_root(@tree)
+        document\binary\mpack\mpack_node_t: name := document\binary\mpack_node_map_cstr(root, @nameKey[0])
         Standard\assert(document\binary\mpack_node_strlen(name) = 3)
         Standard\assert(Standard\memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
         Standard\assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
@@ -8760,8 +8760,8 @@ document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
 Save the address returned by `mpack_read_bytes_alloc` and check it before accessing the data.
 
 ```lm2
-@char: address document\binary\mpack\mpack_read_bytes_alloc(reader count)
-int: hasAddress address != 0
+@char: address := document\binary\mpack\mpack_read_bytes_alloc(reader count)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -11153,8 +11153,8 @@ document\binary\mpack\mpack_tag_bytes(input_tag)
 Compare the result of `mpack_tag_bytes` with a threshold of 16, including the boundary.
 
 ```lm2
-uint32_t: measured document\binary\mpack\mpack_tag_bytes(tag)
-int: atLeast16 measured >= 16
+uint32_t: measured := document\binary\mpack\mpack_tag_bytes(tag)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -13694,8 +13694,8 @@ document\binary\mpack\mpack_tree_size(input_tree)
 Compare the result of `mpack_tree_size` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured document\binary\mpack\mpack_tree_size(tree)
-int: atLeast16 measured >= 16
+size_t: measured := document\binary\mpack\mpack_tree_size(tree)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -13976,19 +13976,19 @@ include: "../bindings/extensions/mpack.lm2"
 MpackBinary:
     return: int
     run:
-        []char: payloadBytes "A\0B!\0"
-        const: @char: payload @payloadBytes[0]
+        []char: payloadBytes := "A\0B!\0"
+        const: @char: payload := @payloadBytes[0]
         document\binary\mpack\mpack_writer_t: writer
         document\binary\mpack\mpack_tree_t: tree
-        @char: data 0
-        size_t: bytes 0
+        @char: data := 0
+        size_t: bytes := 0
         document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
         document\binary\mpack_write_bin(@writer, payload, 4)
         Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
         document\binary\mpack_tree_init_data(@tree, data, bytes)
         document\binary\mpack_tree_parse(@tree)
         Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
-        document\binary\mpack\mpack_node_t: value document\binary\mpack_tree_root(@tree)
+        document\binary\mpack\mpack_node_t: value := document\binary\mpack_tree_root(@tree)
         Standard\assert(document\binary\mpack_node_bin_size(value) = 4)
         Standard\assert(Standard\memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
         Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
@@ -15238,8 +15238,8 @@ document\binary\mpack\mpack_writer_buffer_size(input_writer)
 Compare the result of `mpack_writer_buffer_size` with a reference value `expected` of the same type.
 
 ```lm2
-size_t: observed document\binary\mpack\mpack_writer_buffer_size(writer)
-int: matches observed = expected
+size_t: observed := document\binary\mpack\mpack_writer_buffer_size(writer)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

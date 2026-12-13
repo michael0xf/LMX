@@ -46,7 +46,7 @@ Example:
     return: @
     run:
         throws: copy(@some\throws) copy(@none\throws)
-        int: i 0
+        int: i := 0
         while: i < length(xs)
             if: xs[i] > limit
                 return: some(i)

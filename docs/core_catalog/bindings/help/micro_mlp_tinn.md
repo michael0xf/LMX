@@ -14,7 +14,7 @@ FixedPrediction:
     const: @float: target
     return: float
     run:
-        float: rate 0.0
+        float: rate := 0.0
         return: ml\tinn\xttrain(network inputValues target rate)
 ```
 
@@ -167,16 +167,16 @@ include: "../bindings/math.lm2"
 TwoStageSigmoid:
     return: int
     run:
-        ml\tinn\Tinn: net ml\xtbuild(1 1 1)
+        ml\tinn\Tinn: net := ml\xtbuild(1 1 1)
         Standard\assert(net\w != 0 && net\b != 0 && net\h != 0 && net\o != 0)
         net\w[0] := 0.5
         net\x[0] := 2
         net\b[0] := 0
         net\b[1] := -1
-        [1]float: input [2]
-        const: @float: out ml\xtpredict(net @input[0])
-        double: hidden 1 / (1 + math\exp(-1.0))
-        double: expected 1 / (1 + math\exp(-(2 * hidden - 1)))
+        [1]float: input := [2]
+        const: @float: out := ml\xtpredict(net @input[0])
+        double: hidden := 1 / (1 + math\exp(-1.0))
+        double: expected := 1 / (1 + math\exp(-(2 * hidden - 1)))
         Standard\assert(math\fabs(net\h[0] - hidden) < 1e-6)
         Standard\assert(math\fabs(out[0] - expected) < 1e-6)
         ml\xtfree(net)

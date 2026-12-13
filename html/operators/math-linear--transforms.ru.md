@@ -2372,8 +2372,8 @@
   Сохраним ответ `glmc_uniscaled` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glmc_uniscaled(m)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glmc_uniscaled(m)
   if: flag
       matches += 1
   ```

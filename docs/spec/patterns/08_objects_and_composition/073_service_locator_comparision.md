@@ -29,10 +29,10 @@ Locator:
         return: Services\fallback
 
 Client:
-    @: locator @Locator
+    @: locator := @Locator
     return: int
     demo:
-        @: service locator\resolve(key := 1)
+        @: service := locator\resolve(key := 1)
         return: service()
 ```
 

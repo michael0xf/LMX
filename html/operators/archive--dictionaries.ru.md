@@ -92,10 +92,10 @@
   В словаре Zstandard заголовок предшествует содержимому. Вычислим размер данных после заголовка.
 
   ```lm2
-  size_t: headerBytes archive\zstd\ZDICT_getDictHeaderSize(dictionary dictionaryBytes)
-  uint: failed archive\zstd\ZDICT_isError(headerBytes)
+  size_t: headerBytes := archive\zstd\ZDICT_getDictHeaderSize(dictionary dictionaryBytes)
+  uint: failed := archive\zstd\ZDICT_isError(headerBytes)
   if: failed = 0
-      size_t: contentBytes dictionaryBytes - headerBytes
+      size_t: contentBytes := dictionaryBytes - headerBytes
   ```
 
   Вычитаем длину заголовка только после проверки. Например, при размере словаря 4096 байт и заголовке в 128 байт останется 3968 байт.
@@ -1197,8 +1197,8 @@
   Сравним результат `sizeof_CDict` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured archive\zstd\sizeof_CDict(cdict)
-  int: atLeast16 measured >= 16
+  size_t: measured := archive\zstd\sizeof_CDict(cdict)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1594,10 +1594,10 @@
   Перед разбором первого блока кадра Zstandard найдём смещение сразу за заголовком.
 
   ```lm2
-  size_t: headerBytes archive\zstd\frameHeaderSize(source sourceBytes)
-  uint: failed archive\zstd\isError(headerBytes)
+  size_t: headerBytes := archive\zstd\frameHeaderSize(source sourceBytes)
+  uint: failed := archive\zstd\isError(headerBytes)
   if: failed = 0
-      size_t: firstBlockOffset headerBytes
+      size_t: firstBlockOffset := headerBytes
   ```
 
   Смещение отсчитывается от начала кадра. Если передано слишком мало байтов, функция вернёт код ошибки, который нельзя использовать как смещение.
@@ -1696,18 +1696,18 @@
           [512]uchar: input
           [600]uchar: packed
           [512]uchar: restored
-          size_t: i 0
+          size_t: i := 0
           while: i < 512
               input[i] := i % 17
               i += 1
-          size_t: count archive\zstd\compress(@packed[0] 600 @input[0] 512 3)
+          size_t: count := archive\zstd\compress(@packed[0] 600 @input[0] 512 3)
           if: archive\isError(count) != 0
               return: 1
           if: archive\getFrameContentSize(@packed[0] count) != 512
               return: 1
           if: archive\getFrameContentSize(@packed[0] 3) != ZstdNative\ZSTD_CONTENTSIZE_ERROR()
               return: 1
-          size_t: decoded archive\decompress(@restored[0] 512 @packed[0] count)
+          size_t: decoded := archive\decompress(@restored[0] 512 @packed[0] count)
           if: archive\isError(decoded) != 0 || decoded != 512
               return: 1
           if: Standard\memcmp(@input[0] @restored[0] 512) != 0
@@ -2016,8 +2016,8 @@
   Сравним результат `LZ4F_cctx_size` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured archive\lz4\LZ4F_cctx_size(cctx)
-  int: atLeast16 measured >= 16
+  size_t: measured := archive\lz4\LZ4F_cctx_size(cctx)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

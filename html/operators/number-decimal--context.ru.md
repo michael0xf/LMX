@@ -139,8 +139,8 @@
   Сверим ответ `decContextTestStatus` с контрольным значением `expected` того же типа.
 
   ```lm2
-  uint32_t: observed number\decimal\decnumber\decContextTestStatus(inputDecContext1 inputUint32T2)
-  int: matches observed = expected
+  uint32_t: observed := number\decimal\decnumber\decContextTestStatus(inputDecContext1 inputUint32T2)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -162,8 +162,8 @@
 SavedFlag:
     return: uint32_t
     run:
-        uint32_t: status 5
-        uint32_t: mask 1
+        uint32_t: status := 5
+        uint32_t: mask := 1
         return: number\decimal\decnumber\decContextTestSavedStatus(status mask)
 ```
 
@@ -274,8 +274,8 @@ SavedFlag:
   Сохраним адрес, возвращённый `decDoubleVersion`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address number\decimal\decnumber\decDoubleVersion()
-  int: hasAddress address != 0
+  const: @char: address := number\decimal\decnumber\decDoubleVersion()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -847,8 +847,8 @@ SavedFlag:
   Сохраним адрес, возвращённый `qnew_size`, и проверим его перед обращением к данным.
 
   ```lm2
-  @number\decimal\mpdecimal\mpd_t: address number\decimal\mpdecimal\qnew_size(nwords)
-  int: hasAddress address != 0
+  @number\decimal\mpdecimal\mpd_t: address := number\decimal\mpdecimal\qnew_size(nwords)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1102,7 +1102,7 @@ SavedFlag:
 HundredsPlace:
     return: long
     run:
-        long: base number\decimal\mpdecimal\radix()
+        long: base := number\decimal\mpdecimal\radix()
         return: base * base
 ```
 
@@ -1213,8 +1213,8 @@ HundredsPlace:
   Сохраним адрес, возвращённый `decQuadVersion`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address number\decimal\decnumber\decQuadVersion()
-  int: hasAddress address != 0
+  const: @char: address := number\decimal\decnumber\decQuadVersion()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1264,8 +1264,8 @@ HundredsPlace:
   Сохраним адрес, возвращённый `decSingleVersion`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address number\decimal\decnumber\decSingleVersion()
-  int: hasAddress address != 0
+  const: @char: address := number\decimal\decnumber\decSingleVersion()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

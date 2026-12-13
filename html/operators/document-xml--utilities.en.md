@@ -285,8 +285,8 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   Compare the result of `xmlDictSize` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured document\xml\libxml2\xmlDictSize(dict)
-  int: atLeast16 measured >= 16
+  int: measured := document\xml\libxml2\xmlDictSize(dict)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -913,8 +913,8 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   Compare the result of `xmlHashSize` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured document\xml\libxml2\xmlHashSize(hash)
-  int: atLeast16 measured >= 16
+  int: measured := document\xml\libxml2\xmlHashSize(hash)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1346,8 +1346,8 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   Compare the result of `xmlMemSize` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\xml\libxml2\xmlMemSize(ptr)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\xml\libxml2\xmlMemSize(ptr)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1532,8 +1532,8 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   Save the address returned by `xmlGetLastError` and check it before accessing the data.
 
   ```lm2
-  const: @document\xml\libxml2\xmlError: address document\xml\libxml2\xmlGetLastError()
-  int: hasAddress address != 0
+  const: @document\xml\libxml2\xmlError: address := document\xml\libxml2\xmlGetLastError()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.

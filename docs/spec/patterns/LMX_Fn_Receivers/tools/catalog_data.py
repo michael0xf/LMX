@@ -54,6 +54,9 @@ def owner_data(text):
             # Separators and nondeclaration forms do not describe input places.
             return []
         head, tail = match.group(1).strip(), match.group(2).strip()
+        if head == 'operatorPriority':
+            # Preserve the delimiter in source DATA, outside the input list.
+            return raw[i:end]
         if head in MODIFIERS:
             if tail:
                 if head == 'required' and ':' not in tail:

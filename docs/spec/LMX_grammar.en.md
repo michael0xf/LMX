@@ -95,7 +95,7 @@ The [source comparison](source-comparison.en.md) describes the document's origin
 
 A **Structure** is an ordered collection of fields. A field can be a name, a primitive value or a nested structure. The surrounding structure is the nested structure's **parent**. Every field position is a separate **occurrence**, even when a name or value is repeated.
 
-A **Frame** is a structure with a head and a body of fields. In `f(1 2)`, the head is `f` and the body contains the numbers `1` and `2`. A colon provides another notation for the same form: `f: 1 2`. It separates the head from the body. The form gains its meaning from its use, either as a data description or through processing by a selected method. Thus `int: value 5` and `if: ready` follow the same reading rule although they have different uses.
+A **Frame** is a structure with a head and a body of fields. In `f(1 2)`, the head is `f` and the body contains the numbers `1` and `2`. A colon provides another notation for the same form: `f: 1 2`. It separates the head from the body. The form gains its meaning from its use, either as a data description or through processing by a selected method. Thus `int: value := 5` and `if: ready` follow the same reading rule although they have different uses.
 
 The parser identifies **atoms**, the indivisible parts of a form. Names, literals and operation signs make up these parts. It recognises every compound mathematical operator described by the grammar: for example, `:=`, `**` and `<=` remain whole. In `value := 5`, the assignment sign occupies one field. The [expression section](#operators) collects the detailed rules.
 
@@ -103,9 +103,9 @@ The clean graph preserves order and nesting. Written methods, groups, comments a
 
 ### Primitive values in the graph
 
-The graph builder knows primitive types so that it can store ready values and arrays of their elements directly. In `int: value 5`, both type and value are known: the field `value` holds the pair `{int 5}`. Similarly, `[]int: values [1 2 3]` describes an array of three integers.
+The graph builder knows primitives and Arrays. In `S: int: value := 5` the leaf `{int 5}` is stored under the written `int` Structure. The full path is `S\int\value`.
 
-When an expression or call appears in place of a ready value, the form itself is retained. For example, `int: value other` remains a structure: the value of `other` must be determined when the declaration is processed. This representation does not execute the initializer in advance. An uninitialized primitive holds its type without a value; it is not numeric zero. The [description of typed values](../../html/LMX_semantics.en.md#type-reference-layout) gives the details.
+`int: value := other` and `int: value := f()` preserve the source computation. Parsing does not run it. The parent remains `int`.
 
 Every program that reads an LMX tree therefore receives the same primitive values and basic operation signs. It does not need to assign its own meaning to the types or split a compound sign into characters. Executing the described operations belongs to semantics; an [explicit graph change](LMX_semantics.en.md#graph-fragment-assignment) can replace a retained fragment.
 
@@ -421,9 +421,9 @@ A line break alone does not close the Frame. The level of the next item determin
 
 ### The head and argument boundaries
 
-In `int: i 5`, the head is `int` and the body is `i 5`. In `@Model: ptr Other`, the entire head is `@Model`. The form `@: ptr Model: Other` is different: its body contains a nested Frame, `Model: Other`. A declaration's complete type requirement stands before the colon.
+In `int: i := 5` the head is `int` and the body is `i := 5`. In `@Model: ptr := @Other` the full head is `@Model`. Short and nested bodies yield the same Structure. During traversal an unknown atom takes the type of the current Structure, while a resolved name keeps its existing binding. `int: x` has no initializer.
 
-Typed arrays follow the same rule: `[]int: values [1 2 3]` and its anonymous counterpart `[]int: [1 2 3]`. The square group provides an initializer according to the array method's rules. [Declaration forms](TYPE_DECLARATION_FORMS.md#1-eight-author-approved-forms) shows all pointer and array variants.
+`[]int: values := [1 2 3]` gives a named Array and `[]int: [1 2 3]` gives an anonymous one. `[]int: values` also constructs an instance. See [declaration forms](TYPE_DECLARATION_FORMS.md).
 
 The parser preserves every written group. `f()` has no arguments, `f(())` has one empty group, `f(a b)` has two occurrences, and `f((a b))` has one group of two fields. A separate nested body also retains its boundary rather than merging into the preceding line's flat tail.
 
@@ -611,7 +611,7 @@ Dots in the canonical leading zone instead establish [levels](#levels). The pair
 
 The parser reads every square region using the common rules. Position and content determine its purpose: `a[index]` selects an element, `[]T` and `[size]T` describe an array type, and `[data]` in a value position creates an array.
 
-Empty round and square groups differ: `()` is an empty structure, while `[]` is an empty array. In `[arr2]`, one element holds the whole value of `arr2`. A square initializer can be passed to a declaration, for example `[]int: values [1 2 3]`. [Axis sizes](#sized-array-postfix) covers types and dimensions, and [arrays](#array-rank-and-values) covers values.
+Empty round and square groups differ: `()` is an empty structure, while `[]` is an empty array. In `[arr2]`, one element holds the whole value of `arr2`. A square initializer can be passed to a declaration, for example `[]int: values := [1 2 3]`. [Axis sizes](#sized-array-postfix) covers types and dimensions, and [arrays](#array-rank-and-values) covers values.
 
 Evaluation does not change the region's role. For example, `a[()]` remains an index form although it contains an empty group. In `s\[myIndex()]field`, the call computes a field occurrence number. [Semantic analysis of square brackets](BRACKET_SUBPARSER.en.md) distinguishes operations, indices and slices.
 
@@ -706,8 +706,8 @@ One level — no closing is needed:
 
 ```text
 Point:
-    int: x 4
-int: after 1
+    int: x := 4
+int: after := 1
 ```
 
 Several levels can be left without a closing word in either DATA or CODE. The following example includes an optional `end: Point` as an ordinary sibling Frame; its closing-head meaning is handled semantically. Omitting that end field preserves the nesting of Point and y:
@@ -716,9 +716,9 @@ Several levels can be left without a closing word in either DATA or CODE. The fo
 D:
     Point:
         Inner:
-            int: x 4
+            int: x := 4
     end: Point
-    int: y 2
+    int: y := 2
 ```
 
 Anonymous sibling sections at the same level require a visible marker: without a smaller level between them, indentation does not show their boundary. A dotted line or `---` materializes **its own** level K, not the level of the last inline head. When children at K + 1 follow, the marker opens an anonymous Structure at K; the same marker may close the preceding section and open the next. It is not a call and carries no arguments ([§16](#markers)).
@@ -750,10 +750,10 @@ For example, the blank line below closes all three nested bodies before `Next`:
 Root:
     Child:
         Leaf:
-            int: value 1
+            int: value := 1
 
 Next:
-    int: value 2
+    int: value := 2
 ```
 
 The first block needs no additional completion. Without the blank line, the written dedent itself completes the intervening blocks, in DATA and CODE. Pretty-printers may insert blank lines only where their full-root boundary is intended, because that independent structural rule remains in effect.
@@ -783,13 +783,13 @@ that blank line adds no boundary and is redundant.
 | 15 | An empty `f:`, then a blank line and a new root declaration | `f` has an empty body equivalent to `f()`; the new declaration does not get into it. |
 | 16 | A deep block, then a decrease through several established levels without a blank line or completion word | The dedent completes the intervening blocks and P0 builds the indicated tree. This is valid in DATA and CODE without a closing word or fence. |
 
-Compare the Factory of the guide with the equivalent variant with `---` in which the two returns keep `merge(@Product (int: payload 10))` and `merge(@Product (int: payload 20))` from the guide: when only the ways of completion differ, the structure of the graph and the behavior must be kept. If the kernel is available, `Demo\run()` must return `32`; the products kept after `small` and `large` must read `10` and `20`. Behavioral tests complement the check of the tree and do not replace it.
+Compare the Factory of the guide with the equivalent variant with `---` in which the two returns keep `merge(@Product (int: payload := 10))` and `merge(@Product (int: payload := 20))` from the guide: when only the ways of completion differ, the structure of the graph and the behavior must be kept. If the kernel is available, `Demo\run()` must return `32`; the products kept after `small` and `large` must read `10` and `20`. Behavioral tests complement the check of the tree and do not replace it.
 
 **Current-syntax adaptation** of the level example from `Lingvamyxa_spec.txt`, 3428–3432.
 
 ````text
 OuterData:
-    int: a 1
+    int: a := 1
     return: int
     inner:
         return: a + 1
@@ -878,9 +878,9 @@ A written `end: head` is an ordinary Frame at its source level. Its optional com
 D:
     Point:
         Inner:
-            int: x 4
+            int: x := 4
     end: Point
-    int: y 2
+    int: y := 2
 ```
 
 P0 gives D the sibling fields Point, end and int. The semantic handler refers to the existing Point while every source parent stays unchanged. The same nesting is valid with the end field omitted: the dedent itself completes the intervening blocks, in DATA and in CODE. If end is written with a completion meaning, the handler checks its target and applicable context. In ordinary stored data, end may be an ordinary field.
@@ -1035,7 +1035,7 @@ Adjacent signs do not always form an operator. LMX writes equality as `=`, while
 
 The parser preserves written nesting. Semantic analysis then selects operands according to forms and priorities. A two-sided form receives a left and a right operand, either of which can be a whole group. Thus `(a b c) op (d e f)` has one group on each side of `op`.
 
-Expression evaluation removes nested single-element wrappers: `(((1)))` yields `1`, while `(((1 2 3)))` yields the group `(1 2 3)`. A group with several elements and an empty group remain. This evaluation rule does not rewrite the source graph. [Operator semantics](LMX_semantics.en.md#operand-receiver) describes the full `left`, `depth` and `right` contracts.
+Expression evaluation gives `1` for `(((1)))` and the group `(1 2 3)` for `(((1 2 3)))`. The empty group remains. This does not rewrite the graph. [Grouping](LMX_semantics.en.md#operand-receiver) determines the sides.
 
 An `lmx` link to data preserves its own grouping region. Given `S: 2 + 3`, `10 * S` evaluates as `10 * (2 + 3)`. In `1 + 2 + S1 S2 + 4`, adjacent values separate the expressions `1 + 2 + S1` and `S2 + 4`. With `S1: 3` and `S2: 5`, the result is the group `(6 9)`. A computed link follows the same rule; `@Struct` passes an ordinary pointer to the whole structure.
 
@@ -1078,13 +1078,13 @@ The method `linear` evaluates an expression from left to right without comparing
 
 ### A composite declaration head
 
-The head before a colon can include type prefixes. In `@Model: ptr @myModel`, the complete head is `@Model`, the declared place is named `ptr`, and `@myModel` supplies its target address. A head `@` without a base type declares a void pointer whose specific target type is not stated.
+The head before a colon can include type prefixes. In `@Model: ptr := @myModel`, the complete head is `@Model`, the declared place is named `ptr`, and `@myModel` supplies its target address. A head `@` without a base type declares a void pointer whose specific target type is not stated.
 
 Prefix order matters: `[]@int` describes an array of pointers, while `@[]int` describes a pointer to an array. The same notation applies to `[][]int`, `[][3]int` and `[2][5]int`. A type constructor can also be used without a colon; the colon starts a declaration Frame. [Declaration forms](TYPE_DECLARATION_FORMS.md) gives detailed examples.
 
 A round group immediately after `[]` supplies an axis count or an array of axis sizes; after `@`, it supplies pointer depth. Thus `[](3)` already fully describes a three-dimensional void array, while `[](3)int` additionally requires integer elements. In `@(N)Lib\T`, the group gives depth N and the following path gives the base type. [Computed prefix counts](#dynamic-type-postfix) covers these forms.
 
-A group before the colon can itself be the head: `(Model): p`. It remains whole even when it spans several lines. A group after a type prefix has a different purpose: it specifies the prefix count. The consumer determines whether a head is valid at that position; parsing does not discard the parentheses.
+The head in `(Model): p` retains its entire group. A type expression heads `type(sample): arg`. With a preceding `lmx: T`, `T: arg` resolves the type variable. The same requirements can appear in `return: type(sample)` and `return: T`. In `[](n)T` and `@(n)T` the group after the prefix sets its count.
 
 ### Field paths and element indices
 
@@ -1096,7 +1096,7 @@ When a square is selected as ordinary indexing, its opening `[` is immediately a
 
 For the same reason, `type[5]` and `struct\[5]type` have different roles: the former contains a target index, the latter a field occurrence number for `type`. The form `[5]type` in a type position describes an array of size 5. In `type[5]: args`, the selected target is used as a Frame head; `type[5] := value` writes to the selected place.
 
-The meaning of `@type` also depends on position. In a type description it is a pointer type for `type`; in a value position it obtains the address of `type`. Compact declarations `@(name)` and `[](name)` follow the contracts of `@: name` and `[]: name`. The use context assigns these roles to the form already parsed.
+`@T` in type position describes a pointer, and `@x` in value position takes an address. `@(expression)` in value position can address a result. In `type@(ptr)` the `@` immediately follows `type` with no space. In `math\choose(T)\sqrt(x)` the computed step selects a branch. In `choose(T)(args)` the second group calls that branch.
 
 ### A square operation or a slice
 
@@ -1302,7 +1302,7 @@ Ordinary elementwise arithmetic defaults to full traversal. Matrix operations `[
 
 A user method may give `depth` another meaning: a mode, count or setting. The ordinary argument contract accepts the declared integer type, including negative numbers. Standard traversal restrictions apply only to that traversal. Thus `a .(-1)myOp b` is valid for a method that accepts that setting.
 
-Operator argument order is `left`, `depth`, `right`; a missing side stays absent. A modifier does not change operand count or source grouping. An explicit form such as `` `+`(a, b, depth := 1) `` uses an ordinary named argument of a method that accepts this depth.
+The common operation type fills the leading `lmx` input. At most one operand is declared on each side of `operatorPriority`. Omission preserves position. Only explicit depth adds `depth := val` last. A modifier leaves source grouping intact.
 
 ### Assignment and exact names
 
@@ -1472,7 +1472,7 @@ Examples of count forms:
 
 When a counter is an expression, the written form keeps that expression in the graph: at the creation of the TYPE the builder makes one Structure with a system name — the written sequence of prefixes in which every expression counter is replaced by `n` numbered from zero in the written order, the base stands under its real name, literals remain, and no expression text enters the name (the author, 12 December 2026; [the note](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md)). The fields of the Structure hold the counter expression graphs in the written order. The approach covers every similar case: an expression counter after either prefix, `[` or `@`, with any base — `@(n)struct` makes the Structure `@(n0)struct` with the field `n`, while `@struct` without an expression derives from the type. The template name is duplicated in the shared TYPE description, and different descriptions of one type unify to the internal (the shortest) variant. A form whose counters are all literals needs none of this — it is computed from the type in `{type value}` and makes no such Structure. This is the norm of 12 December 2026; the draft does not build this Structure yet — the slice follows the [plan point](../../work_plan.md#type-template-structure-20261212); code and native acceptance remain open.
 
-A type with a run-time-computed counter — an expression with a variable, a call or a custom operator — is general and has a descriptor of its own; the concrete type it becomes at run time need not store the general one. A general type admits a concrete one, and a concrete type admits a general one only when the parameters match. Two computed types are one type exactly when their templates are equal — the constant parts equal as numbers and the computed places matching. The graph builder knows the operators built into the kernel — all of them, without exception, including those written with letters: an expression whose every operand is known to the builder and whose every operator is built in is final and computable at the build stage, in a type counter and in a declaration value alike — `int: i, 2 * 3` becomes `int: i 6`, the final primitive `{int 6}`; numbers are untyped constants, and special TYPEs were created for them. A custom operator is a method of the program: the builder knows that it is an operation but not its computation, so an expression with a custom operator is not computed at the build stage even when all its operands are numbers, and neither is a value with a variable; both stay in the graph as expressions. A constant word whose record is its value, a number under const, is not a variable: its value is known to the builder. A value with a variable, a call or a custom operator stays a Structure with a head executed in a frame. `@(N)type` is the analog of `[N]type`, not of `[]type`: only an axis size can be undefined, and the nesting of pointers is never undefined (the author, 12 December 2026, and the consequences of the lead; [the note, section 2a](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete)).
+A type with a run-time-computed counter — an expression with a variable, a call or a custom operator — is general and has a descriptor of its own; the concrete type it becomes at run time need not store the general one. A general type admits a concrete one, and a concrete type admits a general one only when the parameters match. Two computed types are one type exactly when their templates are equal — the constant parts equal as numbers and the computed places matching. The graph builder knows the operators built into the kernel — all of them, without exception, including those written with letters: an expression whose every operand is known to the builder and whose every operator is built in is final and computable at the build stage, in a type counter and in a declaration value alike — `int: i := 2 * 3` becomes `int: i := 6`, the final primitive `{int 6}`; numbers are untyped constants, and special TYPEs were created for them. A custom operator is a method of the program: the builder knows that it is an operation but not its computation, so an expression with a custom operator is not computed at the build stage even when all its operands are numbers, and neither is a value with a variable; both stay in the graph as expressions. A constant word whose record is its value, a number under const, is not a variable: its value is known to the builder. A value with a variable, a call or a custom operator stays a Structure with a head executed in a frame. `@(N)type` is the analog of `[N]type`, not of `[]type`: only an axis size can be undefined, and the nesting of pointers is never undefined (the author, 12 December 2026, and the consequences of the lead; [the note, section 2a](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete)).
 
 <a id="sized-array-postfix"></a>
 
@@ -1488,10 +1488,10 @@ Array each, not separate kinds of nested containers.
 The following independent declarations yield the same ordered payload; the written TYPE requirements remain distinct. The name may be omitted:
 
 ```lmx
-[][3]int: var [1 2 3    4 5 6]
-[][]int: var [1 2 3;    4 5 6]
-[][]int: var [[1 2 3]  [4 5 6]]
-[][3]int: var [1 2 3
+[][3]int: var := [1 2 3    4 5 6]
+[][]int: var := [1 2 3;    4 5 6]
+[][]int: var := [[1 2 3]  [4 5 6]]
+[][3]int: var := [1 2 3
               4 5 6]
 ```
 
@@ -1512,8 +1512,8 @@ When an axis size is zero, another unknown axis is not guessed. Thus `[0][]int: 
 [2][5]int: [[1 2 3 4 5] [1 2 3 4 5]]
 [2][5]Struct: [[a b c d e] [e d c b a]]
 [2]Struct: [a b]
-[2]Struct: var [a b]
-[]Struct: var [a b]
+[2]Struct: var := [a b]
+[]Struct: var := [a b]
 ```
 
 `Struct` is the complete element requirement in these declarations, and each
@@ -1537,7 +1537,7 @@ A declaration NAME is raw NAME and is not resolved as an initializer source.
 The declaration delimiter `:` and the assignment operand `:=` are distinct:
 
 ```lmx
-[2]Struct: var [a b]    # sized typed declaration
+[2]Struct: var := [a b]    # sized typed declaration
 [2]Struct: [a b]        # anonymous initialized value
 Struct[2] := [a b]     # indexed write
 Struct[2]: args        # indexed call
@@ -1562,8 +1562,8 @@ A fixed-size array has no separate `capacity`. A dynamic array may have reserve:
 
 Admission as another type does not change the value's own type or remove its constraints. Resizing operations respect specified bounds and check the current size. [Canonical types](ARRAY_STORAGE.en.md#array-profiles) and [array representation](ARRAY_STORAGE.en.md#side-metadata) explain these storage rules.
 
-`sys\descriptor(sys\typeof(obj))` remains two ordinary nested method Frames.
-The TypeRef returned by `typeof` already points to a canonical system TYPE
+`sys\descriptor(type(obj))` remains two ordinary nested method Frames.
+The TypeRef returned by `type` already points to a canonical system TYPE
 Structure, so the more specific descriptor contract returns that same Structure.
 An ordinary Array/Structure argument keeps the existing three-field-address
 result. P0 introduces no integer-code lookup, raw-address cast or per-Array

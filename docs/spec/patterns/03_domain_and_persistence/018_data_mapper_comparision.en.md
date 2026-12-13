@@ -14,8 +14,8 @@ An example with one table and two integer columns. Nullability, schema migration
 
 ```lmx
 independent: AccountData:
-    int: id 0
-    int: cents 0
+    int: id := 0
+    int: cents := 0
 
 Mapper:
     @: rowStore
@@ -23,13 +23,13 @@ Mapper:
     @: account
     return: @
     load:
-        @: row rowStore\read(id)
-        @: result (int: id 0; int: cents 0)
-        result\id := row[0]
-        result\cents := row[1]
+        @: row := rowStore\read(id)
+        @: result := (int: id := 0; int: cents := 0)
+        result\int\id := row[0]
+        result\int\cents := row[1]
         return: result
     save:
-        rowStore\write(account\id account\cents)
+        rowStore\write(account\int\id account\int\cents)
         return: account
 ```
 

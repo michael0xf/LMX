@@ -1039,8 +1039,8 @@ document\netcdf\netcdf\NC_NOTNC3_put_varm(input_ncid input_varid input_start inp
 Compare the result of `NC_NOTNC3_put_varm` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed document\netcdf\netcdf\NC_NOTNC3_put_varm(ncid varid start edges stride imapp value0 memtype)
-int: matches observed = expected
+int: observed := document\netcdf\netcdf\NC_NOTNC3_put_varm(ncid varid start edges stride imapp value0 memtype)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1514,8 +1514,8 @@ document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(input_arg1 input_arg2 input_ar
 Test a request for a variable-length element through a dispatch table without netCDF-4 support.
 
 ```lm2
-int: status document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(fileId typeId element lengthAddress buffer)
-int: unsupported status = -111
+int: status := document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(fileId typeId element lengthAddress buffer)
+int: unsupported := status = -111
 ```
 
 This function always returns `NC_ENOTNC4`, whose value is −111. It writes no data to the output buffer.
@@ -2897,8 +2897,8 @@ document\netcdf\netcdf\NC_RO_sync(input_ncid)
 Compare the result of `NC_RO_sync` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed document\netcdf\netcdf\NC_RO_sync(ncid)
-int: matches observed = expected
+int: observed := document\netcdf\netcdf\NC_RO_sync(ncid)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5618,8 +5618,8 @@ document\netcdf\netcdf\nc_free_string(input_nelems input_data)
 Check whether `nc_free_string` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_free_string(nelems data)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_free_string(nelems data)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -5677,8 +5677,8 @@ document\netcdf\netcdf\nc_free_vlen(input_vl)
 Check whether `nc_free_vlen` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_free_vlen(vl)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_free_vlen(vl)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -5845,8 +5845,8 @@ document\netcdf\netcdf\nc_get_att(input_ncid input_varid input_name input_ip)
 Check whether `nc_get_att` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_get_att(ncid varid name ip)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_get_att(ncid varid name ip)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -6666,8 +6666,8 @@ document\netcdf\netcdf\nc_get_var(input_ncid input_varid input_ip)
 Check whether `nc_get_var` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_get_var(ncid varid ip)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_get_var(ncid varid ip)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -6713,8 +6713,8 @@ document\netcdf\netcdf\nc_get_var1(input_ncid input_varid input_indexp input_ip)
 Check whether `nc_get_var1` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_get_var1(ncid varid indexp ip)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_get_var1(ncid varid indexp ip)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -7722,8 +7722,8 @@ document\netcdf\netcdf\nc_get_vara(input_ncid input_varid input_startp input_cou
 Check whether `nc_get_vara` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_get_vara(ncid varid startp countp ip)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_get_vara(ncid varid startp countp ip)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -8248,8 +8248,8 @@ document\netcdf\netcdf\nc_get_varm(input_ncid input_varid input_startp input_cou
 Check whether `nc_get_varm` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_get_varm(ncid varid startp countp stridep imapp ip)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_get_varm(ncid varid startp countp stridep imapp ip)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -8801,8 +8801,8 @@ document\netcdf\netcdf\nc_get_vars(input_ncid input_varid input_startp input_cou
 Check whether `nc_get_vars` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_get_vars(ncid varid startp countp stridep ip)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_get_vars(ncid varid startp countp stridep ip)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -9660,8 +9660,8 @@ document\netcdf\netcdf\nc_inq_attlen(input_ncid input_varid input_name input_len
 Check whether `nc_inq_attlen` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_inq_attlen(ncid varid name lenp)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_inq_attlen(ncid varid name lenp)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -10324,8 +10324,8 @@ document\netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
 Check whether `nc_inq_compound_size` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_inq_compound_size(ncid xtype sizep)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_inq_compound_size(ncid xtype sizep)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -10551,8 +10551,8 @@ document\netcdf\netcdf\nc_inq_dimlen(input_ncid input_dimid input_lenp)
 Check whether `nc_inq_dimlen` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_inq_dimlen(ncid dimid lenp)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_inq_dimlen(ncid dimid lenp)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -11169,8 +11169,8 @@ document\netcdf\netcdf\nc_inq_libvers()
 Save the address returned by `nc_inq_libvers` and check it before accessing the data.
 
 ```lm2
-const: @char: address document\netcdf\netcdf\nc_inq_libvers()
-int: hasAddress address != 0
+const: @char: address := document\netcdf\netcdf\nc_inq_libvers()
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -12934,8 +12934,8 @@ document\netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_va
 Check whether `nc_insert_enum` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_insert_enum(ncid xtype name givenValue)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_insert_enum(ncid xtype name givenValue)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -13870,8 +13870,8 @@ document\netcdf\netcdf\nc_put_att_text(input_ncid input_varid input_name input_l
 Check whether `nc_put_att_text` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_put_att_text(ncid varid name len op)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_put_att_text(ncid varid name len op)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -14130,8 +14130,8 @@ document\netcdf\netcdf\nc_put_var(input_ncid input_varid input_op)
 Check whether `nc_put_var` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_put_var(ncid varid op)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_put_var(ncid varid op)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -14177,8 +14177,8 @@ document\netcdf\netcdf\nc_put_var1(input_ncid input_varid input_indexp input_op)
 Check whether `nc_put_var1` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_put_var1(ncid varid indexp op)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_put_var1(ncid varid indexp op)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -14765,7 +14765,7 @@ NetcdfValues:
         int: file
         int: dimension
         int: variable
-        [3]int: input [5, 10, 15]
+        [3]int: input := [5, 10, 15]
         [3]int: output
         Standard\assert(document\netcdf\nc_create("readings.nc", NetcdfNative\NC_CLOBBER(), @file) = NetcdfNative\NC_NOERR())
         Standard\assert(document\netcdf\nc_def_dim(file, "sample", 3, @dimension) = NetcdfNative\NC_NOERR())
@@ -15176,8 +15176,8 @@ document\netcdf\netcdf\nc_put_vara(input_ncid input_varid input_startp input_cou
 Check whether `nc_put_vara` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_put_vara(ncid varid startp countp op)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_put_vara(ncid varid startp countp op)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -16247,8 +16247,8 @@ document\netcdf\netcdf\nc_put_vars(input_ncid input_varid input_startp input_cou
 Check whether `nc_put_vars` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_put_vars(ncid varid startp countp stridep op)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_put_vars(ncid varid startp countp stridep op)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -16792,8 +16792,8 @@ document\netcdf\netcdf\nc_put_vlen_element(input_ncid input_typeid1 input_vlen_e
 Check whether `nc_put_vlen_element` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_put_vlen_element(ncid typeid1 vlen_element len data)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_put_vlen_element(ncid typeid1 vlen_element len data)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -16837,8 +16837,8 @@ document\netcdf\netcdf\nc_rc_get(input_key)
 Save the address returned by `nc_rc_get` and check it before accessing the data.
 
 ```lm2
-@char: address document\netcdf\netcdf\nc_rc_get(key)
-int: hasAddress address != 0
+@char: address := document\netcdf\netcdf\nc_rc_get(key)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -17305,8 +17305,8 @@ document\netcdf\netcdf\nc_rename_var(input_ncid input_varid input_name)
 Check whether `nc_rename_var` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_rename_var(ncid varid name)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_rename_var(ncid varid name)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -17692,8 +17692,8 @@ document\netcdf\netcdf\nc_set_meta_block_size(input_size)
 Check whether `nc_set_meta_block_size` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\nc_set_meta_block_size(size)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\nc_set_meta_block_size(size)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -18067,8 +18067,8 @@ document\netcdf\netcdf\ncabort(input_ncid)
 Check whether `ncabort` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\ncabort(ncid)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\ncabort(ncid)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -18806,8 +18806,8 @@ document\netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
 Compare the result of `ncaux_parse_provenance` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed document\netcdf\netcdf\ncaux_parse_provenance(ncprop pairsp)
-int: matches observed = expected
+int: observed := document\netcdf\netcdf\ncaux_parse_provenance(ncprop pairsp)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -19129,8 +19129,8 @@ document\netcdf\netcdf\ncaux_plugin_path_stringlen()
 Compare the result of `ncaux_plugin_path_stringlen` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed document\netcdf\netcdf\ncaux_plugin_path_stringlen()
-int: matches observed = expected
+int: observed := document\netcdf\netcdf\ncaux_plugin_path_stringlen()
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -20110,8 +20110,8 @@ document\netcdf\netcdf\ncrecget(input_ncid input_recnum input_datap)
 Check whether `ncrecget` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\ncrecget(ncid recnum datap)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\ncrecget(ncid recnum datap)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -20187,8 +20187,8 @@ document\netcdf\netcdf\ncrecput(input_ncid input_recnum input_datap)
 Check whether `ncrecput` succeeded.
 
 ```lm2
-int: status document\netcdf\netcdf\ncrecput(ncid recnum datap)
-int: succeeded status = 0
+int: status := document\netcdf\netcdf\ncrecput(ncid recnum datap)
+int: succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -20322,8 +20322,8 @@ document\netcdf\netcdf\nctypelen(input_datatype)
 Compare the result of `nctypelen` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed document\netcdf\netcdf\nctypelen(datatype)
-int: matches observed = expected
+int: observed := document\netcdf\netcdf\nctypelen(datatype)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

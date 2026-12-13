@@ -80,7 +80,7 @@
           ]
         }
       ],
-      "lmx": "Example:\n    []int: items\n    return: @\n    run:\n        @: calibrated items * 3\n        return: (calibrated; (+ 0 copy(calibrated)))\n",
+      "lmx": "Example:\n    []int: items\n    return: @\n    run:\n        @: calibrated := items * 3\n        return: (calibrated; (+ 0 copy(calibrated)))\n",
       "foreign": "use strict;\nuse warnings;\nuse List::Util qw(sum0);\nsub example {\n    my ($items) = @_;\n    my @calibrated = map { $_ * 3 } @$items;\n    return [\\@calibrated, sum0(@calibrated)];\n}\n",
       "core_functions": [],
       "foreign_dependencies": [
@@ -113,16 +113,16 @@
       "core_sources": {},
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws)\n        []int: out []\n        sys\\resize(out, length(items))\n        int: total 0\n        int: i 0\n        while: i < length(items)\n            out[i] := items[i] * 3\n            total += out[i]\n            i += 1\n        return: (out; total)\n",
+          "code": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws)\n        []int: out := []\n        sys\\resize(out, length(items))\n        int: total := 0\n        int: i := 0\n        while: i < length(items)\n            out[i] := items[i] * 3\n            total += out[i]\n            i += 1\n        return: (out; total)\n",
           "source_file": "source/lmx/procedural/P01.lm3",
           "contract_id": "P01",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 192,
-            "characters_with_whitespace": 333,
+            "characters": 198,
+            "characters_with_whitespace": 342,
             "nonblank_lines": 14,
-            "utf8_bytes": 333,
-            "sha256": "54da809042bc96dc1e11864f42f8ed0541a33c3db15e71fa4b78714377795e5c"
+            "utf8_bytes": 342,
+            "sha256": "71f6453a27ef619d6fd8be29e858218a1f37bd8819280ec4f0b6ced179b42797"
           },
           "core_functions": [
             "copy"
@@ -133,16 +133,16 @@
           "metrics_status": "current"
         },
         "functional": {
-          "code": "Example:\n    []int: items\n    return: @\n    run:\n        @: calibrated items * 3\n        return: (calibrated; (+ 0 copy(calibrated)))\n",
+          "code": "Example:\n    []int: items\n    return: @\n    run:\n        @: calibrated := items * 3\n        return: (calibrated; (+ 0 copy(calibrated)))\n",
           "source_file": "source/lmx/P01.lm3",
           "contract_id": "P01",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 90,
-            "characters_with_whitespace": 134,
+            "characters": 92,
+            "characters_with_whitespace": 137,
             "nonblank_lines": 6,
-            "utf8_bytes": 134,
-            "sha256": "7d00379da88cafbe31b2902124b0186da2747f9f3e4474c269c108cac5ab0310"
+            "utf8_bytes": 137,
+            "sha256": "c388a5f9c7e5f041dc2a60d5e437d836ab674641232e2b36b134bb9031b626f9"
           },
           "core_functions": [],
           "low_level_operations": [],
@@ -245,7 +245,7 @@
           ]
         }
       ],
-      "lmx": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@compress\\throws)\n        @: accepted compress(items, (items >= 0) * (items % 2 = 0))\n        return: (accepted; (+ 0 copy(accepted)))\n",
+      "lmx": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@compress\\throws)\n        @: accepted := compress(items, (items >= 0) * (items % 2 = 0))\n        return: (accepted; (+ 0 copy(accepted)))\n",
       "foreign": "use strict;\nuse warnings;\nuse List::Util qw(sum0);\nsub example {\n    my ($items) = @_;\n    my @accepted = grep { $_ >= 0 && $_ % 2 == 0 } @$items;\n    return [\\@accepted, sum0(@accepted)];\n}\n",
       "core_functions": [
         "compress"
@@ -300,16 +300,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []int: out []\n        int: total 0\n        int: i 0\n        while: i < length(items)\n            if: items[i] >= 0 && items[i] % 2 = 0\n                FxSeqPush\\append(out, (items[i] record))\n                total += items[i]\n            i += 1\n        return: (out; total)\n",
+          "code": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []int: out := []\n        int: total := 0\n        int: i := 0\n        while: i < length(items)\n            if: items[i] >= 0 && items[i] % 2 = 0\n                FxSeqPush\\append(out, (items[i] record))\n                total += items[i]\n            i += 1\n        return: (out; total)\n",
           "source_file": "source/lmx/procedural/P02.lm3",
           "contract_id": "P02",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 239,
-            "characters_with_whitespace": 399,
+            "characters": 245,
+            "characters_with_whitespace": 408,
             "nonblank_lines": 14,
-            "utf8_bytes": 399,
-            "sha256": "65041b7dec05df39a58325cfddf6ed9d552c3c54e400b76d6436775c432f74a5"
+            "utf8_bytes": 408,
+            "sha256": "dde016fc19470f5fbdb5c3f9737d13c2583c8a0259aeafc4692b9dda781039cd"
           },
           "core_functions": [
             "copy",
@@ -321,16 +321,16 @@
           "metrics_status": "current"
         },
         "functional": {
-          "code": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@compress\\throws)\n        @: accepted compress(items, (items >= 0) * (items % 2 = 0))\n        return: (accepted; (+ 0 copy(accepted)))\n",
+          "code": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@compress\\throws)\n        @: accepted := compress(items, (items >= 0) * (items % 2 = 0))\n        return: (accepted; (+ 0 copy(accepted)))\n",
           "source_file": "source/lmx/P02.lm3",
           "contract_id": "P02",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 144,
-            "characters_with_whitespace": 205,
+            "characters": 146,
+            "characters_with_whitespace": 208,
             "nonblank_lines": 7,
-            "utf8_bytes": 205,
-            "sha256": "c175fa667cfca12e4c555c0b301a0ad9b306b1886fe38ea938ce5169f7dc0405"
+            "utf8_bytes": 208,
+            "sha256": "5ea3747c75bbcb5fe56119a3842c3e9ba45cf547051a043fd82e4ff25918b66b"
           },
           "core_functions": [
             "compress"
@@ -431,7 +431,7 @@
           ]
         }
       ],
-      "lmx": "Example:\n    []int: items\n    int: initial\n    return: @\n    run:\n        int: balance (+ initial copy(items))\n        return: (balance; balance < 0)\n",
+      "lmx": "Example:\n    []int: items\n    int: initial\n    return: @\n    run:\n        int: balance := (+ initial copy(items))\n        return: (balance; balance < 0)\n",
       "foreign": "use strict;\nuse warnings;\nuse List::Util qw(sum0);\nsub example {\n    my ($items, $initial) = @_;\n    my $balance = $initial + sum0(@$items);\n    return [$balance, 0 + ($balance < 0)];\n}\n",
       "core_functions": [],
       "foreign_dependencies": [
@@ -462,32 +462,32 @@
       "core_sources": {},
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []int: items\n    int: initial\n    return: @\n    run:\n        int: total initial\n        int: i 0\n        while: i < length(items)\n            total += items[i]\n            i += 1\n        return: (total; total < 0)\n",
+          "code": "Example:\n    []int: items\n    int: initial\n    return: @\n    run:\n        int: total := initial\n        int: i := 0\n        while: i < length(items)\n            total += items[i]\n            i += 1\n        return: (total; total < 0)\n",
           "source_file": "source/lmx/procedural/P03.lm3",
           "contract_id": "P03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 126,
-            "characters_with_whitespace": 227,
+            "characters": 130,
+            "characters_with_whitespace": 233,
             "nonblank_lines": 11,
-            "utf8_bytes": 227,
-            "sha256": "95bba670f0588bc8e28e22b7644f6acf3ec3fe9f1f00a791d62e06b28f324a24"
+            "utf8_bytes": 233,
+            "sha256": "21703277fb1b39edfbeb0df6abce69abfb85ffb805d78f337ced4293a5be6e2f"
           },
           "core_functions": [],
           "low_level_operations": [],
           "metrics_status": "current"
         },
         "functional": {
-          "code": "Example:\n    []int: items\n    int: initial\n    return: @\n    run:\n        int: balance (+ initial copy(items))\n        return: (balance; balance < 0)\n",
+          "code": "Example:\n    []int: items\n    int: initial\n    return: @\n    run:\n        int: balance := (+ initial copy(items))\n        return: (balance; balance < 0)\n",
           "source_file": "source/lmx/P03.lm3",
           "contract_id": "P03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 100,
-            "characters_with_whitespace": 150,
+            "characters": 102,
+            "characters_with_whitespace": 153,
             "nonblank_lines": 7,
-            "utf8_bytes": 150,
-            "sha256": "411f722730cc15fab1f0f9566b3a517b238d398d5de7803f4b32e5207b172029"
+            "utf8_bytes": 153,
+            "sha256": "fe4bbf6707a2cd8e2c9853738c92f884e373a0f84c854587b6237baa33b3c327"
           },
           "core_functions": [],
           "low_level_operations": [],
@@ -623,16 +623,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []int: deltas\n    int: initial\n    return: @\n    run:\n        throws: copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []@: out []\n        int: total initial\n        FxSeqPush\\append(out, (total record))\n        int: i 0\n        while: i < length(deltas)\n            total += deltas[i]\n            FxSeqPush\\append(out, (total record))\n            i += 1\n        return: out\n",
+          "code": "Example:\n    []int: deltas\n    int: initial\n    return: @\n    run:\n        throws: copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []@: out := []\n        int: total := initial\n        FxSeqPush\\append(out, (total record))\n        int: i := 0\n        while: i < length(deltas)\n            total += deltas[i]\n            FxSeqPush\\append(out, (total record))\n            i += 1\n        return: out\n",
           "source_file": "source/lmx/procedural/P04.lm3",
           "contract_id": "P04",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 253,
-            "characters_with_whitespace": 399,
+            "characters": 259,
+            "characters_with_whitespace": 408,
             "nonblank_lines": 15,
-            "utf8_bytes": 399,
-            "sha256": "3f46352b65582eb0e0b522c33a576f273f45e8cfe81458bdbc9e5176746c8362"
+            "utf8_bytes": 408,
+            "sha256": "236bf7b5ad567cdacfd4a9b74ec0a454aff40d4011c1897c325d63f8e4e7cbce"
           },
           "core_functions": [
             "copy",
@@ -719,7 +719,7 @@
           ]
         }
       ],
-      "lmx": "Below:\n    int: threshold\n    int: value\n    return: int\n    test:\n        return: value < threshold\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@partial\\throws) copy(@any\\throws) copy(@all\\throws)\n        int: negative any(items, partial(@Below\\test, (0)))\n        return: (negative; all(items, partial(@Below\\test, (10))))\n",
+      "lmx": "Below:\n    int: threshold\n    int: value\n    return: int\n    test:\n        return: value < threshold\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@partial\\throws) copy(@any\\throws) copy(@all\\throws)\n        int: negative := any(items, partial(@Below\\test, (0)))\n        return: (negative; all(items, partial(@Below\\test, (10))))\n",
       "foreign": "use strict;\nuse warnings;\nuse List::Util qw(any all);\nsub example {\n    my ($items) = @_;\n    return [0 + (any { $_ < 0 } @$items), 0 + (all { $_ < 10 } @$items)];\n}\n",
       "core_functions": [
         "any",
@@ -863,31 +863,31 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []int: items\n    return: @\n    run:\n        int: negative 0\n        int: below 1\n        int: i 0\n        while: i < length(items)\n            if: items[i] < 0\n                negative := 1\n                break\n            i += 1\n        i := 0\n        while: i < length(items)\n            if: items[i] >= 10\n                below := 0\n                break\n            i += 1\n        return: (negative; below)\n",
+          "code": "Example:\n    []int: items\n    return: @\n    run:\n        int: negative := 0\n        int: below := 1\n        int: i := 0\n        while: i < length(items)\n            if: items[i] < 0\n                negative := 1\n                break\n            i += 1\n        i := 0\n        while: i < length(items)\n            if: items[i] >= 10\n                below := 0\n                break\n            i += 1\n        return: (negative; below)\n",
           "source_file": "source/lmx/procedural/P05.lm3",
           "contract_id": "P05",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 194,
-            "characters_with_whitespace": 425,
+            "characters": 200,
+            "characters_with_whitespace": 434,
             "nonblank_lines": 19,
-            "utf8_bytes": 425,
-            "sha256": "312019bed8ab0c26386368f2041459fa1976eed0bfd6ed68f5caf448b777336c"
+            "utf8_bytes": 434,
+            "sha256": "b032f6bea70215a43fac4bca7c2f10b68bbab0e3530065270081c1cf3c3015f7"
           },
           "core_functions": [],
           "low_level_operations": []
         },
         "functional": {
-          "code": "Below:\n    int: threshold\n    int: value\n    return: int\n    test:\n        return: value < threshold\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@partial\\throws) copy(@any\\throws) copy(@all\\throws)\n        int: negative any(items, partial(@Below\\test, (0)))\n        return: (negative; all(items, partial(@Below\\test, (10))))\n",
+          "code": "Below:\n    int: threshold\n    int: value\n    return: int\n    test:\n        return: value < threshold\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@partial\\throws) copy(@any\\throws) copy(@all\\throws)\n        int: negative := any(items, partial(@Below\\test, (0)))\n        return: (negative; all(items, partial(@Below\\test, (10))))\n",
           "source_file": "source/lmx/P05.lm3",
           "contract_id": "P05",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 259,
-            "characters_with_whitespace": 352,
+            "characters": 261,
+            "characters_with_whitespace": 355,
             "nonblank_lines": 13,
-            "utf8_bytes": 352,
-            "sha256": "7f0c54e7bc3e874d6a9ba50dc7b930099fb0fa782909a2b14a70b92d77f5ca78"
+            "utf8_bytes": 355,
+            "sha256": "aa2470c26f5ceea42126e95c5fda1e5642a6352397242678f62d1d7cb8ff2ffc"
           },
           "core_functions": [
             "any",
@@ -1103,16 +1103,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "SelectFields:\n    @: items\n    []int: positions\n    return: @\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxSeqStore\\write\\throws)\n        @: info FxSeqInfo\\get(items)\n        @: out FxSeqAllocate\\make(info\\arrayType, length(positions))\n        int: i 0\n        while: i < length(positions)\n            FxSeqStore\\write(out, i, FxSeqRead\\read(items, positions[i]))\n            i += 1\n        return: out\n\nExample:\n    @: items\n    @: labels\n    []int: positions\n    return: @\n    run:\n        throws: copy(@SelectFields\\run\\throws)\n        return: (SelectFields\\run(items positions); SelectFields\\run(labels positions))\n",
+          "code": "SelectFields:\n    @: items\n    []int: positions\n    return: @\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxSeqStore\\write\\throws)\n        @: info := FxSeqInfo\\get(items)\n        @: out := FxSeqAllocate\\make(info\\arrayType, length(positions))\n        int: i := 0\n        while: i < length(positions)\n            FxSeqStore\\write(out, i, FxSeqRead\\read(items, positions[i]))\n            i += 1\n        return: out\n\nExample:\n    @: items\n    @: labels\n    []int: positions\n    return: @\n    run:\n        throws: copy(@SelectFields\\run\\throws)\n        return: (SelectFields\\run(items positions); SelectFields\\run(labels positions))\n",
           "source_file": "source/lmx/procedural/P06.lm3",
           "contract_id": "P06",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 519,
-            "characters_with_whitespace": 697,
+            "characters": 525,
+            "characters_with_whitespace": 706,
             "nonblank_lines": 21,
-            "utf8_bytes": 697,
-            "sha256": "b61ed8d1b82dca651799c02cbdf7eae429c4d14ff0f9fefe6049b499852623c0"
+            "utf8_bytes": 706,
+            "sha256": "b2ad212730359e47b81f6b0bcde9fa999d3a22b1568fd641220ea56667c2143e"
           },
           "core_functions": [
             "copy"
@@ -1257,7 +1257,7 @@
           ]
         }
       ],
-      "lmx": "Example:\n    @: items\n    int: begin\n    int: end\n    @: values\n    return: @\n    run:\n        throws: copy(@splice\\throws)\n        @: removed splice(items begin end values)\n        return: (items; removed)\n",
+      "lmx": "Example:\n    @: items\n    int: begin\n    int: end\n    @: values\n    return: @\n    run:\n        throws: copy(@splice\\throws)\n        @: removed := splice(items begin end values)\n        return: (items; removed)\n",
       "foreign": "use strict;\nuse warnings;\nsub example {\n    my ($items, $begin, $end, $values) = @_;\n    my @removed = splice @$items, $begin, $end - $begin, @$values;\n    return [$items, \\@removed];\n}\n",
       "core_functions": [
         "splice"
@@ -1318,16 +1318,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    @: items\n    int: begin\n    int: end\n    @: values\n    return: @\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxSeqStore\\write\\throws) copy(@FxSeqBounds\\count\\throws) copy(@FxSeqSize\\sum\\throws) copy(@FxKernel\\arrayWrite\\throws) copy(@sys\\resize\\throws)\n        int: removedCount FxSeqBounds\\count(items begin end)\n        @: info FxSeqInfo\\get(items)\n        FxSeqInfo\\get(values)\n        int: oldSize length(items)\n        int: newSize FxSeqSize\\sum(oldSize - removedCount, length(values), info\\maxLength)\n        @: removed FxSeqAllocate\\make(info\\arrayType removedCount)\n        @: staged FxSeqAllocate\\make(info\\arrayType newSize)\n        int: i 0\n        while: i < removedCount\n            FxSeqStore\\write(removed, i, FxSeqRead\\read(items, begin + i))\n            i += 1\n        i := 0\n        while: i < newSize\n            @: value\n            if: i < begin\n                value := FxSeqRead\\read(items i)\n            else:\n                if: i - begin < length(values)\n                    value := FxSeqRead\\read(values, i - begin)\n                else:\n                    value := FxSeqRead\\read(items, end + (i - begin - length(values)))\n            ---\n            FxSeqStore\\write(staged i value)\n            i += 1\n        sys\\resize(items newSize)\n        i := 0\n        while: i < newSize\n            FxKernel\\arrayWrite(items, i, FxSeqRead\\read(staged i))\n            i += 1\n        return: (items; removed)\n",
+          "code": "Example:\n    @: items\n    int: begin\n    int: end\n    @: values\n    return: @\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxSeqStore\\write\\throws) copy(@FxSeqBounds\\count\\throws) copy(@FxSeqSize\\sum\\throws) copy(@FxKernel\\arrayWrite\\throws) copy(@sys\\resize\\throws)\n        int: removedCount := FxSeqBounds\\count(items begin end)\n        @: info := FxSeqInfo\\get(items)\n        FxSeqInfo\\get(values)\n        int: oldSize := length(items)\n        int: newSize := FxSeqSize\\sum(oldSize - removedCount, length(values), info\\maxLength)\n        @: removed := FxSeqAllocate\\make(info\\arrayType removedCount)\n        @: staged := FxSeqAllocate\\make(info\\arrayType newSize)\n        int: i := 0\n        while: i < removedCount\n            FxSeqStore\\write(removed, i, FxSeqRead\\read(items, begin + i))\n            i += 1\n        i := 0\n        while: i < newSize\n            @: value\n            if: i < begin\n                value := FxSeqRead\\read(items i)\n            else:\n                if: i - begin < length(values)\n                    value := FxSeqRead\\read(values, i - begin)\n                else:\n                    value := FxSeqRead\\read(items, end + (i - begin - length(values)))\n            ---\n            FxSeqStore\\write(staged i value)\n            i += 1\n        sys\\resize(items newSize)\n        i := 0\n        while: i < newSize\n            FxKernel\\arrayWrite(items, i, FxSeqRead\\read(staged i))\n            i += 1\n        return: (items; removed)\n",
           "source_file": "source/lmx/procedural/P07.lm3",
           "contract_id": "P07",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 1028,
-            "characters_with_whitespace": 1519,
+            "characters": 1042,
+            "characters_with_whitespace": 1540,
             "nonblank_lines": 38,
-            "utf8_bytes": 1519,
-            "sha256": "2207c446efa4e9708f261fd687de07e9428d507603352c09d943d9b14a55adc6"
+            "utf8_bytes": 1540,
+            "sha256": "83fe97b37f6f1aeff259044938bba20dcbcf5c4933097c1f9b4f1f668250c03a"
           },
           "core_functions": [
             "copy"
@@ -1344,16 +1344,16 @@
           ]
         },
         "functional": {
-          "code": "Example:\n    @: items\n    int: begin\n    int: end\n    @: values\n    return: @\n    run:\n        throws: copy(@splice\\throws)\n        @: removed splice(items begin end values)\n        return: (items; removed)\n",
+          "code": "Example:\n    @: items\n    int: begin\n    int: end\n    @: values\n    return: @\n    run:\n        throws: copy(@splice\\throws)\n        @: removed := splice(items begin end values)\n        return: (items; removed)\n",
           "source_file": "source/lmx/P07.lm3",
           "contract_id": "P07",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 136,
-            "characters_with_whitespace": 207,
+            "characters": 138,
+            "characters_with_whitespace": 210,
             "nonblank_lines": 10,
-            "utf8_bytes": 207,
-            "sha256": "fe27550142bf6d66c53a79ebe2fe55a4d6a496bd5bbc89414007fa393e1c77fa"
+            "utf8_bytes": 210,
+            "sha256": "bb1f09479b74105dfd08ac4733dc183c9d33a2066ab885eab880692273eadc57"
           },
           "core_functions": [
             "splice"
@@ -1534,7 +1534,7 @@
           ]
         }
       ],
-      "lmx": "Order:\n    @: first\n    @: second\n    return: int\n    compare:\n        return: (first\\priority > second\\priority) - (first\\priority < second\\priority)\n\nWidth:\n    @: item\n    return: int\n    get:\n        return: item\\width\n\nExample:\n    @: items\n    int: limit\n    return: @\n    run:\n        throws: copy(@sort\\throws) copy(@take\\throws) copy(@map\\throws) copy(@sum\\throws)\n        @: selected take(sort(items, @Order\\compare), limit)\n        return: (selected; \\sum(map(selected, @Width\\get)))\n",
+      "lmx": "Order:\n    @: first\n    @: second\n    return: int\n    compare:\n        return: (first\\priority > second\\priority) - (first\\priority < second\\priority)\n\nWidth:\n    @: item\n    return: int\n    get:\n        return: item\\width\n\nExample:\n    @: items\n    int: limit\n    return: @\n    run:\n        throws: copy(@sort\\throws) copy(@take\\throws) copy(@map\\throws) copy(@sum\\throws)\n        @: selected := take(sort(items, @Order\\compare), limit)\n        return: (selected; \\sum(map(selected, @Width\\get)))\n",
       "foreign": "use strict;\nuse warnings;\nuse sort 'stable';\nuse List::Util qw(sum0);\nsub example {\n    my ($items, $limit) = @_;\n    my @selected = sort { $a->{priority} <=> $b->{priority} } @$items;\n    splice @selected, $limit if @selected > $limit;\n    return [\\@selected, sum0(map { $_->{width} } @selected)];\n}\n",
       "core_functions": [
         "sort",
@@ -1667,16 +1667,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    @: items\n    int: limit\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws) copy(@FxSeqInfo\\get\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxSeqStore\\write\\throws)\n        @: info FxSeqInfo\\get(items)\n        @: out FxSeqAllocate\\make(info\\arrayType, length(items))\n        int: i 0\n        while: i < length(items)\n            @: held FxSeqRead\\read(items i)\n            @: value \\held\n            int: j i\n            while: j > 0\n                @: previous FxSeqRead\\read(out, j - 1)\n                @: item \\previous\n                if: (item\\priority > value\\priority) - (item\\priority < value\\priority) <= 0\n                    break\n                FxSeqStore\\write(out j previous)\n                j -= 1\n            FxSeqStore\\write(out j held)\n            i += 1\n        int: count length(out)\n        if: limit < count\n            count := limit\n        int: total 0\n        i := 0\n        while: i < count\n            @: record FxSeqRead\\read(out i)\n            @: item \\record\n            total += item\\width\n            i += 1\n        sys\\resize(out count)\n        return: (out; total)\n",
+          "code": "Example:\n    @: items\n    int: limit\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws) copy(@FxSeqInfo\\get\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxSeqStore\\write\\throws)\n        @: info := FxSeqInfo\\get(items)\n        @: out := FxSeqAllocate\\make(info\\arrayType, length(items))\n        int: i := 0\n        while: i < length(items)\n            @: held := FxSeqRead\\read(items i)\n            @: value := \\held\n            int: j := i\n            while: j > 0\n                @: previous := FxSeqRead\\read(out, j - 1)\n                @: item := \\previous\n                if: (item\\priority > value\\priority) - (item\\priority < value\\priority) <= 0\n                    break\n                FxSeqStore\\write(out j previous)\n                j -= 1\n            FxSeqStore\\write(out j held)\n            i += 1\n        int: count := length(out)\n        if: limit < count\n            count := limit\n        int: total := 0\n        i := 0\n        while: i < count\n            @: record := FxSeqRead\\read(out i)\n            @: item := \\record\n            total += item\\width\n            i += 1\n        sys\\resize(out count)\n        return: (out; total)\n",
           "source_file": "source/lmx/procedural/P08.lm3",
           "contract_id": "P08",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 702,
-            "characters_with_whitespace": 1158,
+            "characters": 726,
+            "characters_with_whitespace": 1194,
             "nonblank_lines": 34,
-            "utf8_bytes": 1158,
-            "sha256": "f0d54858e9632d734b9be5a1c37b92aec548ae235f966a7124d09b952e2f04cc"
+            "utf8_bytes": 1194,
+            "sha256": "1484acf4ba7ba1a4216debaf9dc54e571a41787c1e2bf07cf70ac82d9731de4e"
           },
           "core_functions": [
             "copy"
@@ -1690,16 +1690,16 @@
           "metrics_status": "current"
         },
         "functional": {
-          "code": "Order:\n    @: first\n    @: second\n    return: int\n    compare:\n        return: (first\\priority > second\\priority) - (first\\priority < second\\priority)\n\nWidth:\n    @: item\n    return: int\n    get:\n        return: item\\width\n\nExample:\n    @: items\n    int: limit\n    return: @\n    run:\n        throws: copy(@sort\\throws) copy(@take\\throws) copy(@map\\throws) copy(@sum\\throws)\n        @: selected take(sort(items, @Order\\compare), limit)\n        return: (selected; \\sum(map(selected, @Width\\get)))\n",
+          "code": "Order:\n    @: first\n    @: second\n    return: int\n    compare:\n        return: (first\\priority > second\\priority) - (first\\priority < second\\priority)\n\nWidth:\n    @: item\n    return: int\n    get:\n        return: item\\width\n\nExample:\n    @: items\n    int: limit\n    return: @\n    run:\n        throws: copy(@sort\\throws) copy(@take\\throws) copy(@map\\throws) copy(@sum\\throws)\n        @: selected := take(sort(items, @Order\\compare), limit)\n        return: (selected; \\sum(map(selected, @Width\\get)))\n",
           "source_file": "source/lmx/P08.lm3",
           "contract_id": "P08",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 363,
-            "characters_with_whitespace": 495,
+            "characters": 365,
+            "characters_with_whitespace": 498,
             "nonblank_lines": 19,
-            "utf8_bytes": 495,
-            "sha256": "af19a61e95b54bb1f7f7f71e5abf436aa35c0c0ebdaeea80775e0796ac9a244c"
+            "utf8_bytes": 498,
+            "sha256": "33b6897504a1fbc6f3cdbbe0a6a642a83c0a877b3d4e30510810eab840370708"
           },
           "core_functions": [
             "sort",
@@ -1809,7 +1809,7 @@
           ]
         }
       ],
-      "lmx": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@unique\\throws)\n        @: selected unique(items)\n        return: (selected; length(items) - length(selected))\n",
+      "lmx": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@unique\\throws)\n        @: selected := unique(items)\n        return: (selected; length(items) - length(selected))\n",
       "foreign": "use strict;\nuse warnings;\nuse List::Util qw(uniqnum);\nsub example {\n    my ($items) = @_;\n    my @selected = uniqnum(@$items);\n    return [\\@selected, scalar(@$items) - scalar(@selected)];\n}\n",
       "core_functions": [
         "unique"
@@ -1876,16 +1876,16 @@
       "lmx_runtime_execution": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []int: out []\n        int: i 0\n        while: i < length(items)\n            int: j 0\n            while: j < length(out) && out[j] != items[i]\n                j += 1\n            if: j = length(out)\n                FxSeqPush\\append(out, (items[i] record))\n            i += 1\n        return: (out; length(items) - length(out))\n",
+          "code": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []int: out := []\n        int: i := 0\n        while: i < length(items)\n            int: j := 0\n            while: j < length(out) && out[j] != items[i]\n                j += 1\n            if: j = length(out)\n                FxSeqPush\\append(out, (items[i] record))\n            i += 1\n        return: (out; length(items) - length(out))\n",
           "source_file": "source/lmx/procedural/P09.lm3",
           "contract_id": "P09",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 269,
-            "characters_with_whitespace": 449,
+            "characters": 275,
+            "characters_with_whitespace": 458,
             "nonblank_lines": 15,
-            "utf8_bytes": 449,
-            "sha256": "3b1fd4cbb52063782637b86e5cf6ba167259bb7defaa4b381f33d4c0d3821645"
+            "utf8_bytes": 458,
+            "sha256": "7622741b661a93f662816fbbb6321ee595e2ea91298a096bfafb16d76a81beb5"
           },
           "core_functions": [
             "copy",
@@ -1897,16 +1897,16 @@
           "metrics_status": "current"
         },
         "functional": {
-          "code": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@unique\\throws)\n        @: selected unique(items)\n        return: (selected; length(items) - length(selected))\n",
+          "code": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@unique\\throws)\n        @: selected := unique(items)\n        return: (selected; length(items) - length(selected))\n",
           "source_file": "source/lmx/P09.lm3",
           "contract_id": "P09",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 129,
-            "characters_with_whitespace": 181,
+            "characters": 131,
+            "characters_with_whitespace": 184,
             "nonblank_lines": 7,
-            "utf8_bytes": 181,
-            "sha256": "6f2afda411cb0d6b7f5774e5de0d076738b03b06d961a5b451983f14eea7c16c"
+            "utf8_bytes": 184,
+            "sha256": "f248733c10d78be06c5ccdbac1813c1ee1223ce592f0dd7c61521188498d1f9d"
           },
           "core_functions": [
             "unique"
@@ -2003,7 +2003,7 @@
           ]
         }
       ],
-      "lmx": "Frequency:\n    @FxGroup: group\n    return: @\n    row:\n        return: (\\group\\key; length(group\\items))\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@map\\throws) copy(@groupBy\\throws)\n        return: map(groupBy(items), @Frequency\\row)\n",
+      "lmx": "Frequency:\n    @FxGroup: group\n    return: @\n    row:\n        return: (\\group\\key; length(group\\[]int\\items))\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@map\\throws) copy(@groupBy\\throws)\n        return: map(groupBy(items), @Frequency\\row)\n",
       "foreign": "use strict;\nuse warnings;\nsub example {\n    my ($items) = @_;\n    my (%count, @order);\n    for (@$items) {\n        push @order, $_ unless exists $count{$_};\n        ++$count{$_};\n    }\n    return [map { [0 + $_, $count{$_}] } @order];\n}\n",
       "core_functions": [
         "groupBy",
@@ -2102,16 +2102,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []@: out []\n        int: i 0\n        while: i < length(items)\n            int: j 0\n            while: j < length(out) && \\out[j]\\[0] != items[i]\n                j += 1\n            if: j = length(out)\n                FxSeqPush\\append(out, ((items[i]; 0) record))\n            @: row out[j]\n            int: count \\row[1]\n            row[1] := ((count + 1) record)\n            i += 1\n        return: out\n",
+          "code": "Example:\n    []int: items\n    return: @\n    run:\n        throws: copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []@: out := []\n        int: i := 0\n        while: i < length(items)\n            int: j := 0\n            while: j < length(out) && \\out[j]\\[0] != items[i]\n                j += 1\n            if: j = length(out)\n                FxSeqPush\\append(out, ((items[i]; 0) record))\n            @: row := out[j]\n            int: count := \\row[1]\n            row[1] := ((count + 1) record)\n            i += 1\n        return: out\n",
           "source_file": "source/lmx/procedural/P10.lm3",
           "contract_id": "P10",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 300,
-            "characters_with_whitespace": 526,
+            "characters": 310,
+            "characters_with_whitespace": 541,
             "nonblank_lines": 18,
-            "utf8_bytes": 526,
-            "sha256": "f6a4bd47e1acf2a16f7b6cf49dc7cde2b3c0b6c9bebeee1fd6ddfbd3ab474906"
+            "utf8_bytes": 541,
+            "sha256": "1e26fcdf4aff24a5a545e3575deac0b3a29094d82fa53f271c615bd061fae116"
           },
           "core_functions": [
             "copy",
@@ -2122,16 +2122,16 @@
           ]
         },
         "functional": {
-          "code": "Frequency:\n    @FxGroup: group\n    return: @\n    row:\n        return: (\\group\\key; length(group\\items))\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@map\\throws) copy(@groupBy\\throws)\n        return: map(groupBy(items), @Frequency\\row)\n",
+          "code": "Frequency:\n    @FxGroup: group\n    return: @\n    row:\n        return: (\\group\\key; length(group\\[]int\\items))\n\nExample:\n    []int: items\n    return: @\n    run:\n        throws: copy(@map\\throws) copy(@groupBy\\throws)\n        return: map(groupBy(items), @Frequency\\row)\n",
           "source_file": "source/lmx/P10.lm3",
           "contract_id": "P10",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 192,
-            "characters_with_whitespace": 262,
+            "characters": 198,
+            "characters_with_whitespace": 268,
             "nonblank_lines": 11,
-            "utf8_bytes": 262,
-            "sha256": "981c671c6657705e055f69e478f406a78ff3f7224e34a287216a08ccdcd9f6e8"
+            "utf8_bytes": 268,
+            "sha256": "9b1645034613f480ff00c3d7a947b7ad7bb056d196d5eec53fe118e7fb1d80a2"
           },
           "core_functions": [
             "groupBy",
@@ -2279,7 +2279,7 @@
           ]
         }
       ],
-      "lmx": "Key:\n    @: event\n    return: int\n    get:\n        return: event\\kind\n\nGroupRow:\n    @FxGroup: group\n    return: @\n    row:\n        return: (\\group\\key; group\\items)\n\nExample:\n    @: items\n    return: @\n    run:\n        throws: copy(@map\\throws) copy(@groupBy\\throws)\n        return: map(groupBy(items, @Key\\get), @GroupRow\\row)\n",
+      "lmx": "Key:\n    @: event\n    return: int\n    get:\n        return: event\\kind\n\nGroupRow:\n    @FxGroup: group\n    return: @\n    row:\n        return: (\\group\\key; group\\@\\items)\n\nExample:\n    @: items\n    return: @\n    run:\n        throws: copy(@map\\throws) copy(@groupBy\\throws)\n        return: map(groupBy(items, @Key\\get), @GroupRow\\row)\n",
       "foreign": "use strict;\nuse warnings;\nsub example {\n    my ($items) = @_;\n    my (%groups, @order);\n    for my $event (@$items) {\n        my $key = $event->{kind};\n        push @order, $key unless exists $groups{$key};\n        push @{$groups{$key}}, $event;\n    }\n    return [map { [0 + $_, $groups{$_}] } @order];\n}\n",
       "core_functions": [
         "groupBy",
@@ -2377,16 +2377,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    @: items\n    return: @\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        FxSeqInfo\\get(items)\n        []@: out []\n        int: i 0\n        while: i < length(items)\n            @: held FxSeqRead\\read(items i)\n            @: event \\held\n            int: key event\\kind\n            int: j 0\n            while: j < length(out) && \\out[j]\\[0] != key\n                j += 1\n            if: j = length(out)\n                @: group (copy(()))\n                FxSeqPush\\append(out, ((key; group) record))\n            @: group \\out[j]\\[1]\n            FxSeqPush\\append(group held)\n            i += 1\n        return: out\n",
+          "code": "Example:\n    @: items\n    return: @\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        FxSeqInfo\\get(items)\n        []@: out := []\n        int: i := 0\n        while: i < length(items)\n            @: held := FxSeqRead\\read(items i)\n            @: event := \\held\n            int: key := event\\kind\n            int: j := 0\n            while: j < length(out) && \\out[j]\\[0] != key\n                j += 1\n            if: j = length(out)\n                @: group := (copy(()))\n                FxSeqPush\\append(out, ((key; group) record))\n            @: group := \\out[j]\\[1]\n            FxSeqPush\\append(group held)\n            i += 1\n        return: out\n",
           "source_file": "source/lmx/procedural/P11.lm3",
           "contract_id": "P11",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 432,
-            "characters_with_whitespace": 715,
+            "characters": 448,
+            "characters_with_whitespace": 739,
             "nonblank_lines": 22,
-            "utf8_bytes": 715,
-            "sha256": "05d092b4a88f8db7c8002f29ddac72293818b331d3850ef9523095ad181d897e"
+            "utf8_bytes": 739,
+            "sha256": "c8fab4dc6dd36910b27eb428529496264d32f62822074dbd560237f300963530"
           },
           "core_functions": [
             "copy",
@@ -2399,16 +2399,16 @@
           ]
         },
         "functional": {
-          "code": "Key:\n    @: event\n    return: int\n    get:\n        return: event\\kind\n\nGroupRow:\n    @FxGroup: group\n    return: @\n    row:\n        return: (\\group\\key; group\\items)\n\nExample:\n    @: items\n    return: @\n    run:\n        throws: copy(@map\\throws) copy(@groupBy\\throws)\n        return: map(groupBy(items, @Key\\get), @GroupRow\\row)\n",
+          "code": "Key:\n    @: event\n    return: int\n    get:\n        return: event\\kind\n\nGroupRow:\n    @FxGroup: group\n    return: @\n    row:\n        return: (\\group\\key; group\\@\\items)\n\nExample:\n    @: items\n    return: @\n    run:\n        throws: copy(@map\\throws) copy(@groupBy\\throws)\n        return: map(groupBy(items, @Key\\get), @GroupRow\\row)\n",
           "source_file": "source/lmx/P11.lm3",
           "contract_id": "P11",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 229,
-            "characters_with_whitespace": 329,
+            "characters": 231,
+            "characters_with_whitespace": 331,
             "nonblank_lines": 16,
-            "utf8_bytes": 329,
-            "sha256": "fd3f14327544cb37ed1f49445f2993d33388abec01aefb0a88326bfded0c9c45"
+            "utf8_bytes": 331,
+            "sha256": "6dd199209c064d5cc91e05d2ce3af42a2237c503dfcd9e98f9202ee8375f9769"
           },
           "core_functions": [
             "groupBy",
@@ -2531,7 +2531,7 @@
           ]
         }
       ],
-      "lmx": "Example:\n    @: base\n    @: patch\n    return: @\n    run:\n        @: settings (merge(base patch))\n        return: (settings; settings\\width * settings\\height)\n",
+      "lmx": "Example:\n    @: base\n    @: patch\n    return: @\n    run:\n        @: settings := (merge(base patch))\n        return: (settings; settings\\width * settings\\height)\n",
       "foreign": "use strict;\nuse warnings;\nsub example {\n    my ($base, $patch) = @_;\n    my $settings = {%$base, %$patch};\n    return [$settings, $settings->{width} * $settings->{height}];\n}\n",
       "core_functions": [],
       "foreign_dependencies": [
@@ -2563,16 +2563,16 @@
       "core_sources": {},
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    @: base\n    @: patch\n    return: @\n    run:\n        @: settings (merge(base patch))\n        return: (settings; settings\\width * settings\\height)\n",
+          "code": "Example:\n    @: base\n    @: patch\n    return: @\n    run:\n        @: settings := (merge(base patch))\n        return: (settings; settings\\width * settings\\height)\n",
           "source_file": "source/lmx/P12.lm3",
           "contract_id": "P12",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 109,
-            "characters_with_whitespace": 158,
+            "characters": 111,
+            "characters_with_whitespace": 161,
             "nonblank_lines": 7,
-            "utf8_bytes": 158,
-            "sha256": "1811b80cf5836c049a1c04562bf0ee332a8d8464869f6a8f6eda80d80d2c7bf7"
+            "utf8_bytes": 161,
+            "sha256": "e28925f53bf2bc011aeee1f577d24bfa36bb919aacc2d635d293d76165ad52b0"
           },
           "core_functions": [
             "merge"
@@ -2581,16 +2581,16 @@
           "metrics_status": "current"
         },
         "functional": {
-          "code": "Example:\n    @: base\n    @: patch\n    return: @\n    run:\n        @: settings (merge(base patch))\n        return: (settings; settings\\width * settings\\height)\n",
+          "code": "Example:\n    @: base\n    @: patch\n    return: @\n    run:\n        @: settings := (merge(base patch))\n        return: (settings; settings\\width * settings\\height)\n",
           "source_file": "source/lmx/P12.lm3",
           "contract_id": "P12",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 109,
-            "characters_with_whitespace": 158,
+            "characters": 111,
+            "characters_with_whitespace": 161,
             "nonblank_lines": 7,
-            "utf8_bytes": 158,
-            "sha256": "1811b80cf5836c049a1c04562bf0ee332a8d8464869f6a8f6eda80d80d2c7bf7"
+            "utf8_bytes": 161,
+            "sha256": "e28925f53bf2bc011aeee1f577d24bfa36bb919aacc2d635d293d76165ad52b0"
           },
           "core_functions": [],
           "low_level_operations": [],
@@ -2806,16 +2806,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    @: rows\n    return: @\n    run:\n        throws: copy(@record\\throws) copy(@FxSeqInfo\\get\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxSeqStore\\write\\throws) copy(@sys\\resize\\throws) SequenceSize\n        FxSeqInfo\\get(rows)\n        int: kind []@\n        int: uniform 1\n        bigint: count 0\n        @: sizes FxSeqAllocate\\make([]@, length(rows))\n        int: i 0\n        while: i < length(rows)\n            @: part FxSeqRead\\read(rows i)\n            @: info FxSeqInfo\\get(part)\n            if: i = 0\n                kind := info\\arrayType\n            if: info\\dense = 0 || info\\arrayType != kind\n                uniform := 0\n            int: partSize length(part)\n            sizes[i] := (partSize record)\n            count += partSize\n            i += 1\n        if: uniform = 0\n            kind := []@\n        @: out FxSeqAllocate\\make(kind 0)\n        @: info FxSeqInfo\\get(out)\n        if: count > info\\maxLength\n            throw: SequenceSize()\n        int: size count\n        sys\\resize(out size)\n        int: at 0\n        i := 0\n        while: i < length(rows)\n            @: part FxSeqRead\\read(rows i)\n            int: j 0\n            while: j < length(part)\n                FxSeqStore\\write(out, at, FxSeqRead\\read(part j))\n                at += 1\n                j += 1\n            i += 1\n        return: (out; sizes)\n",
+          "code": "Example:\n    @: rows\n    return: @\n    run:\n        throws: copy(@record\\throws) copy(@FxSeqInfo\\get\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxSeqStore\\write\\throws) copy(@sys\\resize\\throws) SequenceSize\n        FxSeqInfo\\get(rows)\n        int: kind := []@\n        int: uniform := 1\n        bigint: count := 0\n        @: sizes := FxSeqAllocate\\make([]@, length(rows))\n        int: i := 0\n        while: i < length(rows)\n            @: part := FxSeqRead\\read(rows i)\n            @: info := FxSeqInfo\\get(part)\n            if: i = 0\n                kind := info\\arrayType\n            if: info\\dense = 0 || info\\arrayType != kind\n                uniform := 0\n            int: partSize := length(part)\n            sizes[i] := (partSize record)\n            count += partSize\n            i += 1\n        if: uniform = 0\n            kind := []@\n        @: out := FxSeqAllocate\\make(kind 0)\n        @: info := FxSeqInfo\\get(out)\n        if: count > info\\maxLength\n            throw: SequenceSize()\n        int: size := count\n        sys\\resize(out size)\n        int: at := 0\n        i := 0\n        while: i < length(rows)\n            @: part := FxSeqRead\\read(rows i)\n            int: j := 0\n            while: j < length(part)\n                FxSeqStore\\write(out, at, FxSeqRead\\read(part j))\n                at += 1\n                j += 1\n            i += 1\n        return: (out; sizes)\n",
           "source_file": "source/lmx/procedural/P13.lm3",
           "contract_id": "P13",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 835,
-            "characters_with_whitespace": 1374,
+            "characters": 863,
+            "characters_with_whitespace": 1416,
             "nonblank_lines": 41,
-            "utf8_bytes": 1374,
-            "sha256": "b04e222820e889f831dcf5a15af6071144c1cd87cfa9d2e26b7e4ef3361692e6"
+            "utf8_bytes": 1416,
+            "sha256": "a2f3623788bb0183c7419b0db8626cedb1d1347d5a0c99a1ca9c16604261f0b8"
           },
           "core_functions": [
             "copy"
@@ -2951,7 +2951,7 @@
           ]
         }
       ],
-      "lmx": "Empty:\n    []char: text\n    return: int\n    test:\n        return: length(text) = 0\n\nExample:\n    []char: text\n    int: columns\n    return: @\n    run:\n        throws: copy(@byteText\\throws) copy(@split\\throws) copy(@count\\throws)\n        @: fields split(byteText(text), \",\")\n        return: (fields; length(fields) = columns; count(fields, @Empty\\test))\n",
+      "lmx": "Empty:\n    []char: text\n    return: int\n    test:\n        return: length(text) = 0\n\nExample:\n    []char: text\n    int: columns\n    return: @\n    run:\n        throws: copy(@byteText\\throws) copy(@split\\throws) copy(@count\\throws)\n        @: fields := split(byteText(text), \",\")\n        return: (fields; length(fields) = columns; count(fields, @Empty\\test))\n",
       "foreign": "use strict;\nuse warnings;\nsub example {\n    my ($text, $columns) = @_;\n    my @fields = length($text) ? split(/,/, $text, -1) : ('');\n    return [\\@fields, 0 + (@fields == $columns), scalar grep { $_ eq '' } @fields];\n}\n",
       "core_functions": [
         "split",
@@ -3065,16 +3065,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []char: text\n    int: columns\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws) copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []@: out []\n        int: empty 0\n        int: begin 0\n        int: i 0\n        while: 1\n            if: i = length(text) || text[i] = ','\n                if: i = begin\n                    empty += 1\n                []char: part []\n                sys\\resize(part, i - begin)\n                int: j 0\n                while: j < length(part)\n                    part[j] := text[begin + j]\n                    j += 1\n                FxSeqPush\\append(out, (part record))\n                if: i = length(text)\n                    return: (out; length(out) = columns; empty)\n                begin := i + 1\n            i += 1\n",
+          "code": "Example:\n    []char: text\n    int: columns\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws) copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []@: out := []\n        int: empty := 0\n        int: begin := 0\n        int: i := 0\n        while: 1\n            if: i = length(text) || text[i] = ','\n                if: i = begin\n                    empty += 1\n                []char: part := []\n                sys\\resize(part, i - begin)\n                int: j := 0\n                while: j < length(part)\n                    part[j] := text[begin + j]\n                    j += 1\n                FxSeqPush\\append(out, (part record))\n                if: i = length(text)\n                    return: (out; length(out) = columns; empty)\n                begin := i + 1\n            i += 1\n",
           "source_file": "source/lmx/procedural/P14.lm3",
           "contract_id": "P14",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 405,
-            "characters_with_whitespace": 785,
+            "characters": 417,
+            "characters_with_whitespace": 803,
             "nonblank_lines": 25,
-            "utf8_bytes": 785,
-            "sha256": "2356266dc7de62b3def9e1c80287e7cb174da6879139213a92609a53034507e5"
+            "utf8_bytes": 803,
+            "sha256": "f6d5e4b4257e32f0ce1243d975e5129821c2ecff887494ab29578f389a4bc409"
           },
           "core_functions": [
             "copy",
@@ -3087,16 +3087,16 @@
           "metrics_status": "current"
         },
         "functional": {
-          "code": "Empty:\n    []char: text\n    return: int\n    test:\n        return: length(text) = 0\n\nExample:\n    []char: text\n    int: columns\n    return: @\n    run:\n        throws: copy(@byteText\\throws) copy(@split\\throws) copy(@count\\throws)\n        @: fields split(byteText(text), \",\")\n        return: (fields; length(fields) = columns; count(fields, @Empty\\test))\n",
+          "code": "Empty:\n    []char: text\n    return: int\n    test:\n        return: length(text) = 0\n\nExample:\n    []char: text\n    int: columns\n    return: @\n    run:\n        throws: copy(@byteText\\throws) copy(@split\\throws) copy(@count\\throws)\n        @: fields := split(byteText(text), \",\")\n        return: (fields; length(fields) = columns; count(fields, @Empty\\test))\n",
           "source_file": "source/lmx/P14.lm3",
           "contract_id": "P14",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 259,
-            "characters_with_whitespace": 353,
+            "characters": 261,
+            "characters_with_whitespace": 356,
             "nonblank_lines": 13,
-            "utf8_bytes": 353,
-            "sha256": "cedc055e91fdedf47a6db8b1ca746bbe1c7cf417d7fab85d780b4c99d1aa19fa"
+            "utf8_bytes": 356,
+            "sha256": "0c6cb91aa68e495f2fa1485e97bc006639ecfaf46e2c0fde1e16ad4aeed9b9a7"
           },
           "core_functions": [
             "split",
@@ -3217,7 +3217,7 @@
           ]
         }
       ],
-      "lmx": "Identifier:\n    []char: text\n    return: int\n    test:\n        throws: copy(@byteText\\throws) copy(@atLeast\\throws) copy(@RxThenOperand\\then\\throws) copy(@matches\\throws)\n        return: matches(byteText(text), then(patterns := (asciiLetter (asciiWord atLeast 0))))\n\nExample:\n    @: items\n    return: @\n    run:\n        throws: copy(@filter\\throws)\n        @: accepted filter(items, @Identifier\\test)\n        return: (accepted; length(items) - length(accepted))\n",
+      "lmx": "Identifier:\n    []char: text\n    return: int\n    test:\n        throws: copy(@byteText\\throws) copy(@atLeast\\throws) copy(@RxThenOperand\\then\\throws) copy(@matches\\throws)\n        return: matches(byteText(text), then(patterns := (asciiLetter (asciiWord atLeast 0))))\n\nExample:\n    @: items\n    return: @\n    run:\n        throws: copy(@filter\\throws)\n        @: accepted := filter(items, @Identifier\\test)\n        return: (accepted; length(items) - length(accepted))\n",
       "foreign": "use strict;\nuse warnings;\nsub example {\n    my ($items) = @_;\n    my @accepted = grep { /\\A[A-Za-z][A-Za-z0-9_]*\\z/ } @$items;\n    return [\\@accepted, scalar(@$items) - scalar(@accepted)];\n}\n",
       "core_functions": [
         "matches",
@@ -3334,16 +3334,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Ascii:\n    char: value\n    return: int\n    letter:\n        return: (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z')\n\nIdentifier:\n    []char: text\n    return: int\n    test:\n        if: length(text) = 0 || Ascii\\letter(text[0]) = 0\n            return: 0\n        int: i 1\n        while: i < length(text)\n            char: value text[i]\n            if: Ascii\\letter(value) = 0 && (value < '0' || value > '9') && value != '_'\n                return: 0\n            i += 1\n        return: 1\n\nExample:\n    @: items\n    return: @\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxSeqPush\\append\\throws)\n        @: info FxSeqInfo\\get(items)\n        @: out FxSeqAllocate\\make(info\\arrayType 0)\n        int: i 0\n        while: i < length(items)\n            @: value FxSeqRead\\read(items i)\n            if: Identifier\\test(\\value) != 0\n                FxSeqPush\\append(out value)\n            i += 1\n        return: (out; length(items) - length(out))\n",
+          "code": "Ascii:\n    char: value\n    return: int\n    letter:\n        return: (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z')\n\nIdentifier:\n    []char: text\n    return: int\n    test:\n        if: length(text) = 0 || Ascii\\letter(text[0]) = 0\n            return: 0\n        int: i := 1\n        while: i < length(text)\n            char: value := text[i]\n            if: Ascii\\letter(value) = 0 && (value < '0' || value > '9') && value != '_'\n                return: 0\n            i += 1\n        return: 1\n\nExample:\n    @: items\n    return: @\n    run:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@FxSeqAllocate\\make\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxSeqPush\\append\\throws)\n        @: info := FxSeqInfo\\get(items)\n        @: out := FxSeqAllocate\\make(info\\arrayType 0)\n        int: i := 0\n        while: i < length(items)\n            @: value := FxSeqRead\\read(items i)\n            if: Identifier\\test(\\value) != 0\n                FxSeqPush\\append(out value)\n            i += 1\n        return: (out; length(items) - length(out))\n",
           "source_file": "source/lmx/procedural/P15.lm3",
           "contract_id": "P15",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 670,
-            "characters_with_whitespace": 1026,
+            "characters": 682,
+            "characters_with_whitespace": 1044,
             "nonblank_lines": 32,
-            "utf8_bytes": 1026,
-            "sha256": "0be88da0c39bfc1d27c1ab64f0b04ead5cbd6e0866f13d8cb714ffdd704358d9"
+            "utf8_bytes": 1044,
+            "sha256": "de3b56212fc97b6a6786afcf5b51522756ce6a0161f6a1aeb2bbe26dd52cb291"
           },
           "core_functions": [],
           "low_level_operations": [],
@@ -3356,16 +3356,16 @@
           "entry_source_file": "source/lmx/procedural/P15.lm3"
         },
         "functional": {
-          "code": "Identifier:\n    []char: text\n    return: int\n    test:\n        throws: copy(@byteText\\throws) copy(@atLeast\\throws) copy(@RxThenOperand\\then\\throws) copy(@matches\\throws)\n        return: matches(byteText(text), then(patterns := (asciiLetter (asciiWord atLeast 0))))\n\nExample:\n    @: items\n    return: @\n    run:\n        throws: copy(@filter\\throws)\n        @: accepted filter(items, @Identifier\\test)\n        return: (accepted; length(items) - length(accepted))\n",
+          "code": "Identifier:\n    []char: text\n    return: int\n    test:\n        throws: copy(@byteText\\throws) copy(@atLeast\\throws) copy(@RxThenOperand\\then\\throws) copy(@matches\\throws)\n        return: matches(byteText(text), then(patterns := (asciiLetter (asciiWord atLeast 0))))\n\nExample:\n    @: items\n    return: @\n    run:\n        throws: copy(@filter\\throws)\n        @: accepted := filter(items, @Identifier\\test)\n        return: (accepted; length(items) - length(accepted))\n",
           "source_file": "source/lmx/P15.lm3",
           "contract_id": "P15",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 361,
-            "characters_with_whitespace": 462,
+            "characters": 363,
+            "characters_with_whitespace": 465,
             "nonblank_lines": 13,
-            "utf8_bytes": 462,
-            "sha256": "cbeecfcf7bd482ebc5cc8710a4d47abc9de2e0978d615d384b331a80ec588040"
+            "utf8_bytes": 465,
+            "sha256": "433c36b17b489ac5258b76e1c06f35db069eba6ec98b1212155e9d17f04817cd"
           },
           "core_functions": [
             "matches",
@@ -3441,7 +3441,7 @@
           ]
         }
       ],
-      "lmx": "Example:\n    []char: text\n    return: @\n    run:\n        throws: copy(@byteText\\throws) copy(@atLeast\\throws) copy(@capture\\throws) copy(@RxThenOperand\\then\\throws) copy(@wholeMatch\\throws) copy(@captureValue\\throws)\n        @: parsed wholeMatch(byteText(text), then(patterns := (capture(\"key\", (asciiLetter atLeast 1)) \"=\" capture(\"value\", (asciiDigit atLeast 1)))))\n        if: parsed\\present = 0\n            return: (0; \"\"; \"\")\n        @: key captureValue(parsed\\value \"key\")\n        @: value captureValue(parsed\\value \"value\")\n        return: (1; \\key\\value; \\value\\value)\n",
+      "lmx": "Example:\n    []char: text\n    return: @\n    run:\n        throws: copy(@byteText\\throws) copy(@atLeast\\throws) copy(@capture\\throws) copy(@RxThenOperand\\then\\throws) copy(@wholeMatch\\throws) copy(@captureValue\\throws)\n        @: parsed := wholeMatch(byteText(text), then(patterns := (capture(\"key\", (asciiLetter atLeast 1)) \"=\" capture(\"value\", (asciiDigit atLeast 1)))))\n        if: parsed\\present = 0\n            return: (0; \"\"; \"\")\n        @: key := captureValue(parsed\\@\\value \"key\")\n        @: value := captureValue(parsed\\@\\value \"value\")\n        return: (1; \\key\\value; \\value\\value)\n",
       "foreign": "use strict;\nuse warnings;\nsub example {\n    my ($text) = @_;\n    return [0, '', ''] unless $text =~ /\\A(?<key>[A-Za-z]+)=(?<value>[0-9]+)\\z/;\n    return [1, $+{key}, $+{value}];\n}\n",
       "core_functions": [
         "wholeMatch",
@@ -3571,16 +3571,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Ascii:\n    char: value\n    return: int\n    letter:\n        return: (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z')\n\nExample:\n    []char: text\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws)\n        int: at 0\n        while: at < length(text) && Ascii\\letter(text[at]) != 0\n            at += 1\n        if: at = 0 || at = length(text) || text[at] != '='\n            return: (0; \"\"; \"\")\n        int: begin at + 1\n        if: begin = length(text)\n            return: (0; \"\"; \"\")\n        []char: key []\n        []char: value []\n        sys\\resize(key at)\n        sys\\resize(value, length(text) - begin)\n        int: i 0\n        while: i < at\n            key[i] := text[i]\n            i += 1\n        i := begin\n        while: i < length(text)\n            if: text[i] < '0' || text[i] > '9'\n                return: (0; \"\"; \"\")\n            value[i - begin] := text[i]\n            i += 1\n        return: (1; key; value)\n",
+          "code": "Ascii:\n    char: value\n    return: int\n    letter:\n        return: (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z')\n\nExample:\n    []char: text\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws)\n        int: at := 0\n        while: at < length(text) && Ascii\\letter(text[at]) != 0\n            at += 1\n        if: at = 0 || at = length(text) || text[at] != '='\n            return: (0; \"\"; \"\")\n        int: begin := at + 1\n        if: begin = length(text)\n            return: (0; \"\"; \"\")\n        []char: key := []\n        []char: value := []\n        sys\\resize(key at)\n        sys\\resize(value, length(text) - begin)\n        int: i := 0\n        while: i < at\n            key[i] := text[i]\n            i += 1\n        i := begin\n        while: i < length(text)\n            if: text[i] < '0' || text[i] > '9'\n                return: (0; \"\"; \"\")\n            value[i - begin] := text[i]\n            i += 1\n        return: (1; key; value)\n",
           "source_file": "source/lmx/procedural/P16.lm3",
           "contract_id": "P16",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 549,
-            "characters_with_whitespace": 943,
+            "characters": 559,
+            "characters_with_whitespace": 958,
             "nonblank_lines": 33,
-            "utf8_bytes": 943,
-            "sha256": "d9c02c50347a1c30c90de8c13f2056e7bff9cddb0dae8f04b39095c906b1411c"
+            "utf8_bytes": 958,
+            "sha256": "b784c8b5b67de150c45bd445553b2577a4ebecd3212d2bc4ce49b8a5c5a0ba7b"
           },
           "core_functions": [
             "copy"
@@ -3596,16 +3596,16 @@
           "entry_source_file": "source/lmx/procedural/P16.lm3"
         },
         "functional": {
-          "code": "Example:\n    []char: text\n    return: @\n    run:\n        throws: copy(@byteText\\throws) copy(@atLeast\\throws) copy(@capture\\throws) copy(@RxThenOperand\\then\\throws) copy(@wholeMatch\\throws) copy(@captureValue\\throws)\n        @: parsed wholeMatch(byteText(text), then(patterns := (capture(\"key\", (asciiLetter atLeast 1)) \"=\" capture(\"value\", (asciiDigit atLeast 1)))))\n        if: parsed\\present = 0\n            return: (0; \"\"; \"\")\n        @: key captureValue(parsed\\value \"key\")\n        @: value captureValue(parsed\\value \"value\")\n        return: (1; \\key\\value; \\value\\value)\n",
+          "code": "Example:\n    []char: text\n    return: @\n    run:\n        throws: copy(@byteText\\throws) copy(@atLeast\\throws) copy(@capture\\throws) copy(@RxThenOperand\\then\\throws) copy(@wholeMatch\\throws) copy(@captureValue\\throws)\n        @: parsed := wholeMatch(byteText(text), then(patterns := (capture(\"key\", (asciiLetter atLeast 1)) \"=\" capture(\"value\", (asciiDigit atLeast 1)))))\n        if: parsed\\present = 0\n            return: (0; \"\"; \"\")\n        @: key := captureValue(parsed\\@\\value \"key\")\n        @: value := captureValue(parsed\\@\\value \"value\")\n        return: (1; \\key\\value; \\value\\value)\n",
           "source_file": "source/lmx/P16.lm3",
           "contract_id": "P16",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 458,
-            "characters_with_whitespace": 577,
+            "characters": 468,
+            "characters_with_whitespace": 590,
             "nonblank_lines": 11,
-            "utf8_bytes": 577,
-            "sha256": "053dfb2019fe30d3514d2f070bd34b1db3d1c1a089159e7ebcec935bf19b96f0"
+            "utf8_bytes": 590,
+            "sha256": "713b7fabf0531ef5a2f0f749d45ea5227873e156ce378f6e82379a95fc2f5567"
           },
           "core_functions": [
             "wholeMatch",
@@ -3701,7 +3701,7 @@
           ]
         }
       ],
-      "lmx": "LongWord:\n    int: minimum\n    []char: word\n    return: int\n    test:\n        return: length(word) >= minimum\n\nExample:\n    []char: text\n    int: minimum\n    return: @\n    run:\n        throws: copy(@partial\\throws) copy(@byteText\\throws) copy(@atLeast\\throws) copy(@eachMatch\\throws) copy(@collect\\throws) copy(@map\\throws) copy(@matchedValue\\throws) copy(@filter\\throws)\n        @: words map(collect(eachMatch(byteText(text), (asciiLetter atLeast 1))), matchedValue)\n        @: selected filter(words, partial(@LongWord\\test, (minimum)))\n        return: (selected; length(words) - length(selected))\n",
+      "lmx": "LongWord:\n    int: minimum\n    []char: word\n    return: int\n    test:\n        return: length(word) >= minimum\n\nExample:\n    []char: text\n    int: minimum\n    return: @\n    run:\n        throws: copy(@partial\\throws) copy(@byteText\\throws) copy(@atLeast\\throws) copy(@eachMatch\\throws) copy(@collect\\throws) copy(@map\\throws) copy(@matchedValue\\throws) copy(@filter\\throws)\n        @: words := map(collect(eachMatch(byteText(text), (asciiLetter atLeast 1))), matchedValue)\n        @: selected := filter(words, partial(@LongWord\\test, (minimum)))\n        return: (selected; length(words) - length(selected))\n",
       "foreign": "use strict;\nuse warnings;\nsub example {\n    my ($text, $minimum) = @_;\n    my @words = $text =~ /[A-Za-z]+/g;\n    my @selected = grep { length($_) >= $minimum } @words;\n    return [\\@selected, scalar(@words) - scalar(@selected)];\n}\n",
       "core_functions": [
         "eachMatch",
@@ -3949,16 +3949,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Ascii:\n    char: value\n    return: int\n    letter:\n        return: (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z')\n\nExample:\n    []char: text\n    int: minimum\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws) copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []@: out []\n        int: skipped 0\n        int: i 0\n        while: i < length(text)\n            while: i < length(text) && Ascii\\letter(text[i]) = 0\n                i += 1\n            int: begin i\n            while: i < length(text) && Ascii\\letter(text[i]) != 0\n                i += 1\n            if: i > begin && i - begin < minimum\n                skipped += 1\n            if: i > begin && i - begin >= minimum\n                []char: word []\n                sys\\resize(word, i - begin)\n                int: j 0\n                while: j < length(word)\n                    word[j] := text[begin + j]\n                    j += 1\n                FxSeqPush\\append(out, (word record))\n        ---\n        return: (out; skipped)\n",
+          "code": "Ascii:\n    char: value\n    return: int\n    letter:\n        return: (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z')\n\nExample:\n    []char: text\n    int: minimum\n    return: @\n    run:\n        throws: copy(@sys\\resize\\throws) copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []@: out := []\n        int: skipped := 0\n        int: i := 0\n        while: i < length(text)\n            while: i < length(text) && Ascii\\letter(text[i]) = 0\n                i += 1\n            int: begin := i\n            while: i < length(text) && Ascii\\letter(text[i]) != 0\n                i += 1\n            if: i > begin && i - begin < minimum\n                skipped += 1\n            if: i > begin && i - begin >= minimum\n                []char: word := []\n                sys\\resize(word, i - begin)\n                int: j := 0\n                while: j < length(word)\n                    word[j] := text[begin + j]\n                    j += 1\n                FxSeqPush\\append(out, (word record))\n        ---\n        return: (out; skipped)\n",
           "source_file": "source/lmx/procedural/P17.lm3",
           "contract_id": "P17",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 580,
-            "characters_with_whitespace": 1025,
+            "characters": 592,
+            "characters_with_whitespace": 1043,
             "nonblank_lines": 32,
-            "utf8_bytes": 1025,
-            "sha256": "804fc83b8282777827d5759cae5569d6998dd80999d5674befc3d6d73796ac86"
+            "utf8_bytes": 1043,
+            "sha256": "e057d359a3b542b23562cd71b4b375b7b1900b7045a96a449bb48a33a4837e49"
           },
           "core_functions": [
             "copy",
@@ -3977,16 +3977,16 @@
           "entry_source_file": "source/lmx/procedural/P17.lm3"
         },
         "functional": {
-          "code": "LongWord:\n    int: minimum\n    []char: word\n    return: int\n    test:\n        return: length(word) >= minimum\n\nExample:\n    []char: text\n    int: minimum\n    return: @\n    run:\n        throws: copy(@partial\\throws) copy(@byteText\\throws) copy(@atLeast\\throws) copy(@eachMatch\\throws) copy(@collect\\throws) copy(@map\\throws) copy(@matchedValue\\throws) copy(@filter\\throws)\n        @: words map(collect(eachMatch(byteText(text), (asciiLetter atLeast 1))), matchedValue)\n        @: selected filter(words, partial(@LongWord\\test, (minimum)))\n        return: (selected; length(words) - length(selected))\n",
+          "code": "LongWord:\n    int: minimum\n    []char: word\n    return: int\n    test:\n        return: length(word) >= minimum\n\nExample:\n    []char: text\n    int: minimum\n    return: @\n    run:\n        throws: copy(@partial\\throws) copy(@byteText\\throws) copy(@atLeast\\throws) copy(@eachMatch\\throws) copy(@collect\\throws) copy(@map\\throws) copy(@matchedValue\\throws) copy(@filter\\throws)\n        @: words := map(collect(eachMatch(byteText(text), (asciiLetter atLeast 1))), matchedValue)\n        @: selected := filter(words, partial(@LongWord\\test, (minimum)))\n        return: (selected; length(words) - length(selected))\n",
           "source_file": "source/lmx/P17.lm3",
           "contract_id": "P17",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 480,
-            "characters_with_whitespace": 599,
+            "characters": 484,
+            "characters_with_whitespace": 605,
             "nonblank_lines": 15,
-            "utf8_bytes": 599,
-            "sha256": "06d7ff3d7f0a5b8b2c3d96f138207faa4d3ba383909b236e6ff64ef673827748"
+            "utf8_bytes": 605,
+            "sha256": "8df05adb464fa2ae4dd4dc8affe00560caf57391b57fee3b150af45357b3d551"
           },
           "core_functions": [
             "eachMatch",
@@ -4082,7 +4082,7 @@
           ]
         }
       ],
-      "lmx": "ReplacementState:\n    []char: replacement \"\"\n    int: changed 0\n\nCountedReplacement:\n    @: state\n    @Match: matched\n    return: []char\n    make:\n        state\\changed += 1\n        return: state\\replacement\n\nExample:\n    []char: text\n    []char: needle\n    []char: replacement\n    return: @\n    run:\n        throws: copy(@byteText\\throws) copy(@replace\\throws) copy(@partial\\throws)\n        @: state ([]char: replacement \"\"; int: changed 0)\n        sys\\resize(state\\replacement, length(replacement))\n        state\\replacement := replacement\n        []char: out replace(byteText(text), needle, partial(@CountedReplacement\\make, (state)))\n        return: (out; state\\changed)\n",
+      "lmx": "ReplacementState:\n    []char: replacement := \"\"\n    int: changed := 0\n\nCountedReplacement:\n    @: state\n    @Match: matched\n    return: []char\n    make:\n        state\\int\\changed += 1\n        return: state\\[]char\\replacement\n\nExample:\n    []char: text\n    []char: needle\n    []char: replacement\n    return: @\n    run:\n        throws: copy(@byteText\\throws) copy(@replace\\throws) copy(@partial\\throws)\n        @: state := ([]char: replacement := \"\"; int: changed := 0)\n        sys\\resize(state\\[]char\\replacement, length(replacement))\n        state\\[]char\\replacement := replacement\n        []char: out := replace(byteText(text), needle, partial(@CountedReplacement\\make, (state)))\n        return: (out; state\\int\\changed)\n",
       "foreign": "use strict;\nuse warnings;\nsub example {\n    my ($text, $needle, $replacement) = @_;\n    my $out = $text;\n    my $changed = $out =~ s/(?:\\Q$needle\\E)/$replacement/g;\n    return [$out, 0 + $changed];\n}\n",
       "core_functions": [
         "replace",
@@ -4242,16 +4242,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []char: text\n    []char: needle\n    []char: replacement\n    return: @\n    run:\n        throws: copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []char: out []\n        int: changed 0\n        int: i 0\n        while: 1\n            int: same length(needle) <= length(text) - i\n            int: j 0\n            while: same != 0 && j < length(needle)\n                if: text[i + j] != needle[j]\n                    same := 0\n                j += 1\n            if: same != 0\n                changed += 1\n                j := 0\n                while: j < length(replacement)\n                    FxSeqPush\\append(out, (replacement[j] record))\n                    j += 1\n                if: length(needle) != 0\n                    i += length(needle)\n                    continue\n            ---\n            if: i = length(text)\n                return: (out; changed)\n            FxSeqPush\\append(out, (text[i] record))\n            i += 1\n",
+          "code": "Example:\n    []char: text\n    []char: needle\n    []char: replacement\n    return: @\n    run:\n        throws: copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []char: out := []\n        int: changed := 0\n        int: i := 0\n        while: 1\n            int: same := length(needle) <= length(text) - i\n            int: j := 0\n            while: same != 0 && j < length(needle)\n                if: text[i + j] != needle[j]\n                    same := 0\n                j += 1\n            if: same != 0\n                changed += 1\n                j := 0\n                while: j < length(replacement)\n                    FxSeqPush\\append(out, (replacement[j] record))\n                    j += 1\n                if: length(needle) != 0\n                    i += length(needle)\n                    continue\n            ---\n            if: i = length(text)\n                return: (out; changed)\n            FxSeqPush\\append(out, (text[i] record))\n            i += 1\n",
           "source_file": "source/lmx/procedural/P18.lm3",
           "contract_id": "P18",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 490,
-            "characters_with_whitespace": 954,
+            "characters": 500,
+            "characters_with_whitespace": 969,
             "nonblank_lines": 31,
-            "utf8_bytes": 954,
-            "sha256": "52b99647bc52baf656a8c2d843a9be64319bebc6183d85c0b3c1b55690592a67"
+            "utf8_bytes": 969,
+            "sha256": "ed643e806587681a7362b20af2d38d076e1ab56abc285b80c1eb89519233fdfb"
           },
           "core_functions": [
             "copy",
@@ -4263,16 +4263,16 @@
           "metrics_status": "current"
         },
         "functional": {
-          "code": "ReplacementState:\n    []char: replacement \"\"\n    int: changed 0\n\nCountedReplacement:\n    @: state\n    @Match: matched\n    return: []char\n    make:\n        state\\changed += 1\n        return: state\\replacement\n\nExample:\n    []char: text\n    []char: needle\n    []char: replacement\n    return: @\n    run:\n        throws: copy(@byteText\\throws) copy(@replace\\throws) copy(@partial\\throws)\n        @: state ([]char: replacement \"\"; int: changed 0)\n        sys\\resize(state\\replacement, length(replacement))\n        state\\replacement := replacement\n        []char: out replace(byteText(text), needle, partial(@CountedReplacement\\make, (state)))\n        return: (out; state\\changed)\n",
+          "code": "ReplacementState:\n    []char: replacement := \"\"\n    int: changed := 0\n\nCountedReplacement:\n    @: state\n    @Match: matched\n    return: []char\n    make:\n        state\\int\\changed += 1\n        return: state\\[]char\\replacement\n\nExample:\n    []char: text\n    []char: needle\n    []char: replacement\n    return: @\n    run:\n        throws: copy(@byteText\\throws) copy(@replace\\throws) copy(@partial\\throws)\n        @: state := ([]char: replacement := \"\"; int: changed := 0)\n        sys\\resize(state\\[]char\\replacement, length(replacement))\n        state\\[]char\\replacement := replacement\n        []char: out := replace(byteText(text), needle, partial(@CountedReplacement\\make, (state)))\n        return: (out; state\\int\\changed)\n",
           "source_file": "source/lmx/P18.lm3",
           "contract_id": "P18",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 509,
-            "characters_with_whitespace": 675,
+            "characters": 550,
+            "characters_with_whitespace": 722,
             "nonblank_lines": 22,
-            "utf8_bytes": 675,
-            "sha256": "eede7acc23e4b77718ea46b4565fb545781f5b9d9d71c0296eb18a93d61e666d"
+            "utf8_bytes": 722,
+            "sha256": "feee8c75b0c459194e3d1ea9ad7a8ce3e465270580703f1da7e1e2e1c4163fa2"
           },
           "core_functions": [
             "replace"
@@ -4448,16 +4448,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Mask:\n    @[]char: target\n    int: begin\n    int: end\n    apply:\n        int: i begin\n        while: i < end\n            target[i] := '*'\n            i += 1\n\n\nExample:\n    []char: text\n    return: []char\n    run:\n        throws: copy(@sys\\resize\\throws)\n        []char: out []\n        sys\\resize(out, length(text))\n        int: i 0\n        while: i < length(text)\n            out[i] := text[i]\n            i += 1\n        i := 0\n        while: i < length(text)\n            if: text[i] >= '0' && text[i] <= '9'\n                int: begin i\n                while: i < length(text) && text[i] >= '0' && text[i] <= '9'\n                    i += 1\n                Mask\\apply(out begin i)\n            else:\n                i += 1\n        ---\n        return: out\n",
+          "code": "Mask:\n    @[]char: target\n    int: begin\n    int: end\n    apply:\n        int: i := begin\n        while: i < end\n            target[i] := '*'\n            i += 1\n\n\nExample:\n    []char: text\n    return: []char\n    run:\n        throws: copy(@sys\\resize\\throws)\n        []char: out := []\n        sys\\resize(out, length(text))\n        int: i := 0\n        while: i < length(text)\n            out[i] := text[i]\n            i += 1\n        i := 0\n        while: i < length(text)\n            if: text[i] >= '0' && text[i] <= '9'\n                int: begin := i\n                while: i < length(text) && text[i] >= '0' && text[i] <= '9'\n                    i += 1\n                Mask\\apply(out begin i)\n            else:\n                i += 1\n        ---\n        return: out\n",
           "source_file": "source/lmx/procedural/P19.lm3",
           "contract_id": "P19",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 390,
-            "characters_with_whitespace": 754,
+            "characters": 398,
+            "characters_with_whitespace": 766,
             "nonblank_lines": 31,
-            "utf8_bytes": 754,
-            "sha256": "5214dc2c9ac20195272948def334a61994aab7c17ad9ac0d2945c2df26d8da07"
+            "utf8_bytes": 766,
+            "sha256": "f483536f90951993a5b60d04fa7e94dc7afb01d5566eee322836d66deafa4fcd"
           },
           "core_functions": [
             "copy"
@@ -4612,7 +4612,7 @@
           ]
         }
       ],
-      "lmx": "RepeatedWord:\n    []char: text\n    return: @FxMaybe\n    parse:\n        throws: copy(@byteText\\throws) copy(@atLeast\\throws) copy(@capture\\throws) copy(@sameAs\\throws) copy(@RxThenOperand\\then\\throws) copy(@wholeMatch\\throws) copy(@captureValue\\throws)\n        @: parsed wholeMatch(byteText(text), then(patterns := (capture(\"word\", (asciiLetter atLeast 1)) \" \" sameAs(\"word\"))))\n        if: parsed\\present = 0\n            return: none()\n        return: captureValue(parsed\\value \"word\")\n\nExample:\n    @: lines\n    return: @\n    run:\n        throws: copy(@filterMap\\throws)\n        @: repaired filterMap(lines, @RepeatedWord\\parse)\n        return: (repaired; length(lines) - length(repaired))\n",
+      "lmx": "RepeatedWord:\n    []char: text\n    return: @FxMaybe\n    parse:\n        throws: copy(@byteText\\throws) copy(@atLeast\\throws) copy(@capture\\throws) copy(@sameAs\\throws) copy(@RxThenOperand\\then\\throws) copy(@wholeMatch\\throws) copy(@captureValue\\throws)\n        @: parsed := wholeMatch(byteText(text), then(patterns := (capture(\"word\", (asciiLetter atLeast 1)) \" \" sameAs(\"word\"))))\n        if: parsed\\present = 0\n            return: none()\n        return: captureValue(parsed\\value \"word\")\n\nExample:\n    @: lines\n    return: @\n    run:\n        throws: copy(@filterMap\\throws)\n        @: repaired := filterMap(lines, @RepeatedWord\\parse)\n        return: (repaired; length(lines) - length(repaired))\n",
       "foreign": "use strict;\nuse warnings;\nsub example {\n    my ($lines) = @_;\n    my @repaired = map { /\\A([A-Za-z]+) \\1\\z/ ? ($1) : () } @$lines;\n    return [\\@repaired, scalar(@$lines) - scalar(@repaired)];\n}\n",
       "core_functions": [
         "wholeMatch",
@@ -4769,16 +4769,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Ascii:\n    char: value\n    return: int\n    letter:\n        return: (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z')\n\nWordPair:\n    []char: text\n    return: int\n    test:\n        int: at 0\n        while: at < length(text) && Ascii\\letter(text[at]) != 0\n            at += 1\n        if: at = 0 || at = length(text) || text[at] != ' ' || length(text) - at - 1 != at\n            return: 0\n        int: i 0\n        while: i < at\n            if: text[i] != text[at + 1 + i]\n                return: 0\n            i += 1\n        return: 1\n\nExample:\n    @: lines\n    return: @\n    run:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@sys\\resize\\throws) copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []@: out []\n        int: i 0\n        while: i < length(lines)\n            @: value FxSeqRead\\read(lines i)\n            []char: text \\value\n            if: WordPair\\test(text) != 0\n                []char: word []\n                sys\\resize(word, (length(text) - 1) / 2)\n                int: j 0\n                while: j < length(word)\n                    word[j] := text[j]\n                    j += 1\n                FxSeqPush\\append(out, (word record))\n            i += 1\n        return: (out; length(lines) - length(out))\n",
+          "code": "Ascii:\n    char: value\n    return: int\n    letter:\n        return: (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z')\n\nWordPair:\n    []char: text\n    return: int\n    test:\n        int: at := 0\n        while: at < length(text) && Ascii\\letter(text[at]) != 0\n            at += 1\n        if: at = 0 || at = length(text) || text[at] != ' ' || length(text) - at - 1 != at\n            return: 0\n        int: i := 0\n        while: i < at\n            if: text[i] != text[at + 1 + i]\n                return: 0\n            i += 1\n        return: 1\n\nExample:\n    @: lines\n    return: @\n    run:\n        throws: copy(@FxSeqRead\\read\\throws) copy(@sys\\resize\\throws) copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        []@: out := []\n        int: i := 0\n        while: i < length(lines)\n            @: value := FxSeqRead\\read(lines i)\n            []char: text := \\value\n            if: WordPair\\test(text) != 0\n                []char: word := []\n                sys\\resize(word, (length(text) - 1) / 2)\n                int: j := 0\n                while: j < length(word)\n                    word[j] := text[j]\n                    j += 1\n                FxSeqPush\\append(out, (word record))\n            i += 1\n        return: (out; length(lines) - length(out))\n",
           "source_file": "source/lmx/procedural/P20.lm3",
           "contract_id": "P20",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 727,
-            "characters_with_whitespace": 1245,
+            "characters": 743,
+            "characters_with_whitespace": 1269,
             "nonblank_lines": 40,
-            "utf8_bytes": 1245,
-            "sha256": "05780400cb4cc7342ea15103b2f5778b4eb5b254cc81eabedc785c121fd625a0"
+            "utf8_bytes": 1269,
+            "sha256": "bd0c368237247c109be89c83f8dc292b7777e92cbe631e37e008d2f63253cfe0"
           },
           "core_functions": [],
           "low_level_operations": [],
@@ -4791,16 +4791,16 @@
           "entry_source_file": "source/lmx/procedural/P20.lm3"
         },
         "functional": {
-          "code": "RepeatedWord:\n    []char: text\n    return: @FxMaybe\n    parse:\n        throws: copy(@byteText\\throws) copy(@atLeast\\throws) copy(@capture\\throws) copy(@sameAs\\throws) copy(@RxThenOperand\\then\\throws) copy(@wholeMatch\\throws) copy(@captureValue\\throws)\n        @: parsed wholeMatch(byteText(text), then(patterns := (capture(\"word\", (asciiLetter atLeast 1)) \" \" sameAs(\"word\"))))\n        if: parsed\\present = 0\n            return: none()\n        return: captureValue(parsed\\value \"word\")\n\nExample:\n    @: lines\n    return: @\n    run:\n        throws: copy(@filterMap\\throws)\n        @: repaired filterMap(lines, @RepeatedWord\\parse)\n        return: (repaired; length(lines) - length(repaired))\n",
+          "code": "RepeatedWord:\n    []char: text\n    return: @FxMaybe\n    parse:\n        throws: copy(@byteText\\throws) copy(@atLeast\\throws) copy(@capture\\throws) copy(@sameAs\\throws) copy(@RxThenOperand\\then\\throws) copy(@wholeMatch\\throws) copy(@captureValue\\throws)\n        @: parsed := wholeMatch(byteText(text), then(patterns := (capture(\"word\", (asciiLetter atLeast 1)) \" \" sameAs(\"word\"))))\n        if: parsed\\present = 0\n            return: none()\n        return: captureValue(parsed\\value \"word\")\n\nExample:\n    @: lines\n    return: @\n    run:\n        throws: copy(@filterMap\\throws)\n        @: repaired := filterMap(lines, @RepeatedWord\\parse)\n        return: (repaired; length(lines) - length(repaired))\n",
           "source_file": "source/lmx/P20.lm3",
           "contract_id": "P20",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 546,
-            "characters_with_whitespace": 691,
+            "characters": 550,
+            "characters_with_whitespace": 697,
             "nonblank_lines": 16,
-            "utf8_bytes": 691,
-            "sha256": "8408b6231effa644356c860b0a4adf1f9d8f2c13ad6b24e4c5426f621a5dc3d5"
+            "utf8_bytes": 697,
+            "sha256": "e31347ecb11882287fe1f94066134228d63818e64be31b5c480882315a9b7268"
           },
           "core_functions": [
             "wholeMatch",
@@ -4949,16 +4949,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    []char: text\n    return: []char\n    run:\n        throws: copy(@sys\\resize\\throws)\n        []char: from \"ACGT\"\n        []char: to \"TGCA\"\n        []char: out []\n        sys\\resize(out, length(text))\n        int: i 0\n        while: i < length(text)\n            char: value text[i]\n            int: j 0\n            while: j < length(from)\n                if: value = from[j]\n                    value := to[j]\n                    break\n                j += 1\n            out[length(text) - 1 - i] := value\n            i += 1\n        return: out\n",
+          "code": "Example:\n    []char: text\n    return: []char\n    run:\n        throws: copy(@sys\\resize\\throws)\n        []char: from := \"ACGT\"\n        []char: to := \"TGCA\"\n        []char: out := []\n        sys\\resize(out, length(text))\n        int: i := 0\n        while: i < length(text)\n            char: value := text[i]\n            int: j := 0\n            while: j < length(from)\n                if: value = from[j]\n                    value := to[j]\n                    break\n                j += 1\n            out[length(text) - 1 - i] := value\n            i += 1\n        return: out\n",
           "source_file": "source/lmx/procedural/P21.lm3",
           "contract_id": "P21",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 287,
-            "characters_with_whitespace": 554,
+            "characters": 299,
+            "characters_with_whitespace": 572,
             "nonblank_lines": 21,
-            "utf8_bytes": 554,
-            "sha256": "b32817ba57a00aa92a2bbfa7b513d8d8146994777b470e4796b453c4ef01af6b"
+            "utf8_bytes": 572,
+            "sha256": "dc94e95c5042b3af9bfc4a6817b1e503945a0ebce024ccc3d24e43e323b5d371"
           },
           "core_functions": [
             "copy"
@@ -5048,7 +5048,7 @@
           ]
         }
       ],
-      "lmx": "Counter:\n    int: value 0\n    Add:\n        int: delta\n        return: int\n        add:\n            @: owner parent(node)\n            owner\\value += delta\n            return: owner\\value\n\nExample:\n    int: initial\n    return: @\n    run:\n        @: first (merge(@Counter, (int: value initial)))\n        @: second (merge(@Counter, (int: value 100)))\n        return: (first\\Add\\add(1); first\\Add\\add(3); second\\Add\\add(2); first\\Add\\add(-2))\n",
+      "lmx": "Counter:\n    int: value := 0\n    Add:\n        int: delta\n        return: int\n        add:\n            @: owner := parent(node)\n            owner\\int\\value += delta\n            return: owner\\int\\value\n\nExample:\n    int: initial\n    return: @\n    run:\n        @: first := (merge(@Counter, (int: value := initial)))\n        @: second := (merge(@Counter, (int: value := 100)))\n        return: (first\\Add\\add(1); first\\Add\\add(3); second\\Add\\add(2); first\\Add\\add(-2))\n",
       "foreign": "use strict;\nuse warnings;\nsub make_counter {\n    my ($value) = @_;\n    return sub { $value += shift };\n}\nsub example {\n    my ($initial) = @_;\n    my $first = make_counter($initial);\n    my $second = make_counter(100);\n    return [$first->(1), $first->(3), $second->(2), $first->(-2)];\n}\n",
       "core_functions": [],
       "foreign_dependencies": [
@@ -5081,16 +5081,16 @@
       "core_sources": {},
       "lmx_variants": {
         "procedural": {
-          "code": "Counter:\n    int: value 0\n    Add:\n        int: delta\n        return: int\n        add:\n            @: owner parent(node)\n            owner\\value += delta\n            return: owner\\value\n\n\n\nExample:\n    int: initial\n    return: @\n    run:\n        throws: copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        @: first (merge(@Counter, (int: value initial)))\n        @: second (merge(@Counter, (int: value 100)))\n        []@: out []\n        int: value first\\Add\\add(1)\n        FxSeqPush\\append(out, (value record))\n        value := first\\Add\\add(3)\n        FxSeqPush\\append(out, (value record))\n        value := second\\Add\\add(2)\n        FxSeqPush\\append(out, (value record))\n        value := first\\Add\\add(-2)\n        FxSeqPush\\append(out, (value record))\n        return: out\n",
+          "code": "Counter:\n    int: value := 0\n    Add:\n        int: delta\n        return: int\n        add:\n            @: owner := parent(node)\n            owner\\int\\value += delta\n            return: owner\\int\\value\n\n\n\nExample:\n    int: initial\n    return: @\n    run:\n        throws: copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        @: first := (merge(@Counter, (int: value := initial)))\n        @: second := (merge(@Counter, (int: value := 100)))\n        []@: out := []\n        int: value := first\\Add\\add(1)\n        FxSeqPush\\append(out, (value record))\n        value := first\\Add\\add(3)\n        FxSeqPush\\append(out, (value record))\n        value := second\\Add\\add(2)\n        FxSeqPush\\append(out, (value record))\n        value := first\\Add\\add(-2)\n        FxSeqPush\\append(out, (value record))\n        return: out\n",
           "source_file": "source/lmx/procedural/P22.lm3",
           "contract_id": "P22",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 526,
-            "characters_with_whitespace": 781,
+            "characters": 550,
+            "characters_with_whitespace": 813,
             "nonblank_lines": 26,
-            "utf8_bytes": 781,
-            "sha256": "b1e444e997619fb9c15fb2e11fe24a97df9494da8972cb963f5657fe4ffb559e"
+            "utf8_bytes": 813,
+            "sha256": "23e200ca9ecbd9285218adc46799a41a84c1fcf626d431a33521c730372c3302"
           },
           "core_functions": [
             "copy",
@@ -5102,16 +5102,16 @@
           ]
         },
         "functional": {
-          "code": "Counter:\n    int: value 0\n    Add:\n        int: delta\n        return: int\n        add:\n            @: owner parent(node)\n            owner\\value += delta\n            return: owner\\value\n\nExample:\n    int: initial\n    return: @\n    run:\n        @: first (merge(@Counter, (int: value initial)))\n        @: second (merge(@Counter, (int: value 100)))\n        return: (first\\Add\\add(1); first\\Add\\add(3); second\\Add\\add(2); first\\Add\\add(-2))\n",
+          "code": "Counter:\n    int: value := 0\n    Add:\n        int: delta\n        return: int\n        add:\n            @: owner := parent(node)\n            owner\\int\\value += delta\n            return: owner\\int\\value\n\nExample:\n    int: initial\n    return: @\n    run:\n        @: first := (merge(@Counter, (int: value := initial)))\n        @: second := (merge(@Counter, (int: value := 100)))\n        return: (first\\Add\\add(1); first\\Add\\add(3); second\\Add\\add(2); first\\Add\\add(-2))\n",
           "source_file": "source/lmx/P22.lm3",
           "contract_id": "P22",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 292,
-            "characters_with_whitespace": 438,
+            "characters": 312,
+            "characters_with_whitespace": 464,
             "nonblank_lines": 16,
-            "utf8_bytes": 438,
-            "sha256": "c616b26b75d2874c53451550272504ff5f10070ca0e5c2718f80032b546f1b16"
+            "utf8_bytes": 464,
+            "sha256": "a6ab572fd5408d7d8522299b82324423a3ee5b0e6ac185944ecae24aa08aa363"
           },
           "core_functions": [],
           "low_level_operations": []
@@ -5167,7 +5167,7 @@
           ]
         }
       ],
-      "lmx": "Squares:\n    int: limit 0\n    Next:\n        return: int\n        next:\n            throws: Stop\n            @: owner parent(node)\n            int: i 0\n            while: i < owner\\limit\n                yield: i * i\n                i += 1\n            throw: Stop()\n\nExample:\n    int: limit\n    return: @\n    run:\n        throws: copy(@collect\\throws)\n        @: source (merge(@Squares, (int: limit limit)))\n        return: collect(source\\Next\\next)\n",
+      "lmx": "Squares:\n    int: limit := 0\n    Next:\n        return: int\n        next:\n            throws: Stop\n            @: owner := parent(node)\n            int: i := 0\n            while: i < owner\\int\\limit\n                yield: i * i\n                i += 1\n            throw: Stop()\n\nExample:\n    int: limit\n    return: @\n    run:\n        throws: copy(@collect\\throws)\n        @: source := (merge(@Squares, (int: limit := limit)))\n        return: collect(source\\Next\\next)\n",
       "foreign": "use strict;\nuse warnings;\nsub squares {\n    my ($limit) = @_;\n    my $i = 0;\n    return sub { return undef if $i >= $limit; my $n = $i++; return $n * $n };\n}\nsub example {\n    my ($limit) = @_;\n    my $next = squares($limit);\n    my @result;\n    while (defined(my $value = $next->())) {\n        push @result, $value;\n    }\n    return \\@result;\n}\n",
       "core_functions": [
         "collect"
@@ -5232,16 +5232,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Squares:\n    int: limit 0\n    Next:\n        return: int\n        next:\n            throws: Stop\n            @: owner parent(node)\n            int: i 0\n            while: i < owner\\limit\n                yield: i * i\n                i += 1\n            throw: Stop()\n\n\n\nExample:\n    int: limit\n    return: @\n    run:\n        throws: copy(@Squares\\Next\\next\\throws) copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        @: source (merge(@Squares, (int: limit limit)))\n        []@: out []\n        while: 1\n            int: value source\\Next\\next()\n            FxSeqPush\\append(out, (value record))\n        catch:\n            Stop:\n                return: out\n",
+          "code": "Squares:\n    int: limit := 0\n    Next:\n        return: int\n        next:\n            throws: Stop\n            @: owner := parent(node)\n            int: i := 0\n            while: i < owner\\int\\limit\n                yield: i * i\n                i += 1\n            throw: Stop()\n\n\n\nExample:\n    int: limit\n    return: @\n    run:\n        throws: copy(@Squares\\Next\\next\\throws) copy(@FxSeqPush\\append\\throws) copy(@record\\throws)\n        @: source := (merge(@Squares, (int: limit := limit)))\n        []@: out := []\n        while: 1\n            int: value := source\\Next\\next()\n            FxSeqPush\\append(out, (value record))\n        catch:\n            Stop:\n                return: out\n",
           "source_file": "source/lmx/procedural/P23.lm3",
           "contract_id": "P23",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 376,
-            "characters_with_whitespace": 659,
+            "characters": 394,
+            "characters_with_whitespace": 684,
             "nonblank_lines": 25,
-            "utf8_bytes": 659,
-            "sha256": "7a2295e6465b2e83c6c8f7f688d548fdd833f6afd12852965ce4cbb2bc0771fd"
+            "utf8_bytes": 684,
+            "sha256": "4cbfe91454184286845564c57c6b36b64b21174bf86c97a3124b660e01cd2975"
           },
           "core_functions": [
             "copy",
@@ -5253,16 +5253,16 @@
           ]
         },
         "functional": {
-          "code": "Squares:\n    int: limit 0\n    Next:\n        return: int\n        next:\n            throws: Stop\n            @: owner parent(node)\n            int: i 0\n            while: i < owner\\limit\n                yield: i * i\n                i += 1\n            throw: Stop()\n\nExample:\n    int: limit\n    return: @\n    run:\n        throws: copy(@collect\\throws)\n        @: source (merge(@Squares, (int: limit limit)))\n        return: collect(source\\Next\\next)\n",
+          "code": "Squares:\n    int: limit := 0\n    Next:\n        return: int\n        next:\n            throws: Stop\n            @: owner := parent(node)\n            int: i := 0\n            while: i < owner\\int\\limit\n                yield: i * i\n                i += 1\n            throw: Stop()\n\nExample:\n    int: limit\n    return: @\n    run:\n        throws: copy(@collect\\throws)\n        @: source := (merge(@Squares, (int: limit := limit)))\n        return: collect(source\\Next\\next)\n",
           "source_file": "source/lmx/P23.lm3",
           "contract_id": "P23",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 249,
-            "characters_with_whitespace": 447,
+            "characters": 263,
+            "characters_with_whitespace": 466,
             "nonblank_lines": 19,
-            "utf8_bytes": 447,
-            "sha256": "1002a49238b93d6b7e2ab755d70b5a68a19a904a96e0394057ececf35377f913"
+            "utf8_bytes": 466,
+            "sha256": "f041b568b570af8fbe5b3a834306880624f5e90821c5967652d23b7ca13502af"
           },
           "core_functions": [
             "collect"
@@ -5320,7 +5320,7 @@
           ]
         }
       ],
-      "lmx": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(2 1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(@bracket\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value \\bracket(@Trace\\Acquire\\open, @Trace\\Release\\close, @Trace\\Action\\use)\n        return: (value; Trace\\events)\n        catch:\n            @: failure\n            FxCallFailure:\n                return: (0; Trace\\events)\n",
+      "lmx": "Resource:\n    int: value := 42\n    int: width := 8\n\nTrace:\n    int: mode := 0\n    int: events := 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\int\\events := Trace\\int\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\int\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(2 1)\n        return: resource\\int\\value + resource\\int\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(@bracket\\throws)\n        Trace\\int\\mode := mode\n        Trace\\int\\events := 0\n        int: value := \\bracket(@Trace\\Acquire\\open, @Trace\\Release\\close, @Trace\\Action\\use)\n        return: (value; Trace\\int\\events)\n        catch:\n            @: failure\n            FxCallFailure:\n                return: (0; Trace\\int\\events)\n",
       "foreign": "use strict;\nuse warnings;\nuse feature 'defer';\nno warnings 'experimental::defer';\nsub example {\n    my ($mode) = @_;\n    my ($events, $value) = (0, 0);\n    eval {\n        $events = $events * 10 + 1;\n        die \"ResourceFailure\\n\" if $mode == 2;\n        my $resource = {value => 42, width => 8};\n        defer { $events = $events * 10 + 3 }\n        $events = $events * 10 + 2;\n        die \"ResourceFailure\\n\" if $mode == 1;\n        $value = $resource->{value} + $resource->{width};\n    };\n    return [$value, $events];\n}\n",
       "core_functions": [
         "bracket"
@@ -5392,16 +5392,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(2 1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\n\nUse:\n    return: int\n    run:\n        throws: copy(@Trace\\Acquire\\open\\throws) copy(@Trace\\Action\\use\\throws)\n        @: resource Trace\\Acquire\\open()\n        finally:\n            Trace\\Release\\close(resource)\n        return: Trace\\Action\\use(resource)\n\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(@Use\\run\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value Use\\run()\n        return: (value; Trace\\events)\n        catch:\n            ResourceFailure:\n                return: (0; Trace\\events)\n",
+          "code": "Resource:\n    int: value := 42\n    int: width := 8\n\nTrace:\n    int: mode := 0\n    int: events := 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\int\\events := Trace\\int\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\int\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(2 1)\n        return: resource\\int\\value + resource\\int\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\n\nUse:\n    return: int\n    run:\n        throws: copy(@Trace\\Acquire\\open\\throws) copy(@Trace\\Action\\use\\throws)\n        @: resource := Trace\\Acquire\\open()\n        finally:\n            Trace\\Release\\close(resource)\n        return: Trace\\Action\\use(resource)\n\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(@Use\\run\\throws)\n        Trace\\int\\mode := mode\n        Trace\\int\\events := 0\n        int: value := Use\\run()\n        return: (value; Trace\\int\\events)\n        catch:\n            ResourceFailure:\n                return: (0; Trace\\int\\events)\n",
           "source_file": "source/lmx/procedural/P24.lm3",
           "contract_id": "P24",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 801,
-            "characters_with_whitespace": 1321,
+            "characters": 849,
+            "characters_with_whitespace": 1375,
             "nonblank_lines": 54,
-            "utf8_bytes": 1321,
-            "sha256": "3ee9e71537f5731c5b1d9553802feba9751ace4d6407a6dac61048a2274e1c83"
+            "utf8_bytes": 1375,
+            "sha256": "e3f12316c8dd5c3f8dd3f3fdcb0efe4791ce4c7d2648f0bfd943c8acfbffbec5"
           },
           "core_functions": [
             "copy"
@@ -5409,16 +5409,16 @@
           "low_level_operations": []
         },
         "functional": {
-          "code": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(2 1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(@bracket\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value \\bracket(@Trace\\Acquire\\open, @Trace\\Release\\close, @Trace\\Action\\use)\n        return: (value; Trace\\events)\n        catch:\n            @: failure\n            FxCallFailure:\n                return: (0; Trace\\events)\n",
+          "code": "Resource:\n    int: value := 42\n    int: width := 8\n\nTrace:\n    int: mode := 0\n    int: events := 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\int\\events := Trace\\int\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\int\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(2 1)\n        return: resource\\int\\value + resource\\int\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(@bracket\\throws)\n        Trace\\int\\mode := mode\n        Trace\\int\\events := 0\n        int: value := \\bracket(@Trace\\Acquire\\open, @Trace\\Release\\close, @Trace\\Action\\use)\n        return: (value; Trace\\int\\events)\n        catch:\n            @: failure\n            FxCallFailure:\n                return: (0; Trace\\int\\events)\n",
           "source_file": "source/lmx/P24.lm3",
           "contract_id": "P24",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 680,
-            "characters_with_whitespace": 1147,
+            "characters": 726,
+            "characters_with_whitespace": 1198,
             "nonblank_lines": 47,
-            "utf8_bytes": 1147,
-            "sha256": "86420189b31766eb32d81659d296a7d88d4d2ec34da83a2d39983c96ac6fbe4c"
+            "utf8_bytes": 1198,
+            "sha256": "4d76a3063e679018ae5af1fa873c05d10a75b3eddd30d5fdfb247d6e4941379a"
           },
           "core_functions": [
             "bracket"
@@ -5455,7 +5455,7 @@
         "all",
         "bind"
       ],
-      "lmx": "FxMap:\n    @: items\n    @: transform\n    return: @\n    map:\n        throws: copy(@FxThrows\\traversal)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: result FxSeqAllocate\\make([]@, count)\n        if: count = 0\n            return: result\n        @: callback transform\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems i)\n            result[i] := FxApply\\apply(callback, FxOne\\make(item))\n            i += 1\n        return: result\n\nFxFilter:\n    @: items\n    @: accepts\n    return: @\n    filter:\n        throws: copy(@FxThrows\\traversal)\n        @: sourceItems items\n        @: info FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: result FxSeqAllocate\\make(info\\arrayType count)\n        int: used 0\n        if: count = 0\n            return: result\n        @: callback accepts\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems i)\n            @: flagRecord FxApply\\apply(callback, FxOne\\make(item))\n            # Keep filter's established ordinary int-result admission channel.\n            int: flag \\flagRecord\n            if: flag != 0\n                FxKernel\\arrayWrite(target := result, index := used, value := item)\n                used += 1\n            i += 1\n        sys\\resize(result used)\n        return: result\n\nFxFold:\n    @: items\n    @: seed\n    @: step\n    return: @\n    fold:\n        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: accumulator seed\n        if: count = 0\n            return: accumulator\n        @: callback step\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems i)\n            accumulator := FxApply\\apply(callback, FxTwo\\make(accumulator item))\n            i += 1\n        return: accumulator\n\nFxScan:\n    @: items\n    @: seed\n    @: step\n    return: @\n    scan:\n        throws: copy(@FxThrows\\traversal)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: result FxSeqAllocate\\make([]@, 0)\n        @: info FxSeqInfo\\get(result)\n        int: total FxSeqSize\\sum(count 1 info\\maxLength)\n        sys\\resize(result total)\n        @: accumulator seed\n        result[0] := accumulator\n        if: count = 0\n            return: result\n        @: callback step\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems i)\n            accumulator := FxApply\\apply(callback, FxTwo\\make(accumulator item))\n            result[i + 1] := accumulator\n            i += 1\n        return: result\n\nFxSeqAny:\n    @: items\n    @: accepts\n    return: int\n    any:\n        throws: copy(@FxThrows\\predicate)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        if: count = 0\n            return: 0\n        @: callback accepts\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems i)\n            @: value FxApply\\apply(callback, FxOne\\make(item))\n            if: FxSeqPredicate\\truth(value) != 0\n                return: 1\n            i += 1\n        return: 0\n\nFxSeqAll:\n    @: items\n    @: accepts\n    return: int\n    all:\n        throws: copy(@FxThrows\\predicate)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        if: count = 0\n            return: 1\n        @: callback accepts\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems i)\n            @: value FxApply\\apply(callback, FxOne\\make(item))\n            if: FxSeqPredicate\\truth(value) = 0\n                return: 0\n            i += 1\n        return: 1\n\nFxSeqBind:\n    @: items\n    @: next\n    return: @\n    bind:\n        throws: copy(@FxThrows\\traversal)\n        @: heldItems items\n        FxSeqInfo\\get(heldItems)\n        int: count length(heldItems)\n        @: out FxSeqAllocate\\make([]@, 0)\n        @: info FxSeqInfo\\get(out)\n        if: count = 0\n            return: out\n        @: heldNext next\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(heldItems i)\n            @: part FxApply\\apply(heldNext, FxOne\\make(item))\n            FxSeqInfo\\get(part)\n            int: before length(out)\n            int: added length(part)\n            int: after FxSeqSize\\sum(before added info\\maxLength)\n            sys\\resize(out after)\n            int: j 0\n            while: j < added\n                out[before + j] := FxSeqRead\\read(part j)\n                j += 1\n            i += 1\n        return: out\n",
+      "lmx": "FxMap:\n    @: items\n    @: transform\n    return: @\n    map:\n        throws: copy(@FxThrows\\traversal)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        @: result := FxSeqAllocate\\make([]@, count)\n        if: count = 0\n            return: result\n        @: callback := transform\n        int: i := 0\n        while: i < count\n            @: item := FxSeqRead\\read(sourceItems i)\n            result[i] := FxApply\\apply(callback, FxOne\\make(item))\n            i += 1\n        return: result\n\nFxFilter:\n    @: items\n    @: accepts\n    return: @\n    filter:\n        throws: copy(@FxThrows\\traversal)\n        @: sourceItems := items\n        @: info := FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        @: result := FxSeqAllocate\\make(info\\arrayType count)\n        int: used := 0\n        if: count = 0\n            return: result\n        @: callback := accepts\n        int: i := 0\n        while: i < count\n            @: item := FxSeqRead\\read(sourceItems i)\n            @: flagRecord := FxApply\\apply(callback, FxOne\\make(item))\n            # Keep filter's established ordinary int-result admission channel.\n            int: flag := \\flagRecord\n            if: flag != 0\n                FxKernel\\arrayWrite(target := result, index := used, value := item)\n                used += 1\n            i += 1\n        sys\\resize(result used)\n        return: result\n\nFxFold:\n    @: items\n    @: seed\n    @: step\n    return: @\n    fold:\n        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        @: accumulator := seed\n        if: count = 0\n            return: accumulator\n        @: callback := step\n        int: i := 0\n        while: i < count\n            @: item := FxSeqRead\\read(sourceItems i)\n            accumulator := FxApply\\apply(callback, FxTwo\\make(accumulator item))\n            i += 1\n        return: accumulator\n\nFxScan:\n    @: items\n    @: seed\n    @: step\n    return: @\n    scan:\n        throws: copy(@FxThrows\\traversal)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        @: result := FxSeqAllocate\\make([]@, 0)\n        @: info := FxSeqInfo\\get(result)\n        int: total := FxSeqSize\\sum(count 1 info\\maxLength)\n        sys\\resize(result total)\n        @: accumulator := seed\n        result[0] := accumulator\n        if: count = 0\n            return: result\n        @: callback := step\n        int: i := 0\n        while: i < count\n            @: item := FxSeqRead\\read(sourceItems i)\n            accumulator := FxApply\\apply(callback, FxTwo\\make(accumulator item))\n            result[i + 1] := accumulator\n            i += 1\n        return: result\n\nFxSeqAny:\n    @: items\n    @: accepts\n    return: int\n    any:\n        throws: copy(@FxThrows\\predicate)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        if: count = 0\n            return: 0\n        @: callback := accepts\n        int: i := 0\n        while: i < count\n            @: item := FxSeqRead\\read(sourceItems i)\n            @: value := FxApply\\apply(callback, FxOne\\make(item))\n            if: FxSeqPredicate\\truth(value) != 0\n                return: 1\n            i += 1\n        return: 0\n\nFxSeqAll:\n    @: items\n    @: accepts\n    return: int\n    all:\n        throws: copy(@FxThrows\\predicate)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        if: count = 0\n            return: 1\n        @: callback := accepts\n        int: i := 0\n        while: i < count\n            @: item := FxSeqRead\\read(sourceItems i)\n            @: value := FxApply\\apply(callback, FxOne\\make(item))\n            if: FxSeqPredicate\\truth(value) = 0\n                return: 0\n            i += 1\n        return: 1\n\nFxSeqBind:\n    @: items\n    @: next\n    return: @\n    bind:\n        throws: copy(@FxThrows\\traversal)\n        @: heldItems := items\n        FxSeqInfo\\get(heldItems)\n        int: count := length(heldItems)\n        @: out := FxSeqAllocate\\make([]@, 0)\n        @: info := FxSeqInfo\\get(out)\n        if: count = 0\n            return: out\n        @: heldNext := next\n        int: i := 0\n        while: i < count\n            @: item := FxSeqRead\\read(heldItems i)\n            @: part := FxApply\\apply(heldNext, FxOne\\make(item))\n            FxSeqInfo\\get(part)\n            int: before := length(out)\n            int: added := length(part)\n            int: after := FxSeqSize\\sum(before added info\\maxLength)\n            sys\\resize(out after)\n            int: j := 0\n            while: j < added\n                out[before + j] := FxSeqRead\\read(part j)\n                j += 1\n            i += 1\n        return: out\n",
       "lmx_extract": [
         {
           "file": "collections.lmx",
@@ -5547,7 +5547,7 @@
         "select",
         "splice"
       ],
-      "lmx": "FxSeqIndices:\n    @: source\n    @: indices\n    return: @\n    check:\n        throws: copy(@FxThrows\\sequence)\n        FxSeqInfo\\get(source)\n        FxSeqInfo\\get(indices)\n        int: total length(source)\n        int: count length(indices)\n        @: checked FxSeqAllocate\\make([]int, count)\n        int: i 0\n        while: i < count\n            @: value FxSeqRead\\read(indices i)\n            int: at \\value\n            if: at < 0 || at >= total\n                throw: ReceiverIndex()\n            checked[i] := at\n            i += 1\n        return: checked\n\nFxSeqSelection:\n    @: source\n    []int: positions\n    return: @\n    copySelected:\n        throws: copy(@FxThrows\\sequence)\n        @: info FxSeqInfo\\get(source)\n        int: count length(positions)\n        @: out FxSeqAllocate\\make(info\\arrayType count)\n        int: i 0\n        while: i < count\n            @: value FxSeqRead\\read(source, positions[i])\n            FxKernel\\arrayWrite(target := out, index := i, value := value)\n            i += 1\n        return: out\n\nFxSeqSelect:\n    @: source\n    @: indices\n    return: @\n    select:\n        throws: copy(@FxThrows\\sequence)\n        @: positions FxSeqIndices\\check(source indices)\n        return: FxSeqSelection\\copySelected(source positions)\n\nFxSeqSlice:\n    @: source\n    int: begin\n    int: end\n    return: @\n    slice:\n        throws: copy(@FxThrows\\sequence)\n        int: count FxSeqBounds\\count(source begin end)\n        @: info FxSeqInfo\\get(source)\n        @: out FxSeqAllocate\\make(info\\arrayType count)\n        int: i 0\n        while: i < count\n            @: value FxSeqRead\\read(source, begin + i)\n            FxKernel\\arrayWrite(target := out, index := i, value := value)\n            i += 1\n        return: out\n\nFxSeqReplaceRange:\n    @: target\n    int: begin\n    int: end\n    @: values\n    return: @\n    replaceRange:\n        throws: copy(@FxThrows\\mutation)\n        @: info FxSeqInfo\\get(target)\n        FxSeqInfo\\get(values)\n        int: removed FxSeqBounds\\count(target begin end)\n        int: oldSize length(target)\n        int: added length(values)\n        int: retained oldSize - removed\n        int: newSize FxSeqSize\\sum(retained added info\\maxLength)\n        @: stage FxSeqAllocate\\make(info\\arrayType added)\n        int: i 0\n        # This conservative overlap-safe path buffers only the inserted range.\n        # Dense preparation keeps dense T storage; []@ keeps direct references.\n        # No hidden user converter or initializer is called by arrayAdmit.\n        # Full ordinary admission belongs here, never in the commit loop.\n        while: i < added\n            @: sourceValue FxSeqRead\\read(values i)\n            @: ready FxSeqAdmit\\admit(target sourceValue)\n            FxKernel\\arrayWrite(target := stage, index := i, value := ready)\n            i += 1\n        # Equal-size replacement needs no capacity operation, including for a\n        # fixed Array. A size-changing fixed target rejects reserve before any\n        # target write. Dynamic reserve retains the same descriptor.\n        # Resource failure is ordinary; this is not a general transaction.\n        if: newSize != oldSize\n            sys\\reserve(target newSize)\n        if: newSize > oldSize\n            int: shift newSize - oldSize\n            sys\\resize(target newSize)\n            i := oldSize\n            # Move the tail backwards before inserting, like a typed memmove.\n            while: i > end\n                i -= 1\n                @: value FxSeqRead\\read(target i)\n                FxKernel\\arrayWrite(target := target, index := i + shift, value := value)\n        ---\n        else:\n            int: destination begin + added\n            i := end\n            # For shrink/equal length the forward order does not overwrite a\n            # source tail element that has not yet been read.\n            while: i < oldSize\n                @: value FxSeqRead\\read(target i)\n                FxKernel\\arrayWrite(target := target, index := destination, value := value)\n                destination += 1\n                i += 1\n            if: newSize < oldSize\n                sys\\resize(target newSize)\n        ---\n        i := 0\n        while: i < added\n            @: value FxSeqRead\\read(stage i)\n            FxKernel\\arrayWrite(target := target, index := begin + i, value := value)\n            i += 1\n        return: target\n\nFxSeqSplice:\n    @: target\n    int: begin\n    int: end\n    @: values\n    return: @\n    splice:\n        throws: copy(@FxThrows\\mutation)\n        # Snapshot the removed range before reserve, resize, or any target\n        # write. Slice preserves the complete physical element profile and\n        # copies outer slots only: referenced targets remain shared.\n        @: removed FxSeqSlice\\slice(target begin end)\n        # The common replacement path prepares all inserted values before\n        # commit, including values = target and other overlapping sources.\n        # Failure during preparation leaves target's contents unchanged.\n        FxSeqReplaceRange\\replaceRange(target begin end values)\n        return: removed\n",
+      "lmx": "FxSeqIndices:\n    @: source\n    @: indices\n    return: @\n    check:\n        throws: copy(@FxThrows\\sequence)\n        FxSeqInfo\\get(source)\n        FxSeqInfo\\get(indices)\n        int: total := length(source)\n        int: count := length(indices)\n        @: checked := FxSeqAllocate\\make([]int, count)\n        int: i := 0\n        while: i < count\n            @: value := FxSeqRead\\read(indices i)\n            int: at := \\value\n            if: at < 0 || at >= total\n                throw: ReceiverIndex()\n            checked[i] := at\n            i += 1\n        return: checked\n\nFxSeqSelection:\n    @: source\n    []int: positions\n    return: @\n    copySelected:\n        throws: copy(@FxThrows\\sequence)\n        @: info := FxSeqInfo\\get(source)\n        int: count := length(positions)\n        @: out := FxSeqAllocate\\make(info\\arrayType count)\n        int: i := 0\n        while: i < count\n            @: value := FxSeqRead\\read(source, positions[i])\n            FxKernel\\arrayWrite(target := out, index := i, value := value)\n            i += 1\n        return: out\n\nFxSeqSelect:\n    @: source\n    @: indices\n    return: @\n    select:\n        throws: copy(@FxThrows\\sequence)\n        @: positions := FxSeqIndices\\check(source indices)\n        return: FxSeqSelection\\copySelected(source positions)\n\nFxSeqSlice:\n    @: source\n    int: begin\n    int: end\n    return: @\n    slice:\n        throws: copy(@FxThrows\\sequence)\n        int: count := FxSeqBounds\\count(source begin end)\n        @: info := FxSeqInfo\\get(source)\n        @: out := FxSeqAllocate\\make(info\\arrayType count)\n        int: i := 0\n        while: i < count\n            @: value := FxSeqRead\\read(source, begin + i)\n            FxKernel\\arrayWrite(target := out, index := i, value := value)\n            i += 1\n        return: out\n\nFxSeqReplaceRange:\n    @: target\n    int: begin\n    int: end\n    @: values\n    return: @\n    replaceRange:\n        throws: copy(@FxThrows\\mutation)\n        @: info := FxSeqInfo\\get(target)\n        FxSeqInfo\\get(values)\n        int: removed := FxSeqBounds\\count(target begin end)\n        int: oldSize := length(target)\n        int: added := length(values)\n        int: retained := oldSize - removed\n        int: newSize := FxSeqSize\\sum(retained added info\\maxLength)\n        @: stage := FxSeqAllocate\\make(info\\arrayType added)\n        int: i := 0\n        # This conservative overlap-safe path buffers only the inserted range.\n        # Dense preparation keeps dense T storage; []@ keeps direct references.\n        # No hidden user converter or initializer is called by arrayAdmit.\n        # Full ordinary admission belongs here, never in the commit loop.\n        while: i < added\n            @: sourceValue := FxSeqRead\\read(values i)\n            @: ready := FxSeqAdmit\\admit(target sourceValue)\n            FxKernel\\arrayWrite(target := stage, index := i, value := ready)\n            i += 1\n        # Equal-size replacement needs no capacity operation, including for a\n        # fixed Array. A size-changing fixed target rejects reserve before any\n        # target write. Dynamic reserve retains the same descriptor.\n        # Resource failure is ordinary; this is not a general transaction.\n        if: newSize != oldSize\n            sys\\reserve(target newSize)\n        if: newSize > oldSize\n            int: shift := newSize - oldSize\n            sys\\resize(target newSize)\n            i := oldSize\n            # Move the tail backwards before inserting, like a typed memmove.\n            while: i > end\n                i -= 1\n                @: value := FxSeqRead\\read(target i)\n                FxKernel\\arrayWrite(target := target, index := i + shift, value := value)\n        ---\n        else:\n            int: destination := begin + added\n            i := end\n            # For shrink/equal length the forward order does not overwrite a\n            # source tail element that has not yet been read.\n            while: i < oldSize\n                @: value := FxSeqRead\\read(target i)\n                FxKernel\\arrayWrite(target := target, index := destination, value := value)\n                destination += 1\n                i += 1\n            if: newSize < oldSize\n                sys\\resize(target newSize)\n        ---\n        i := 0\n        while: i < added\n            @: value := FxSeqRead\\read(stage i)\n            FxKernel\\arrayWrite(target := target, index := begin + i, value := value)\n            i += 1\n        return: target\n\nFxSeqSplice:\n    @: target\n    int: begin\n    int: end\n    @: values\n    return: @\n    splice:\n        throws: copy(@FxThrows\\mutation)\n        # Snapshot the removed range before reserve, resize, or any target\n        # write. Slice preserves the complete physical element profile and\n        # copies outer slots only: referenced targets remain shared.\n        @: removed := FxSeqSlice\\slice(target begin end)\n        # The common replacement path prepares all inserted values before\n        # commit, including values = target and other overlapping sources.\n        # Failure during preparation leaves target's contents unchanged.\n        FxSeqReplaceRange\\replaceRange(target begin end values)\n        return: removed\n",
       "lmx_extract": [
         {
           "file": "sequences_selection.lmx",
@@ -5633,7 +5633,7 @@
         "sort",
         "unique"
       ],
-      "lmx": "FxSort:\n    @: items\n    @: compare\n    return: @\n    sort:\n        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize\n        @: info FxSeqInfo\\get(items)\n        int: count length(items)\n        @: current FxSeqSlice\\slice(items 0 count)\n        if: count < 2\n            return: current\n        @: heldCompare compare\n        @: scratch FxSeqAllocate\\make(info\\arrayType count)\n        int: width 1\n        while: width < count\n            int: start 0\n            while: start < count\n                int: middle count\n                if: width < count - start\n                    middle := start + width\n                int: end count\n                if: width < count - middle\n                    end := middle + width\n                int: left start\n                int: right middle\n                int: at start\n                while: at < end\n                    int: takeLeft 0\n                    if: right = end\n                        takeLeft := 1\n                    else:\n                        if: left < middle\n                            @: a FxSeqRead\\read(current left)\n                            @: b FxSeqRead\\read(current right)\n                            @: answer FxApply\\apply(heldCompare, FxTwo\\make(a b))\n                            int: order FxSeqInteger\\read(answer)\n                            takeLeft := order <= 0\n                    ---\n                    @: selected 0\n                    if: takeLeft != 0\n                        selected := FxSeqRead\\read(current left)\n                        left += 1\n                    else:\n                        selected := FxSeqRead\\read(current right)\n                        right += 1\n                    FxSeqStore\\write(scratch at selected)\n                    at += 1\n                start := end\n            @: previous current\n            current := scratch\n            scratch := previous\n            # Guard before doubling: count bounds the array length and bytes.\n            if: width > count - width\n                width := count\n            else:\n                width += width\n        ---\n        return: current\n\nFxUnique:\n    @: items\n    @: same 0\n    return: @\n    unique:\n        throws: copy(@FxThrows\\predicate) SequenceElement SequenceSize\n        @: heldItems items\n        @: info FxSeqInfo\\get(heldItems)\n        int: count length(heldItems)\n        @: result FxSeqAllocate\\make(info\\arrayType count)\n        @: heldSame 0\n        if: count > 1\n            heldSame := same\n        int: used 0\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(heldItems i)\n            int: duplicate 0\n            int: j 0\n            while: j < used\n                @: previous FxSeqRead\\read(result j)\n                if: FxValueSame\\test(previous item heldSame) != 0\n                    duplicate := 1\n                    break\n                j += 1\n            if: duplicate = 0\n                FxSeqStore\\write(result used item)\n                used += 1\n            i += 1\n        sys\\resize(result used)\n        return: result\n",
+      "lmx": "FxSort:\n    @: items\n    @: compare\n    return: @\n    sort:\n        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize\n        @: info := FxSeqInfo\\get(items)\n        int: count := length(items)\n        @: current := FxSeqSlice\\slice(items 0 count)\n        if: count < 2\n            return: current\n        @: heldCompare := compare\n        @: scratch := FxSeqAllocate\\make(info\\arrayType count)\n        int: width := 1\n        while: width < count\n            int: start := 0\n            while: start < count\n                int: middle := count\n                if: width < count - start\n                    middle := start + width\n                int: end := count\n                if: width < count - middle\n                    end := middle + width\n                int: left := start\n                int: right := middle\n                int: at := start\n                while: at < end\n                    int: takeLeft := 0\n                    if: right = end\n                        takeLeft := 1\n                    else:\n                        if: left < middle\n                            @: a := FxSeqRead\\read(current left)\n                            @: b := FxSeqRead\\read(current right)\n                            @: answer := FxApply\\apply(heldCompare, FxTwo\\make(a b))\n                            int: order := FxSeqInteger\\read(answer)\n                            takeLeft := order <= 0\n                    ---\n                    @: selected := 0\n                    if: takeLeft != 0\n                        selected := FxSeqRead\\read(current left)\n                        left += 1\n                    else:\n                        selected := FxSeqRead\\read(current right)\n                        right += 1\n                    FxSeqStore\\write(scratch at selected)\n                    at += 1\n                start := end\n            @: previous := current\n            current := scratch\n            scratch := previous\n            # Guard before doubling: count bounds the array length and bytes.\n            if: width > count - width\n                width := count\n            else:\n                width += width\n        ---\n        return: current\n\nFxUnique:\n    @: items\n    @: same := 0\n    return: @\n    unique:\n        throws: copy(@FxThrows\\predicate) SequenceElement SequenceSize\n        @: heldItems := items\n        @: info := FxSeqInfo\\get(heldItems)\n        int: count := length(heldItems)\n        @: result := FxSeqAllocate\\make(info\\arrayType count)\n        @: heldSame := 0\n        if: count > 1\n            heldSame := same\n        int: used := 0\n        int: i := 0\n        while: i < count\n            @: item := FxSeqRead\\read(heldItems i)\n            int: duplicate := 0\n            int: j := 0\n            while: j < used\n                @: previous := FxSeqRead\\read(result j)\n                if: FxValueSame\\test(previous item heldSame) != 0\n                    duplicate := 1\n                    break\n                j += 1\n            if: duplicate = 0\n                FxSeqStore\\write(result used item)\n                used += 1\n            i += 1\n        sys\\resize(result used)\n        return: result\n",
       "lmx_extract": [
         {
           "file": "corePerlExamples.lmx",
@@ -5694,7 +5694,7 @@
       "core_functions": [
         "groupBy"
       ],
-      "lmx": "FxGroup:\n    @: key 0\n    @: items 0\n\nFxGroupBy:\n    @: items\n    @: keyOf 0\n    @: sameKey 0\n    return: @\n    groupBy:\n        throws: copy(@FxThrows\\predicate) SequenceElement SequenceSize\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: result FxSeqAllocate\\make([]@, 0)\n        if: count = 0\n            return: result\n        @: projectKey keyOf\n        @: equalKey 0\n        if: count > 1\n            equalKey := sameKey\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems i)\n            @: key FxProjectValue\\get(item projectKey)\n            @: group 0\n            int: j 0\n            while: j < length(result)\n                @FxGroup: candidate result[j]\n                int: flag FxValueSame\\test(candidate\\key key equalKey)\n                if: flag != 0\n                    group := candidate\n                    break\n                j += 1\n            if: group = 0\n                @: freshGroup (@: key 0; @: items 0)\n                group := freshGroup\n                group\\key := key\n                group\\items := FxSeqAllocate\\make([]@, 0)\n                FxSeqPush\\append(result group)\n            FxSeqPush\\append(group\\items item)\n            i += 1\n        return: result\n",
+      "lmx": "FxGroup:\n    @: key := 0\n    @: items := 0\n\nFxGroupBy:\n    @: items\n    @: keyOf := 0\n    @: sameKey := 0\n    return: @\n    groupBy:\n        throws: copy(@FxThrows\\predicate) SequenceElement SequenceSize\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        @: result := FxSeqAllocate\\make([]@, 0)\n        if: count = 0\n            return: result\n        @: projectKey := keyOf\n        @: equalKey := 0\n        if: count > 1\n            equalKey := sameKey\n        int: i := 0\n        while: i < count\n            @: item := FxSeqRead\\read(sourceItems i)\n            @: key := FxProjectValue\\get(item projectKey)\n            @: group := 0\n            int: j := 0\n            while: j < length(result)\n                @FxGroup: candidate := result[j]\n                int: flag := FxValueSame\\test(candidate\\@\\key key equalKey)\n                if: flag != 0\n                    group := candidate\n                    break\n                j += 1\n            if: group = 0\n                @: freshGroup := (@: key := 0; @: items := 0)\n                group := freshGroup\n                group\\@\\key := key\n                group\\@\\items := FxSeqAllocate\\make([]@, 0)\n                FxSeqPush\\append(result group)\n            FxSeqPush\\append(group\\@\\items item)\n            i += 1\n        return: result\n",
       "lmx_extract": [
         {
           "file": "collections.lmx",
@@ -5795,7 +5795,7 @@
       "core_functions": [
         "bracket"
       ],
-      "lmx": "FxAround:\n    @: acquire\n    @: release\n    @: action\n    @: arguments ()\n    return: @\n    around:\n        throws: copy(@FxThrows\\traversal)\n        @: openResource acquire\n        @: closeResource release\n        @: useResource action\n        @: callArguments arguments\n        @: resourceArgs (copy(()))\n        sys\\resize(resourceArgs 1)\n        resourceArgs[0] := FxApply\\apply(openResource, ())\n        finally:\n            FxApply\\apply(closeResource resourceArgs)\n        return: FxApply\\apply(useResource, FxAppend\\append(resourceArgs callArguments))\n",
+      "lmx": "FxAround:\n    @: acquire\n    @: release\n    @: action\n    @: arguments := ()\n    return: @\n    around:\n        throws: copy(@FxThrows\\traversal)\n        @: openResource := acquire\n        @: closeResource := release\n        @: useResource := action\n        @: callArguments := arguments\n        @: resourceArgs := (copy(()))\n        sys\\resize(resourceArgs 1)\n        resourceArgs[0] := FxApply\\apply(openResource, ())\n        finally:\n            FxApply\\apply(closeResource resourceArgs)\n        return: FxApply\\apply(useResource, FxAppend\\append(resourceArgs callArguments))\n",
       "lmx_extract": [
         {
           "file": "generic_wrappers.lmx",
@@ -5852,7 +5852,7 @@
         "matchedValue",
         "replace"
       ],
-      "lmx": "RxTextViewMake:\n    @[]char: source\n    int: profile\n    return: @\n    make:\n        @: validated RxTextBuild\\make(source := source, profile := profile)\n        @: out (@: prepare @RxTextPrepareSource\\make; int: profile 0; @[]char: source 0)\n        out\\source := source\n        out\\profile := profile\n        return: out\n\nRxPrepare:\n    @TextView: source\n    return: @\n    make:\n        @: prepared RxTextBuild\\make(source := source\\source, profile := source\\profile)\n        prepared\\view := source\n        return: prepared\n\nRxByteText:\n    @[]char: source\n    return: @\n    byteText:\n        return: RxTextViewMake\\make(source := source, profile := 1)\n\nRxPrimitiveConfig:\n    @: probe 0\n    @: payload 0\n\nRxLiteral:\n    @: value\n    return: @\n    literal:\n        return: RxPrimitiveMake\\make(@RxLiteralProbe\\probe, value)\n\nRxSameAs:\n    []char: name\n    return: @\n    sameAs:\n        @: payload ([]char: name \"\")\n        sys\\resize(payload\\name, length(name))\n        payload\\name := name\n        return: RxPrimitiveMake\\make(@RxSameAsProbe\\probe, payload)\n\nRxPartsConfig:\n    @: originalParts 0\n    []@: parts []\n\nRxPartsPrepare:\n    @: patterns\n    return: @\n    prepare:\n        throws: copy(@FxThrows\\pattern)\n        @: info FxSeqInfo\\get(source := patterns)\n        []@: parts []\n        sys\\resize(parts, length(patterns))\n        int: i 0\n        while: i < length(patterns)\n            @: item FxSeqRead\\read(patterns i)\n            parts[i] := RxNormalize\\make(value := item)\n            i += 1\n        @: config (@: originalParts 0; []@: parts [])\n        config\\originalParts := patterns\n        sys\\resize(config\\parts, length(parts))\n        config\\parts := parts\n        return: config\n\nRxSequence:\n    @: patterns\n    return: @\n    then:\n        throws: copy(@FxThrows\\pattern)\n        @: config RxPartsPrepare\\prepare(patterns := patterns)\n        if: length(config\\parts) = 0\n            return: emptyPattern\n        if: length(config\\parts) = 1\n            return: config\\parts[0]\n        return: RxPatternFactory\\make(@RxSequenceOpen\\open, config)\n\nRxRepeatConfig:\n    @: pattern 0\n    int: minimum 0\n    int: bounded 0\n    int: maximum 0\n    int: order 0\n\nRxRepeated:\n    @: pattern\n    int: minimum 0\n    @: maximum unbounded\n    int: order extendFirst\n    return: @\n    repeated:\n        throws: copy(@FxThrows\\pattern)\n        if: minimum < 0\n            throw: PatternArgument()\n        if: order != extendFirst && order != stopFirst\n            throw: PatternArgument()\n        @: config (@: pattern 0; int: minimum 0; int: bounded 0; int: maximum 0; int: order 0)\n        config\\pattern := RxNormalize\\make(value := pattern)\n        config\\minimum := minimum\n        config\\order := order\n        # A copied configuration keeps its role; identity is not its contract.\n        if: FxKernel\\acceptsRequirement(candidate := maximum, requirement := @RxUnbounded) = 0\n            int: bound \\maximum\n            if: bound < minimum || bound < 0\n                throw: PatternArgument()\n            config\\bounded := 1\n            config\\maximum := bound\n        return: RxPatternFactory\\make(@RxRepeatOpen\\open, config)\n\nRxCaptureConfig:\n    []char: name \"\"\n    @: pattern 0\n\nRxCapture:\n    []char: name\n    @: pattern\n    return: @\n    capture:\n        throws: copy(@FxThrows\\pattern)\n        @: config ([]char: name \"\"; @: pattern 0)\n        sys\\resize(config\\name, length(name))\n        config\\name := name\n        config\\pattern := RxNormalize\\make(value := pattern)\n        return: RxPatternFactory\\make(@RxCaptureOpen\\open, config)\n\nRxLogicalArguments:\n    @: left\n    @: right\n    return: []@\n    collect:\n        return: [left right]\n\nRxThenOperand:\n    @: left\n    int: depth\n    @: right\n    const: int: PRIORITY sys\\priority(\"+\")\n    return: @\n    then:\n        throws: copy(@FxThrows\\pattern)\n        return: RxSequence\\then(patterns := [left right])\n\nRxRepeatOperands:\n    @: left\n    int: depth\n    @: right\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @\n    times:\n        throws: copy(@FxThrows\\pattern)\n        int: count \\right\n        return: RxRepeated\\repeated(pattern := left, minimum := count, maximum := right)\n    atLeast:\n        throws: copy(@FxThrows\\pattern)\n        int: count \\right\n        return: RxRepeated\\repeated(pattern := left, minimum := count)\n    atMost:\n        throws: copy(@FxThrows\\pattern)\n        int: count \\right\n        if: count < 0\n            throw: PatternArgument()\n        return: RxRepeated\\repeated(pattern := left, maximum := right)\n\nRxSelectAt:\n    @RxPreparedSource: source\n    @Pattern: pattern\n    int: position\n    int: whole 0\n    int: nonEmpty 0\n    return: @\n    select:\n        # heldWhole filters the END heldPosition only; the supplied start may be nonzero.\n        @: heldSource source\n        @: heldPattern pattern\n        int: heldPosition position\n        int: heldWhole whole\n        int: heldNonEmpty nonEmpty\n        @: cursor RxOpen\\open(heldPattern heldSource heldPosition 0)\n        @: next cursor()\n        while: next\\present != 0\n            @: candidate next\\value\n            int: accepted 1\n            if: heldWhole != 0 && candidate\\position != length(heldSource\\units)\n                accepted := 0\n            if: heldNonEmpty != 0 && candidate\\position = heldPosition\n                accepted := 0\n            if: accepted != 0\n                return: FxSome\\some(value := RxMatchMake\\make(heldSource heldPosition candidate))\n            next := cursor()\n        return: FxNone\\none()\n\nRxWholeMatch:\n    @: source\n    @: pattern\n    return: @\n    wholeMatch:\n        throws: copy(@FxThrows\\pattern)\n        @: prepared RxPrepareSource\\make(source := source)\n        @: ready RxNormalize\\make(value := pattern)\n        return: RxSelectAt\\select(source := prepared, pattern := ready, position := 0, whole := 1)\n\nRxFindState:\n    @: source 0\n    @: pattern 0\n    int: position 0\n    int: nonEmpty 0\n    int: finished 0\n\nRxFindStateMake:\n    @RxPreparedSource: source\n    @Pattern: pattern\n    return: @\n    make:\n        @: out (@: source 0; @: pattern 0; int: position 0; int: nonEmpty 0; int: finished 0)\n        out\\source := source\n        out\\pattern := pattern\n        return: out\n\nRxFindNext:\n    @: state\n    return: @\n    step:\n        @: heldState state\n        if: heldState\\finished != 0\n            return: FxNone\\none()\n        int: end length(heldState\\source\\units)\n        while: heldState\\position <= end\n            @: selected RxSelectAt\\select(source := heldState\\source, pattern := heldState\\pattern, position := heldState\\position, nonEmpty := heldState\\nonEmpty)\n            if: selected\\present != 0\n                @: matched selected\\value\n                if: matched\\end > matched\\begin\n                    heldState\\position := matched\\end\n                    heldState\\nonEmpty := 0\n                else:\n                    if: matched\\end = end\n                        heldState\\finished := 1\n                    else:\n                        heldState\\nonEmpty := 1\n                ---\n                return: selected\n            heldState\\nonEmpty := 0\n            if: heldState\\position = end\n                heldState\\finished := 1\n                return: FxNone\\none()\n            heldState\\position += 1\n        heldState\\finished := 1\n        return: FxNone\\none()\n\nRxFindAllOwner:\n    @: state 0\n    Next:\n        return: @\n        next:\n            throws: Stop\n            @: owner parent()\n            @: state owner\\state\n            while: 1\n                @: selected RxFindNext\\step(state := state)\n                if: selected\\present = 0\n                    throw: Stop()\n                yield: selected\\value\n\nRxEachMatch:\n    @: source\n    @: pattern\n    return: @\n    eachMatch:\n        throws: copy(@FxThrows\\pattern)\n        @: prepared RxPrepareSource\\make(source := source)\n        @: ready RxNormalize\\make(value := pattern)\n        # Construct the graph before installing this search state.\n        @: owner (merge(@RxFindAllOwner, ()))\n        owner := parent(parent(@owner\\Next\\next))\n        owner\\state := RxFindStateMake\\make(prepared ready)\n        return: @owner\\Next\\next\n\nRxMatches:\n    @: source\n    @: pattern\n    return: int\n    matches:\n        throws: copy(@FxThrows\\pattern)\n        @: found RxWholeMatch\\wholeMatch(source := source, pattern := pattern)\n        return: found\\present\n\nRxMatchedValue:\n    @Match: result\n    return: @\n    matchedValue:\n        return: RxSourceSlice\\copyValue(result\\prepared result\\begin result\\end)\n\nRxLastCapture:\n    @Match: result\n    []char: name\n    return: @\n    lastCapture:\n        @: latest RxCaptureLatest\\find(result\\captures name)\n        if: latest\\present = 0\n            return: latest\n        @: entry latest\\value\n        return: FxSome\\some(value := RxSpanMake\\make(result\\prepared entry\\begin entry\\end))\n\nRxCaptureValue:\n    @Match: result\n    []char: name\n    return: @\n    captureValue:\n        @: latest RxLastCapture\\lastCapture(result name)\n        if: latest\\present = 0\n            return: latest\n        @: span latest\\value\n        @: text RxSourceSlice\\copyValue(span\\prepared span\\begin span\\end)\n        return: FxSome\\some(value := text)\n\nRxReplace:\n    @: source\n    @: pattern\n    @RxReplacementInput: replacement\n    return: @\n    replace:\n        throws: copy(@FxThrows\\pattern)\n        @: admittedReplacement replacement\n        @: prepared RxPrepareSource\\make(source := source)\n        @: ready RxNormalize\\make(value := pattern)\n        @: state RxFindStateMake\\make(prepared ready)\n        @: out RxSourceSlice\\copyValue(prepared 0 0)\n        int: copiedUntil 0\n        @: selected RxFindNext\\step(state := state)\n        while: selected\\present != 0\n            @: matched selected\\value\n            @: replacementValue RxReplacementValue\\make(admittedReplacement matched)\n            RxSourceAppendSpan\\append(out prepared copiedUntil matched\\begin)\n            RxSourceAppend\\append(out replacementValue prepared)\n            copiedUntil := matched\\end\n            selected := RxFindNext\\step(state := state)\n        # Search position and source-copy position remain separate.\n        RxSourceAppendSpan\\append(out, prepared, copiedUntil, length(prepared\\units))\n        return: out\n\nRxSplit:\n    @: source\n    @: pattern\n    return: @\n    split:\n        throws: copy(@FxThrows\\pattern)\n        @: prepared RxPrepareSource\\make(source := source)\n        @: ready RxNormalize\\make(value := pattern)\n        @: state RxFindStateMake\\make(prepared ready)\n        []@: parts []\n        int: copiedUntil 0\n        @: selected RxFindNext\\step(state := state)\n        while: selected\\present != 0\n            @: matched selected\\value\n            @: text RxSourceSlice\\copyValue(prepared copiedUntil matched\\begin)\n            FxSeqPush\\append(parts text)\n            copiedUntil := matched\\end\n            selected := RxFindNext\\step(state := state)\n        @: tail RxSourceSlice\\copyValue(prepared, copiedUntil, length(prepared\\units))\n        FxSeqPush\\append(parts tail)\n        return: parts\n\nRxReplacementInput:\n    @: literal 0\n    @: operation 0\n\nRxReplacementLiteral:\n    @: value\n    return: @\n    accept:\n        throws: copy(@FxThrows\\pattern)\n        FxSeqInfo\\get(value)\n        @: result (@: literal 0; @: operation 0)\n        result\\literal := value\n        return: result\n\nRxReplacementCallable:\n    @: operation\n    return: @\n    accept:\n        throws: copy(@FxThrows\\pattern)\n        @: shape FxKernel\\signature(operation)\n        if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n            throw: FxArity()\n        @: result (@: literal 0; @: operation 0)\n        result\\operation := operation\n        return: result\n\nRxReplacementValue:\n    @RxReplacementInput: replacement\n    @Match: matched\n    return: @\n    make:\n        throws: copy(@FxThrows\\pattern)\n        @: result replacement\\literal\n        if: replacement\\operation != 0\n            result := FxApply\\apply(replacement\\operation, FxOne\\make(matched))\n        @RxPreparedSource: source matched\\prepared\n        @: validate source\\domain\\literalUnits\n        validate(value := result, profile := source\\profile)\n        return: result\n",
+      "lmx": "RxTextViewMake:\n    @[]char: source\n    int: profile\n    return: @\n    make:\n        @: validated := RxTextBuild\\make(source := source, profile := profile)\n        @: out := (@: prepare := @RxTextPrepareSource\\make; int: profile := 0; @[]char: source := 0)\n        out\\source := source\n        out\\profile := profile\n        return: out\n\nRxPrepare:\n    @TextView: source\n    return: @\n    make:\n        @: prepared := RxTextBuild\\make(source := source\\source, profile := source\\profile)\n        prepared\\view := source\n        return: prepared\n\nRxByteText:\n    @[]char: source\n    return: @\n    byteText:\n        return: RxTextViewMake\\make(source := source, profile := 1)\n\nRxPrimitiveConfig:\n    @: probe := 0\n    @: payload := 0\n\nRxLiteral:\n    @: value\n    return: @\n    literal:\n        return: RxPrimitiveMake\\make(@RxLiteralProbe\\probe, value)\n\nRxSameAs:\n    []char: name\n    return: @\n    sameAs:\n        @: payload := ([]char: name := \"\")\n        sys\\resize(payload\\name, length(name))\n        payload\\name := name\n        return: RxPrimitiveMake\\make(@RxSameAsProbe\\probe, payload)\n\nRxPartsConfig:\n    @: originalParts := 0\n    []@: parts := []\n\nRxPartsPrepare:\n    @: patterns\n    return: @\n    prepare:\n        throws: copy(@FxThrows\\pattern)\n        @: info := FxSeqInfo\\get(source := patterns)\n        []@: parts := []\n        sys\\resize(parts, length(patterns))\n        int: i := 0\n        while: i < length(patterns)\n            @: item := FxSeqRead\\read(patterns i)\n            parts[i] := RxNormalize\\make(value := item)\n            i += 1\n        @: config := (@: originalParts := 0; []@: parts := [])\n        config\\originalParts := patterns\n        sys\\resize(config\\parts, length(parts))\n        config\\parts := parts\n        return: config\n\nRxSequence:\n    @: patterns\n    return: @\n    then:\n        throws: copy(@FxThrows\\pattern)\n        @: config := RxPartsPrepare\\prepare(patterns := patterns)\n        if: length(config\\parts) = 0\n            return: emptyPattern\n        if: length(config\\parts) = 1\n            return: config\\parts[0]\n        return: RxPatternFactory\\make(@RxSequenceOpen\\open, config)\n\nRxRepeatConfig:\n    @: pattern := 0\n    int: minimum := 0\n    int: bounded := 0\n    int: maximum := 0\n    int: order := 0\n\nRxRepeated:\n    @: pattern\n    int: minimum := 0\n    @: maximum := unbounded\n    int: order := extendFirst\n    return: @\n    repeated:\n        throws: copy(@FxThrows\\pattern)\n        if: minimum < 0\n            throw: PatternArgument()\n        if: order != extendFirst && order != stopFirst\n            throw: PatternArgument()\n        @: config := (@: pattern := 0; int: minimum := 0; int: bounded := 0; int: maximum := 0; int: order := 0)\n        config\\pattern := RxNormalize\\make(value := pattern)\n        config\\minimum := minimum\n        config\\order := order\n        # A copied configuration keeps its role; identity is not its contract.\n        if: FxKernel\\acceptsRequirement(candidate := maximum, requirement := @RxUnbounded) = 0\n            int: bound := \\maximum\n            if: bound < minimum || bound < 0\n                throw: PatternArgument()\n            config\\bounded := 1\n            config\\maximum := bound\n        return: RxPatternFactory\\make(@RxRepeatOpen\\open, config)\n\nRxCaptureConfig:\n    []char: name := \"\"\n    @: pattern := 0\n\nRxCapture:\n    []char: name\n    @: pattern\n    return: @\n    capture:\n        throws: copy(@FxThrows\\pattern)\n        @: config := ([]char: name := \"\"; @: pattern := 0)\n        sys\\resize(config\\name, length(name))\n        config\\name := name\n        config\\pattern := RxNormalize\\make(value := pattern)\n        return: RxPatternFactory\\make(@RxCaptureOpen\\open, config)\n\nRxLogicalArguments:\n    @: left\n    @: right\n    return: []@\n    collect:\n        return: [left right]\n\nRxThenOperand:\n    lmx: T\n    @: left\n    operatorPriority: \"+\"\n    @: right\n    required: left right\n    return: @\n    then:\n        throws: copy(@FxThrows\\pattern)\n        return: RxSequence\\then(patterns := [left right])\n\nRxRepeatOperands:\n    lmx: T\n    @: left\n    operatorPriority: \"*\"\n    @: right\n    required: left right\n    return: @\n    times:\n        throws: copy(@FxThrows\\pattern)\n        int: count := \\right\n        return: RxRepeated\\repeated(pattern := left, minimum := count, maximum := right)\n    atLeast:\n        throws: copy(@FxThrows\\pattern)\n        int: count := \\right\n        return: RxRepeated\\repeated(pattern := left, minimum := count)\n    atMost:\n        throws: copy(@FxThrows\\pattern)\n        int: count := \\right\n        if: count < 0\n            throw: PatternArgument()\n        return: RxRepeated\\repeated(pattern := left, maximum := right)\n\nRxSelectAt:\n    @RxPreparedSource: source\n    @Pattern: pattern\n    int: position\n    int: whole := 0\n    int: nonEmpty := 0\n    return: @\n    select:\n        # heldWhole filters the END heldPosition only; the supplied start may be nonzero.\n        @: heldSource := source\n        @: heldPattern := pattern\n        int: heldPosition := position\n        int: heldWhole := whole\n        int: heldNonEmpty := nonEmpty\n        @: cursor := RxOpen\\open(heldPattern heldSource heldPosition 0)\n        @: next := cursor()\n        while: next\\present != 0\n            @: candidate := next\\value\n            int: accepted := 1\n            if: heldWhole != 0 && candidate\\position != length(heldSource\\units)\n                accepted := 0\n            if: heldNonEmpty != 0 && candidate\\position = heldPosition\n                accepted := 0\n            if: accepted != 0\n                return: FxSome\\some(value := RxMatchMake\\make(heldSource heldPosition candidate))\n            next := cursor()\n        return: FxNone\\none()\n\nRxWholeMatch:\n    @: source\n    @: pattern\n    return: @\n    wholeMatch:\n        throws: copy(@FxThrows\\pattern)\n        @: prepared := RxPrepareSource\\make(source := source)\n        @: ready := RxNormalize\\make(value := pattern)\n        return: RxSelectAt\\select(source := prepared, pattern := ready, position := 0, whole := 1)\n\nRxFindState:\n    @: source := 0\n    @: pattern := 0\n    int: position := 0\n    int: nonEmpty := 0\n    int: finished := 0\n\nRxFindStateMake:\n    @RxPreparedSource: source\n    @Pattern: pattern\n    return: @\n    make:\n        @: out := (@: source := 0; @: pattern := 0; int: position := 0; int: nonEmpty := 0; int: finished := 0)\n        out\\source := source\n        out\\pattern := pattern\n        return: out\n\nRxFindNext:\n    @: state\n    return: @\n    step:\n        @: heldState := state\n        if: heldState\\finished != 0\n            return: FxNone\\none()\n        int: end := length(heldState\\source\\units)\n        while: heldState\\position <= end\n            @: selected := RxSelectAt\\select(source := heldState\\source, pattern := heldState\\pattern, position := heldState\\position, nonEmpty := heldState\\nonEmpty)\n            if: selected\\present != 0\n                @: matched := selected\\value\n                if: matched\\end > matched\\begin\n                    heldState\\position := matched\\end\n                    heldState\\nonEmpty := 0\n                else:\n                    if: matched\\end = end\n                        heldState\\finished := 1\n                    else:\n                        heldState\\nonEmpty := 1\n                ---\n                return: selected\n            heldState\\nonEmpty := 0\n            if: heldState\\position = end\n                heldState\\finished := 1\n                return: FxNone\\none()\n            heldState\\position += 1\n        heldState\\finished := 1\n        return: FxNone\\none()\n\nRxFindAllOwner:\n    @: state := 0\n    Next:\n        return: @\n        next:\n            throws: Stop\n            @: owner := parent()\n            @: state := owner\\state\n            while: 1\n                @: selected := RxFindNext\\step(state := state)\n                if: selected\\present = 0\n                    throw: Stop()\n                yield: selected\\value\n\nRxEachMatch:\n    @: source\n    @: pattern\n    return: @\n    eachMatch:\n        throws: copy(@FxThrows\\pattern)\n        @: prepared := RxPrepareSource\\make(source := source)\n        @: ready := RxNormalize\\make(value := pattern)\n        # Construct the graph before installing this search state.\n        @: owner := (merge(@RxFindAllOwner, ()))\n        owner := parent(parent(@owner\\Next\\next))\n        owner\\state := RxFindStateMake\\make(prepared ready)\n        return: @owner\\Next\\next\n\nRxMatches:\n    @: source\n    @: pattern\n    return: int\n    matches:\n        throws: copy(@FxThrows\\pattern)\n        @: found := RxWholeMatch\\wholeMatch(source := source, pattern := pattern)\n        return: found\\present\n\nRxMatchedValue:\n    @Match: result\n    return: @\n    matchedValue:\n        return: RxSourceSlice\\copyValue(result\\prepared result\\begin result\\end)\n\nRxLastCapture:\n    @Match: result\n    []char: name\n    return: @\n    lastCapture:\n        @: latest := RxCaptureLatest\\find(result\\captures name)\n        if: latest\\present = 0\n            return: latest\n        @: entry := latest\\value\n        return: FxSome\\some(value := RxSpanMake\\make(result\\prepared entry\\begin entry\\end))\n\nRxCaptureValue:\n    @Match: result\n    []char: name\n    return: @\n    captureValue:\n        @: latest := RxLastCapture\\lastCapture(result name)\n        if: latest\\present = 0\n            return: latest\n        @: span := latest\\value\n        @: text := RxSourceSlice\\copyValue(span\\prepared span\\begin span\\end)\n        return: FxSome\\some(value := text)\n\nRxReplace:\n    @: source\n    @: pattern\n    @RxReplacementInput: replacement\n    return: @\n    replace:\n        throws: copy(@FxThrows\\pattern)\n        @: admittedReplacement := replacement\n        @: prepared := RxPrepareSource\\make(source := source)\n        @: ready := RxNormalize\\make(value := pattern)\n        @: state := RxFindStateMake\\make(prepared ready)\n        @: out := RxSourceSlice\\copyValue(prepared 0 0)\n        int: copiedUntil := 0\n        @: selected := RxFindNext\\step(state := state)\n        while: selected\\present != 0\n            @: matched := selected\\value\n            @: replacementValue := RxReplacementValue\\make(admittedReplacement matched)\n            RxSourceAppendSpan\\append(out prepared copiedUntil matched\\begin)\n            RxSourceAppend\\append(out replacementValue prepared)\n            copiedUntil := matched\\end\n            selected := RxFindNext\\step(state := state)\n        # Search position and source-copy position remain separate.\n        RxSourceAppendSpan\\append(out, prepared, copiedUntil, length(prepared\\units))\n        return: out\n\nRxSplit:\n    @: source\n    @: pattern\n    return: @\n    split:\n        throws: copy(@FxThrows\\pattern)\n        @: prepared := RxPrepareSource\\make(source := source)\n        @: ready := RxNormalize\\make(value := pattern)\n        @: state := RxFindStateMake\\make(prepared ready)\n        []@: parts := []\n        int: copiedUntil := 0\n        @: selected := RxFindNext\\step(state := state)\n        while: selected\\present != 0\n            @: matched := selected\\value\n            @: text := RxSourceSlice\\copyValue(prepared copiedUntil matched\\begin)\n            FxSeqPush\\append(parts text)\n            copiedUntil := matched\\end\n            selected := RxFindNext\\step(state := state)\n        @: tail := RxSourceSlice\\copyValue(prepared, copiedUntil, length(prepared\\units))\n        FxSeqPush\\append(parts tail)\n        return: parts\n\nRxReplacementInput:\n    @: literal := 0\n    @: operation := 0\n\nRxReplacementLiteral:\n    @: value\n    return: @\n    accept:\n        throws: copy(@FxThrows\\pattern)\n        FxSeqInfo\\get(value)\n        @: result := (@: literal := 0; @: operation := 0)\n        result\\literal := value\n        return: result\n\nRxReplacementCallable:\n    @: operation\n    return: @\n    accept:\n        throws: copy(@FxThrows\\pattern)\n        @: shape := FxKernel\\signature(operation)\n        if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n            throw: FxArity()\n        @: result := (@: literal := 0; @: operation := 0)\n        result\\operation := operation\n        return: result\n\nRxReplacementValue:\n    @RxReplacementInput: replacement\n    @Match: matched\n    return: @\n    make:\n        throws: copy(@FxThrows\\pattern)\n        @: result := replacement\\literal\n        if: replacement\\operation != 0\n            result := FxApply\\apply(replacement\\operation, FxOne\\make(matched))\n        @RxPreparedSource: source := matched\\prepared\n        @: validate := source\\domain\\literalUnits\n        validate(value := result, profile := source\\profile)\n        return: result\n",
       "lmx_extract": [
         {
           "file": "regex/text.lmx",

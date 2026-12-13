@@ -136,8 +136,8 @@ AGC оценивает уровень входного сигнала и изм�
   Измерим отклонение результата `agc_crcf_get_bandwidth` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\agc_crcf_get_bandwidth(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\agc_crcf_get_bandwidth(_q)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1126,8 +1126,8 @@ AGC оценивает уровень входного сигнала и изм�
   Измерим отклонение результата `compress_mulaw` от опорного значения `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\compress_mulaw(_x _mu)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\compress_mulaw(_x _mu)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1197,8 +1197,8 @@ AGC оценивает уровень входного сигнала и изм�
   Сверим ответ `poly_expandbinomial` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\poly_expandbinomial(_n _p)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\poly_expandbinomial(_n _p)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1502,8 +1502,8 @@ AGC оценивает уровень входного сигнала и изм�
   Сверим ответ `smatrixb_print_expanded` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed audio\dsp\liquid_dsp\smatrixb_print_expanded(_q)
-  int: matches observed = expected
+  int: observed := audio\dsp\liquid_dsp\smatrixb_print_expanded(_q)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

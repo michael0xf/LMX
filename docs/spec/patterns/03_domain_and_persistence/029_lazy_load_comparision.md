@@ -14,16 +14,16 @@
 
 ```lmx
 Holder:
-    int: loaded 0
-    int: value 0
+    int: loaded := 0
+    int: value := 0
     @: load
     return: int
     get:
-        if: !node\loaded
-            int: result node\load()
-            node\value := result
-            node\loaded := 1
-        return: node\value
+        if: !node\int\loaded
+            int: result := node\load()
+            node\int\value := result
+            node\int\loaded := 1
+        return: node\int\value
 ```
 
 loaded отделён от value: ноль является корректным значением, а не отсутствием. Изменения хранимого holder проходят через node.

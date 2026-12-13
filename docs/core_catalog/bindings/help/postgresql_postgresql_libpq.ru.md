@@ -12,7 +12,7 @@ FirstCharacter:
     const: @char: text
     return: int
     run:
-        int: encoding 6
+        int: encoding := 6
         return: db\sql\postgresql_libpq\PQmblen(text encoding)
 ```
 
@@ -1328,12 +1328,12 @@ include: "../bindings/extensions/postgresql_postgresql_libpq.lm2"
 LibpqConninfo:
     return: int
     run:
-        @char: error 0
-        @db\sql\postgresql_libpq\PQconninfoOption: options db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
-        int: databaseFound 0
-        int: userFound 0
+        @char: error := 0
+        @db\sql\postgresql_libpq\PQconninfoOption: options := db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
+        int: databaseFound := 0
+        int: userFound := 0
         Standard\assert(options != 0 && error = 0)
-        @db\sql\postgresql_libpq\PQconninfoOption: option options
+        @db\sql\postgresql_libpq\PQconninfoOption: option := options
         while: option\keyword != 0
             if: Standard\strcmp(option\keyword, "dbname") = 0
                 databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0
@@ -3005,8 +3005,8 @@ db\sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
 Проверим, совпадает ли числовая версия с сохранённой в `expectedVersion`.
 
 ```lm2
-int: versionCode db\sql\postgresql_libpq\PQfullProtocolVersion(conn)
-int: sameVersion versionCode = expectedVersion
+int: versionCode := db\sql\postgresql_libpq\PQfullProtocolVersion(conn)
+int: sameVersion := versionCode = expectedVersion
 ```
 
 При несовпадении у нас есть оба номера версии, их можно вывести вместе.
@@ -4132,8 +4132,8 @@ db\sql\postgresql_libpq\PQnotifies(input_conn)
 Сохраним адрес, возвращённый `PQnotifies`, и проверим его перед обращением к данным.
 
 ```lm2
-@db\sql\postgresql_libpq\PGnotify: address db\sql\postgresql_libpq\PQnotifies(conn)
-int: hasAddress address != 0
+@db\sql\postgresql_libpq\PGnotify: address := db\sql\postgresql_libpq\PQnotifies(conn)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5362,8 +5362,8 @@ db\sql\postgresql_libpq\PQresultMemorySize(input_res)
 Сравним результат `PQresultMemorySize` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured db\sql\postgresql_libpq\PQresultMemorySize(res)
-int: atLeast16 measured >= 16
+size_t: measured := db\sql\postgresql_libpq\PQresultMemorySize(res)
+int: atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -5540,8 +5540,8 @@ db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
 Сверим ответ `PQsendClosePortal` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed db\sql\postgresql_libpq\PQsendClosePortal(conn portal)
-int: matches observed = expected
+int: observed := db\sql\postgresql_libpq\PQsendClosePortal(conn portal)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5618,8 +5618,8 @@ db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
 Сверим ответ `PQsendDescribePortal` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed db\sql\postgresql_libpq\PQsendDescribePortal(conn portal)
-int: matches observed = expected
+int: observed := db\sql\postgresql_libpq\PQsendDescribePortal(conn portal)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5798,8 +5798,8 @@ db\sql\postgresql_libpq\PQsendQuery(input_conn input_query)
 Сверим ответ `PQsendQuery` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed db\sql\postgresql_libpq\PQsendQuery(conn query)
-int: matches observed = expected
+int: observed := db\sql\postgresql_libpq\PQsendQuery(conn query)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -7354,8 +7354,8 @@ db\sql\postgresql_libpq\lo_tell(input_conn input_fd)
 Сверим ответ `lo_tell` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed db\sql\postgresql_libpq\lo_tell(conn fd)
-int: matches observed = expected
+int: observed := db\sql\postgresql_libpq\lo_tell(conn fd)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

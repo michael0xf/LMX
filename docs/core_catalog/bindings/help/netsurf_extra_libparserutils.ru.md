@@ -12,7 +12,7 @@ CharsetNumber:
     const: @char: alias
     return: uint16_t
     run:
-        size_t: length 5
+        size_t: length := 5
         return: text\unicode\libparserutils\parserutils_charset_mibenum_from_name(alias length)
 ```
 
@@ -621,8 +621,8 @@ text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
 Сохраним адрес, возвращённый `parserutils_charset_mibenum_to_name`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
-int: hasAddress address != 0
+const: @char: address := text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1147,13 +1147,13 @@ include: "../bindings/extensions/netsurf_extra_libparserutils.lm2"
 ParserutilsUtf8:
     return: int
     run:
-        [2]uint8_t: input [0xce, 0xbb]
+        [2]uint8_t: input := [0xce, 0xbb]
         [4]uint8_t: output
-        uint32_t: codepoint 0
-        size_t: length 0
+        uint32_t: codepoint := 0
+        size_t: length := 0
         Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
         Standard\assert(codepoint = 0x03bb && length = 2)
-        @uint8_t: cursor @output[0]
+        @uint8_t: cursor := @output[0]
         length := 4
         Standard\assert(text\unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
         Standard\assert(cursor = @output[2])
@@ -1963,8 +1963,8 @@ text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
 Сохраним адрес, возвращённый `parserutils_vector_iterate`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @: address text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
-int: hasAddress address != 0
+const: @: address := text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
+int: hasAddress := address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

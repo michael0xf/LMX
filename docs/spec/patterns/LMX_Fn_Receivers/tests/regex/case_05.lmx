@@ -1,10 +1,11 @@
 # Source acceptance fixture, NOT an executed test report.
 # Expected: first 202, then 201; left always has two elements
 ShapeProbe:
+    lmx: T
     @: left
-    int: depth
+    operatorPriority: "+"
     @: right
-    const: int: PRIORITY sys\priority("+")
+    required: left right
     return: int
     shape:
         return: length(left) * 100 + length(right)

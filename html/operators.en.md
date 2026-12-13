@@ -34,7 +34,7 @@ The basic forms define the structure of a program. The remaining sections group 
 
 `graph` · Named operations: 26.
 
-[Basic graph operations](operators/graph.en.md#base-graph-operations)
+[Basic graph operations](operators/graph.en.md#base-graph-operations) · [`type`, `type@`, `choose`](operators/graph.en.md#base-graph-composition)
 
 ### [Optional values](operators/maybe.en.md)
 

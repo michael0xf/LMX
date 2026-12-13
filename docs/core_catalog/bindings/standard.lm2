@@ -14,7 +14,7 @@ Standard:
             c.assert(condition)
     ---
     AssertCallSignature :: AssertCall
-    @AssertCallSignature: assert AssertCall\run
+    @AssertCallSignature: assert := AssertCall\run
     PutsCall:
         const: @char: text
         return: int
@@ -22,7 +22,7 @@ Standard:
             return: c.puts(text)
     ---
     PutsCallSignature :: PutsCall
-    @PutsCallSignature: puts PutsCall\run
+    @PutsCallSignature: puts := PutsCall\run
     MallocCall:
         size_t: bytes
         return: @
@@ -30,14 +30,14 @@ Standard:
             return: c.malloc(bytes)
     ---
     MallocCallSignature :: MallocCall
-    @MallocCallSignature: malloc MallocCall\run
+    @MallocCallSignature: malloc := MallocCall\run
     FreeCall:
         @: address
         run:
             c.free(address)
     ---
     FreeCallSignature :: FreeCall
-    @FreeCallSignature: free FreeCall\run
+    @FreeCallSignature: free := FreeCall\run
     MemsetCall:
         @: destination
         int: value
@@ -47,7 +47,7 @@ Standard:
             return: c.memset(destination value bytes)
     ---
     MemsetCallSignature :: MemsetCall
-    @MemsetCallSignature: memset MemsetCall\run
+    @MemsetCallSignature: memset := MemsetCall\run
     MemcpyCall:
         @: destination
         const: @: source
@@ -57,7 +57,7 @@ Standard:
             return: c.memcpy(destination source bytes)
     ---
     MemcpyCallSignature :: MemcpyCall
-    @MemcpyCallSignature: memcpy MemcpyCall\run
+    @MemcpyCallSignature: memcpy := MemcpyCall\run
     MemcmpCall:
         const: @: left
         const: @: right
@@ -67,7 +67,7 @@ Standard:
             return: c.memcmp(left right bytes)
     ---
     MemcmpCallSignature :: MemcmpCall
-    @MemcmpCallSignature: memcmp MemcmpCall\run
+    @MemcmpCallSignature: memcmp := MemcmpCall\run
     StrlenCall:
         const: @char: text
         return: size_t
@@ -75,7 +75,7 @@ Standard:
             return: c.strlen(text)
     ---
     StrlenCallSignature :: StrlenCall
-    @StrlenCallSignature: strlen StrlenCall\run
+    @StrlenCallSignature: strlen := StrlenCall\run
     StrcmpCall:
         const: @char: left
         const: @char: right
@@ -84,7 +84,7 @@ Standard:
             return: c.strcmp(left right)
     ---
     StrcmpCallSignature :: StrcmpCall
-    @StrcmpCallSignature: strcmp StrcmpCall\run
+    @StrcmpCallSignature: strcmp := StrcmpCall\run
     StrcpyCall:
         @char: destination
         const: @char: source
@@ -93,7 +93,7 @@ Standard:
             return: c.strcpy(destination source)
     ---
     StrcpyCallSignature :: StrcpyCall
-    @StrcpyCallSignature: strcpy StrcpyCall\run
+    @StrcpyCallSignature: strcpy := StrcpyCall\run
     FopenCall:
         const: @char: path
         const: @char: mode
@@ -102,7 +102,7 @@ Standard:
             return: c.fopen(path mode)
     ---
     FopenCallSignature :: FopenCall
-    @FopenCallSignature: fopen FopenCall\run
+    @FopenCallSignature: fopen := FopenCall\run
     FcloseCall:
         @File: stream
         return: int
@@ -110,7 +110,7 @@ Standard:
             return: c.fclose(stream)
     ---
     FcloseCallSignature :: FcloseCall
-    @FcloseCallSignature: fclose FcloseCall\run
+    @FcloseCallSignature: fclose := FcloseCall\run
     FreadCall:
         @: destination
         size_t: elementBytes
@@ -121,7 +121,7 @@ Standard:
             return: c.fread(destination elementBytes count stream)
     ---
     FreadCallSignature :: FreadCall
-    @FreadCallSignature: fread FreadCall\run
+    @FreadCallSignature: fread := FreadCall\run
     FwriteCall:
         const: @: source
         size_t: elementBytes
@@ -132,7 +132,7 @@ Standard:
             return: c.fwrite(source elementBytes count stream)
     ---
     FwriteCallSignature :: FwriteCall
-    @FwriteCallSignature: fwrite FwriteCall\run
+    @FwriteCallSignature: fwrite := FwriteCall\run
     FflushCall:
         @File: stream
         return: int
@@ -140,21 +140,21 @@ Standard:
             return: c.fflush(stream)
     ---
     FflushCallSignature :: FflushCall
-    @FflushCallSignature: fflush FflushCall\run
+    @FflushCallSignature: fflush := FflushCall\run
     RewindCall:
         @File: stream
         run:
             c.rewind(stream)
     ---
     RewindCallSignature :: RewindCall
-    @RewindCallSignature: rewind RewindCall\run
+    @RewindCallSignature: rewind := RewindCall\run
     TmpfileCall:
         return: @File
         run:
             return: c.tmpfile()
     ---
     TmpfileCallSignature :: TmpfileCall
-    @TmpfileCallSignature: tmpfile TmpfileCall\run
+    @TmpfileCallSignature: tmpfile := TmpfileCall\run
     FputsCall:
         const: @char: text
         @File: stream
@@ -163,7 +163,7 @@ Standard:
             return: c.fputs(text stream)
     ---
     FputsCallSignature :: FputsCall
-    @FputsCallSignature: fputs FputsCall\run
+    @FputsCallSignature: fputs := FputsCall\run
     RemoveCall:
         const: @char: path
         return: int
@@ -171,11 +171,11 @@ Standard:
             return: c.remove(path)
     ---
     RemoveCallSignature :: RemoveCall
-    @RemoveCallSignature: remove RemoveCall\run
+    @RemoveCallSignature: remove := RemoveCall\run
     StdoutCall:
         return: @File
         run:
             return: c.stdout
     ---
     StdoutCallSignature :: StdoutCall
-    @StdoutCallSignature: stdout StdoutCall\run
+    @StdoutCallSignature: stdout := StdoutCall\run

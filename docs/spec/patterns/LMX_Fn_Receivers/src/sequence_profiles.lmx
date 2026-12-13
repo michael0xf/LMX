@@ -16,15 +16,15 @@ FxProfileRange:
     return: @
     range:
         throws: copy(@FxThrows\traversal) FxPredicate SequenceElement SequenceStep
-        if: profile\direction != 1 && profile\direction != -1
+        if: profile\int\direction != 1 && profile\int\direction != -1
             throw: SequenceStep()
-        FxApply\apply(profile\validate, (start; stop; step))
-        @: out FxSeqAllocate\make(profile\arrayType 0)
-        @: current start
-        while: FxValueOrder\compare(current stop profile\order) * profile\direction < 0
+        FxApply\apply(profile\@\validate, (start; stop; step))
+        @: out := FxSeqAllocate\make(profile\@\arrayType 0)
+        @: current := start
+        while: FxValueOrder\compare(current stop profile\@\order) * profile\int\direction < 0
             FxSeqPush\append(out current)
-            @: following FxApply\apply(profile\advance, FxTwo\make(current step))
-            if: FxValueOrder\compare(following current profile\order) != profile\direction
+            @: following := FxApply\apply(profile\@\advance, FxTwo\make(current step))
+            if: FxValueOrder\compare(following current profile\@\order) != profile\int\direction
                 throw: SequenceStep()
             current := following
         return: out
@@ -36,7 +36,7 @@ FxProfileRange:
 FxCodecApply:
     @: value
     @: operation
-    @: arguments ()
+    @: arguments := ()
     return: @
     apply:
         throws: copy(@FxThrows\traversal)
@@ -45,7 +45,7 @@ FxCodecApply:
 FxProfileFormat:
     @: value
     @: profile
-    @: arguments ()
+    @: arguments := ()
     return: @
     format:
         throws: copy(@FxThrows\traversal)
@@ -54,7 +54,7 @@ FxProfileFormat:
 FxProfileParse:
     @: source
     @: profile
-    @: arguments ()
+    @: arguments := ()
     return: @
     parse:
         throws: copy(@FxThrows\traversal)
@@ -64,9 +64,9 @@ FxProfileParse:
 # delegate to the single generic algorithm and preserve the actual []char R.
 FxTextTrim:
     []char: text
-    []char: chars " \t\r\n\v\f"
-    @: predicate 0
-    @: same 0
+    []char: chars := " \t\r\n\v\f"
+    @: predicate := 0
+    @: same := 0
     return: []char
     trim:
         throws: copy(@FxThrows\predicate) FxShape SequenceSize
@@ -81,7 +81,7 @@ FxTextTrim:
 FxTextPad:
     []char: text
     int: width
-    []char: fill " "
+    []char: fill := " "
     return: []char
     padLeft:
         throws: copy(@FxThrows\sequence)
@@ -92,7 +92,7 @@ FxTextPad:
 
 FxTextJoin:
     @: parts
-    []char: separator ""
+    []char: separator := ""
     return: []char
     join:
         throws: copy(@FxThrows\mutation)
@@ -101,7 +101,7 @@ FxTextJoin:
 FxTextCycle:
     []char: items
     int: count
-    int: rejectNegative 0
+    int: rejectNegative := 0
     return: []char
     cycle:
         throws: copy(@FxThrows\sequence)

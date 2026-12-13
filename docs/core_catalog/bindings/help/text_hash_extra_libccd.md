@@ -219,8 +219,8 @@ geo\collision\libccd\ccdGJKSeparate(input_obj1 input_obj2 input_ccd input_sep)
 Check whether the second body needs to move to separate it from the first.
 
 ```lm2
-int: status geo\collision\libccd\ccdGJKSeparate(first second settings displacement)
-int: hasDisplacement status = 0
+int: status := geo\collision\libccd\ccdGJKSeparate(first second settings displacement)
+int: hasDisplacement := status = 0
 ```
 
 On success, `displacement` holds the separation vector. A result of −1 means the bodies do not intersect. A result of −2 means allocation failed.
@@ -1092,7 +1092,7 @@ PointSegmentClearance:
         geo\collision\ccdVec3Set(@a 0 0 0)
         geo\collision\ccdVec3Set(@b 4 0 0)
         geo\collision\ccdVec3Set(@point 2 3 0)
-        double: squared geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+        double: squared := geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
         Standard\assert(math\fabs(squared - 9) < 1e-12)
         Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
         Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)

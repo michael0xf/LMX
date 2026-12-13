@@ -136,8 +136,8 @@ APR brigade связывает последовательность buckets. Buc
   Вызовем `brigade_length` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  seq\apr_util\apr_status_t: observed seq\apr_util\brigade_length(bb read_all length)
-  int: matched observed = expectedStatus
+  seq\apr_util\apr_status_t: observed := seq\apr_util\brigade_length(bb read_all length)
+  int: matched := observed = expectedStatus
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -630,8 +630,8 @@ APR brigade связывает последовательность buckets. Buc
   Сохраним адрес, возвращённый `bucket_eos_make`, и проверим его перед обращением к данным.
 
   ```lm2
-  @seq\apr_util\apr_bucket: address seq\apr_util\bucket_eos_make(b)
-  int: hasAddress address != 0
+  @seq\apr_util\apr_bucket: address := seq\apr_util\bucket_eos_make(b)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1162,8 +1162,8 @@ APR brigade связывает последовательность buckets. Buc
   Измерим отклонение результата `kf_gammap` от опорного значения `reference`.
 
   ```lm2
-  double: observed seq\klib\kf_gammap(s z)
-  double: difference observed - reference
+  double: observed := seq\klib\kf_gammap(s z)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

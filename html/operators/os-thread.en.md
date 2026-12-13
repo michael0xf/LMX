@@ -125,8 +125,8 @@ A value belongs to the current thread and a thread-local storage key.
   Record the answer from `SetTLS` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\thread\sdl\SetTLS(id givenValue destructor)
+  int: matches := 0
+  native_bool: flag := os\thread\sdl\SetTLS(id givenValue destructor)
   if: flag
       matches += 1
   ```
@@ -368,11 +368,11 @@ A value belongs to the current thread and a thread-local storage key.
       return: int
       run:
           os\thread\tinycthread\tss_t: key
-          int: counter 42
+          int: counter := 42
           Standard\assert(os\thread\tinycthread\tss_create(@key 0) = TinycthreadNative\thrd_success())
           Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
           Standard\assert(os\thread\tinycthread\tss_set(key @counter) = TinycthreadNative\thrd_success())
-          @int: saved os\thread\tinycthread\tss_get(key)
+          @int: saved := os\thread\tinycthread\tss_get(key)
           Standard\assert(saved = @counter && saved[0] = 42)
           Standard\assert(os\thread\tinycthread\tss_set(key 0) = TinycthreadNative\thrd_success())
           Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
@@ -875,7 +875,7 @@ A thread runs supplied work; join waits for completion, while detach allows inde
   NormalPriority:
       return: native_bool
       run:
-          os\thread\sdl\SDL_ThreadPriority: priority 1
+          os\thread\sdl\SDL_ThreadPriority: priority := 1
           return: os\thread\sdl\SetCurrentThreadPriority(priority)
   ```
 
@@ -1643,8 +1643,8 @@ A signal can be routed to a handler or have its blocking changed in the current 
   Call `setup_signal_thread` once and compare the status with the one expected for this case.
 
   ```lm2
-  os\thread\apr\apr_status_t: observed os\thread\apr\setup_signal_thread()
-  int: matched observed = expectedStatus
+  os\thread\apr\apr_status_t: observed := os\thread\apr\setup_signal_thread()
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1713,8 +1713,8 @@ These operations coordinate shared initialization among participants.
   Call `thread_once` once and compare the status with the one expected for this case.
 
   ```lm2
-  os\thread\apr\apr_status_t: observed os\thread\apr\thread_once(control func)
-  int: matched observed = expectedStatus
+  os\thread\apr\apr_status_t: observed := os\thread\apr\thread_once(control func)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1785,8 +1785,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Call `threadattr_guardsize_set` once and compare the status with the one expected for this case.
 
   ```lm2
-  os\thread\apr\apr_status_t: observed os\thread\apr\threadattr_guardsize_set(attr guardsize)
-  int: matched observed = expectedStatus
+  os\thread\apr\apr_status_t: observed := os\thread\apr\threadattr_guardsize_set(attr guardsize)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -1871,8 +1871,8 @@ A timer schedules handling after an interval; time queries help determine the ne
   Compare the result of `thrd_sleep` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed os\thread\tinycthread\thrd_sleep(time_point remaining)
-  int: matches observed = expected
+  int: observed := os\thread\tinycthread\thrd_sleep(time_point remaining)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2331,8 +2331,8 @@ A lock restricts concurrent access to shared data; release it after the protecte
   Call `global_mutex_destroy` once and compare the status with the one expected for this case.
 
   ```lm2
-  os\thread\apr\apr_status_t: observed os\thread\apr\global_mutex_destroy(mutex)
-  int: matched observed = expectedStatus
+  os\thread\apr\apr_status_t: observed := os\thread\apr\global_mutex_destroy(mutex)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3775,8 +3775,8 @@ A lock restricts concurrent access to shared data; release it after the protecte
   Save the address returned by `global_mutex_name` and check it before accessing the data.
 
   ```lm2
-  const: @char: address os\thread\apr\global_mutex_name(mutex)
-  int: hasAddress address != 0
+  const: @char: address := os\thread\apr\global_mutex_name(mutex)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3847,8 +3847,8 @@ These operations coordinate shared initialization among participants.
   Record the answer from `ShouldInit` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\thread\sdl\ShouldInit(state)
+  int: matches := 0
+  native_bool: flag := os\thread\sdl\ShouldInit(state)
   if: flag
       matches += 1
   ```
@@ -3966,7 +3966,7 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
   MoreSystemsCuteSemaphore:
       return: int
       run:
-          os\thread\cute_sync\cute_semaphore_t: slots os\thread\cute_sync\cute_semaphore_create(2)
+          os\thread\cute_sync\cute_semaphore_t: slots := os\thread\cute_sync\cute_semaphore_create(2)
           Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
           Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
           Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)
@@ -4351,8 +4351,8 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
   Record the answer from `TryWaitSemaphore` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\thread\sdl\TryWaitSemaphore(sem)
+  int: matches := 0
+  native_bool: flag := os\thread\sdl\TryWaitSemaphore(sem)
   if: flag
       matches += 1
   ```
@@ -4951,8 +4951,8 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
   Record the answer from `WaitConditionTimeout` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\thread\sdl\WaitConditionTimeout(cond mutex timeoutMS)
+  int: matches := 0
+  native_bool: flag := os\thread\sdl\WaitConditionTimeout(cond mutex timeoutMS)
   if: flag
       matches += 1
   ```
@@ -5178,8 +5178,8 @@ Each operation specifies one indivisible action on the selected variable.
   Record the answer from `CompareAndSwapAtomicInt` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\thread\sdl\CompareAndSwapAtomicInt(a oldval newval)
+  int: matches := 0
+  native_bool: flag := os\thread\sdl\CompareAndSwapAtomicInt(a oldval newval)
   if: flag
       matches += 1
   ```
@@ -6523,7 +6523,7 @@ JobsLeft:
     @os\thread\cute_sync\cute_atomic_int_t: completed
     return: int
     run:
-        int: finished os\thread\cute_sync\cute_atomic_get(completed)
+        int: finished := os\thread\cute_sync\cute_atomic_get(completed)
         return: 50 - finished
 ```
 
@@ -7723,8 +7723,8 @@ Start a process with arguments and an environment; separate methods access its s
   Record the answer from `KillProcess` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag os\thread\sdl\KillProcess(process force)
+  int: matches := 0
+  native_bool: flag := os\thread\sdl\KillProcess(process force)
   if: flag
       matches += 1
   ```
@@ -8963,8 +8963,8 @@ A signal can be routed to a handler or have its blocking changed in the current 
   Save the address returned by `signal_description_get` and check it before accessing the data.
 
   ```lm2
-  const: @char: address os\thread\apr\signal_description_get(signum)
-  int: hasAddress address != 0
+  const: @char: address := os\thread\apr\signal_description_get(signum)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -9043,8 +9043,8 @@ The number of logical processors can help you choose a worker count. When distri
   Place counters on separate cache lines. Find the fourth counter’s offset from the start of an aligned buffer.
 
   ```lm2
-  int: lineBytes os\thread\cute_sync\cute_cacheline_size()
-  int: offset lineBytes > 0 ? 3 * lineBytes : 0
+  int: lineBytes := os\thread\cute_sync\cute_cacheline_size()
+  int: offset := lineBytes > 0 ? 3 * lineBytes : 0
   ```
 
   A 64-byte line yields an offset of 192 bytes. Zero signals that the cache line size was unavailable.
@@ -9071,8 +9071,8 @@ The number of logical processors can help you choose a worker count. When distri
   Leave one logical processor for the user interface and use the rest for worker threads.
 
   ```lm2
-  int: cores os\thread\cute_sync\cute_core_count()
-  int: workers cores > 1 ? cores - 1 : 1
+  int: cores := os\thread\cute_sync\cute_core_count()
+  int: workers := cores > 1 ? cores - 1 : 1
   ```
 
   Eight processors give seven workers. If only one is available or the count is unknown, use one worker.
@@ -9099,8 +9099,8 @@ The number of logical processors can help you choose a worker count. When distri
   Limit an image cache to one sixteenth of total physical memory.
 
   ```lm2
-  int: memoryMB os\thread\cute_sync\cute_ram_size()
-  int: cacheMB memoryMB > 0 ? memoryMB / 16 : 0
+  int: memoryMB := os\thread\cute_sync\cute_ram_size()
+  int: cacheMB := memoryMB > 0 ? memoryMB / 16 : 0
   ```
 
   A report of 8192 MB yields a 512 MB limit. The amount currently free may be smaller.

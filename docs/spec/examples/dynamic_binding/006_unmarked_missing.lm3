@@ -7,5 +7,5 @@ PlainInput:
 RunUnmarkedMissing:
     return: int
     run:
-        int: x 21
+        int: x := 21
         return: PlainInput\read()

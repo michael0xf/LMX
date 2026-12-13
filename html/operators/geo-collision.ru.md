@@ -282,8 +282,8 @@
   Для двух тел проверим, нужно ли сдвинуть второе, чтобы они перестали пересекаться.
 
   ```lm2
-  int: status geo\collision\libccd\ccdGJKSeparate(first second settings displacement)
-  int: hasDisplacement status = 0
+  int: status := geo\collision\libccd\ccdGJKSeparate(first second settings displacement)
+  int: hasDisplacement := status = 0
   ```
 
   При нулевом коде в `displacement` записан вектор сдвига. Код −1 означает, что пересечения нет, а −2 сообщает о нехватке памяти.
@@ -557,8 +557,8 @@ IntersectingCubes:
   Сверим ответ `c2CircletoCapsule` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed geo\collision\cute_c2\c2CircletoCapsule(A B)
-  int: matches observed = expected
+  int: observed := geo\collision\cute_c2\c2CircletoCapsule(A B)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -873,8 +873,8 @@ OverlappingDiscs:
   Измерим отклонение результата `c2Dot` от опорного значения `reference`.
 
   ```lm2
-  float: observed geo\collision\cute_c2\c2Dot(a b)
-  float: difference observed - reference
+  float: observed := geo\collision\cute_c2\c2Dot(a b)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -977,7 +977,7 @@ OverlappingDiscs:
           geo\collision\ccdVec3Set(@a 0 0 0)
           geo\collision\ccdVec3Set(@b 4 0 0)
           geo\collision\ccdVec3Set(@point 2 3 0)
-          double: squared geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+          double: squared := geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
           Standard\assert(math\fabs(squared - 9) < 1e-12)
           Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
           Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)

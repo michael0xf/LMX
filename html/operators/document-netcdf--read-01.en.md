@@ -46,8 +46,8 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
   Check whether `ncmpi_get_vard` succeeded.
 
   ```lm2
-  int: status document\netcdf\pnetcdf\ncmpi_get_vard(ncid varid filetype ip bufcount buftype)
-  int: succeeded status = 0
+  int: status := document\netcdf\pnetcdf\ncmpi_get_vard(ncid varid filetype ip bufcount buftype)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -612,8 +612,8 @@ The index contains one coordinate for each variable dimension.
   Check whether `nc_get_var1` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_get_var1(ncid varid indexp ip)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_get_var1(ncid varid indexp ip)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1424,8 +1424,8 @@ start specifies the origin; count gives the number of elements along each axis.
   Check whether `nc_get_vara` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_get_vara(ncid varid startp countp ip)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_get_vara(ncid varid startp countp ip)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -2236,8 +2236,8 @@ stride selects the distance between adjacent elements along each file dimension.
   Check whether `nc_get_vars` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_get_vars(ncid varid startp countp stridep ip)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_get_vars(ncid varid startp countp stridep ip)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -2895,8 +2895,8 @@ imap specifies per-axis element spacing in memory, separately from file strides.
   Check whether `nc_get_varm` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_get_varm(ncid varid startp countp stridep imapp ip)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_get_varm(ncid varid startp countp stridep imapp ip)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -3726,8 +3726,8 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
   Check whether `nc_get_var` succeeded.
 
   ```lm2
-  int: status document\netcdf\netcdf\nc_get_var(ncid varid ip)
-  int: succeeded status = 0
+  int: status := document\netcdf\netcdf\nc_get_var(ncid varid ip)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -4572,8 +4572,8 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
   Test a request for a variable-length element through a dispatch table without netCDF-4 support.
 
   ```lm2
-  int: status document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(fileId typeId element lengthAddress buffer)
-  int: unsupported status = -111
+  int: status := document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(fileId typeId element lengthAddress buffer)
+  int: unsupported := status = -111
   ```
 
   This function always returns `NC_ENOTNC4`, whose value is −111. It writes no data to the output buffer.

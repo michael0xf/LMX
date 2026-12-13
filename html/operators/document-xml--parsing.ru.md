@@ -2242,8 +2242,8 @@ XML можно разобрать из файла, памяти или пото�
   Сохраним адрес, возвращённый `xmlParseFile`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\xmlDoc: address document\xml\libxml2\xmlParseFile(filename)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlDoc: address := document\xml\libxml2\xmlParseFile(filename)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2447,12 +2447,12 @@ XML можно разобрать из файла, памяти или пото�
   LibxmlAttribute:
       return: int
       run:
-          []char: input "<sensor rate='42'/>\0"
-          @document\xml\libxml2\xmlDoc: xmlDocument document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
+          []char: input := "<sensor rate='42'/>\0"
+          @document\xml\libxml2\xmlDoc: xmlDocument := document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
           Standard\assert(xmlDocument != 0)
-          @document\xml\libxml2\xmlNode: root document\xml\xmlDocGetRootElement(xmlDocument)
+          @document\xml\libxml2\xmlNode: root := document\xml\xmlDocGetRootElement(xmlDocument)
           Standard\assert(root != 0 && document\xml\xmlStrEqual(root\name, (cast: (const: @document\xml\libxml2\xmlChar) "sensor")))
-          @document\xml\libxml2\xmlChar: rate document\xml\xmlGetProp(root, (cast: (const: @document\xml\libxml2\xmlChar) "rate"))
+          @document\xml\libxml2\xmlChar: rate := document\xml\xmlGetProp(root, (cast: (const: @document\xml\libxml2\xmlChar) "rate"))
           Standard\assert(rate != 0 && document\xml\xmlStrEqual(rate, (cast: (const: @document\xml\libxml2\xmlChar) "42")))
           LibxmlNative\freeString(rate)
           document\xml\xmlFreeDoc(xmlDocument)
@@ -2694,8 +2694,8 @@ XML можно разобрать из файла, памяти или пото�
   Сравним результат `xmlSAX2GetLineNumber` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured document\xml\libxml2\xmlSAX2GetLineNumber(ctx)
-  int: atLeast16 measured >= 16
+  int: measured := document\xml\libxml2\xmlSAX2GetLineNumber(ctx)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4663,8 +4663,8 @@ XML можно разобрать из файла, памяти или пото�
   Сохраним адрес, возвращённый `xmlParseVersionNum`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\XML_DEPRECATED_xmlChar: address document\xml\libxml2\xmlParseVersionNum(ctxt)
-  int: hasAddress address != 0
+  @document\xml\libxml2\XML_DEPRECATED_xmlChar: address := document\xml\libxml2\xmlParseVersionNum(ctxt)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -5448,8 +5448,8 @@ XML можно разобрать из файла, памяти или пото�
   Сверим ответ `xmlHasFeature` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed document\xml\libxml2\xmlHasFeature(feature)
-  int: matches observed = expected
+  int: observed := document\xml\libxml2\xmlHasFeature(feature)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

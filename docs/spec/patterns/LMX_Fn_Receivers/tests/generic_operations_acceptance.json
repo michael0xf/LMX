@@ -796,8 +796,8 @@
     },
     {
       "id": "DEPTH001",
-      "scenario": "three service inputs and original user arity",
-      "expected": "left/depth/right; optional depth belongs to this wrapper occurrence, not the ordinary source logical arguments",
+      "scenario": "one operator template and original user arity",
+      "expected": "common type, present sides and optional final named depth. Depth belongs to this wrapper occurrence, not the ordinary source logical arguments",
       "modes": {
         "interpreter_interpreter": "NOT_RUN",
         "interpreter_native": "NOT_RUN",
@@ -1187,7 +1187,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\types",
+          "target": "StandardOperands\\const\\@\\types",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1205,10 +1205,10 @@
           "computed_type_inputs": [],
           "declaration_copies": [],
           "required": [],
-          "result_declaration": "[]@",
+          "result_declaration": "[]lmx",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxTypes:\n    @: source\n    return: []@"
+          "source_declaration": "RxTypes:\n    @: source\n    return: []lmx"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -1231,7 +1231,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\names",
+          "target": "StandardOperands\\const\\@\\names",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1278,7 +1278,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\signature",
+          "target": "StandardOperands\\const\\@\\signature",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1379,7 +1379,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\curry",
+          "target": "StandardOperands\\const\\@\\curry",
           "route": "asOperand",
           "argument_roles": [
             "CALLABLE"
@@ -1430,7 +1430,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\apply",
+          "target": "StandardOperands\\const\\@\\apply",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1480,7 +1480,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\partial",
+          "target": "StandardOperands\\const\\@\\partial",
           "route": "asOperand",
           "argument_roles": [
             "CALLABLE",
@@ -1593,7 +1593,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\flip",
+          "target": "StandardOperands\\const\\@\\flip",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1645,7 +1645,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\compose",
+          "target": "StandardOperands\\const\\@\\compose",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1747,7 +1747,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\map",
+          "target": "StandardOperands\\const\\@\\map",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1798,7 +1798,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\filter",
+          "target": "StandardOperands\\const\\@\\filter",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1849,7 +1849,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\foldl",
+          "target": "StandardOperands\\const\\@\\foldl",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1900,7 +1900,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\zip",
+          "target": "StandardOperands\\const\\@\\zip",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -1950,7 +1950,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\zipWith",
+          "target": "StandardOperands\\const\\@\\zipWith",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2002,7 +2002,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\scanl",
+          "target": "StandardOperands\\const\\@\\scanl",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2212,7 +2212,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\traverse",
+          "target": "StandardOperands\\const\\@\\traverse",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2263,7 +2263,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\memoize",
+          "target": "StandardOperands\\const\\@\\memoize",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2277,7 +2277,7 @@
           "source": "src/generic_combinators.lmx",
           "declared_inputs": [
             "@: operation",
-            "@: sameKey 0"
+            "@: sameKey := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -2292,7 +2292,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMemo:\n    @: operation\n    @: sameKey 0\n    return: @"
+          "source_declaration": "FxMemo:\n    @: operation\n    @: sameKey := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2315,7 +2315,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\fix",
+          "target": "StandardOperands\\const\\@\\fix",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2367,7 +2367,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\select",
+          "target": "StandardOperands\\const\\@\\select",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2417,7 +2417,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\omit",
+          "target": "StandardOperands\\const\\@\\omit",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2467,7 +2467,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\rename",
+          "target": "StandardOperands\\const\\@\\rename",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2518,7 +2518,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\reorder",
+          "target": "StandardOperands\\const\\@\\reorder",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2569,7 +2569,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\project",
+          "target": "StandardOperands\\const\\@\\project",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2619,7 +2619,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\defaults",
+          "target": "StandardOperands\\const\\@\\defaults",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2664,7 +2664,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\diff",
+          "target": "StandardOperands\\const\\@\\diff",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2709,7 +2709,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\patch",
+          "target": "StandardOperands\\const\\@\\patch",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2757,7 +2757,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\bindFields",
+          "target": "StandardOperands\\const\\@\\bindFields",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2804,7 +2804,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\derive",
+          "target": "StandardOperands\\const\\@\\derive",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2849,7 +2849,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\transpose",
+          "target": "StandardOperands\\const\\@\\transpose",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2899,7 +2899,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\groupBy",
+          "target": "StandardOperands\\const\\@\\groupBy",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -2913,8 +2913,8 @@
           "source": "src/collections.lmx",
           "declared_inputs": [
             "@: items",
-            "@: keyOf 0",
-            "@: sameKey 0"
+            "@: keyOf := 0",
+            "@: sameKey := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -2930,7 +2930,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGroupBy:\n    @: items\n    @: keyOf 0\n    @: sameKey 0\n    return: @"
+          "source_declaration": "FxGroupBy:\n    @: items\n    @: keyOf := 0\n    @: sameKey := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -2953,7 +2953,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\lazy",
+          "target": "StandardOperands\\const\\@\\lazy",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3004,7 +3004,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\force",
+          "target": "StandardOperands\\const\\@\\force",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3052,7 +3052,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\once",
+          "target": "StandardOperands\\const\\@\\once",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3103,7 +3103,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\repeat",
+          "target": "StandardOperands\\const\\@\\repeat",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3118,7 +3118,7 @@
           "declared_inputs": [
             "@: operation",
             "int: count",
-            "@: args ()"
+            "@: args := ()"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -3135,7 +3135,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRepeat:\n    @: operation\n    int: count\n    @: args ()\n    return: @"
+          "source_declaration": "FxRepeat:\n    @: operation\n    int: count\n    @: args := ()\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3158,7 +3158,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\runUntil",
+          "target": "StandardOperands\\const\\@\\runUntil",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3208,7 +3208,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\retryCall",
+          "target": "StandardOperands\\const\\@\\retryCall",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3223,7 +3223,7 @@
           "declared_inputs": [
             "@: operation",
             "int: attempts",
-            "@: args ()"
+            "@: args := ()"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -3240,7 +3240,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRetry:\n    @: operation\n    int: attempts\n    @: args ()\n    return: @"
+          "source_declaration": "FxRetry:\n    @: operation\n    int: attempts\n    @: args := ()\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3266,7 +3266,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\bracket",
+          "target": "StandardOperands\\const\\@\\bracket",
           "route": "asOperand",
           "argument_roles": [
             "CALLABLE",
@@ -3288,7 +3288,7 @@
             "@: acquire",
             "@: release",
             "@: action",
-            "@: arguments ()"
+            "@: arguments := ()"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -3302,7 +3302,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAround:\n    @: acquire\n    @: release\n    @: action\n    @: arguments ()\n    return: @"
+          "source_declaration": "FxAround:\n    @: acquire\n    @: release\n    @: action\n    @: arguments := ()\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3325,7 +3325,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\recover",
+          "target": "StandardOperands\\const\\@\\recover",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3377,7 +3377,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\adapter",
+          "target": "StandardOperands\\const\\@\\adapter",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3431,7 +3431,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\permute",
+          "target": "StandardOperands\\const\\@\\permute",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3484,7 +3484,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\overload",
+          "target": "StandardOperands\\const\\@\\overload",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3537,7 +3537,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\predicate",
+          "target": "StandardOperands\\const\\@\\predicate",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3588,7 +3588,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\guard",
+          "target": "StandardOperands\\const\\@\\guard",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3640,7 +3640,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\trace",
+          "target": "StandardOperands\\const\\@\\trace",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3692,7 +3692,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\contract",
+          "target": "StandardOperands\\const\\@\\contract",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3745,7 +3745,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\composeData",
+          "target": "StandardOperands\\const\\@\\composeData",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3805,16 +3805,18 @@
         "contract": {
           "source": "src/generic_functions.lmx",
           "declared_inputs": [
-            "@: left",
-            "int: depth"
+            "lmx: T",
+            "@: left"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [],
+          "required": [
+            "left"
+          ],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRecordOperands:\n    @: left\n    int: depth\n    const: int: PRIORITY sys\\priority(\"+\")\n    return: @"
+          "source_declaration": "FxRecordOperands:\n    lmx: T\n    @: left\n    operatorPriority: \"+\"\n    required: left\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3837,7 +3839,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\some",
+          "target": "StandardOperands\\const\\@\\some",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE"
@@ -3881,7 +3883,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\none",
+          "target": "StandardOperands\\const\\@\\none",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -3923,7 +3925,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\ok",
+          "target": "StandardOperands\\const\\@\\ok",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE"
@@ -3967,7 +3969,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\err",
+          "target": "StandardOperands\\const\\@\\err",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE"
@@ -4011,7 +4013,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\list",
+          "target": "StandardOperands\\const\\@\\list",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4060,7 +4062,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\done",
+          "target": "StandardOperands\\const\\@\\done",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE"
@@ -4104,7 +4106,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\more",
+          "target": "StandardOperands\\const\\@\\more",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4152,7 +4154,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\trampoline",
+          "target": "StandardOperands\\const\\@\\trampoline",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4200,7 +4202,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\range_default",
+          "target": "StandardOperands\\const\\@\\range_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4215,7 +4217,7 @@
           "declared_inputs": [
             "int: start",
             "int: stop",
-            "int: step 1"
+            "int: step := 1"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -4228,7 +4230,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqRange:\n    int: start\n    int: stop\n    int: step 1\n    return: @"
+          "source_declaration": "FxSeqRange:\n    int: start\n    int: stop\n    int: step := 1\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -4251,7 +4253,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\range_profile",
+          "target": "StandardOperands\\const\\@\\range_profile",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4307,7 +4309,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\slice",
+          "target": "StandardOperands\\const\\@\\slice",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4358,7 +4360,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\reverse",
+          "target": "StandardOperands\\const\\@\\reverse",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4407,7 +4409,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\concat",
+          "target": "StandardOperands\\const\\@\\concat",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4456,7 +4458,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\compress",
+          "target": "StandardOperands\\const\\@\\compress",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4508,7 +4510,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\any",
+          "target": "StandardOperands\\const\\@\\any",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4559,7 +4561,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\all",
+          "target": "StandardOperands\\const\\@\\all",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4610,7 +4612,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\index",
+          "target": "StandardOperands\\const\\@\\index",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4662,7 +4664,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\count",
+          "target": "StandardOperands\\const\\@\\count",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4713,7 +4715,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\replaceRange",
+          "target": "StandardOperands\\const\\@\\replaceRange",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4766,7 +4768,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\splice",
+          "target": "StandardOperands\\const\\@\\splice",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4819,7 +4821,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\append",
+          "target": "StandardOperands\\const\\@\\append",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4870,7 +4872,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\insert",
+          "target": "StandardOperands\\const\\@\\insert",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4922,7 +4924,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\deleteAt",
+          "target": "StandardOperands\\const\\@\\deleteAt",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4974,7 +4976,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\literal",
+          "target": "StandardOperands\\const\\@\\literal",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE_SEQUENCE"
@@ -5018,7 +5020,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\oneOf",
+          "target": "StandardOperands\\const\\@\\oneOf",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE_SEQUENCE"
@@ -5062,7 +5064,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\noneOf",
+          "target": "StandardOperands\\const\\@\\noneOf",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE_SEQUENCE"
@@ -5108,7 +5110,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\within",
+          "target": "StandardOperands\\const\\@\\within",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE",
@@ -5127,7 +5129,7 @@
           "declared_inputs": [
             "@: first",
             "@: last",
-            "@: order 0"
+            "@: order := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -5135,7 +5137,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxWithin:\n    @: first\n    @: last\n    @: order 0\n    return: @"
+          "source_declaration": "RxWithin:\n    @: first\n    @: last\n    @: order := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5158,7 +5160,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\satisfy",
+          "target": "StandardOperands\\const\\@\\satisfy",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5217,7 +5219,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\boundaryOf",
+          "target": "StandardOperands\\const\\@\\boundaryOf",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5276,7 +5278,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\sameAs",
+          "target": "StandardOperands\\const\\@\\sameAs",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5379,7 +5381,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\choice",
+          "target": "StandardOperands\\const\\@\\choice",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5438,7 +5440,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\repeated",
+          "target": "StandardOperands\\const\\@\\repeated",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5452,9 +5454,9 @@
           "source": "src/regex/combinators.lmx",
           "declared_inputs": [
             "@: pattern",
-            "int: minimum 0",
-            "@: maximum unbounded",
-            "int: order extendFirst"
+            "int: minimum := 0",
+            "@: maximum := unbounded",
+            "int: order := extendFirst"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -5477,7 +5479,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeated:\n    @: pattern\n    int: minimum 0\n    @: maximum unbounded\n    int: order extendFirst\n    return: @"
+          "source_declaration": "RxRepeated:\n    @: pattern\n    int: minimum := 0\n    @: maximum := unbounded\n    int: order := extendFirst\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5500,7 +5502,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\atomic",
+          "target": "StandardOperands\\const\\@\\atomic",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5559,7 +5561,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\capture",
+          "target": "StandardOperands\\const\\@\\capture",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5619,7 +5621,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\ahead",
+          "target": "StandardOperands\\const\\@\\ahead",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5678,7 +5680,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\notAhead",
+          "target": "StandardOperands\\const\\@\\notAhead",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5737,7 +5739,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\behind",
+          "target": "StandardOperands\\const\\@\\behind",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5796,7 +5798,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\notBehind",
+          "target": "StandardOperands\\const\\@\\notBehind",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5855,7 +5857,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\utf8Text",
+          "target": "StandardOperands\\const\\@\\utf8Text",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5899,7 +5901,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\byteText",
+          "target": "StandardOperands\\const\\@\\byteText",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5943,7 +5945,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\matchAt",
+          "target": "StandardOperands\\const\\@\\matchAt",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6004,7 +6006,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\wholeMatch",
+          "target": "StandardOperands\\const\\@\\wholeMatch",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6064,7 +6066,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\find",
+          "target": "StandardOperands\\const\\@\\find",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6124,7 +6126,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\eachMatch",
+          "target": "StandardOperands\\const\\@\\eachMatch",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6184,7 +6186,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\contains",
+          "target": "StandardOperands\\const\\@\\contains",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6244,7 +6246,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\hasPrefix",
+          "target": "StandardOperands\\const\\@\\hasPrefix",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6304,7 +6306,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\hasSuffix",
+          "target": "StandardOperands\\const\\@\\hasSuffix",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6364,7 +6366,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\matches",
+          "target": "StandardOperands\\const\\@\\matches",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6424,7 +6426,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\matchedSpan",
+          "target": "StandardOperands\\const\\@\\matchedSpan",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6468,7 +6470,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\matchedValue",
+          "target": "StandardOperands\\const\\@\\matchedValue",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6512,7 +6514,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\captureSpans",
+          "target": "StandardOperands\\const\\@\\captureSpans",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6557,7 +6559,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\lastCapture",
+          "target": "StandardOperands\\const\\@\\lastCapture",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6602,7 +6604,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\captureValue",
+          "target": "StandardOperands\\const\\@\\captureValue",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6647,7 +6649,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\captureValues",
+          "target": "StandardOperands\\const\\@\\captureValues",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6826,7 +6828,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\split",
+          "target": "StandardOperands\\const\\@\\split",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -6899,13 +6901,15 @@
         "contract": {
           "source": "src/regex/operands.lmx",
           "declared_inputs": [
+            "lmx: T",
             "@: left",
-            "int: depth",
             "@: right"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [],
+          "required": [
+            "left right"
+          ],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -6924,7 +6928,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    @: right\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxRepeatOperands:\n    lmx: T\n    @: left\n    operatorPriority: \"*\"\n    @: right\n    required: left right\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -6960,13 +6964,15 @@
         "contract": {
           "source": "src/regex/operands.lmx",
           "declared_inputs": [
+            "lmx: T",
             "@: left",
-            "int: depth",
             "@: right"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [],
+          "required": [
+            "left right"
+          ],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -6985,7 +6991,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    @: right\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxRepeatOperands:\n    lmx: T\n    @: left\n    operatorPriority: \"*\"\n    @: right\n    required: left right\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7021,13 +7027,15 @@
         "contract": {
           "source": "src/regex/operands.lmx",
           "declared_inputs": [
+            "lmx: T",
             "@: left",
-            "int: depth",
             "@: right"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [],
+          "required": [
+            "left right"
+          ],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -7046,7 +7054,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    @: right\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxRepeatOperands:\n    lmx: T\n    @: left\n    operatorPriority: \"*\"\n    @: right\n    required: left right\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7082,12 +7090,14 @@
         "contract": {
           "source": "src/regex/operands.lmx",
           "declared_inputs": [
-            "@: left",
-            "int: depth"
+            "lmx: T",
+            "@: left"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [],
+          "required": [
+            "left"
+          ],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -7106,7 +7116,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxOptionalOperand:\n    @: left\n    int: depth\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxOptionalOperand:\n    lmx: T\n    @: left\n    operatorPriority: \"*\"\n    required: left\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7129,7 +7139,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\findFirst",
+          "target": "StandardOperands\\const\\@\\findFirst",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7180,7 +7190,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\allOf",
+          "target": "StandardOperands\\const\\@\\allOf",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7194,7 +7204,7 @@
           "source": "src/coreComparisonGroups.lmx",
           "declared_inputs": [
             "@: predicates",
-            "@: contract 0"
+            "@: contract := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -7209,7 +7219,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAllOf:\n    @: predicates\n    @: contract 0\n    return: @"
+          "source_declaration": "FxAllOf:\n    @: predicates\n    @: contract := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7232,7 +7242,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\equalFields",
+          "target": "StandardOperands\\const\\@\\equalFields",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7247,7 +7257,7 @@
           "declared_inputs": [
             "@: first",
             "@: second",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -7261,7 +7271,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxEqualFields:\n    @: first\n    @: second\n    @: same 0\n    return: int"
+          "source_declaration": "FxEqualFields:\n    @: first\n    @: second\n    @: same := 0\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7284,7 +7294,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\retryPost",
+          "target": "StandardOperands\\const\\@\\retryPost",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7349,18 +7359,22 @@
         ],
         "contract": {
           "source": "src/coreComparisonExamples.lmx",
-          "declared_inputs": [],
-          "computed_type_inputs": [],
-          "declaration_copies": [
-            "copy: FxPreparedOperands"
+          "declared_inputs": [
+            "lmx: T",
+            "@: left",
+            "@: right"
           ],
-          "required": [],
+          "computed_type_inputs": [],
+          "declaration_copies": [],
+          "required": [
+            "left right"
+          ],
           "result_declaration": "int",
           "declared_throws": [
             "RangeArity"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxBetween:\n    copy: FxPreparedOperands\n    const: int: PRIORITY sys\\priority(\"<=\")\n    return: int"
+          "source_declaration": "FxBetween:\n    lmx: T\n    @: left\n    operatorPriority: \"<=\"\n    @: right\n    required: left right\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7435,7 +7449,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\sort",
+          "target": "StandardOperands\\const\\@\\sort",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7487,7 +7501,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\unique",
+          "target": "StandardOperands\\const\\@\\unique",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7501,7 +7515,7 @@
           "source": "src/corePerlExamples.lmx",
           "declared_inputs": [
             "@: items",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -7517,7 +7531,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxUnique:\n    @: items\n    @: same 0\n    return: @"
+          "source_declaration": "FxUnique:\n    @: items\n    @: same := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7540,7 +7554,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\take",
+          "target": "StandardOperands\\const\\@\\take",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7590,7 +7604,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\drop",
+          "target": "StandardOperands\\const\\@\\drop",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7640,7 +7654,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\splitAt",
+          "target": "StandardOperands\\const\\@\\splitAt",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7690,7 +7704,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\takeWhile",
+          "target": "StandardOperands\\const\\@\\takeWhile",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7742,7 +7756,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\dropWhile",
+          "target": "StandardOperands\\const\\@\\dropWhile",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7794,7 +7808,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\span",
+          "target": "StandardOperands\\const\\@\\span",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7846,7 +7860,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\partition",
+          "target": "StandardOperands\\const\\@\\partition",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7905,7 +7919,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\enumerate",
+          "target": "StandardOperands\\const\\@\\enumerate",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7919,7 +7933,7 @@
           "source": "src/coreStandardFunctional.lmx",
           "declared_inputs": [
             "@: items",
-            "int: start 0"
+            "int: start := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -7941,7 +7955,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdEnumerate:\n    @: items\n    int: start 0\n    return: @"
+          "source_declaration": "FxStdEnumerate:\n    @: items\n    int: start := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7964,7 +7978,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\windows",
+          "target": "StandardOperands\\const\\@\\windows",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7978,9 +7992,9 @@
           "source": "src/coreStandardFunctional.lmx",
           "declared_inputs": [
             "@: items",
-            "int: width 2",
-            "int: step 1",
-            "int: partial 0"
+            "int: width := 2",
+            "int: step := 1",
+            "int: partial := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -7995,7 +8009,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdWindows:\n    @: items\n    int: width 2\n    int: step 1\n    int: partial 0\n    return: @"
+          "source_declaration": "FxStdWindows:\n    @: items\n    int: width := 2\n    int: step := 1\n    int: partial := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8018,7 +8032,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\chunks",
+          "target": "StandardOperands\\const\\@\\chunks",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8033,7 +8047,7 @@
           "declared_inputs": [
             "@: items",
             "int: size",
-            "int: strict 0"
+            "int: strict := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -8049,7 +8063,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdChunks:\n    @: items\n    int: size\n    int: strict 0\n    return: @"
+          "source_declaration": "FxStdChunks:\n    @: items\n    int: size\n    int: strict := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8072,7 +8086,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\intersperse",
+          "target": "StandardOperands\\const\\@\\intersperse",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8123,7 +8137,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\join_Array",
+          "target": "StandardOperands\\const\\@\\join_Array",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8174,7 +8188,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\join_text",
+          "target": "StandardOperands\\const\\@\\join_text",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8188,7 +8202,7 @@
           "source": "src/sequence_profiles.lmx",
           "declared_inputs": [
             "@: parts",
-            "[]char: separator \"\""
+            "[]char: separator := \"\""
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -8202,7 +8216,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextJoin:\n    @: parts\n    []char: separator \"\"\n    return: []char"
+          "source_declaration": "FxTextJoin:\n    @: parts\n    []char: separator := \"\"\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8225,7 +8239,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\unzip",
+          "target": "StandardOperands\\const\\@\\unzip",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8274,7 +8288,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\foldr",
+          "target": "StandardOperands\\const\\@\\foldr",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8334,7 +8348,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\scanr",
+          "target": "StandardOperands\\const\\@\\scanr",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8394,7 +8408,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\filterMap",
+          "target": "StandardOperands\\const\\@\\filterMap",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8446,7 +8460,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mapWhile",
+          "target": "StandardOperands\\const\\@\\mapWhile",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8498,7 +8512,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\findMap",
+          "target": "StandardOperands\\const\\@\\findMap",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8550,7 +8564,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mapAccumL",
+          "target": "StandardOperands\\const\\@\\mapAccumL",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8602,7 +8616,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mapAccumR",
+          "target": "StandardOperands\\const\\@\\mapAccumR",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8654,7 +8668,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\groupAdjacent",
+          "target": "StandardOperands\\const\\@\\groupAdjacent",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8668,8 +8682,8 @@
           "source": "src/coreStandardFunctional.lmx",
           "declared_inputs": [
             "@: items",
-            "@: keyOf 0",
-            "@: sameKey 0"
+            "@: keyOf := 0",
+            "@: sameKey := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -8691,7 +8705,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdGroupAdjacent:\n    @: items\n    @: keyOf 0\n    @: sameKey 0\n    return: @"
+          "source_declaration": "FxStdGroupAdjacent:\n    @: items\n    @: keyOf := 0\n    @: sameKey := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8714,7 +8728,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\replicate",
+          "target": "StandardOperands\\const\\@\\replicate",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8763,7 +8777,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\cycle_default",
+          "target": "StandardOperands\\const\\@\\cycle_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8778,7 +8792,7 @@
           "declared_inputs": [
             "@: items",
             "int: count",
-            "int: rejectNegative 0"
+            "int: rejectNegative := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -8791,7 +8805,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdCycle:\n    @: items\n    int: count\n    int: rejectNegative 0\n    return: @"
+          "source_declaration": "FxStdCycle:\n    @: items\n    int: count\n    int: rejectNegative := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8814,7 +8828,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\cycle_text",
+          "target": "StandardOperands\\const\\@\\cycle_text",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8829,7 +8843,7 @@
           "declared_inputs": [
             "[]char: items",
             "int: count",
-            "int: rejectNegative 0"
+            "int: rejectNegative := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -8842,7 +8856,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextCycle:\n    []char: items\n    int: count\n    int: rejectNegative 0\n    return: []char"
+          "source_declaration": "FxTextCycle:\n    []char: items\n    int: count\n    int: rejectNegative := 0\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -8865,7 +8879,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\starmap",
+          "target": "StandardOperands\\const\\@\\starmap",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8916,7 +8930,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\zipLongest",
+          "target": "StandardOperands\\const\\@\\zipLongest",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8967,7 +8981,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\collect",
+          "target": "StandardOperands\\const\\@\\collect",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -8981,7 +8995,7 @@
           "source": "src/coreStandardFunctional.lmx",
           "declared_inputs": [
             "@: next",
-            "int: limit -1"
+            "int: limit := -1"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -8996,7 +9010,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdCollect:\n    @: next\n    int: limit -1\n    return: @"
+          "source_declaration": "FxStdCollect:\n    @: next\n    int: limit := -1\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9019,7 +9033,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\includes",
+          "target": "StandardOperands\\const\\@\\includes",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9034,7 +9048,7 @@
           "declared_inputs": [
             "@: items",
             "@: value",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -9049,7 +9063,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdMembership:\n    @: items\n    @: value\n    @: same 0\n    return: int"
+          "source_declaration": "FxStdMembership:\n    @: items\n    @: value\n    @: same := 0\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9072,7 +9086,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\adjoin",
+          "target": "StandardOperands\\const\\@\\adjoin",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9087,7 +9101,7 @@
           "declared_inputs": [
             "@: items",
             "@: value",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -9109,7 +9123,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdAdjoin:\n    @: items\n    @: value\n    @: same 0\n    return: @"
+          "source_declaration": "FxStdAdjoin:\n    @: items\n    @: value\n    @: same := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9132,7 +9146,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\union",
+          "target": "StandardOperands\\const\\@\\union",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9147,7 +9161,7 @@
           "declared_inputs": [
             "@: first",
             "@: second",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -9169,7 +9183,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    return: @"
+          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9192,7 +9206,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\intersection",
+          "target": "StandardOperands\\const\\@\\intersection",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9207,7 +9221,7 @@
           "declared_inputs": [
             "@: first",
             "@: second",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -9229,7 +9243,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    return: @"
+          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9252,7 +9266,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\difference",
+          "target": "StandardOperands\\const\\@\\difference",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9267,7 +9281,7 @@
           "declared_inputs": [
             "@: first",
             "@: second",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -9289,7 +9303,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    return: @"
+          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9312,7 +9326,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\symmetricDifference",
+          "target": "StandardOperands\\const\\@\\symmetricDifference",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9327,7 +9341,7 @@
           "declared_inputs": [
             "@: first",
             "@: second",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -9349,7 +9363,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same 0\n    return: @"
+          "source_declaration": "FxStdSets:\n    @: first\n    @: second\n    @: same := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9372,7 +9386,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\isSubset",
+          "target": "StandardOperands\\const\\@\\isSubset",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9387,7 +9401,7 @@
           "declared_inputs": [
             "@: first",
             "@: second",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -9409,7 +9423,7 @@
             "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxStdSubset:\n    @: first\n    @: second\n    @: same 0\n    return: int"
+          "source_declaration": "FxStdSubset:\n    @: first\n    @: second\n    @: same := 0\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -9432,7 +9446,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mapOption",
+          "target": "StandardOperands\\const\\@\\mapOption",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9481,7 +9495,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\filterOption",
+          "target": "StandardOperands\\const\\@\\filterOption",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9532,7 +9546,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\orElse",
+          "target": "StandardOperands\\const\\@\\orElse",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9577,7 +9591,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\orElseGet",
+          "target": "StandardOperands\\const\\@\\orElseGet",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9626,7 +9640,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\orElseOption",
+          "target": "StandardOperands\\const\\@\\orElseOption",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9675,7 +9689,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\foldOption",
+          "target": "StandardOperands\\const\\@\\foldOption",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9725,7 +9739,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\flattenOption",
+          "target": "StandardOperands\\const\\@\\flattenOption",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9769,7 +9783,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mapResult",
+          "target": "StandardOperands\\const\\@\\mapResult",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9818,7 +9832,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mapErr",
+          "target": "StandardOperands\\const\\@\\mapErr",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9867,7 +9881,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\orElseResult",
+          "target": "StandardOperands\\const\\@\\orElseResult",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9916,7 +9930,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\foldResult",
+          "target": "StandardOperands\\const\\@\\foldResult",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9966,7 +9980,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\attempt",
+          "target": "StandardOperands\\const\\@\\attempt",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -9980,7 +9994,7 @@
           "source": "src/coreStandardObjects.lmx",
           "declared_inputs": [
             "@: operation",
-            "@: args ()"
+            "@: args := ()"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -9992,7 +10006,7 @@
             "FxTypeToken"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAttemptResult:\n    @: operation\n    @: args ()\n    return: @"
+          "source_declaration": "FxAttemptResult:\n    @: operation\n    @: args := ()\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10015,7 +10029,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\tap",
+          "target": "StandardOperands\\const\\@\\tap",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10064,7 +10078,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\findField",
+          "target": "StandardOperands\\const\\@\\findField",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10114,7 +10128,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\hasField",
+          "target": "StandardOperands\\const\\@\\hasField",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10164,7 +10178,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\getField",
+          "target": "StandardOperands\\const\\@\\getField",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10214,7 +10228,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\assoc",
+          "target": "StandardOperands\\const\\@\\assoc",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10229,8 +10243,8 @@
           "declared_inputs": [
             "@: rows",
             "@: key",
-            "@: same 0",
-            "int: keyIndex 0"
+            "@: same := 0",
+            "int: keyIndex := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -10245,7 +10259,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxAssoc:\n    @: rows\n    @: key\n    @: same 0\n    int: keyIndex 0\n    return: @"
+          "source_declaration": "FxAssoc:\n    @: rows\n    @: key\n    @: same := 0\n    int: keyIndex := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10268,7 +10282,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\pairlis",
+          "target": "StandardOperands\\const\\@\\pairlis",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10283,7 +10297,7 @@
           "declared_inputs": [
             "@: keys",
             "@: values",
-            "@: tail ()"
+            "@: tail := ()"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -10297,7 +10311,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxPairlis:\n    @: keys\n    @: values\n    @: tail ()\n    return: @"
+          "source_declaration": "FxPairlis:\n    @: keys\n    @: values\n    @: tail := ()\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10320,7 +10334,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\getProperty",
+          "target": "StandardOperands\\const\\@\\getProperty",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10335,7 +10349,7 @@
           "declared_inputs": [
             "@: properties",
             "@: key",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -10350,7 +10364,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGetProperty:\n    @: properties\n    @: key\n    @: same 0\n    return: @"
+          "source_declaration": "FxGetProperty:\n    @: properties\n    @: key\n    @: same := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10373,7 +10387,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\setProperty",
+          "target": "StandardOperands\\const\\@\\setProperty",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10389,7 +10403,7 @@
             "@: properties",
             "@: key",
             "@: value",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -10406,7 +10420,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSetProperty:\n    @: properties\n    @: key\n    @: value\n    @: same 0\n    return: @"
+          "source_declaration": "FxSetProperty:\n    @: properties\n    @: key\n    @: value\n    @: same := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10429,7 +10443,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\removeProperty",
+          "target": "StandardOperands\\const\\@\\removeProperty",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10444,7 +10458,7 @@
           "declared_inputs": [
             "@: properties",
             "@: key",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -10461,7 +10475,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRemoveProperty:\n    @: properties\n    @: key\n    @: same 0\n    return: int"
+          "source_declaration": "FxRemoveProperty:\n    @: properties\n    @: key\n    @: same := 0\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10484,7 +10498,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\getProperties",
+          "target": "StandardOperands\\const\\@\\getProperties",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10499,7 +10513,7 @@
           "declared_inputs": [
             "@: properties",
             "@: indicators",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -10514,7 +10528,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGetProperties:\n    @: properties\n    @: indicators\n    @: same 0\n    return: @"
+          "source_declaration": "FxGetProperties:\n    @: properties\n    @: indicators\n    @: same := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10537,7 +10551,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\asOperand",
+          "target": "StandardOperands\\const\\@\\asOperand",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10588,7 +10602,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mismatch",
+          "target": "StandardOperands\\const\\@\\mismatch",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10603,7 +10617,7 @@
           "declared_inputs": [
             "@: first",
             "@: second",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -10618,7 +10632,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxMismatch:\n    @: first\n    @: second\n    @: same 0\n    return: @"
+          "source_declaration": "FxMismatch:\n    @: first\n    @: second\n    @: same := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10641,7 +10655,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\searchSequence",
+          "target": "StandardOperands\\const\\@\\searchSequence",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10656,8 +10670,8 @@
           "declared_inputs": [
             "@: items",
             "@: pattern",
-            "@: same 0",
-            "int: start 0"
+            "@: same := 0",
+            "int: start := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -10672,7 +10686,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSearchSequence:\n    @: items\n    @: pattern\n    @: same 0\n    int: start 0\n    return: @"
+          "source_declaration": "FxSearchSequence:\n    @: items\n    @: pattern\n    @: same := 0\n    int: start := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10695,7 +10709,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\substitute",
+          "target": "StandardOperands\\const\\@\\substitute",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10711,7 +10725,7 @@
             "@: items",
             "@: oldValue",
             "@: newValue",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -10727,7 +10741,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSubstitute:\n    @: items\n    @: oldValue\n    @: newValue\n    @: same 0\n    return: @"
+          "source_declaration": "FxSubstitute:\n    @: items\n    @: oldValue\n    @: newValue\n    @: same := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10750,7 +10764,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\indexOf",
+          "target": "StandardOperands\\const\\@\\indexOf",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10765,8 +10779,8 @@
           "declared_inputs": [
             "@: text",
             "@: part",
-            "int: start 0",
-            "@: same 0"
+            "int: start := 0",
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -10780,7 +10794,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxIndexOf:\n    @: text\n    @: part\n    int: start 0\n    @: same 0\n    return: int"
+          "source_declaration": "FxIndexOf:\n    @: text\n    @: part\n    int: start := 0\n    @: same := 0\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10803,7 +10817,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\lastIndexOf",
+          "target": "StandardOperands\\const\\@\\lastIndexOf",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10818,8 +10832,8 @@
           "declared_inputs": [
             "@: text",
             "@: part",
-            "int: start length(text)",
-            "@: same 0"
+            "int: start := length(text)",
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -10833,7 +10847,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxLastIndexOf:\n    @: text\n    @: part\n    int: start length(text)\n    @: same 0\n    return: int"
+          "source_declaration": "FxLastIndexOf:\n    @: text\n    @: part\n    int: start := length(text)\n    @: same := 0\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10856,7 +10870,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\compare",
+          "target": "StandardOperands\\const\\@\\compare",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10871,7 +10885,7 @@
           "declared_inputs": [
             "@: first",
             "@: second",
-            "@: order 0"
+            "@: order := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -10885,7 +10899,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxCompare:\n    @: first\n    @: second\n    @: order 0\n    return: int"
+          "source_declaration": "FxCompare:\n    @: first\n    @: second\n    @: order := 0\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10908,7 +10922,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\trim_default",
+          "target": "StandardOperands\\const\\@\\trim_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10960,7 +10974,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\trim_text",
+          "target": "StandardOperands\\const\\@\\trim_text",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -10974,9 +10988,9 @@
           "source": "src/sequence_profiles.lmx",
           "declared_inputs": [
             "[]char: text",
-            "[]char: chars \" \\t\\r\\n\\v\\f\"",
-            "@: predicate 0",
-            "@: same 0"
+            "[]char: chars := \" \\t\\r\\n\\v\\f\"",
+            "@: predicate := 0",
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -10992,7 +11006,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextTrim:\n    []char: text\n    []char: chars \" \\t\\r\\n\\v\\f\"\n    @: predicate 0\n    @: same 0\n    return: []char"
+          "source_declaration": "FxTextTrim:\n    []char: text\n    []char: chars := \" \\t\\r\\n\\v\\f\"\n    @: predicate := 0\n    @: same := 0\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11015,7 +11029,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\trimStart_default",
+          "target": "StandardOperands\\const\\@\\trimStart_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11067,7 +11081,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\trimStart_text",
+          "target": "StandardOperands\\const\\@\\trimStart_text",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11081,9 +11095,9 @@
           "source": "src/sequence_profiles.lmx",
           "declared_inputs": [
             "[]char: text",
-            "[]char: chars \" \\t\\r\\n\\v\\f\"",
-            "@: predicate 0",
-            "@: same 0"
+            "[]char: chars := \" \\t\\r\\n\\v\\f\"",
+            "@: predicate := 0",
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -11099,7 +11113,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextTrim:\n    []char: text\n    []char: chars \" \\t\\r\\n\\v\\f\"\n    @: predicate 0\n    @: same 0\n    return: []char"
+          "source_declaration": "FxTextTrim:\n    []char: text\n    []char: chars := \" \\t\\r\\n\\v\\f\"\n    @: predicate := 0\n    @: same := 0\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11122,7 +11136,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\trimEnd_default",
+          "target": "StandardOperands\\const\\@\\trimEnd_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11174,7 +11188,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\trimEnd_text",
+          "target": "StandardOperands\\const\\@\\trimEnd_text",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11188,9 +11202,9 @@
           "source": "src/sequence_profiles.lmx",
           "declared_inputs": [
             "[]char: text",
-            "[]char: chars \" \\t\\r\\n\\v\\f\"",
-            "@: predicate 0",
-            "@: same 0"
+            "[]char: chars := \" \\t\\r\\n\\v\\f\"",
+            "@: predicate := 0",
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -11206,7 +11220,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextTrim:\n    []char: text\n    []char: chars \" \\t\\r\\n\\v\\f\"\n    @: predicate 0\n    @: same 0\n    return: []char"
+          "source_declaration": "FxTextTrim:\n    []char: text\n    []char: chars := \" \\t\\r\\n\\v\\f\"\n    @: predicate := 0\n    @: same := 0\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11229,7 +11243,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\padLeft_default",
+          "target": "StandardOperands\\const\\@\\padLeft_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11278,7 +11292,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\padLeft_text",
+          "target": "StandardOperands\\const\\@\\padLeft_text",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11293,7 +11307,7 @@
           "declared_inputs": [
             "[]char: text",
             "int: width",
-            "[]char: fill \" \""
+            "[]char: fill := \" \""
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -11306,7 +11320,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextPad:\n    []char: text\n    int: width\n    []char: fill \" \"\n    return: []char"
+          "source_declaration": "FxTextPad:\n    []char: text\n    int: width\n    []char: fill := \" \"\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11329,7 +11343,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\padRight_default",
+          "target": "StandardOperands\\const\\@\\padRight_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11378,7 +11392,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\padRight_text",
+          "target": "StandardOperands\\const\\@\\padRight_text",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11393,7 +11407,7 @@
           "declared_inputs": [
             "[]char: text",
             "int: width",
-            "[]char: fill \" \""
+            "[]char: fill := \" \""
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -11406,7 +11420,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTextPad:\n    []char: text\n    int: width\n    []char: fill \" \"\n    return: []char"
+          "source_declaration": "FxTextPad:\n    []char: text\n    int: width\n    []char: fill := \" \"\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11429,7 +11443,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\translate",
+          "target": "StandardOperands\\const\\@\\translate",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11445,7 +11459,7 @@
             "@: text",
             "@: from",
             "@: to",
-            "@: same 0"
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -11462,7 +11476,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxTranslate:\n    @: text\n    @: from\n    @: to\n    @: same 0\n    return: @"
+          "source_declaration": "FxTranslate:\n    @: text\n    @: from\n    @: to\n    @: same := 0\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11485,7 +11499,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\format_default",
+          "target": "StandardOperands\\const\\@\\format_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11499,7 +11513,7 @@
           "source": "src/coreStandardText.lmx",
           "declared_inputs": [
             "bigint: value",
-            "int: base 10"
+            "int: base := 10"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -11513,7 +11527,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFormat:\n    bigint: value\n    int: base 10\n    return: []char"
+          "source_declaration": "FxFormat:\n    bigint: value\n    int: base := 10\n    return: []char"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11536,7 +11550,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\format_profile",
+          "target": "StandardOperands\\const\\@\\format_profile",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11551,7 +11565,7 @@
           "declared_inputs": [
             "@: value",
             "@: profile",
-            "@: arguments ()"
+            "@: arguments := ()"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -11565,7 +11579,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxProfileFormat:\n    @: value\n    @: profile\n    @: arguments ()\n    return: @"
+          "source_declaration": "FxProfileFormat:\n    @: value\n    @: profile\n    @: arguments := ()\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11588,7 +11602,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\parse_default",
+          "target": "StandardOperands\\const\\@\\parse_default",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11602,7 +11616,7 @@
           "source": "src/coreStandardText.lmx",
           "declared_inputs": [
             "[]char: text",
-            "int: base 10"
+            "int: base := 10"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -11619,7 +11633,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxParse:\n    []char: text\n    int: base 10\n    return: bigint"
+          "source_declaration": "FxParse:\n    []char: text\n    int: base := 10\n    return: bigint"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11642,7 +11656,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\parse_profile",
+          "target": "StandardOperands\\const\\@\\parse_profile",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11657,7 +11671,7 @@
           "declared_inputs": [
             "@: source",
             "@: profile",
-            "@: arguments ()"
+            "@: arguments := ()"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -11671,7 +11685,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxProfileParse:\n    @: source\n    @: profile\n    @: arguments ()\n    return: @"
+          "source_declaration": "FxProfileParse:\n    @: source\n    @: profile\n    @: arguments := ()\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11694,7 +11708,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\removePrefix",
+          "target": "StandardOperands\\const\\@\\removePrefix",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11745,7 +11759,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\removeSuffix",
+          "target": "StandardOperands\\const\\@\\removeSuffix",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11796,7 +11810,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\sum",
+          "target": "StandardOperands\\const\\@\\sum",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11810,7 +11824,7 @@
           "source": "src/coreStandardNumeric.lmx",
           "declared_inputs": [
             "@: items",
-            "@: initial (0 record)"
+            "@: initial := (0 record)"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -11824,7 +11838,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSum:\n    @: items\n    @: initial (0 record)\n    return: @"
+          "source_declaration": "FxSum:\n    @: items\n    @: initial := (0 record)\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11847,7 +11861,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\product",
+          "target": "StandardOperands\\const\\@\\product",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11861,7 +11875,7 @@
           "source": "src/coreStandardNumeric.lmx",
           "declared_inputs": [
             "@: items",
-            "@: initial (1 record)"
+            "@: initial := (1 record)"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -11875,7 +11889,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxProduct:\n    @: items\n    @: initial (1 record)\n    return: @"
+          "source_declaration": "FxProduct:\n    @: items\n    @: initial := (1 record)\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -11898,7 +11912,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\minimum",
+          "target": "StandardOperands\\const\\@\\minimum",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11948,7 +11962,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\maximum",
+          "target": "StandardOperands\\const\\@\\maximum",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -11998,7 +12012,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\argMin",
+          "target": "StandardOperands\\const\\@\\argMin",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12048,7 +12062,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\argMax",
+          "target": "StandardOperands\\const\\@\\argMax",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12098,7 +12112,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\extrema",
+          "target": "StandardOperands\\const\\@\\extrema",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12148,7 +12162,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\min",
+          "target": "StandardOperands\\const\\@\\min",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12193,7 +12207,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\max",
+          "target": "StandardOperands\\const\\@\\max",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12238,7 +12252,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\minMax",
+          "target": "StandardOperands\\const\\@\\minMax",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12283,7 +12297,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\clamp",
+          "target": "StandardOperands\\const\\@\\clamp",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12331,7 +12345,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\sign",
+          "target": "StandardOperands\\const\\@\\sign",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12375,7 +12389,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\gcd",
+          "target": "StandardOperands\\const\\@\\gcd",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12420,7 +12434,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\lcm",
+          "target": "StandardOperands\\const\\@\\lcm",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12465,7 +12479,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\divMod",
+          "target": "StandardOperands\\const\\@\\divMod",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12508,32 +12522,36 @@
           "target": "FxValueType\\type",
           "route": "adaptive-value",
           "argument_roles": [
-            "VALUE_WHOLE"
+            "VALUE"
           ]
         },
         "operand": {
           "target": "FxTypeOperand\\type",
           "route": "existing-operand",
           "argument_roles": [
-            "VALUE_WHOLE"
+            "VALUE"
           ],
           "depth_policy": "declared-role-contract"
         },
         "roles": [
-          "VALUE_WHOLE"
+          "VALUE"
         ],
         "contract": {
           "source": "src/operation_forms.lmx",
           "declared_inputs": [
-            "@: value"
+            "dynamic: value"
           ],
-          "computed_type_inputs": [],
+          "computed_type_inputs": [
+            "dynamic: value"
+          ],
           "declaration_copies": [],
-          "required": [],
-          "result_declaration": "@",
+          "required": [
+            "value"
+          ],
+          "result_declaration": "lmx",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxValueType:\n    @: value\n    return: @"
+          "source_declaration": "FxValueType:\n    dynamic: value\n    required: value\n    return: lmx"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12556,7 +12574,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\arrayView",
+          "target": "StandardOperands\\const\\@\\arrayView",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE_ARRAY"
@@ -12615,7 +12633,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\element",
+          "target": "StandardOperands\\const\\@\\element",
           "route": "asOperand",
           "argument_roles": [
             "VALUE_WHOLE"
@@ -12659,7 +12677,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\equals",
+          "target": "StandardOperands\\const\\@\\equals",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12674,8 +12692,8 @@
           "declared_inputs": [
             "@: first",
             "@: second",
-            "@: projection 0",
-            "@: same 0"
+            "@: projection := 0",
+            "@: same := 0"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -12689,7 +12707,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxEquals:\n    @: first\n    @: second\n    @: projection 0\n    @: same 0\n    return: int"
+          "source_declaration": "FxEquals:\n    @: first\n    @: second\n    @: projection := 0\n    @: same := 0\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12784,8 +12802,8 @@
             "@: operation",
             "@: retryOn",
             "int: limit",
-            "@: delay 0",
-            "@: arguments ()"
+            "@: delay := 0",
+            "@: arguments := ()"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -12801,7 +12819,7 @@
             "ReceiverIndex"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRetryValue:\n    @: operation\n    @: retryOn\n    int: limit\n    @: delay 0\n    @: arguments ()\n    return: @"
+          "source_declaration": "FxRetryValue:\n    @: operation\n    @: retryOn\n    int: limit\n    @: delay := 0\n    @: arguments := ()\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -12824,7 +12842,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\fill",
+          "target": "StandardOperands\\const\\@\\fill",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12874,7 +12892,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\lowerBound",
+          "target": "StandardOperands\\const\\@\\lowerBound",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12926,7 +12944,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\last",
+          "target": "StandardOperands\\const\\@\\last",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -12976,7 +12994,7 @@
           ]
         },
         "operand": {
-          "target": "StandardOperands\\mapMany",
+          "target": "StandardOperands\\const\\@\\mapMany",
           "route": "asOperand",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"

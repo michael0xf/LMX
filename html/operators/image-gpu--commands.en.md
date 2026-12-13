@@ -317,8 +317,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Record the answer from `CancelGPUCommandBuffer` and count true results.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\CancelGPUCommandBuffer(command_buffer)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\CancelGPUCommandBuffer(command_buffer)
   if: flag
       matches += 1
   ```
@@ -1899,8 +1899,8 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
   Save the address returned by `sg_wgpu_queue` and check it before accessing the data.
 
   ```lm2
-  const: @: address image\gpu\sokol\sg_wgpu_queue()
-  int: hasAddress address != 0
+  const: @: address := image\gpu\sokol\sg_wgpu_queue()
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1988,8 +1988,8 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
   Compare the result of `sgl_num_vertices` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured image\gpu\sokol\sgl_num_vertices()
-  int: atLeast16 measured >= 16
+  int: measured := image\gpu\sokol\sgl_num_vertices()
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

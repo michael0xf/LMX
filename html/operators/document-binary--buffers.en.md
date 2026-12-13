@@ -313,8 +313,8 @@ A buffer is described by an address and length; a slice changes the available ra
   Compare the result of `UsefulBuf_FindBytes` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
-  int: matches observed = expected
+  size_t: observed := document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -581,8 +581,8 @@ A buffer is described by an address and length; a slice changes the available ra
   Compare the result of `UsefulInputBuf_BytesUnconsumed` with a threshold of 16, including the boundary.
 
   ```lm2
-  size_t: measured document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

@@ -43,12 +43,12 @@ mathExample:
             L2:
                 return: c.sqrt(value)
     ---
-    @: sqrt @sqrtContext\sqrt
+    @: sqrt := @sqrtContext\sqrt
 
 SqrtExampleClient:
     return: double
     run:
-        return: mathExample\sqrt(9.0)
+        return: mathExample\@\sqrt(9.0)
         catch:
             NumericDomain:
                 return: -1.0
@@ -121,8 +121,8 @@ SqrtExampleClient:
   Измерим отклонение результата `struve` от опорного значения `reference`.
 
   ```lm2
-  double: observed math\cephes\struve(v x)
-  double: difference observed - reference
+  double: observed := math\cephes\struve(v x)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -166,8 +166,8 @@ SqrtExampleClient:
   DirectedSpeed:
       return: double
       run:
-          double: speed 4.5
-          double: direction -1.0
+          double: speed := 4.5
+          double: direction := -1.0
           return: math\sdl\copysign(speed direction)
   ```
 
@@ -324,7 +324,7 @@ SqrtExampleClient:
   MissingSample:
       return: int
       run:
-          double: sample 0.0
+          double: sample := 0.0
           return: math\sdl\isnan(sample)
   ```
 
@@ -397,7 +397,7 @@ SqrtExampleClient:
   ValidReading:
       return: int
       run:
-          double: reading 23.5
+          double: reading := 23.5
           return: math\cephes\isfinite(reading)
   ```
 
@@ -474,7 +474,7 @@ SqrtExampleClient:
   FloorDistance:
       return: int
       run:
-          int: difference -7
+          int: difference := -7
           return: math\sdl\abs(difference)
   ```
 
@@ -518,7 +518,7 @@ SqrtExampleClient:
   DistanceFromZero:
       return: double
       run:
-          double: coordinate -2.75
+          double: coordinate := -2.75
           return: math\sdl\fabs(coordinate)
   ```
 
@@ -607,8 +607,8 @@ SqrtExampleClient:
   ClockHours:
       return: double
       run:
-          double: elapsed 53.5
-          double: period 24.0
+          double: elapsed := 53.5
+          double: period := 24.0
           return: math\sdl\fmod(elapsed period)
   ```
 
@@ -987,7 +987,7 @@ SqrtExampleClient:
 DistanceFromOrigin:
     return: int
     run:
-        int: coordinate -17
+        int: coordinate := -17
         return: math\ea_libc\lmx_ea_abs(coordinate)
 ```
 
@@ -1022,8 +1022,8 @@ DistanceFromOrigin:
   Сохраним ответ `HasExactlyOneBitSet32` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\sdl\HasExactlyOneBitSet32(x)
+  int: matches := 0
+  native_bool: flag := math\sdl\HasExactlyOneBitSet32(x)
   if: flag
       matches += 1
   ```
@@ -1163,7 +1163,7 @@ DistanceFromOrigin:
   ParcelBoxes:
       return: double
       run:
-          double: boxes 4.2
+          double: boxes := 4.2
           return: math\sdl\ceil(boxes)
   ```
 
@@ -1264,7 +1264,7 @@ DistanceFromOrigin:
   FullHours:
       return: double
       run:
-          double: hours 3.75
+          double: hours := 3.75
           return: math\sdl\floor(hours)
   ```
 
@@ -1451,7 +1451,7 @@ DistanceFromOrigin:
   NearestGrid:
       return: double
       run:
-          double: coordinate 12.7
+          double: coordinate := 12.7
           return: math\sdl\round(coordinate)
   ```
 
@@ -1552,8 +1552,8 @@ DistanceFromOrigin:
   SmallerImage:
       return: double
       run:
-          double: width 640.0
-          int: exponent -2
+          double: width := 640.0
+          int: exponent := -2
           return: math\sdl\scalbn(width exponent)
   ```
 
@@ -1648,7 +1648,7 @@ DistanceFromOrigin:
   WholeDisplacement:
       return: double
       run:
-          double: displacement -3.8
+          double: displacement := -3.8
           return: math\sdl\trunc(displacement)
   ```
 
@@ -1795,8 +1795,8 @@ DistanceFromOrigin:
   EnlargeFraction:
       return: double
       run:
-          double: fraction 0.75
-          int: shift 4
+          double: fraction := 0.75
+          int: shift := 4
           return: math\cephes\ldexp(fraction shift)
   ```
 
@@ -1856,7 +1856,7 @@ DistanceFromOrigin:
   RightAngle:
       return: double
       run:
-          double: cosine 0.0
+          double: cosine := 0.0
           return: math\sdl\acos(cosine)
   ```
 
@@ -1957,7 +1957,7 @@ DistanceFromOrigin:
   ElevationAngle:
       return: double
       run:
-          double: ratio 0.5
+          double: ratio := 0.5
           return: math\sdl\asin(ratio)
   ```
 
@@ -2058,7 +2058,7 @@ DistanceFromOrigin:
   Incline:
       return: double
       run:
-          double: gradient 1.0
+          double: gradient := 1.0
           return: math\sdl\atan(gradient)
   ```
 
@@ -2120,8 +2120,8 @@ DistanceFromOrigin:
   DirectionAngle:
       return: double
       run:
-          double: vertical 1.0
-          double: horizontal 1.0
+          double: vertical := 1.0
+          double: horizontal := 1.0
           return: math\sdl\atan2(vertical horizontal)
   ```
 
@@ -2268,8 +2268,8 @@ DistanceFromOrigin:
   Луч длиной 8 м наклонён на 60°. Найдём его горизонтальную проекцию, передав угол в радианах.
 
   ```lm2
-  double: angle 1.0471975512
-  double: metres 8.0 * math\sdl\cos(angle)
+  double: angle := 1.0471975512
+  double: metres := 8.0 * math\sdl\cos(angle)
   ```
 
   Косинус угла равен 0,5. Проекция составит 4 м.
@@ -2657,7 +2657,7 @@ DistanceFromOrigin:
   GroundDistance:
       return: double
       run:
-          double: degrees 60.0
+          double: degrees := 60.0
           return: math\cephes\cosdg(degrees) * 8.0
   ```
 
@@ -2752,8 +2752,8 @@ DistanceFromOrigin:
   ScreenDiagonal:
       return: double
       run:
-          double: width 12.0
-          double: height 5.0
+          double: width := 12.0
+          double: height := 5.0
           return: math\cephes\hypot(width height)
   ```
 
@@ -2784,9 +2784,9 @@ DistanceFromOrigin:
   QuarterTurn:
       return: double
       run:
-          double: degrees 90.0
-          double: minutes 0.0
-          double: seconds 0.0
+          double: degrees := 90.0
+          double: minutes := 0.0
+          double: seconds := 0.0
           return: math\cephes\radian(degrees minutes seconds)
   ```
 
@@ -2833,7 +2833,7 @@ DistanceFromOrigin:
   LadderHeight:
       return: double
       run:
-          double: degrees 30.0
+          double: degrees := 30.0
           return: math\cephes\sindg(degrees) * 6.0
   ```
 
@@ -2896,7 +2896,7 @@ DistanceFromOrigin:
   RampRise:
       return: double
       run:
-          double: degrees 45.0
+          double: degrees := 45.0
           return: math\cephes\tandg(degrees) * 3.0
   ```
 
@@ -2958,7 +2958,7 @@ DistanceFromOrigin:
   RemainingShare:
       return: double
       run:
-          double: exponent -1.0
+          double: exponent := -1.0
           return: math\sdl\exp(exponent)
   ```
 
@@ -3061,7 +3061,7 @@ DistanceFromOrigin:
   DoublingInterval:
       return: double
       run:
-          double: ratio 2.0
+          double: ratio := 2.0
           return: math\sdl\log(ratio)
   ```
 
@@ -3247,8 +3247,8 @@ DistanceFromOrigin:
   CompoundGrowth:
       return: double
       run:
-          double: factor 1.5
-          double: periods 2.0
+          double: factor := 1.5
+          double: periods := 2.0
           return: math\sdl\pow(factor periods)
   ```
 
@@ -3549,8 +3549,8 @@ DistanceFromOrigin:
   UniformWeight:
       return: double
       run:
-          double: first 1.0
-          double: second 1.0
+          double: first := 1.0
+          double: second := 1.0
           return: math\cephes\beta(first second)
   ```
 
@@ -3581,7 +3581,7 @@ DistanceFromOrigin:
   CubeEdge:
       return: double
       run:
-          double: volume 125.0
+          double: volume := 125.0
           return: math\cephes\cbrt(volume)
   ```
 
@@ -3668,7 +3668,7 @@ DistanceFromOrigin:
   KilometreInMetres:
       return: double
       run:
-          double: exponent 3.0
+          double: exponent := 3.0
           return: math\cephes\exp10(exponent)
   ```
 
@@ -3699,7 +3699,7 @@ DistanceFromOrigin:
   ColorCount:
       return: double
       run:
-          double: bits 8.0
+          double: bits := 8.0
           return: math\cephes\exp2(bits)
   ```
 
@@ -3762,7 +3762,7 @@ DistanceFromOrigin:
   Permutations:
       return: double
       run:
-          double: argument 6.0
+          double: argument := 6.0
           return: math\cephes\gamma(argument)
   ```
 
@@ -3788,8 +3788,8 @@ DistanceFromOrigin:
   CephesGammaFactorial:
       return: int
       run:
-          double: orders math\gamma(6.0)
-          double: half math\gamma(0.5)
+          double: orders := math\gamma(6.0)
+          double: half := math\gamma(0.5)
           Standard\assert(orders = 120.0)
           Standard\assert(math\fabs(half - math\sqrt(3.14159265358979323846)) < 1e-12)
           Standard\puts("permutations of five tasks = 120")
@@ -4004,7 +4004,7 @@ DistanceFromOrigin:
   CephesBesselRadialNode:
       return: int
       run:
-          double: node 2.4048255576957728
+          double: node := 2.4048255576957728
           Standard\assert(math\j0(0.0) = 1.0)
           Standard\assert(math\fabs(math\j0(node)) < 1e-12)
           Standard\assert(math\j0(2.0) > 0.0)
@@ -4210,7 +4210,7 @@ DistanceFromOrigin:
   ScaleOrders:
       return: double
       run:
-          double: ratio 10000.0
+          double: ratio := 10000.0
           return: math\cephes\log10(ratio)
   ```
 
@@ -4252,9 +4252,9 @@ DistanceFromOrigin:
   CephesSmallRelativeChange:
       return: int
       run:
-          double: relativeChange 1e-12
-          double: logarithmicChange math\log1p(relativeChange)
-          double: recovered math\expm1(logarithmicChange)
+          double: relativeChange := 1e-12
+          double: logarithmicChange := math\log1p(relativeChange)
+          double: recovered := math\expm1(logarithmicChange)
           Standard\assert(logarithmicChange > 0.0)
           Standard\assert(math\fabs(recovered - relativeChange) < 1e-27)
           Standard\puts("relative change recovered = 1e-12")
@@ -4282,7 +4282,7 @@ DistanceFromOrigin:
   ChoiceBits:
       return: double
       run:
-          double: choices 32.0
+          double: choices := 32.0
           return: math\cephes\log2(choices)
   ```
 
@@ -4345,8 +4345,8 @@ DistanceFromOrigin:
   GridCells:
       return: double
       run:
-          double: side 8.0
-          int: dimensions 3
+          double: side := 8.0
+          int: dimensions := 3
           return: math\cephes\powi(side dimensions)
   ```
 
@@ -4393,7 +4393,7 @@ DistanceFromOrigin:
   SquareSide:
       return: double
       run:
-          double: area 144.0
+          double: area := 144.0
           return: math\cephes\sqrt(area)
   ```
 
@@ -4496,8 +4496,8 @@ DistanceFromOrigin:
 SquarePerimeter:
     return: double
     run:
-        double: area 81.0
-        double: side math\sdl\sqrt(area)
+        double: area := 81.0
+        double: side := math\sdl\sqrt(area)
         return: side * 4.0
 ```
 
@@ -4518,8 +4518,8 @@ SquarePerimeter:
 NormalMidpoint:
     return: double
     run:
-        double: offset 0.0
-        double: errorFunction math\cephes\erf(offset)
+        double: offset := 0.0
+        double: errorFunction := math\cephes\erf(offset)
         return: (errorFunction + 1.0) / 2.0
 ```
 
@@ -4562,8 +4562,8 @@ NormalMidpoint:
   Измерим отклонение результата `cabs` от опорного значения `reference`.
 
   ```lm2
-  double: observed math\cephes\cabs(z)
-  double: difference observed - reference
+  double: observed := math\cephes\cabs(z)
+  double: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -4985,9 +4985,9 @@ NormalMidpoint:
   Вычислим x² + 2x + 3 при x = 4. По адресу coefficients лежат числа 2 и 3. Старший коэффициент 1 подразумевается.
 
   ```lm2
-  double: x 4.0
-  int: degree 2
-  double: value math\cephes\p1evl(x coefficients degree)
+  double: x := 4.0
+  int: degree := 2
+  double: value := math\cephes\p1evl(x coefficients degree)
   ```
 
   Получим 16 + 8 + 3 = 27.
@@ -5028,8 +5028,8 @@ NormalMidpoint:
   CalibrationPolynomial:
       return: int
       run:
-          [3]double: coefficients [2.0, -3.0, 5.0]
-          double: measurement math\polevl(3.0 @coefficients[0] 2)
+          [3]double: coefficients := [2.0, -3.0, 5.0]
+          double: measurement := math\polevl(3.0 @coefficients[0] 2)
           Standard\assert(measurement = 14.0)
           Standard\puts("calibrated = 14")
           return: 0
@@ -5076,8 +5076,8 @@ NormalMidpoint:
   CephesBinomialInspection:
       return: int
       run:
-          double: accepted math\bdtr(1 10 0.1)
-          double: rejected math\bdtrc(1 10 0.1)
+          double: accepted := math\bdtr(1 10 0.1)
+          double: rejected := math\bdtrc(1 10 0.1)
           Standard\assert(math\fabs(accepted - 0.7360989291) < 1e-12)
           Standard\assert(math\fabs(accepted + rejected - 1.0) < 1e-12)
           Standard\puts("accept = 0.7360989291; reject = 0.2639010709")
@@ -5377,7 +5377,7 @@ NormalMidpoint:
   BelowAverage:
       return: double
       run:
-          double: deviations 0.0
+          double: deviations := 0.0
           return: math\cephes\ndtr(deviations)
   ```
 
@@ -5403,8 +5403,8 @@ NormalMidpoint:
   CephesNormalTolerance:
       return: int
       run:
-          double: sigma 0.5
-          double: probability math\ndtr(1.0 / sigma) - math\ndtr(-1.0 / sigma)
+          double: sigma := 0.5
+          double: probability := math\ndtr(1.0 / sigma) - math\ndtr(-1.0 / sigma)
           Standard\assert(math\fabs(probability - 0.9544997361036416) < 1e-12)
           Standard\puts("within tolerance = 95.45%")
           return: 0
@@ -5431,7 +5431,7 @@ NormalMidpoint:
   MedianPosition:
       return: double
       run:
-          double: probability 0.5
+          double: probability := 0.5
           return: math\cephes\ndtri(probability)
   ```
 
@@ -5457,8 +5457,8 @@ NormalMidpoint:
   CephesNormalQuantile:
       return: int
       run:
-          double: z math\ndtri(0.95)
-          double: cutoff 100.0 + 15.0 * z
+          double: z := math\ndtri(0.95)
+          double: cutoff := 100.0 + 15.0 * z
           Standard\assert(math\fabs(cutoff - 124.67280440427209) < 1e-10)
           Standard\assert(math\fabs(math\ndtr(z) - 0.95) < 1e-12)
           Standard\puts("95th percentile = 124.673")
@@ -5513,8 +5513,8 @@ NormalMidpoint:
   CephesPoissonCapacity:
       return: int
       run:
-          double: overload math\pdtrc(4 2.0)
-          double: withinCapacity math\pdtr(4 2.0)
+          double: overload := math\pdtrc(4 2.0)
+          double: withinCapacity := math\pdtr(4 2.0)
           Standard\assert(math\fabs(overload - 0.05265301734371116) < 1e-12)
           Standard\assert(math\fabs(overload + withinCapacity - 1.0) < 1e-12)
           Standard\puts("overload probability = 0.0526530173")
@@ -5725,8 +5725,8 @@ NormalMidpoint:
   Измерим отклонение результата `stb_perlin_turbulence_noise3` от опорного значения `reference`.
 
   ```lm2
-  float: observed math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
-  float: difference observed - reference
+  float: observed := math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
+  float: difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -5758,8 +5758,8 @@ NormalMidpoint:
   Сверим ответ `mtherr` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed math\cephes\mtherr(name code)
-  int: matches observed = expected
+  int: observed := math\cephes\mtherr(name code)
+  int: matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

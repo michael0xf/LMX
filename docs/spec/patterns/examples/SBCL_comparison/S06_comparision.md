@@ -92,11 +92,11 @@ Example:
     return: @
     run:
         throws: copy(@sys\resize\throws)
-        []int: accepted []
+        []int: accepted := []
         sys\resize(accepted, length(items))
-        int: total 0
-        int: used 0
-        int: bad -1
+        int: total := 0
+        int: used := 0
+        int: bad := -1
         while: used < length(items)
             if: items[used] < 0
                 bad := used
@@ -124,13 +124,13 @@ Example:
     return: @
     run:
         throws: copy(@index\throws) copy(@take\throws) copy(@sum\throws)
-        @: found (index items Negative\accepts)
-        int: bad -1
-        int: count length(items)
+        @: found := (index items Negative\accepts)
+        int: bad := -1
+        int: count := length(items)
         if: found\present != 0
             bad := \found\value
             count := bad
-        @: accepted (take items count)
+        @: accepted := (take items count)
         return: (accepted; \(sum accepted); bad)
 ```
 

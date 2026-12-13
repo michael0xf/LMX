@@ -33,13 +33,13 @@ Example:
     return: []char
     run:
         throws: copy(@FxSeqPush\append\throws) copy(@record\throws) copy(@sys\resize\throws)
-        []char: out []
-        int: i 0
+        []char: out := []
+        int: i := 0
         while: i < length(text)
             if: text[i] >= '0' && text[i] <= '9'
                 FxSeqPush\append(out, (text[i] record))
             i += 1
-        int: drop length(out) - 4
+        int: drop := length(out) - 4
         if: drop > 0
             i := 0
             while: i < 4
@@ -59,7 +59,7 @@ Example:
     return: []char
     run:
         throws: copy(@compress\throws) copy(@last\throws)
-        []char: digits \compress(text, (text >= '0') * (text <= '9'))
+        []char: digits := \compress(text, (text >= '0') * (text <= '9'))
         return: \last(digits 4)
 ```
 

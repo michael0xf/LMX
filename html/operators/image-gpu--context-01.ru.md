@@ -208,8 +208,8 @@
   Сохраним адрес, возвращённый `CreateRendererWithProperties`, и проверим его перед обращением к данным.
 
   ```lm2
-  @image\gpu\sdl\SDL_Renderer: address image\gpu\sdl\CreateRendererWithProperties(props)
-  int: hasAddress address != 0
+  @image\gpu\sdl\SDL_Renderer: address := image\gpu\sdl\CreateRendererWithProperties(props)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1336,8 +1336,8 @@
   Сохраним ответ `Vulkan_GetPresentationSupport` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\Vulkan_GetPresentationSupport(instance physicalDevice queueFamilyIndex)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\Vulkan_GetPresentationSupport(instance physicalDevice queueFamilyIndex)
   if: flag
       matches += 1
   ```
@@ -2914,8 +2914,8 @@
   Сохраним ответ `Vulkan_LoadLibrary` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sdl\Vulkan_LoadLibrary(path)
+  int: matches := 0
+  native_bool: flag := image\gpu\sdl\Vulkan_LoadLibrary(path)
   if: flag
       matches += 1
   ```
@@ -4577,8 +4577,8 @@
   Сравним результат `sapp_html5_get_dropped_file_size` с порогом 16, включая саму границу.
 
   ```lm2
-  uint32_t: measured image\gpu\sokol\sapp_html5_get_dropped_file_size(index)
-  int: atLeast16 measured >= 16
+  uint32_t: measured := image\gpu\sokol\sapp_html5_get_dropped_file_size(index)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -5226,8 +5226,8 @@
   Разделим экран горизонтально между двумя игроками.
 
   ```lm2
-  float: height image\gpu\sokol\sapp_heightf()
-  float: halfHeight height / 2.0
+  float: height := image\gpu\sokol\sapp_heightf()
+  float: halfHeight := height / 2.0
   ```
 
   При высоте 1080 пикселей каждый вид получит по 540.
@@ -5427,8 +5427,8 @@
   Переведём среднюю длительность кадра из секунд в миллисекунды.
 
   ```lm2
-  double: seconds image\gpu\sokol\sapp_frame_duration()
-  double: milliseconds seconds * 1000.0
+  double: seconds := image\gpu\sokol\sapp_frame_duration()
+  double: milliseconds := seconds * 1000.0
   ```
 
   При частоте 60 кадров в секунду кадр длится около 16,67 мс.
@@ -5534,8 +5534,8 @@
   Сохраним ответ `sapp_gl_is_gles` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag image\gpu\sokol\sapp_gl_is_gles()
+  int: matches := 0
+  native_bool: flag := image\gpu\sokol\sapp_gl_is_gles()
   if: flag
       matches += 1
   ```

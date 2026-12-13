@@ -595,8 +595,8 @@
   Проверим ответ HDF5 после `H5Gget_num_objs`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
+  int: failed := status < 0
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -3639,8 +3639,8 @@
   Проверим ответ HDF5 после `H5Odecr_refcount`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Odecr_refcount(object_id)
-  int: failed status < 0
+  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Odecr_refcount(object_id)
+  int: failed := status < 0
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -5661,8 +5661,8 @@
   Проверим ответ HDF5 после `H5LTfind_attribute`.
 
   ```lm2
-  document\hdf5\hdf5\H5HL_DLL_herr_t: status document\hdf5\hdf5\H5LTfind_attribute(loc_id name)
-  int: failed status < 0
+  document\hdf5\hdf5\H5HL_DLL_herr_t: status := document\hdf5\hdf5\H5LTfind_attribute(loc_id name)
+  int: failed := status < 0
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
@@ -7741,8 +7741,8 @@
   Сохраним адрес, возвращённый `H5resize_memory`, и проверим его перед обращением к данным.
 
   ```lm2
-  @: address document\hdf5\hdf5\H5resize_memory(mem size)
-  int: hasAddress address != 0
+  @: address := document\hdf5\hdf5\H5resize_memory(mem size)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.

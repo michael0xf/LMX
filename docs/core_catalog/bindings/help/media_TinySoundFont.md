@@ -12,7 +12,7 @@ ReadMidiHeader:
     const: @: data
     return: @audio\TinySoundFont\TMLDEF_tml_message
     run:
-        int: length 14
+        int: length := 14
         return: audio\TinySoundFont\tml_load_memory(data length)
 ```
 
@@ -200,8 +200,8 @@ audio\TinySoundFont\tml_load_filename(input_filename)
 Save the address returned by `tml_load_filename` and check it before accessing the data.
 
 ```lm2
-@audio\TinySoundFont\TMLDEF_tml_message: address audio\TinySoundFont\tml_load_filename(filename)
-int: hasAddress address != 0
+@audio\TinySoundFont\TMLDEF_tml_message: address := audio\TinySoundFont\tml_load_filename(filename)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -259,16 +259,16 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsMidiNoteDuration:
     return: int
     run:
-        @audio\TinySoundFont\tml_message: first audio\TinySoundFont\tml_load_memory(@SystemsFixtures\midi[0] length(SystemsFixtures\midi))
+        @audio\TinySoundFont\tml_message: first := audio\TinySoundFont\tml_load_memory(@SystemsFixtures\midi[0] length(SystemsFixtures\midi))
         Standard\assert(first != 0 && first\type = TinySoundFontNative\TML_NOTE_ON() && first\time = 0)
         Standard\assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
         Standard\assert(first\next != 0 && first\next\type = TinySoundFontNative\TML_NOTE_OFF() && first\next\time = 500)
         Standard\assert(first\next\data\bytes\first\key = 60 && first\next\next = 0)
-        int: channels 0
-        int: programs 0
-        int: notes 0
-        uint: start 99
-        uint: duration 0
+        int: channels := 0
+        int: programs := 0
+        int: notes := 0
+        uint: start := 99
+        uint: duration := 0
         Standard\assert(audio\TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
         Standard\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
         audio\TinySoundFont\tml_free(first)

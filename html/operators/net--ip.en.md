@@ -290,8 +290,8 @@ Input handling, routing and output connect a packet to the appropriate interface
   Save the address returned by `ip4_reass` and check it before accessing the data.
 
   ```lm2
-  @net\lwip\struct_pbuf: address net\lwip\ip4_reass(p)
-  int: hasAddress address != 0
+  @net\lwip\struct_pbuf: address := net\lwip\ip4_reass(p)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -774,8 +774,8 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   MoreSystemsEnetPacketResize:
       return: int
       run:
-          []uchar: first [1 2 3 4]
-          @net\enet\ENetPacket: packet net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
+          []uchar: first := [1 2 3 4]
+          @net\enet\ENetPacket: packet := net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
           Standard\assert(packet != 0 && packet\dataLength = 4)
           Standard\assert(net\enet\enet_packet_resize(packet 6) = 0)
           Standard\assert(packet\dataLength = 6 && Standard\memcmp(packet\data @first[0] 4) = 0)
@@ -828,8 +828,8 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   Check whether `enet_packet_resize` succeeded.
 
   ```lm2
-  int: status net\enet\enet_packet_resize(inputENetPacket1 inputSizeT2)
-  int: succeeded status = 0
+  int: status := net\enet\enet_packet_resize(inputENetPacket1 inputSizeT2)
+  int: succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1677,8 +1677,8 @@ ICMP handles control replies and reports problems delivering IP packets.
   Compare the host names Example.ORG and example.org ignoring ASCII case.
 
   ```lm2
-  int: order net\lwip\lwip_stricmp(host canonical)
-  int: sameHost order = 0
+  int: order := net\lwip\lwip_stricmp(host canonical)
+  int: sameHost := order = 0
   ```
 
   Both names identify the same host.

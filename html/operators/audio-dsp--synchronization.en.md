@@ -1147,8 +1147,8 @@ Recover timing and phase parameters and estimate or equalize the channel.
   Compare the result of `qdsync_cccf_get_seq_len` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\qdsync_cccf_get_seq_len(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\qdsync_cccf_get_seq_len(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1936,8 +1936,8 @@ Recover timing and phase parameters and estimate or equalize the channel.
   Compare the result of `eqlms_cccf_get_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  uint: measured audio\dsp\liquid_dsp\eqlms_cccf_get_length(_q)
-  int: atLeast16 measured >= 16
+  uint: measured := audio\dsp\liquid_dsp\eqlms_cccf_get_length(_q)
+  int: atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2993,10 +2993,10 @@ Recover timing and phase parameters and estimate or equalize the channel.
   Add pilots at a spacing of 8 to a 64-symbol payload.
 
   ```lm2
-  uint: payload 64
-  uint: spacing 8
-  uint: pilots audio\dsp\liquid_dsp\qpilot_num_pilots(payload spacing)
-  uint: total payload + pilots
+  uint: payload := 64
+  uint: spacing := 8
+  uint: pilots := audio\dsp\liquid_dsp\qpilot_num_pilots(payload spacing)
+  uint: total := payload + pilots
   ```
 
   The full frame includes both payload and pilot symbols.
@@ -3531,8 +3531,8 @@ Recover timing and phase parameters and estimate or equalize the channel.
   Measure how far the result of `symsync_crcf_get_rate` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\symsync_crcf_get_rate(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\symsync_crcf_get_rate(_q)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -4196,8 +4196,8 @@ Recover timing and phase parameters and estimate or equalize the channel.
   Measure how far the result of `symtrack_cccf_get_bandwidth` lies from `reference`.
 
   ```lm2
-  float: observed audio\dsp\liquid_dsp\symtrack_cccf_get_bandwidth(_q)
-  float: difference observed - reference
+  float: observed := audio\dsp\liquid_dsp\symtrack_cccf_get_bandwidth(_q)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

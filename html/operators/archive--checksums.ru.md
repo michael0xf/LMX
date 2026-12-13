@@ -167,12 +167,12 @@
   ZlibCombineChecksums:
       return: int
       run:
-          []uchar: first [49 50 51 52]
-          []uchar: second [53 54 55 56 57]
-          []uchar: whole [49 50 51 52 53 54 55 56 57]
-          archive\zlib\uLong: left archive\zlib\crc32(0 @first[0] 4)
-          archive\zlib\uLong: right archive\zlib\crc32(0 @second[0] 5)
-          archive\zlib\uLong: combined archive\crc32_combine(left right 5)
+          []uchar: first := [49 50 51 52]
+          []uchar: second := [53 54 55 56 57]
+          []uchar: whole := [49 50 51 52 53 54 55 56 57]
+          archive\zlib\uLong: left := archive\zlib\crc32(0 @first[0] 4)
+          archive\zlib\uLong: right := archive\zlib\crc32(0 @second[0] 5)
+          archive\zlib\uLong: combined := archive\crc32_combine(left right 5)
           if: combined != archive\zlib\crc32(0 @whole[0] 9) || combined != 0xcbf43926
               return: 1
           if: archive\crc32_combine(left right 4) = combined
@@ -433,7 +433,7 @@ BlockChecksum:
     const: @: digits
     return: archive\lzma_sdk\UInt32_Z7_FASTCALL
     run:
-        size_t: byteCount 9
+        size_t: byteCount := 9
         return: archive\lzma_sdk\CrcCalc(digits byteCount)
 ```
 
@@ -455,8 +455,8 @@ ZipChecksum:
     const: @uchar: bytes
     return: archive\miniz\mz_ulong
     run:
-        archive\miniz\mz_ulong: initial 0
-        size_t: count 9
+        archive\miniz\mz_ulong: initial := 0
+        size_t: count := 9
         return: archive\miniz\mz_crc32(initial bytes count)
 ```
 
@@ -645,10 +645,10 @@ ZipChecksum:
   ZlibIncrementalAdler:
       return: int
       run:
-          []uchar: message [87 105 107 105 112 101 100 105 97]
-          archive\zlib\uLong: state archive\zlib\adler32(0 0 0)
+          []uchar: message := [87 105 107 105 112 101 100 105 97]
+          archive\zlib\uLong: state := archive\zlib\adler32(0 0 0)
           state := archive\zlib\adler32(state @message[0] 2)
-          archive\zlib\uLong: prefix state
+          archive\zlib\uLong: prefix := state
           if: archive\zlib\adler32(state @message[2] 0) != prefix
               return: 1
           state := archive\zlib\adler32(state @message[2] 4)
@@ -986,8 +986,8 @@ ZipChecksum:
   Проверим, совпадает ли числовая версия с сохранённой в `expectedVersion`.
 
   ```lm2
-  uint: versionCode archive\lz4\XXH_versionNumber()
-  int: sameVersion versionCode = expectedVersion
+  uint: versionCode := archive\lz4\XXH_versionNumber()
+  int: sameVersion := versionCode = expectedVersion
   ```
 
   При несовпадении у нас есть оба номера версии, их можно вывести вместе.

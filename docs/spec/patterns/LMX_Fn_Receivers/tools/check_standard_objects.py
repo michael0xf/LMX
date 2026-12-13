@@ -25,9 +25,9 @@ def main():
     check(not cases['runtime_executed'] and len(cases['cases'])==50 and all(c['status']=='NOT_RUN' for c in cases['cases']),'50 prepared cases with honest runtime status')
     check(source.count('while:')==1 and source.count('copy(@FxFieldArguments)')==3,'one field scan and copied common inputs')
     check(source.index('candidate != nil')<source.index('FxEqualFields\\equalFields(candidate label)'),'nil observed before string payload comparison')
-    check('@FxMaybe: result \\record' not in source and '@FxResult: result \\record' not in source,'no unconditional container dereference')
+    check('@FxMaybe: result := \\record' not in source and '@FxResult: result := \\record' not in source,'no unconditional container dereference')
     fold=definitions['FxFoldResult']
-    check(fold.index('input\\reason')>fold.index('else:') and fold.count('FxApply\\apply')==1 and fold.index('input\\value')>fold.index('if: input\\ok'),'foldResult reads only the chosen payload and invokes one shared call')
+    check(fold.index('input\\@\\reason')>fold.index('else:') and fold.count('FxApply\\apply')==1 and fold.index('input\\@\\value')>fold.index('if: input\\int\\ok'),'foldResult reads only the chosen payload and invokes one shared call')
     all_source='\n'.join(p.read_text() for p in (ROOT/'src').rglob('*.lmx'))
     known=set(re.findall(r'(?m)^(?:independent:\s*)?((?:Fx|Rx)\w+)\s*:',all_source))|{'FxKernel'}
     dependencies=set(re.findall(r'\b((?:Fx|Rx)\w+)(?=\\|@)',source))

@@ -58,14 +58,10 @@ Matrix backend preparation borrows declared axes from the actual source Array TY
 
 ## Optional depth and actual values
 
-The common operand DATA order is left, depth, right. Neither left nor depth is
-made required by the shared template; right is a present sequence even when
-empty. `FxOperandValueEngine` inspects slot 1 without demand. If absent, the
-original method contract applies. Ordinary arithmetic is already fully
-pointwise; whole `[op]` and other whole consumers keep their own meanings.
+The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`. `FxOperandValueEngine` tests the final optional depth slot without demand, at index 2 for a right-only adapter or 3 for a binary adapter. An absent modifier preserves the declared contract.
 
 These Array traversal rules belong to the selected common Map profile, not to
-generic operand transport. The common middle formal remains int; transport
+generic operand transport. The final named formal remains int; transport
 admits that type and passes the optional named depth actual. A custom method
 may interpret it according to its own contract, including a negative integer.
 Unless it selects common Map, transport imposes no Array traversal, maximum

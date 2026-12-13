@@ -11,7 +11,7 @@
 InitialChecksum:
     return: uint16_t
     run:
-        const: uint64_t: signature 0
+        const: uint64_t: signature := 0
         return: net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(signature)
 ```
 
@@ -149,8 +149,8 @@ net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_ind
 Сохраним ответ `canard_ingest_frame` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag net\can\libcanard\canard_ingest_frame(self timestamp iface_index extended_can_id can_data)
+int: matches := 0
+native_bool: flag := net\can\libcanard\canard_ingest_frame(self timestamp iface_index extended_can_id can_data)
 if: flag
     matches += 1
 ```
@@ -246,8 +246,8 @@ net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bi
 Сохраним ответ `canard_new` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag net\can\libcanard\canard_new(self vtable memory iface_bitmap tx_queue_capacity prng_seed filter_count)
+int: matches := 0
+native_bool: flag := net\can\libcanard\canard_new(self vtable memory iface_bitmap tx_queue_capacity prng_seed filter_count)
 if: flag
     matches += 1
 ```
@@ -319,7 +319,7 @@ MoreSystemsCanardFrame:
         node\user_context := @bus
         node\tx\fd := 0
         Standard\assert(net\can\libcanard\canard_set_node_id(@node 11))
-        []uchar: payload [10 20 30]
+        []uchar: payload := [10 20 30]
         CanardNative\Payload: data
         data\bytes\size := 3
         data\bytes\data := @payload[0]
@@ -674,8 +674,8 @@ net\can\libcanard\canard_set_node_id(input_self input_node_id)
 Сохраним ответ `canard_set_node_id` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches 0
-native_bool: flag net\can\libcanard\canard_set_node_id(self node_id)
+int: matches := 0
+native_bool: flag := net\can\libcanard\canard_set_node_id(self node_id)
 if: flag
     matches += 1
 ```

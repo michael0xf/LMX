@@ -88,8 +88,8 @@ TextReader последовательно переходит по узлам XML
   Сохраним адрес, возвращённый `xmlNewTextReaderFilename`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\xmlTextReader: address document\xml\libxml2\xmlNewTextReaderFilename(URI)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlTextReader: address := document\xml\libxml2\xmlNewTextReaderFilename(URI)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -461,8 +461,8 @@ TextReader последовательно переходит по узлам XML
   Сохраним адрес, возвращённый `xmlTextReaderGetAttributeNo`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\xml\libxml2\xmlChar: address document\xml\libxml2\xmlTextReaderGetAttributeNo(reader no)
-  int: hasAddress address != 0
+  @document\xml\libxml2\xmlChar: address := document\xml\libxml2\xmlTextReaderGetAttributeNo(reader no)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1156,8 +1156,8 @@ TextReader последовательно переходит по узлам XML
   Сравним результат `xmlTextReaderGetParserLineNumber` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured document\xml\libxml2\xmlTextReaderGetParserLineNumber(reader)
-  int: atLeast16 measured >= 16
+  int: measured := document\xml\libxml2\xmlTextReaderGetParserLineNumber(reader)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

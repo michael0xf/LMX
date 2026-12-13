@@ -12,7 +12,7 @@ TriangleCoordinates:
     image\scene\cgltf\cgltf_type: vectorType
     return: image\scene\cgltf\cgltf_size
     run:
-        image\scene\cgltf\cgltf_size: components image\scene\cgltf\cgltf_num_components(vectorType)
+        image\scene\cgltf\cgltf_size: components := image\scene\cgltf\cgltf_num_components(vectorType)
         return: components * 3
 ```
 
@@ -1045,10 +1045,10 @@ include: "../bindings/extensions/documents_cgltf.lm2"
 CgltfTransform:
     return: int
     run:
-        []char: json "{\"asset\":{\"version\":\"2.0\"},\"nodes\":[{\"translation\":[2,3,4]}],\"scenes\":[{\"nodes\":[0]}],\"scene\":0}\0"
+        []char: json := "{\"asset\":{\"version\":\"2.0\"},\"nodes\":[{\"translation\":[2,3,4]}],\"scenes\":[{\"nodes\":[0]}],\"scene\":0}\0"
         CgltfNative\Options: options
         Standard\memset(@options, 0, sizeof(options))
-        @image\scene\cgltf\cgltf_data: data 0
+        @image\scene\cgltf\cgltf_data: data := 0
         [16]float: matrix
         Standard\assert(image\scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative\cgltf_result_success())
         Standard\assert(image\scene\cgltf_validate(data) = CgltfNative\cgltf_result_success() && data\nodes_count = 1)

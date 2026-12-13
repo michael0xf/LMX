@@ -168,8 +168,8 @@
   Сохраним ответ `mpack_expect_map_or_nil` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\mpack\mpack_expect_map_or_nil(reader count)
+  int: matches := 0
+  native_bool: flag := document\binary\mpack\mpack_expect_map_or_nil(reader count)
   if: flag
       matches += 1
   ```
@@ -1128,8 +1128,8 @@
   Сохраним ответ `pb_decode_bool` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\nanopb\pb_decode_bool(stream dest)
+  int: matches := 0
+  native_bool: flag := document\binary\nanopb\pb_decode_bool(stream dest)
   if: flag
       matches += 1
   ```
@@ -1597,8 +1597,8 @@
   Сохраним адрес, возвращённый `mpack_read_bytes_alloc`, и проверим его перед обращением к данным.
 
   ```lm2
-  @char: address document\binary\mpack\mpack_read_bytes_alloc(reader count)
-  int: hasAddress address != 0
+  @char: address := document\binary\mpack\mpack_read_bytes_alloc(reader count)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2909,8 +2909,8 @@
   Сохраним ответ `pb_skip_field` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\binary\nanopb\pb_skip_field(stream wire_type)
+  int: matches := 0
+  native_bool: flag := document\binary\nanopb\pb_skip_field(stream wire_type)
   if: flag
       matches += 1
   ```

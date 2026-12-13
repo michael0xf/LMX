@@ -21,9 +21,9 @@ requests:
             return: 0
         return: real(value)
     demo:
-        @: request @proxy
-        int: denied request(-3)
-        int: allowed request(7)
+        @: request := @proxy
+        int: denied := request(-3)
+        int: allowed := request(7)
         request := @real
         return: denied + allowed + request(-3)
 ```

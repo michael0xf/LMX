@@ -13,7 +13,7 @@ FirstTag:
     const: @document\binary\qcbor\QCBORItem: item
     return: uint64_t
     run:
-        uint32_t: index 0
+        uint32_t: index := 0
         return: document\binary\qcbor\QCBORDecode_GetNthTag(context item index)
 ```
 
@@ -11846,8 +11846,8 @@ QcborArray:
         document\binary\qcbor\UsefulBufC: encoded
         document\binary\qcbor\QCBOREncodeContext: encoder
         document\binary\qcbor\QCBORDecodeContext: decoder
-        int64_t: first 0
-        int64_t: second 0
+        int64_t: first := 0
+        int64_t: second := 0
         document\binary\QCBOREncode_Init(@encoder, storage)
         document\binary\QCBOREncode_OpenArray(@encoder)
         document\binary\QCBOREncode_AddInt64(@encoder, 7)
@@ -13624,8 +13624,8 @@ document\binary\qcbor\UsefulBuf_FindBytes(input_BytesToSearch input_BytesToFind)
 Compare the result of `UsefulBuf_FindBytes` with a reference value `expected` of the same type.
 
 ```lm2
-size_t: observed document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
-int: matches observed = expected
+size_t: observed := document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
+int: matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -14223,8 +14223,8 @@ document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(input_pUInBuf)
 Compare the result of `UsefulInputBuf_BytesUnconsumed` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf)
-int: atLeast16 measured >= 16
+size_t: measured := document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -14277,8 +14277,8 @@ document\binary\qcbor\UsefulInputBuf_GetBufferLength(input_pUInBuf)
 Compare the result of `UsefulInputBuf_GetBufferLength` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured document\binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf)
-int: atLeast16 measured >= 16
+size_t: measured := document\binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -14374,8 +14374,8 @@ document\binary\qcbor\UsefulInputBuf_GetBytes(input_pUInBuf input_uNum)
 Save the address returned by `UsefulInputBuf_GetBytes` and check it before accessing the data.
 
 ```lm2
-const: @: address document\binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf uNum)
-int: hasAddress address != 0
+const: @: address := document\binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf uNum)
+int: hasAddress := address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.

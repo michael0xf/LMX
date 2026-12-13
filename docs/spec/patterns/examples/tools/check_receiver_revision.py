@@ -78,7 +78,7 @@ def main():
     check(re.search(r'catch:\n +Stop:', h09) and 'FxCallFailure' not in h09,'H09 retains ordinary source Stop handling')
     check(not cases['H09'].get('core_functions'),'H09 does not require an error-envelope adapter')
     core=(ROOT/'LMX_Fn_Receivers/src/coreComparisonExamples.lmx').read_text()
-    check('PRIORITY sys\\priority("<=")' in core,'between retains explicit comparison priority')
+    check('operatorPriority: "<="' in core,'between retains explicit comparison priority')
     check('FxKernel\\attemptAccepted' in core,'declaration/body integration remains explicit')
     check('AE01' in (ROOT/'LMX_Fn_Receivers/CORE_EXAMPLE_HELPERS.md').read_text(),'AE01 integration contract is documented')
     report={'format':'examples-receiver-revision-v6','date':json.loads((EX/'STATISTICS.json').read_text())['edition'],'status':'PASS' if not errors else 'FAIL',

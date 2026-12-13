@@ -665,8 +665,8 @@
   Коробка box имеет размеры 3 × 4 × 12. Найдём радиус сферы с центром в середине коробки, проходящей через её вершины.
 
   ```lm2
-  float: diagonal math\linear\cglm\aabb_size(box)
-  float: radius diagonal / 2.0
+  float: diagonal := math\linear\cglm\aabb_size(box)
+  float: radius := diagonal / 2.0
   ```
 
   Диагональ равна 13, радиус равен 6,5.
@@ -1584,8 +1584,8 @@
   Сохраним ответ `glms_ray_` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glms_ray_(inputTriangle1)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glms_ray_(inputTriangle1)
   if: flag
       matches += 1
   ```
@@ -1819,8 +1819,8 @@
   Сохраним ответ `glmc_sphere_point` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag math\linear\cglm\glmc_sphere_point(s point)
+  int: matches := 0
+  native_bool: flag := math\linear\cglm\glmc_sphere_point(s point)
   if: flag
       matches += 1
   ```

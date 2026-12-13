@@ -11,8 +11,8 @@ Pad 17 samples with zeros up to the next power of two.
 PaddingToPowerOfTwo:
     return: int
     run:
-        int: samples 17
-        int: length math\transform\pffft\pffft_next_power_of_two(samples)
+        int: samples := 17
+        int: length := math\transform\pffft\pffft_next_power_of_two(samples)
         return: length - samples
 ```
 
@@ -379,7 +379,7 @@ Check whether a block length of 768 is a power of two.
 BlockLength:
     return: int
     run:
-        int: samples 768
+        int: samples := 768
         return: math\transform\pffft\pffft_is_power_of_two(samples)
 ```
 
@@ -456,8 +456,8 @@ math\transform\pffft\pffft_min_fft_size(input_transform)
 Compare the result of `pffft_min_fft_size` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured math\transform\pffft\pffft_min_fft_size(transform)
-int: atLeast16 measured >= 16
+int: measured := math\transform\pffft\pffft_min_fft_size(transform)
+int: atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -744,12 +744,12 @@ include: "../bindings/extensions/numeric_extra_pffft.lm2"
 RealFftRoundtrip:
     return: int
     run:
-        @math\transform\pffft\PFFFT_Setup: plan math\transform\pffft_new_setup(32 PffftNative\realTransform())
-        @float: input math\transform\pffft_aligned_malloc(32 * sizeof(float))
-        @float: spectrum math\transform\pffft_aligned_malloc(32 * sizeof(float))
-        @float: output math\transform\pffft_aligned_malloc(32 * sizeof(float))
+        @math\transform\pffft\PFFFT_Setup: plan := math\transform\pffft_new_setup(32 PffftNative\realTransform())
+        @float: input := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+        @float: spectrum := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+        @float: output := math\transform\pffft_aligned_malloc(32 * sizeof(float))
         Standard\assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
-        int: i 0
+        int: i := 0
         while: i < 32
             input[i] := 1
             i := i + 1
@@ -1378,7 +1378,7 @@ Find the next power of two for a block of 1,000 samples.
 TransformLength:
     return: int
     run:
-        int: samples 1000
+        int: samples := 1000
         return: math\transform\pffft\pffftd_next_power_of_two(samples)
 ```
 

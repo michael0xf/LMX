@@ -18,22 +18,22 @@ Measurement:
     biased:
         return: sample() + 1
     readsTwice:
-        int: discarded read()
+        int: discarded := read()
         return: sample()
 
 SamplingCheck:
     @: candidate
-    int: calls 0
+    int: calls := 0
     return: int
     fixedRead:
-        node\calls += 1
+        node\int\calls += 1
         return: 7
     check:
-        node\calls := 0
-        int: result candidate(gain := 4, read := fixedRead)
+        node\int\calls := 0
+        int: result := candidate(gain := 4, read := fixedRead)
         if: result != 28
             return: 0
-        return: node\calls = 1
+        return: node\int\calls = 1
 ```
 
 [Полный исходник](source/lmx/procedural/V03.lm3). 309 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
@@ -50,20 +50,20 @@ Measurement:
     biased:
         return: sample() + 1
     readsTwice:
-        int: discarded read()
+        int: discarded := read()
         return: sample()
 
 SamplingCheck:
     @: candidate
-    int: calls 0
+    int: calls := 0
     return: int
     fixedRead:
-        node\calls += 1
+        node\int\calls += 1
         return: 7
     check:
-        node\calls := 0
-        int: result candidate(gain := 4, read := fixedRead)
-        return: result = 28 && node\calls = 1
+        node\int\calls := 0
+        int: result := candidate(gain := 4, read := fixedRead)
+        return: result = 28 && node\int\calls = 1
 ```
 
 [Полный исходник](source/lmx/V03.lm3). 299 непробельных символов; 22 непустых строк. Все объявления и Throws включены.

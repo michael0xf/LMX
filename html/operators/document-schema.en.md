@@ -398,8 +398,8 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
   Save the address returned by `xmlSchemaValidCtxtGetParserCtxt` and check it before accessing the data.
 
   ```lm2
-  @document\schema\libxml2\xmlParserCtxt: address document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(ctxt)
-  int: hasAddress address != 0
+  @document\schema\libxml2\xmlParserCtxt: address := document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(ctxt)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1602,8 +1602,8 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
   Save the address returned by `xmlSchemaGetBuiltInType` and check it before accessing the data.
 
   ```lm2
-  @document\schema\libxml2\xmlSchemaType: address document\schema\libxml2\xmlSchemaGetBuiltInType(givenType)
-  int: hasAddress address != 0
+  @document\schema\libxml2\xmlSchemaType: address := document\schema\libxml2\xmlSchemaGetBuiltInType(givenType)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2110,8 +2110,8 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
   Compare the result of `xmlSchemaSAXUnplug` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed document\schema\libxml2\xmlSchemaSAXUnplug(plug)
-  int: matches observed = expected
+  int: observed := document\schema\libxml2\xmlSchemaSAXUnplug(plug)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

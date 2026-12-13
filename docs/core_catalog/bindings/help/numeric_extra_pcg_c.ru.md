@@ -11,7 +11,7 @@
 OutputWord:
     return: uint32_t
     run:
-        uint32_t: state 42
+        uint32_t: state := 42
         return: random\pcg_c\pcg_output_rxs_m_xs_32_32(state)
 ```
 
@@ -112,8 +112,8 @@ random\pcg_c\pcg32_boundedrand(input_bound)
 Получим номер грани игрального кубика.
 
 ```lm2
-uint32_t: sides 6
-uint32_t: face random\pcg_c\pcg32_boundedrand(sides) + 1
+uint32_t: sides := 6
+uint32_t: face := random\pcg_c\pcg32_boundedrand(sides) + 1
 ```
 
 Вызов даёт число от 0 до 5. После прибавления единицы доступны грани 1–6.
@@ -152,8 +152,8 @@ random\pcg_c\pcg32_random()
 Сверим ответ `pcg32_random` с контрольным значением `expected` того же типа.
 
 ```lm2
-uint32_t: observed random\pcg_c\pcg32_random()
-int: matches observed = expected
+uint32_t: observed := random\pcg_c\pcg32_random()
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -899,8 +899,8 @@ random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 Сверим ответ `pcg_mcg_16_rxs_m_8_boundedrand_r` с контрольным значением `expected` того же типа.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng bound)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng bound)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -941,8 +941,8 @@ random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
 Сверим ответ `pcg_mcg_16_rxs_m_8_random_r` с контрольным значением `expected` того же типа.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2342,8 +2342,8 @@ random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 Сверим ответ `pcg_oneseq_16_rxs_m_8_boundedrand_r` с контрольным значением `expected` того же типа.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng bound)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng bound)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2386,8 +2386,8 @@ random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
 Сверим ответ `pcg_oneseq_16_rxs_m_8_random_r` с контрольным значением `expected` того же типа.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3656,8 +3656,8 @@ random\pcg_c\pcg_output_rxs_m_16_8(input_state)
 Сверим ответ `pcg_output_rxs_m_16_8` с контрольным значением `expected` того же типа.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_output_rxs_m_16_8(state)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_output_rxs_m_16_8(state)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4918,8 +4918,8 @@ random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 Сверим ответ `pcg_setseq_16_rxs_m_8_boundedrand_r` с контрольным значением `expected` того же типа.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng bound)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng bound)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4960,8 +4960,8 @@ random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
 Сверим ответ `pcg_setseq_16_rxs_m_8_random_r` с контрольным значением `expected` того же типа.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5797,11 +5797,11 @@ PcgSixSidedDie:
     return: int
     run:
         random\pcg_c\struct_pcg_state_setseq_64: generator
-        [6]uint32_t: expected [4, 4, 3, 2, 2, 5]
+        [6]uint32_t: expected := [4, 4, 3, 2, 2, 5]
         random\pcg_setseq_64_srandom_r(@generator 42 54)
-        int: i 0
+        int: i := 0
         while: i < 6
-            uint32_t: face 1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6)
+            uint32_t: face := 1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6)
             Standard\assert(face >= 1)
             Standard\assert(face <= 6)
             Standard\assert(face = expected[i])
@@ -5861,7 +5861,7 @@ PcgRepeatableSequence:
         [6]uint32_t: sequence
         random\pcg_setseq_64_srandom_r(@first 42 54)
         random\pcg_setseq_64_srandom_r(@second 42 54)
-        int: i 0
+        int: i := 0
         while: i < 6
             sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
             Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
@@ -6732,8 +6732,8 @@ random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 Сверим ответ `pcg_unique_16_rxs_m_8_boundedrand_r` с контрольным значением `expected` того же типа.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -6774,8 +6774,8 @@ random\pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
 Сверим ответ `pcg_unique_16_rxs_m_8_random_r` с контрольным значением `expected` того же типа.
 
 ```lm2
-uint8_t: observed random\pcg_c\pcg_unique_16_rxs_m_8_random_r(rng)
-int: matches observed = expected
+uint8_t: observed := random\pcg_c\pcg_unique_16_rxs_m_8_random_r(rng)
+int: matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

@@ -654,8 +654,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Call `sys_mutex_new` once and compare the status with the one expected for this case.
 
   ```lm2
-  net\lwip\err_t: observed net\lwip\sys_mutex_new(mutex)
-  int: matched observed = expectedStatus
+  net\lwip\err_t: observed := net\lwip\sys_mutex_new(mutex)
+  int: matched := observed = expectedStatus
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -849,8 +849,8 @@ Allocation specifies block size; resizing follows the supported content-preserva
   Save the address returned by `mem_calloc` and check it before accessing the data.
 
   ```lm2
-  @: address net\lwip\mem_calloc(count size)
-  int: hasAddress address != 0
+  @: address := net\lwip\mem_calloc(count size)
+  int: hasAddress := address != 0
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1349,8 +1349,8 @@ Queues retain pending work and event servicing advances communication.
   Compare the result of `sys_mbox_valid` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed net\lwip\sys_mbox_valid(mbox)
-  int: matches observed = expected
+  int: observed := net\lwip\sys_mbox_valid(mbox)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

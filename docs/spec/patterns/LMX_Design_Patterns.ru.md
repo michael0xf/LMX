@@ -24,7 +24,7 @@
 
 Родительская структура метода называется DATA, его тело — CODE. В DATA находятся общие поля и описание результата `return`. Локальные переменные CODE принадлежат отдельному вызову. Как долго сохраняются общие данные, объясняет [памятка о кадрах](README.md#кадр-data-сохраняется-через-вложенные-data).
 
-Ссылка позволяет выбирать действие во время работы. `@: selected @twice` сохраняет метод, `selected := @thrice` меняет выбор, а `selected(...)` выполняет вызов. [Ссылки и сигнатуры](../LMX_semantics.ru.md#fn-signature).
+Ссылка позволяет выбирать действие во время работы. `@: selected := @twice` сохраняет метод, `selected := @thrice` меняет выбор, а `selected(...)` выполняет вызов. [Ссылки и сигнатуры](../LMX_semantics.ru.md#fn-signature).
 
 Отступы задают вложенность. Пустая строка закрывает открытые обычные блоки до корня; `---` позволяет явно завершить внутреннюю структуру и продолжить внешнюю. Поэтому пустые строки в листинге имеют смысл. [Границы блоков](../LMX_grammar.ru.md#levels).
 
@@ -56,27 +56,27 @@ cycles:
             body()
 
 numbers:
-    int: position 0
+    int: position := 0
     return: int
     next:
         throws: Stop
-        if: node\position >= 3
+        if: node\int\position >= 3
             throw: Stop()
-        node\position += 1
-        return: node\position
+        node\int\position += 1
+        return: node\int\position
     demo:
-        node\position := 0
-        int: total 0
-        cycles\iterate: int: item numbers\next()
+        node\int\position := 0
+        int: total := 0
+        cycles\iterate: int: item := numbers\next()
             item *= 2
             total += item
         return: total
 ```
 **Вызов:** `numbers\demo()`. **Ожидаемый результат: 12.**
 
-`node\position` выбирает хранимое поле `numbers`, поэтому последовательные вызовы `next` видят новую позицию. В начале `demo` позиция сбрасывается, а локальная сумма `total` создаётся заново. Повторный вызов демонстрации поэтому даёт тот же ответ.
+`node\int\position` выбирает хранимое поле `numbers`, поэтому последовательные вызовы `next` видят новую позицию. В начале `demo` позиция сбрасывается, а локальная сумма `total` создаётся заново. Повторный вызов демонстрации поэтому даёт тот же ответ.
 
-Цикл получает объявление `int: item numbers\next()` и тело, которое использует `item`. Вызов `iteration()` выполняет переданное объявление, после чего `body()` удваивает очередное значение и прибавляет его к сумме. Так обязанности разделены: `next` определяет последовательность, `iterate` управляет обходом, а переданное тело обрабатывает элементы.
+Цикл получает объявление `int: item := numbers\next()` и тело, которое использует `item`. Вызов `iteration()` выполняет переданное объявление, после чего `body()` удваивает очередное значение и прибавляет его к сумме. Так обязанности разделены: `next` определяет последовательность, `iterate` управляет обходом, а переданное тело обрабатывает элементы.
 
 После значений 1, 2 и 3 следующий `next` выдаёт `Stop`. Обработчик завершает цикл; он охватывает весь оборот, поэтому `Stop` из переданного тела также остановит обход.
 
@@ -97,7 +97,7 @@ Python-функции twice, thrice, apply и demo стали методами �
 ```lmx
 strategy:
     int: value
-    @: operation @twice
+    @: operation := @twice
     return: int
     twice:
         return: value * 2
@@ -106,8 +106,8 @@ strategy:
     apply:
         return: operation(value)
     demo:
-        @: selected @twice
-        int: first apply(5 selected)
+        @: selected := @twice
+        int: first := apply(5 selected)
         selected := @thrice
         return: first + apply(5 selected)
 ```
@@ -115,7 +115,7 @@ strategy:
 
 Вызов `apply(5 selected)` заполняет два поля общего DATA: `value` получает число 5, а `operation` — выбранный метод. Затем `operation(value)` передаёт число этому методу. Арифметическим методам нужно только поле `value`, хотя остальные объявления общего DATA тоже доступны.
 
-Запись `@: selected @twice` сохраняет ссылку, не вызывая метод. Поэтому первый `apply` возвращает 10. После `selected := @thrice` та же форма вызова возвращает 15, и сумма равна 25. Изменился выбранный алгоритм, а код `apply` остался прежним.
+Запись `@: selected := @twice` сохраняет ссылку, не вызывая метод. Поэтому первый `apply` возвращает 10. После `selected := @thrice` та же форма вызова возвращает 15, и сумма равна 25. Изменился выбранный алгоритм, а код `apply` остался прежним.
 
 **Значение по умолчанию.** При новом независимом входе `apply(5)` выбирает `twice`. В уже активном общем DATA пропущенный аргумент сохраняет последнее явно переданное `operation`. Одноимённая локальная переменная CODE не подменяет это поле. Такой порядок следует общим [правилам аргументов и кадров DATA](../LMX_semantics.ru.md#retained-data-frame).
 
@@ -135,27 +135,27 @@ strategy:
 
 ```lmx
 Product:
-    int: payload 0
+    int: payload := 0
     return: int
     read:
         return: payload
     create:
         return: Product
         small:
-            Product\payload := 10
+            Product\int\payload := 10
             return: (merge(@Product, ()))
         large:
-            Product\payload := 20
+            Product\int\payload := 20
             return: (merge(@Product, ()))
 
 add1:
-    @: product @Product
+    @: product := @Product
     return: int
     execute:
         return: product\read() + 1
     demo:
         import: Product
-        int: first execute(create\small())
+        int: first := execute(create\small())
         return: first + execute(create\large())
 ```
 **Вызов:** `add1\demo()`. **Ожидаемый результат: 32.**
@@ -222,24 +222,24 @@ Python хранит одно состояние и две ссылки на об
 ```lmx
 observer:
     int: value
-    int: last 0
-    int: total 0
-    @: first @remember
-    @: second @accumulate
+    int: last := 0
+    int: total := 0
+    @: first := @remember
+    @: second := @accumulate
     return: int
     remember:
-        node\last := value
+        node\int\last := value
     accumulate:
-        node\total += value
+        node\int\total += value
     notify:
         first(value)
         second(value)
     demo:
-        node\last := 0
-        node\total := 0
+        node\int\last := 0
+        node\int\total := 0
         notify(3)
         notify(8)
-        return: node\total
+        return: node\int\total
 ```
 **Вызов:** `observer\demo()`. **Ожидаемый результат: 11.**
 
@@ -304,23 +304,23 @@ Python demo содержит локальный счётчик, две кома�
 
 ```lmx
 CommandState:
-    int: value 0
+    int: value := 0
 
 commands:
     @: state
-    @: command @add_two
+    @: command := @add_two
     return: int
     add_two:
-        state\value += 2
+        state\int\value += 2
     twice:
-        state\value *= 2
+        state\int\value *= 2
     invoke:
         command(state)
     demo:
-        @: state (int: value 0)
+        @: state := (int: value := 0)
         invoke(state)
         invoke(state, @twice)
-        return: state\value
+        return: state\int\value
 ```
 **Вызов:** `commands\demo()`. **Ожидаемый результат: 4.**
 
@@ -360,7 +360,7 @@ pipeline:
         value := prepare(value)
         return: finish(value)
     demo:
-        int: first execute(4, @increment, @twice)
+        int: first := execute(4, @increment, @twice)
         return: first + execute(4, @increment, @square)
 ```
 **Вызов:** `pipeline\demo()`. **Ожидаемый результат: 35.**
@@ -397,7 +397,7 @@ Nodes:
         throw: NoAction()
     on_pair: copy(@on_number)
     Number:
-        int: value 3
+        int: value := 3
         return: int
         accept:
             throws: NoAction
@@ -405,8 +405,8 @@ Nodes:
             return: on_number()
     ---
     Pair:
-        int: left 4
-        int: right 5
+        int: left := 4
+        int: right := 5
         return: int
         accept:
             throws: NoAction
@@ -422,7 +422,7 @@ Actions:
         dynamic: left right
         return: left + right
     demo:
-        int: result 0
+        int: result := 0
         result := Nodes\Number\accept()
         result += Nodes\Pair\accept()
         catch:

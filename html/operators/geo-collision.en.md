@@ -295,8 +295,8 @@ An intersection test reports whether contact exists. A contact-manifold or penet
   Check whether the second body needs to move to separate it from the first.
 
   ```lm2
-  int: status geo\collision\libccd\ccdGJKSeparate(first second settings displacement)
-  int: hasDisplacement status = 0
+  int: status := geo\collision\libccd\ccdGJKSeparate(first second settings displacement)
+  int: hasDisplacement := status = 0
   ```
 
   On success, `displacement` holds the separation vector. A result of −1 means the bodies do not intersect. A result of −2 means allocation failed.
@@ -570,8 +570,8 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
   Compare the result of `c2CircletoCapsule` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed geo\collision\cute_c2\c2CircletoCapsule(A B)
-  int: matches observed = expected
+  int: observed := geo\collision\cute_c2\c2CircletoCapsule(A B)
+  int: matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -886,8 +886,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Measure how far the result of `c2Dot` lies from `reference`.
 
   ```lm2
-  float: observed geo\collision\cute_c2\c2Dot(a b)
-  float: difference observed - reference
+  float: observed := geo\collision\cute_c2\c2Dot(a b)
+  float: difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -990,7 +990,7 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
           geo\collision\ccdVec3Set(@a 0 0 0)
           geo\collision\ccdVec3Set(@b 4 0 0)
           geo\collision\ccdVec3Set(@point 2 3 0)
-          double: squared geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+          double: squared := geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
           Standard\assert(math\fabs(squared - 9) < 1e-12)
           Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
           Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)

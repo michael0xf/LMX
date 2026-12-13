@@ -422,8 +422,8 @@ Array builder добавляет элементы в порядке вызово
   Сохраним ответ `bson_array_builder_append_null` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_array_builder_append_null(bab)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_array_builder_append_null(bab)
   if: flag
       matches += 1
   ```
@@ -985,8 +985,8 @@ Array builder добавляет элементы в порядке вызово
   Сохраним ответ `bson_vector_int8_const_view_init` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out binary_data binary_data_len)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out binary_data binary_data_len)
   if: flag
       matches += 1
   ```
@@ -1171,8 +1171,8 @@ Array builder добавляет элементы в порядке вызово
   Сохраним ответ `bson_append_array_end` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_append_array_end(bson child)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_append_array_end(bson child)
   if: flag
       matches += 1
   ```
@@ -1492,7 +1492,7 @@ Array builder добавляет элементы в порядке вызово
   BsonDocument:
       return: int
       run:
-          @document\bson\mongo_c_driver\bson_t: sensorDocument document\bson\bson_new()
+          @document\bson\mongo_c_driver\bson_t: sensorDocument := document\bson\bson_new()
           document\bson\mongo_c_driver\bson_iter_t: field
           uint32_t: length
           Standard\assert(sensorDocument != 0)
@@ -1500,7 +1500,7 @@ Array builder добавляет элементы в порядке вызово
           Standard\assert(document\bson\bson_append_int32(sensorDocument, "rate", -1, 42))
           Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "rate") && document\bson\bson_iter_int32(@field) = 42)
           Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "name"))
-          const: @char: name document\bson\bson_iter_utf8(@field, @length)
+          const: @char: name := document\bson\bson_iter_utf8(@field, @length)
           Standard\assert(length = 5 && Standard\strcmp(name, "north") = 0)
           document\bson\bson_destroy(sensorDocument)
           Standard\puts("BSON sensor north: rate 42")
@@ -1605,8 +1605,8 @@ Array builder добавляет элементы в порядке вызово
   Сохраним ответ `bson_append_null` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_append_null(bson key key_length)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_append_null(bson key key_length)
   if: flag
       matches += 1
   ```
@@ -2417,8 +2417,8 @@ Array builder добавляет элементы в порядке вызово
   Сохраним адрес, возвращённый `bson_sized_new`, и проверим его перед обращением к данным.
 
   ```lm2
-  @document\bson\mongo_c_driver\bson_t: address document\bson\mongo_c_driver\bson_sized_new(size)
-  int: hasAddress address != 0
+  @document\bson\mongo_c_driver\bson_t: address := document\bson\mongo_c_driver\bson_sized_new(size)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2774,8 +2774,8 @@ OID, Decimal128, строки и векторы имеют отдельные п
   Сохраним адрес, возвращённый `bson_utf8_escape_for_json`, и проверим его перед обращением к данным.
 
   ```lm2
-  @char: address document\bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 utf8_len)
-  int: hasAddress address != 0
+  @char: address := document\bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 utf8_len)
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -2913,8 +2913,8 @@ OID, Decimal128, строки и векторы имеют отдельные п
   Сохраним ответ `bson_oid_equal_unsafe` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 oid2)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 oid2)
   if: flag
       matches += 1
   ```
@@ -3121,8 +3121,8 @@ OID, Decimal128, строки и векторы имеют отдельные п
   Сохраним ответ `bson_utf8_validate` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_utf8_validate(utf8 utf8_len allow_null)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_utf8_validate(utf8 utf8_len allow_null)
   if: flag
       matches += 1
   ```
@@ -3303,8 +3303,8 @@ OID, Decimal128, строки и векторы имеют отдельные п
   Сохраним адрес, возвращённый `bson_get_version`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address document\bson\mongo_c_driver\bson_get_version()
-  int: hasAddress address != 0
+  const: @char: address := document\bson\mongo_c_driver\bson_get_version()
+  int: hasAddress := address != 0
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -3517,7 +3517,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 BsonSeriesTwo:
     return: int
     run:
-        int: major document\bson\mongo_c_driver\bson_get_major_version()
+        int: major := document\bson\mongo_c_driver\bson_get_major_version()
         return: major = 2
 ```
 
@@ -3672,8 +3672,8 @@ BsonSeriesTwo:
   Сохраним ответ `bson_iter_next` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_iter_next(iter)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_iter_next(iter)
   if: flag
       matches += 1
   ```
@@ -4070,8 +4070,8 @@ BsonSeriesTwo:
   Сохраним ответ `bson_iter_bool_unsafe` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_iter_bool_unsafe(iter)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_iter_bool_unsafe(iter)
   if: flag
       matches += 1
   ```
@@ -4779,10 +4779,10 @@ BsonSeriesTwo:
   Программа рассчитывает на libbson версии 1.20.0 или новее.
 
   ```lm2
-  int: major 1
-  int: minor 20
-  int: patch 0
-  native_bool: compatible document\bson\mongo_c_driver\bson_check_version(major minor patch)
+  int: major := 1
+  int: minor := 20
+  int: patch := 0
+  native_bool: compatible := document\bson\mongo_c_driver\bson_check_version(major minor patch)
   ```
 
   Проверить версию можно один раз перед обработкой документов.
@@ -5066,8 +5066,8 @@ Reader последовательно читает документы BSON из 
   Сохраним ответ `bson_vector_int8_view_read` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_vector_int8_view_read(view values_out element_count vector_offset_elements)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_vector_int8_view_read(view values_out element_count vector_offset_elements)
   if: flag
       matches += 1
   ```
@@ -5316,8 +5316,8 @@ Reader последовательно читает документы BSON из 
   Сохраним ответ `bson_steal` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_steal(dst src)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_steal(dst src)
   if: flag
       matches += 1
   ```
@@ -5449,8 +5449,8 @@ Reader последовательно читает документы BSON из 
   Сравним результат `bson_vector_int8_view_length` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured document\bson\mongo_c_driver\bson_vector_int8_view_length(view)
-  int: atLeast16 measured >= 16
+  size_t: measured := document\bson\mongo_c_driver\bson_vector_int8_view_length(view)
+  int: atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -5854,8 +5854,8 @@ Reader последовательно читает документы BSON из 
   Сохраним ответ `bson_isspace` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches 0
-  native_bool: flag document\bson\mongo_c_driver\bson_isspace(c)
+  int: matches := 0
+  native_bool: flag := document\bson\mongo_c_driver\bson_isspace(c)
   if: flag
       matches += 1
   ```

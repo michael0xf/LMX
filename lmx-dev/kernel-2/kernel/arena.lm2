@@ -76,7 +76,8 @@ Arena:
             size_t: capacity := arena\chunk_size
             if: capacity < count + extra
                 capacity := count + extra
-            @KernelChunk: chunk := Memory\count_size\allocate(1U sizeof(KernelChunk))
+            @KernelChunk: chunk
+            chunk := Memory\count_size\allocate(1U sizeof(KernelChunk))
             if: chunk = 0
                 return: 0
             @byte: bytes := Memory\bytes\allocate(capacity)
@@ -207,7 +208,8 @@ Arena:
         rewind:
             # Every record made since the mark is gone; the chunks stay and are filled again. For an arena its owner alone
             # uses, whose root tables did not change since the mark: the scratch of a collection
-            @KernelChunk: chunk := arena\mark
+            @KernelChunk: chunk
+            chunk := arena\mark
             chunk\used := arena\mark_used
             chunk\owned := arena\mark_owned
             arena\last := chunk
@@ -296,7 +298,8 @@ Arena:
         return: size_t
         pages:
             size_t: total := 0U
-            @KernelChunk: chunk := head
+            @KernelChunk: chunk
+            chunk := head
             while: chunk != 0
                 total += Arena\chunk_to_size_t\pages(chunk)
                 chunk := chunk\next
@@ -359,7 +362,8 @@ Arena:
                     return: 0
                 ---
             pages\count := 0U
-            @KernelChunk: chunk := arena\first
+            @KernelChunk: chunk
+            chunk := arena\first
             while: chunk != 0
                 Arena\pages_chunk\enter(pages chunk)
                 chunk := chunk\next
@@ -377,7 +381,8 @@ Arena:
         find:
             # a chunk of one chain whose bytes hold [address, address + count), read as any reader may
             uintptr_t: candidate := (cast: (uintptr_t) address)
-            @KernelChunk: chunk := head
+            @KernelChunk: chunk
+            chunk := head
             while: chunk != 0
                 uintptr_t: beginning := (cast: (uintptr_t) chunk\bytes)
                 if: candidate >= beginning
@@ -409,7 +414,8 @@ Arena:
             size_t: slot := (cast: (size_t) (page ^ (page >> 8U))) & pages\mask
             while: pages\keys[slot] != 0U
                 if: pages\keys[slot] = page
-                    @KernelChunk: chunk := pages\chunks[slot]
+                    @KernelChunk: chunk
+                    chunk := pages\chunks[slot]
                     uintptr_t: start := (cast: (uintptr_t) chunk\bytes)
                     if: at >= start && at - start <= chunk\capacity && count <= chunk\capacity - (cast: (size_t) (at - start))
                         return: chunk
@@ -439,7 +445,8 @@ Arena:
         return: @KernelOwned
         # the Array storage that holds address, asked by the one user of the arena
         held:
-            @KernelChunk: chunk := Arena\arena_address_count_to_ref_KernelChunk\probe(arena address 0U)
+            @KernelChunk: chunk
+            chunk := Arena\arena_address_count_to_ref_KernelChunk\probe(arena address 0U)
             if: chunk = 0
                 return: 0
             return: Arena\chunk_address_to_ref_KernelOwned\find(chunk address)
@@ -448,7 +455,8 @@ Arena:
             if: arena = 0 || address = 0
                 return: 0
             Memory\observed\search()
-            @KernelChunk: chunk := Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@arena\first) address 0U)
+            @KernelChunk: chunk
+            chunk := Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@arena\first) address 0U)
             if: chunk = 0
                 chunk := Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@arena\eternal_first) address 0U)
             if: chunk = 0

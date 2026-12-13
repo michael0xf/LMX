@@ -116,7 +116,7 @@
     {"id":"plan.kernel2_places", "source":"work_plan.md#kernel-2-places", "aliases":["PlacesCheck ядра 2.0","собственные места вызова PlacesCheck"], "related":["plan.kernel2_checks","kernel2.calls","kernel2.context"]},
     {"id":"kernel2.design", "source":"lmx-dev/redesign/finally/README.md#decisions", "aliases":["редизайн ядра 2.0","утверждённый дизайн ядра","kernel 2.0 design"], "related":["plan.kernel2","kernel2.graph","kernel2.calls","kernel2.context","kernel2.types","kernel2.lifetime","kernel2.translation","kernel2.acceptance"]},
     {"id":"kernel2.graph", "source":"lmx-dev/redesign/finally/README.md#graph", "aliases":["граф ядра 2.0"], "related":["kernel2.design","kernel2.calls"]},
-    {"id":"kernel2.calls", "source":"lmx-dev/redesign/finally/README.md#calls", "aliases":["кадры ядра 2.0"], "related":["kernel2.design","kernel2.context"]},
+    {"id":"kernel2.calls", "budget":3200, "source":"lmx-dev/redesign/finally/README.md#calls", "aliases":["кадры ядра 2.0"], "related":["kernel2.design","kernel2.context"]},
     {"id":"kernel2.context", "source":"lmx-dev/redesign/finally/README.md#context", "aliases":["контекст в ядре 2.0"], "related":["kernel2.design","kernel2.calls"]},
     {"id":"kernel2.types", "source":"lmx-dev/redesign/finally/README.md#types", "aliases":["типы ядра 2.0"], "related":["kernel2.design","kernel2.lifetime"]},
     {"id":"kernel2.lifetime", "source":"lmx-dev/redesign/finally/README.md#lifetime", "aliases":["срок жизни составного типа","удержание TypeRef"], "related":["kernel2.design","kernel2.types","kernel2.gc_tests"]},

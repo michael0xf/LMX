@@ -150,6 +150,63 @@ the template names by TYPE-TEMPLATE-STRUCTURE §1. Fields in the written order.
 | `@(a)[](b)int: v` — template `@(n0)[](n1)int`, 2 fields `a`, `b`; both squares empty | `list code` + `  @(a)[](b)int:<@(n0)[](n1)int>` + `list head` + `list frame @(a)[](b)int` + `  v<?>` |
 | `[](arr)int: v` — template `[](n0)int`, 1 field `arr` | `list code` + `  [](arr)int:<[](n0)int>` + `list head` + `list frame [](arr)int` + `  v<?>` |
 
+## The machine cases of F3: the descriptor, the identity, the names
+
+One case of its own, driver-registered, the shape of `tests/arrays.lm2`; the output format follows the
+S4A convention (a header, one section per check, the exact lines). Two rules: the descriptor of a
+declaration is asked as typing asks it — the machine calls
+`Builder\arena_head_status_template_to_ref_lmx\classify` on the declaration's Frame head (the
+declaration is not placed in S3a, K51 item 8) and reads
+`Types\arena_type_to_ref_lmx\template_name` and the Structure the descriptor's template slot holds;
+the counted-form names are asked of `Types\arena_type_to_ref_lmx\internal_name` directly, never of
+the enumeration's `spelled`. The words are the probe's (`n` size_t, `a`, `b` int, `m` int (Rec's
+field), `arr` `[4]int`); the bases are `int` — a Structure of the program has no TYPE record in the
+draft, and a template head over one answers 0 with the status 0, `<?>`, no refusal.
+
+| check | the exact expected line(s) |
+| --- | --- |
+| m01 `[2]@(n)int: v` | `name [2]@(n0)int` + `fields 1: n` |
+| m02 `[n]int: v` | `name [n0]int` + `fields 1: n` |
+| m03 `[n]@int: v` | `name [n0]@int` + `fields 1: n` |
+| m04 `[n]@(a)int: v` | `name [n0]@(n1)int` + `fields 2: n, a` |
+| m05 `[n]@[b]int: v` | `name [n0]@[n1]int` + `fields 2: n, b` |
+| m06 `@(a)[](b)int: v` | `name @(n0)[](n1)int` + `fields 2: a, b` |
+| m07 `[5][n]int: v` | `name [5][n0]int` + `fields 1: n` |
+| m08 `[](arr)int: v` | `name [](n0)int` + `fields 1: arr` |
+| m09 `[](n)int: v` | `name [](n0)int` + `fields 1: n` |
+| m10 `[2]@(3)int: v` | `name none` (all counters literal — the TYPE by description) |
+| m11 `[](2)@(3): v` | `internal [][]@@@` (no template: the TYPE by description, placed since F1; each run too short for the counted form) |
+| p1 `[a]@(b)int: x` + `[n]@(m)int: y` | `one type` (equal templates `[n0]@(n1)int` — one descriptor) |
+| p2 `[n]int: x` vs `[]int: y` | `different types` |
+| p3 `[](2)int: x` + `[][]int: y` | `one type` (by description, F1) |
+| n1 `@@@int: x` | `internal @@@int` |
+| n2 `@(3)int: x` | `internal @@@int` (the same TYPE as n1) |
+| n3 `@(10)int: x` | `internal @(10)int` |
+| n4 `@@@@int: x` | `internal @(4)int` (equal length, fewer parts — the counted one) |
+| n5 `[][][]int: x` | `internal [](3)int` |
+| n6 `[3][3]int: x` | `internal [3][3]int` (a run of literal sizes has no counted form — another description) |
+| g1 the marker axis: the descriptor of `[n]int: v` | `marker [n0]int: product 1 unknown 1` (after the §1.8.3 fix: `read` 0, the marker counted into `missing`, no size axes so the factor stays 1) |
+| s1 the printer case, spaced source `[](n) int: v` | `printed: [](n)int: v` |
+| s2 the printer case, spaced source `@(a) [](b)int: v` | `printed: @(a)[](b)int: v` |
+
+The canonical text of a form has its parts glued (TYPE-TEMPLATE-STRUCTURE §2 "Печать"); whether the
+printer prints so today is what the run tells — if it does not, the printer change is F3's work, not
+a row to fit.
+
+**Open points of the machine section.** (1) A template head over a Structure of the program
+(`@(a)Rec: v` and the like): the author's sixth remark (`@(n)struct`) stands as the requirement; the
+draft has no TYPE record for a Structure of the program, and the further part of types is the
+author's design in progress (his words of 12 December, 15:38); nothing of it is started here; such a
+head answers 0 with the status 0, `<?>`, no refusal. (2) The rank forms carry the marker in `rank`
+with no axes; `Arrays\arena_description_product_unknown\read` refuses them at its shape guard today
+(arrays.lm2:15–16) — whether the rank forms are answered too is F3's open point. (3) The parser keeps
+`@` as a word slot of its own before a square (`@[a]int` is the atom `@` and the square `[a]int`) or
+takes it into the terminal of the square it follows (`[a]@int` is one square with the terminal
+`]@int`) — both spell their template right (`@[n0]int`, `[n0]@int`; the F2 probe of the lead,
+verification-20261213-003826-6b80f8b8f1cc, prints also `[5]@(a)int` → `<[5]@(n0)int>`,
+`[a]@(2)int` → `<[n0]@(2)int>`, `[a]@[b]int` → `<[n0]@[n1]int>`, `@[a]@(b)int` →
+`<@[n0]@(n1)int>`, `[5][a]int` → `<[5][n0]int>`).
+
 ## When written and the state of the runs
 
 Written from the reference files of the item-2 tree (`wip/helper-s3a` at

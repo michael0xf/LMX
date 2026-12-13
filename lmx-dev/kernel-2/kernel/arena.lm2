@@ -8,7 +8,8 @@ Arena:
         create:
             if: chunk_size = 0U
                 return: 0
-            @KernelArena: arena := Memory\count_size\allocate(1U sizeof(KernelArena))
+            @KernelArena: arena
+            arena := Memory\count_size\allocate(1U sizeof(KernelArena))
             if: arena = 0
                 return: 0
             arena\first := 0
@@ -325,7 +326,8 @@ Arena:
         @KernelChunk: chunk
         add:
             # a chunk just linked enters the index of its arena; a table that would fill over half is built anew
-            @KernelPages: pages := arena\pages
+            @KernelPages: pages
+            pages := arena\pages
             if: (pages\count + Arena\chunk_to_size_t\pages(chunk)) * 2U > pages\mask + 1U
                 Arena\arena_to_ref_KernelPages\index(arena)
             else:
@@ -343,7 +345,8 @@ Arena:
                 size := 16U
             while: size < entries * 2U
                 size := size * 2U
-            @KernelPages: pages := arena\pages
+            @KernelPages: pages
+            pages := arena\pages
             if: pages != 0 && pages\mask + 1U >= size
                 Memory\destination_value_count\fill(pages\keys, 0, (pages\mask + 1U) * sizeof(uintptr_t))
             else:
@@ -402,7 +405,8 @@ Arena:
             # asked by the one user of the arena: the chunk holding [address, address + count), by its page index
             if: arena = 0 || address = 0
                 return: 0
-            @KernelPages: pages := arena\pages
+            @KernelPages: pages
+            pages := arena\pages
             if: pages = 0
                 pages := Arena\arena_to_ref_KernelPages\index(arena)
             if: pages = 0

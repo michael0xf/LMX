@@ -15,7 +15,7 @@ sys.path.insert(0, str(TESTS.parent))
 from model import Type, analyze, method_parameters, resolve
 from numeric import NumericABI
 from requirements import Requirements, validate_construction
-from syntax import parse_source, written_head_fields
+from syntax import BootstrapError, parse_source, written_head_fields
 
 
 ABI = NumericABI.for_model("lp64")
@@ -159,14 +159,50 @@ class M1RootRequirements(unittest.TestCase):
         self.assertIs(resolve(data, field.init.args[0].value, program), root.children["Struct2"])
         self.assertIs(field.occurrence.owner, data.node.children[0])
 
-    @unittest.expectedFailure
     def test_self_head_does_not_require_eager_instance_construction(self):
-        # Gap: validate_construction treats every record requirement as an
-        # eager by-value edge and rejects this explicit source reference.
         program = read(SELF_STRUCT)
         _, data, _ = owners(program)
         self.assertIs(data.fields["a"].type.target, data)
         validate_construction([data])
+        self.assertIs(resolve(data, "a\\a", program), data.fields["a"])
+
+    def test_mutual_explicit_structure_references_do_not_construct_cycle(self):
+        source = ("P:\n    A:\n        B: next := @P\\B\n        int: extra\n"
+                  "    B:\n        A: back := @P\\A\n        int: other\n")
+        program = analyze([(SOURCE, source)], abi=ABI, target_os="linux")
+        root = program.roots[0]
+        a, b = root.children["A"], root.children["B"]
+        self.assertIs(a.fields["next"].type.target, b)
+        self.assertIs(b.fields["back"].type.target, a)
+        validate_construction([a, b])
+
+    def test_reference_does_not_skip_a_later_eager_cycle(self):
+        source = ("P:\n    A:\n        B: next := @P\\B\n        A: extra\n"
+                  "    B:\n        A: back := @P\\A\n")
+        program = analyze([(SOURCE, source)], abi=ABI, target_os="linux")
+        with self.assertRaisesRegex(BootstrapError, "by-value record construction cycle"):
+            validate_construction([program.roots[0].children["A"]])
+
+    def test_actual_eager_self_construction_still_refuses(self):
+        source = "P:\n    D:\n        D: a\n        return: int\n        C:\n            return: 0\n"
+        program = read(source)
+        _, data, _ = owners(program)
+        with self.assertRaisesRegex(BootstrapError, "by-value record construction cycle"):
+            validate_construction([data])
+
+    def test_address_of_field_is_not_treated_as_structure_reference(self):
+        source = ("P:\n    D:\n        @int: p := 0\n        D: a := @p\n"
+                  "        return: int\n        C:\n            return: 0\n")
+        program = read(source)
+        _, data, _ = owners(program)
+        with self.assertRaisesRegex(BootstrapError, "record reference initializer needs a bound Structure"):
+            validate_construction([data])
+
+    def test_unresolved_reference_does_not_hide_as_eager_cycle(self):
+        program = read(SELF_STRUCT.replace("@Struct2", "@Missing"))
+        _, data, _ = owners(program)
+        with self.assertRaisesRegex(BootstrapError, "unknown name 'Missing'"):
+            validate_construction([data])
 
     def test_callable_struct_still_binds_its_original_requirement(self):
         program = read(CALLABLE_STRUCT)

@@ -9,8 +9,8 @@ not by itself authorize a new receiving conversion.
 
 from __future__ import annotations
 
-from model import Program, Scope, Type
-from syntax import BootstrapError
+from model import Program, Scope, Type, _expr_path, resolve
+from syntax import BootstrapError, bare
 
 
 _VOID = Type("void", "void")
@@ -184,13 +184,28 @@ class Requirements:
 def validate_construction(models: list[Scope]) -> None:
     """Reject infinite eager record construction; pointer cycles stay valid.
 
-    A direct record field constructs another record by value. A pointer field
-    stores a reference and creates no target instance. Dense record elements are
-    already outside the backend's Array subset, so no Array construction edge is
-    introduced here.
+    A direct record field can construct another record by value. An explicit
+    reference to a bound Structure does not create that target. A pointer
+    field also stores a reference. Dense record elements are outside the
+    backend's Array subset, so no Array construction edge is introduced here.
     """
     complete: set[Scope] = set()
     active: list[Scope] = []
+
+    def explicit_structure_reference(item) -> bool:
+        if item.init is None:
+            return False
+        initializer = bare(item.init)
+        if initializer.kind != "unary" or initializer.value != "@" or len(initializer.args) != 1:
+            return False
+        operand = bare(initializer.args[0])
+        path = _expr_path(operand)
+        if path is None:
+            raise BootstrapError("record reference initializer needs a bound Structure", initializer.token)
+        target = resolve(item.scope, path, item.scope.program, operand.token, record=False)
+        if not isinstance(target, Scope):
+            raise BootstrapError("record reference initializer needs a bound Structure", operand.token)
+        return True
 
     def visit(scope: Scope) -> None:
         if scope in complete:
@@ -203,7 +218,7 @@ def validate_construction(models: list[Scope]) -> None:
         active.append(scope)
         try:
             for item in scope.fields.values():
-                if item.type.kind == "record":
+                if item.type.kind == "record" and not explicit_structure_reference(item):
                     visit(_owner(item.type))
         finally:
             active.pop()

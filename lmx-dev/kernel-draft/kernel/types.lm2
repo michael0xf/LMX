@@ -738,7 +738,7 @@ Types:
                         size_t: d digits
                         size_t: value k
                         while: d > 0U
-                            spelled[1U + d] := 48 + (value % 10U)
+                            spelled[1U + d] := (cast: (char) (48 + (value % 10U)))
                             value := value / 10U
                             d := d - 1U
                         spelled[2U + digits] := 41
@@ -803,7 +803,7 @@ Types:
                                 size_t: d digits
                                 size_t: v r
                                 while: d > 0U
-                                    spelled[2U + d] := 48 + (v % 10U)
+                                    spelled[2U + d] := (cast: (char) (48 + (v % 10U)))
                                     v := v / 10U
                                     d := d - 1U
                                 spelled[3U + digits] := 41
@@ -834,7 +834,7 @@ Types:
                     size_t: d2 digits
                     size_t: v2 extent
                     while: d2 > 0U
-                        spelled[d2] := 48 + (v2 % 10U)
+                        spelled[d2] := (cast: (char) (48 + (v2 % 10U)))
                         v2 := v2 / 10U
                         d2 := d2 - 1U
                     spelled[1U + digits] := 93

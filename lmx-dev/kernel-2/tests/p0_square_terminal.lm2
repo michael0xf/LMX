@@ -19,6 +19,7 @@ P0SquareTerminalCheck:
                 empty := P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[]int: v\n" "[]int" 2)
                 pointer := P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[]@int: v\n" "[]@int" 3)
                 matrix := P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[2][3]int: v\n" "[2][3]int" 4)
+                char_pointer := P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[]@char: v\n" "[]@char" 9)
                 statuses := P0SquareTerminalCheck\arena_to_int\statuses(arena)
             if: result = 0 && dynamic != 0
                 result := dynamic
@@ -28,6 +29,8 @@ P0SquareTerminalCheck:
                 result := pointer
             if: result = 0 && matrix != 0
                 result := matrix
+            if: result = 0 && char_pointer != 0
+                result := char_pointer
             if: result = 0 && statuses != 0
                 result := statuses
         Arena\arena\release(arena)
@@ -92,6 +95,8 @@ P0SquareTerminalCheck:
             # pretending an unobserved representation was checked.
             if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena) || length(head) = 0U || head\storage = 0
                 return: 10
+            if: mode = 9 && parent(head) != 0
+                return: 54
             size_t: rank := 1U
             if: mode = 1 || mode = 4
                 rank := 2U
@@ -110,6 +115,33 @@ P0SquareTerminalCheck:
                 if: result != 0
                     return: result
                 i := i + 1U
+            if: mode = 9
+                # Classify the same retained head without replacing its graph
+                # slot. The classifier may intern TYPE descriptions in arena.
+                @lmx: source_square := (cast: (@lmx) parts[0])
+                @@: source_slots := (cast: (@@) source_square\storage)
+                @: source_terminal := source_slots[0]
+                @lmx: source_name := Names\arena_slot\lookup(arena @source_slots[0])
+                @lmx: source_square_name := Names\arena_slot\lookup(arena @parts[0])
+                @@: body_slots := (cast: (@@) body\storage)
+                @: body_member := body_slots[0]
+                @lmx: body_member_name := Names\arena_slot\lookup(arena @body_slots[0])
+                int: type_status := -1
+                @lmx: description := Builder\arena_head_status_to_ref_lmx\classify(arena head @type_status 0 0)
+                if: type_status != 0 || description = 0
+                    return: 55
+                @KernelTypeFields: fields := (cast: (@KernelTypeFields) description\storage)
+                @lmx: expected := Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena))
+                if: fields\family != Types\arena_to_ref_lmx\characters(arena) || Arrays\arena_description\dense(arena description) != expected
+                    return: 56
+                @lmx: axes := (cast: (@lmx) \fields\axes)
+                if: axes = 0 || length(axes) != 1U || axes\storage = 0
+                    return: 57
+                @@: extents := (cast: (@@) axes\storage)
+                if: extents[0] = 0 || Records\value\type_of((cast: (@byte) extents[0])) != Types\arena_to_ref_lmx\absent_size(arena)
+                    return: 58
+                if: length(graph) != 1U || graph\storage != (cast: (@) slots) || slots[0] != (cast: (@) body) || Names\arena_slot\lookup(arena @slots[0]) != head || parent(body) != graph || length(body) != 1U || body\storage != (cast: (@) body_slots) || body_slots[0] != body_member || Names\arena_slot\lookup(arena @body_slots[0]) != body_member_name || parent(head) != 0 || length(head) != 1U || head\storage != (cast: (@) parts) || parts[0] != (cast: (@) source_square) || Names\arena_slot\lookup(arena @parts[0]) != source_square_name || parent(source_square) != head || length(source_square) != 1U || source_square\storage != (cast: (@) source_slots) || source_slots[0] != source_terminal || Names\arena_slot\lookup(arena @source_slots[0]) != source_name
+                    return: 59
             return: 0
     ---
     arena_square_mode_axis_to_int:
@@ -165,6 +197,9 @@ P0SquareTerminalCheck:
                 if: mode = 6
                     written := "]@",
                     base := "@"
+                if: mode = 9
+                    written := "]@char",
+                    base := "@char"
                 if: terminal = 0 || terminal != slots + (length(square) - 1U) || count + 1U != length(square) || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena terminal written) = 0 || Printer\arena_name_word\equals(arena SquareParts\arena_square_to_ref_lmx\base(arena square) base) = 0
                     return: 18
             else:
@@ -176,9 +211,13 @@ P0SquareTerminalCheck:
                 return: 20
             if: mode = 6 && (count != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\literal(arena @slots[0] "5") = 0)
                 return: 20
-            if: mode = 2 || mode = 3
+            if: mode = 2 || mode = 3 || mode = 9
                 if: count != 0U
                     return: 21
+            if: mode = 9
+                size_t: view_end := 88U
+                if: SquareParts\arena_square_end_to_int\view(arena square @view_end) != SquareParts\status\present || view_end != 0U
+                    return: 60
             if: mode = 4
                 if: count != 1U
                     return: 22

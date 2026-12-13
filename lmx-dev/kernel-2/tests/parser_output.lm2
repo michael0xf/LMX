@@ -84,15 +84,24 @@ ParserOutputCheck:
         # each sample printed is the tree of its source: the former P0's, or the grammar's where they differ
         samples:
             @char:
-                words := "D{ x{ a + b } p \\ field f{ g ( ) ( a b ) } }"
-                literals := "D{ x{ 5 0x1f 010 10U 1.5 'c' L'd' \"a\\nb\" } }"
-                calls := "D{ f{ a ,, c } g{ } h{ a b } }"
-                squares := "D{ x{ [ 1 2 ] } y{ a [ i ] } }"
-                records := "D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } @@int{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }"
-                trees := "D{ int{ x f{ } } @char{ s \"ab\" } < [ ] int >{ a [ 1 2 ] } char{ c 300 } uint{ v - 1 } bool{ b 2 } @int{ p 0 } }"
-                heads := "D{ @Model{ m } < [ n + 1 ] int >{ a } }"
-                depth := "D{ x{ a .{ d } + b } }"
-                paths := "D{ a \\ b{ 1 } }"
+                words
+                literals
+                calls
+                squares
+                records
+                trees
+                heads
+                depth
+                paths
+            words := "D{ x{ a + b } p \\ field f{ g ( ) ( a b ) } }"
+            literals := "D{ x{ 5 0x1f 010 10U 1.5 'c' L'd' \"a\\nb\" } }"
+            calls := "D{ f{ a ,, c } g{ } h{ a b } }"
+            squares := "D{ x{ [ 1 2 ] } y{ a [ i ] } }"
+            records := "D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } @@int{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }"
+            trees := "D{ int{ x f{ } } @char{ s \"ab\" } < [ ] int >{ a [ 1 2 ] } char{ c 300 } uint{ v - 1 } bool{ b 2 } @int{ p 0 } }"
+            heads := "D{ @Model{ m } < [ n + 1 ] int >{ a } }"
+            depth := "D{ x{ a .{ d } + b } }"
+            paths := "D{ a \\ b{ 1 } }"
             []@char:
                 names := ["words" "literals" "calls" "squares" "records" "trees" "heads" "depth" "paths"]
                 texts := [words literals calls squares records trees heads depth paths]

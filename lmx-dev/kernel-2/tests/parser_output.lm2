@@ -339,11 +339,13 @@ ParserOutputCheck:
             if: rounded = 0 || Records\value\type_of(rounded) != Literal\arena_spelled\system(arena "float") || \(cast: (@float) rounded) != (cast: (float) 0.1)
                 return: 66
             # [...] of character constants is the string it spells
-            @byte: spelled := slot_text\first("< [ ] char >{ s [ 'a' 98 ] }")
+            @byte: spelled
+            spelled := slot_text\first("< [ ] char >{ s [ 'a' 98 ] }")
             if: array_text\is("< [ ] char >{ s [ 'a' 98 ] }" 2U) = 0 || Memory\left_right_count\compare((cast: (@lmx) spelled)\storage, "ab", 2U) != 0
                 return: 58
             # an Array of pointers to characters holds the address of each string's first character
-            @byte: names := slot_text\first("< [ ] @ char >{ s [ \"ab\" \"c\" ] }")
+            @byte: names
+            names := slot_text\first("< [ ] @ char >{ s [ \"ab\" \"c\" ] }")
             if: names = 0 || length((cast: (@lmx) names)) != 2U
                 return: 67
             @@: held_names := (cast: (@@) ((cast: (@lmx) names)\storage))

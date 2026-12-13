@@ -292,11 +292,22 @@ def prepare_roles(program, entry: str | None) -> None:
                     note_initializer(item, scope)
 
     def code_statement(scope):
-        """Rule 9. A group (a block with child blocks) holds no CODE: its own lines are DATA, its return describes
-        the result. A leaf holds CODE when one of its lines is a control form, an assignment, an expression, or a
-        return whose argument is a place, an expression or a call (not a TYPE)."""
+        """Rule 9. Recognize CODE from its own written executable lines;
+        an ordinary child Structure alone is not evidence of CODE or DATA."""
         if scope.children:
-            return False
+            # A child whose head resolves as a primitive TYPE is a written
+            # receiver inside this body, not by itself a nested method. A
+            # general nested Structure still retains the existing DATA-group
+            # classification until its receiver role is established.
+            for children in scope.child_occurrences.values():
+                for child in children:
+                    colon = head_colon(child.node.tokens)
+                    try:
+                        typ = parse_type(child.node.tokens[:colon], scope, program) if colon is not None else None
+                    except BootstrapError:
+                        typ = None
+                    if typ is None or typ.kind != "scalar":
+                        return False
         for stmt in scope.statements:
             if (id(stmt) in program.by_node or id(stmt) in program.semantic_closers or end_frame(stmt)
                     or _top_index(stmt.tokens, "::") is not None):

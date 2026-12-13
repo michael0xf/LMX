@@ -15,7 +15,7 @@ from catalogue import export_graph
 from graph import _items
 from model import analyze
 from numeric import NumericABI
-from syntax import BootstrapError, parse_source, written_head_fields
+from syntax import parse_source, written_head_fields
 
 
 FIXTURE = TESTS / "fixtures" / "m1_data_code_semantics.lm2"
@@ -75,8 +75,14 @@ class M1DataCodeSemantics(unittest.TestCase):
 
     def test_known_code_place_is_not_miscompiled_as_a_new_local(self):
         source = FIXTURE.read_text(encoding="utf-8")
-        with self.assertRaisesRegex(BootstrapError, "known place in a CODE TYPE head"):
-            analyze([(str(FIXTURE), source)], abi=ABI, entry="Probe\\CodeCase\\check", target_os="linux")
+        program = analyze([(str(FIXTURE), source)], abi=ABI, entry="Probe\\CodeCase\\check", target_os="linux")
+        root = program.source_statements[str(FIXTURE)][0].children[1]
+        head = body_with_write(root, True)
+        steps = program.code_steps(head)
+        self.assertEqual([kind for kind, _, _ in steps], ["write", "field"])
+        self.assertEqual((steps[0][1].name, steps[1][1].name), ("x", "y"))
+        self.assertIs(steps[0][1], program.roots[0].children["CodeCase"].fields["x"])
+        self.assertIs(steps[0][2], program.head_fields(head)[0].expression)
 
     @unittest.skip("native build requires the coordinated machine lock and M1 DATA/CODE support")
     def test_native_data_and_code_observe_the_distinct_effects_and_identity(self):

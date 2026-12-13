@@ -105,6 +105,10 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
         if item.data_head_writes:
             _, expression = next(iter(item.data_head_writes.values()))
             raise BootstrapError("DATA head write execution is not supported", expression.token)
+        for steps in item.code_head_steps.values():
+            for kind, _, expression in steps:
+                if kind == "write":
+                    raise BootstrapError("CODE head write graph emission is not supported", expression.token)
         for scope in item.by_node.values():
             start = start_of(scope.node) if scope.node is not None else None
             if start is not None:

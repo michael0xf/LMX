@@ -755,7 +755,7 @@ class _Analysis:
             name = tokens[0].text
             if name in {"else", "break", "continue"}:
                 continue
-            expressions = ([item.init for item in self.program.code_fields(stmt)]
+            expressions = ([expr for _, _, expr in self.program.code_steps(stmt)]
                            if id(stmt) in self.program.code_head_groups
                            else [self.program.statement_expression(stmt)])
             if not all(expression(expr) for expr in expressions):
@@ -1381,9 +1381,12 @@ class _Analysis:
                 completed.append(Exit(head, current))
                 current = None
             else:
-                items = self.program.code_fields(stmt)
-                if items:
-                    for item in items:
+                steps = self.program.code_steps(stmt)
+                if steps:
+                    for kind, item, expression in steps:
+                        if kind == "write":
+                            self.expression(expression, context, current)
+                            continue
                         value = self.expression(item.init, context, current) if item.init is not None else Value()
                         place = Place("local", item, context.invocation)
                         descriptor = item.type.kind in {"record", "array"}

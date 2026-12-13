@@ -87,11 +87,20 @@ class ExprCache(dict):
 
     def __init__(self):
         super().__init__()
-        self.by_start: dict[int, dict[int, Expr]] = {}
+        # Most starts have exactly one end. A per-start dict for that common
+        # case multiplies heap use over a large source closure.
+        self.by_start: dict[int, tuple[int, Expr] | dict[int, Expr]] = {}
 
     def __setitem__(self, key: tuple[int, int], value: Expr) -> None:
         super().__setitem__(key, value)
-        self.by_start.setdefault(key[0], {})[key[1]] = value
+        previous = self.by_start.get(key[0])
+        if previous is None:
+            self.by_start[key[0]] = (key[1], value)
+        elif isinstance(previous, tuple):
+            self.by_start[key[0]] = ((key[1], value) if previous[0] == key[1]
+                                     else {previous[0]: previous[1], key[1]: value})
+        else:
+            previous[key[1]] = value
 
     def setdefault(self, key: tuple[int, int], value: Expr) -> Expr:
         existing = self.get(key)
@@ -792,7 +801,8 @@ class _ExpressionParser:
             if candidates:
                 if self.token_positions is None:
                     self.token_positions = {id(token): i for i, token in enumerate(self.tokens)}
-                for end_id, node in candidates.items():
+                entries = (candidates,) if isinstance(candidates, tuple) else candidates.items()
+                for end_id, node in entries:
                     end = self.token_positions.get(end_id, -1) + 1
                     if end > self.pos and (end == len(self.tokens) or self.tokens[end].text == ","):
                         self.pos = end

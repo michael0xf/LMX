@@ -85,7 +85,7 @@ class CompletionTyping:
 def prepare_roles(program, entry: str | None) -> None:
     from ctables import FOREIGN_TYPES
     from model import (BatchUnsupported, CONTROL, Field, Scope, Type, _expr_path, _mark_calls, _member,
-                       SizeError, _reject_receiver, _top_index, code_declarations, declaration, match_actuals, mark_method, member_owner,
+                       SizeError, _reject_receiver, _top_index, grouped_declarations, declaration, match_actuals, mark_method, member_owner,
                        parse_type, resolve)
 
     if entry is not None:
@@ -288,7 +288,7 @@ def prepare_roles(program, entry: str | None) -> None:
                         short=True, cache=program.expressions)
                 expression(call, scope)
             else:
-                for item in code_declarations(stmt, scope, program):
+                for item in grouped_declarations(stmt, scope, program):
                     note_initializer(item, scope)
 
     def code_statement(scope):

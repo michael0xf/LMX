@@ -159,6 +159,9 @@ class Program:
     fields_by_occurrence: dict[tuple[int, int], Field] = field(default_factory=dict)
     data_head_groups: set[int] = field(default_factory=set)
     code_head_groups: set[int] = field(default_factory=set)
+    # A CODE head keeps declarations and writes in written evaluation order.
+    # A write carries its existing Field and its original assignment Expr.
+    code_head_steps: dict[int, tuple[tuple[str, Field, Expr | None], ...]] = field(default_factory=dict)
     # Known-place writes retain their source expression and selected target;
     # they are never represented as new Field declarations.
     data_head_writes: dict[tuple[int, int], tuple[Field, Expr]] = field(default_factory=dict)
@@ -241,11 +244,18 @@ class Program:
         return list(unique.values())
 
     def code_fields(self, statement: Statement) -> list[Field]:
-        if id(statement) not in self.code_head_groups:
+        steps = self.code_head_steps.get(id(statement))
+        if steps is None:
             item = self.fields_by_node.get(id(statement))
             return [item] if item is not None else []
-        return [self.fields_by_occurrence[(id(statement), item.ordinal)]
-                for item in self.head_fields(statement)]
+        return [item for kind, item, _ in steps if kind == "field"]
+
+    def code_steps(self, statement: Statement) -> tuple[tuple[str, Field, Expr | None], ...]:
+        steps = self.code_head_steps.get(id(statement))
+        if steps is not None:
+            return steps
+        item = self.fields_by_node.get(id(statement))
+        return (("field", item, item.init),) if item is not None else ()
 
     def result(self, node: Expr):
         """The stored analysis of a node, which every consumer reads."""
@@ -733,17 +743,20 @@ def declaration(stmt: Statement, scope: Scope, program: Program | None = None,
     return Field(name, type_, init, scope, stmt, index, occurrence)
 
 
-def code_declarations(stmt: Statement, scope: Scope, program: Program, index: int = 0) -> list[Field]:
-    """The declared fields in one executable TYPE head, in written order."""
+def grouped_declarations(stmt: Statement, scope: Scope, program: Program, index: int = 0,
+                         *, foreign: bool = False) -> list[Field]:
+    """Candidates in one written TYPE head; the receiving path binds their roles."""
     occurrences = program.head_fields(stmt)
     if len(occurrences) <= 1:
-        item = declaration(stmt, scope, program, index)
+        item = declaration(stmt, scope, program, index, foreign=foreign)
         return [] if item is None else [item]
     colon = head_colon(stmt.tokens)
     if colon is None or colon == 0:
         return []
     type_ = parse_type(stmt.tokens[:colon], scope, program)
     if stmt.const:
+        if foreign:
+            raise BootstrapError("a C layout field is not const-qualified in this bootstrap slice", stmt.tokens[0])
         type_ = replace(type_, const=True)
     result = []
     names = set()
@@ -755,18 +768,12 @@ def code_declarations(stmt: Statement, scope: Scope, program: Program, index: in
               and expression.args[0].kind == "name"):
             named, init = expression.args[0], expression.args[1]
         else:
-            raise BootstrapError("unsupported mixed CODE TYPE head", occurrence.tokens[0])
-        name = _declared_name(named.token)
+            raise BootstrapError("unsupported mixed TYPE head", occurrence.tokens[0])
+        name = _name(named.token) if foreign else _declared_name(named.token)
         if name in names:
-            raise BootstrapError("unsupported repeated local in a CODE TYPE head", named.token)
-        try:
-            resolve(scope, name, program, named.token)
-        except UnknownName:
-            pass
-        else:
-            raise BootstrapError("known place in a CODE TYPE head requires the ordinary write path", named.token)
+            raise BootstrapError("unsupported repeated name in a TYPE head", named.token)
         names.add(name)
-        result.append(Field(name, type_, init, scope, stmt, index, occurrence))
+        result.append(Field(name, type_, init, scope, occurrence.statement, index, occurrence))
     return result
 
 
@@ -987,22 +994,25 @@ def _prepare_c_layouts(program: Program) -> None:
         for index, stmt in enumerate(scope.statements):
             if stmt is header:
                 continue
-            item = declaration(stmt, scope, program, index, foreign=True)
-            if item is None or item.init is not None or stmt.children:
+            fields = grouped_declarations(stmt, scope, program, index, foreign=True)
+            if not fields:
                 raise BootstrapError("a C layout field is a typed declaration without an initializer", stmt.tokens[0])
-            _c_identifier(item.name, stmt.tokens[0])
-            if item.name in seen:
-                raise BootstrapError(f"duplicate C field {item.name!r}", stmt.tokens[0])
-            seen.add(item.name)
-            item.type = native(item.type, stmt.tokens[0])
-            if item.type.kind == "void":
-                raise BootstrapError("a C layout field cannot have type void", stmt.tokens[0])
-            description.fields.append(item)
-            # They remain ordinary typed source fields in the clean graph;
-            # native layout printing does not replace the written declaration.
-            scope.fields[item.name] = item
-            program.fields_by_node[id(stmt)] = item
-            program.record_field_occurrence(item)
+            for item in fields:
+                token = item.occurrence.tokens[0]
+                if item.init is not None:
+                    raise BootstrapError("a C layout field is a typed declaration without an initializer", token)
+                _c_identifier(item.name, token)
+                if item.name in seen:
+                    raise BootstrapError(f"duplicate C field {item.name!r}", token)
+                seen.add(item.name)
+                item.type = native(item.type, token)
+                if item.type.kind == "void":
+                    raise BootstrapError("a C layout field cannot have type void", token)
+                description.fields.append(item)
+                # Native layout metadata does not replace source occurrences.
+                scope.fields[item.name] = item
+                program.fields_by_node.setdefault(id(item.node), item)
+                program.record_field_occurrence(item)
         if description.header is not None and not description.fields:
             raise BootstrapError("a foreign record names its scalar: or its fields", scope.node.tokens[0])
 
@@ -1146,8 +1156,9 @@ def _record_call(scope: Scope, callee: Expr, path: str, target) -> None:
 
 
 def _validate_block(statements: list[Statement], scope: Scope, program: Program,
-                    *, direct: bool) -> None:
+                    *, direct: bool, known_locals: dict[str, Field] | None = None) -> None:
     declarations: set[str] = set()
+    visible_locals = dict(known_locals or {})
     consumed_data = any(child.is_method for child in scope.children.values())
     for index, stmt in enumerate(statements):
         if id(stmt) not in program.by_node and (scope.is_method or consumed_data):
@@ -1182,17 +1193,33 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
                 raise BootstrapError(f"{head} needs a condition", stmt.tokens[0])
         elif colon is not None:
             if scope.is_method and len(program.head_fields(stmt)) > 1:
-                fields = code_declarations(stmt, scope, program, index)
+                fields = grouped_declarations(stmt, scope, program, index)
+                steps = []
                 for item in fields:
-                    if item.name in declarations:
-                        raise BootstrapError(f"duplicate declaration {item.name!r}", item.occurrence.tokens[0])
-                    declarations.add(item.name)
-                    program.record_field_occurrence(item)
-                    if item.init is not None:
-                        _mark_calls(item.init, scope, mark=False)
+                    occurrence = item.occurrence
+                    existing = visible_locals.get(item.name)
+                    if existing is None:
+                        try:
+                            existing = resolve(scope, item.name, program, occurrence.tokens[0])
+                        except UnknownName:
+                            pass
+                    if existing is not None:
+                        if item.init is None or not isinstance(existing, Field):
+                            raise BootstrapError("unsupported known value in a CODE TYPE head", occurrence.tokens[0])
+                        steps.append(("write", existing, occurrence.expression))
+                        _mark_calls(occurrence.expression, scope, mark=False)
+                    else:
+                        declarations.add(item.name)
+                        visible_locals[item.name] = item
+                        program.record_field_occurrence(item)
+                        steps.append(("field", item, item.init))
+                        if item.init is not None:
+                            _mark_calls(item.init, scope, mark=False)
                 program.code_head_groups.add(id(stmt))
-                if fields:
-                    program.fields_by_node[id(stmt)] = fields[0]
+                program.code_head_steps[id(stmt)] = tuple(steps)
+                first = next((item for kind, item, _ in steps if kind == "field"), None)
+                if first is not None:
+                    program.fields_by_node[id(stmt)] = first
                 continue
             item = program.fields_by_node.get(id(stmt)) or declaration(stmt, scope, program, index)
             if item is None:
@@ -1202,13 +1229,15 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
             declarations.add(item.name)
             program.fields_by_node[id(stmt)] = item
             program.record_field_occurrence(item)
+            if scope.is_method:
+                visible_locals[item.name] = item
             expr = item.init
         else:
             expr = program.statement_expression(stmt)
         if expr is not None:
             _mark_calls(expr, scope, mark=False)
         if stmt.children:
-            _validate_block(stmt.children, scope, program, direct=False)
+            _validate_block(stmt.children, scope, program, direct=False, known_locals=visible_locals)
 
 
 def _os_branch_name(branch: Statement) -> str:

@@ -929,16 +929,19 @@ class Backend:
                 if id(statement) in program.code_calls:
                     analyse(typing, program.code_calls[id(statement)])
                     continue
-                items = program.code_fields(statement)
-                if not items:
+                steps = program.code_steps(statement)
+                if not steps:
                     item = declaration(statement, method, program, index)
-                    items = [] if item is None else [item]
-                if not items:
+                    steps = () if item is None else (("field", item, item.init),)
+                if not steps:
                     analyse(typing, program.statement_expression(statement))
                 else:
-                    for item in items:
-                        self.type_initializer(typing, item)
-                        local_names[item.name] = Value("", item.type, "&", item)
+                    for kind, item, expression in steps:
+                        if kind == "write":
+                            analyse(typing, expression)
+                        else:
+                            self.type_initializer(typing, item)
+                            local_names[item.name] = Value("", item.type, "&", item)
             except BootstrapError:
                 continue   # the consumer of this statement raises it
 
@@ -1957,12 +1960,16 @@ class Body:
                     self.line(f"(void)({value.code});")
                     index += 1
                     continue
-                fields = self.b.program.code_fields(statement)
-                if not fields:
+                steps = self.b.program.code_steps(statement)
+                if not steps:
                     field = declaration(statement, self.scope, self.b.program, index)
-                    fields = [] if field is None else [field]
-                if fields:
-                    for field in fields:
+                    steps = () if field is None else (("field", field, field.init),)
+                if steps:
+                    for kind, field, expression in steps:
+                        if kind == "write":
+                            value = self.expression(expression)
+                            self.line(f"(void)({value.code});")
+                            continue
                         name = "local_" + ident(field.name + ":" + str(statement.line))
                         if field.name in declarations:
                             raise BootstrapError(f"duplicate local {field.name!r}", tokens[0])

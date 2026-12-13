@@ -59,6 +59,18 @@ class M1GraphOperations(unittest.TestCase):
         with self.assertRaisesRegex(BootstrapError, "DATA head write execution is not supported"):
             operation_statements(source)
 
+    def test_known_code_write_uses_existing_place_and_is_not_silently_dropped(self):
+        source = ("P:\n    int: x := 3\n    return: int\n    touch:\n        return: 9\n"
+                  "    run:\n        int: x := touch(), y := x\n        return: y\n")
+        program = analyze([("m1-code.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
+        run = resolve(program.roots[0], "P\\run", program)
+        steps = program.code_steps(run.node.children[0])
+        self.assertEqual([kind for kind, _, _ in steps], ["write", "field"])
+        self.assertIs(steps[0][1], program.roots[0].fields["x"])
+        validate_entry(program, run)
+        with self.assertRaisesRegex(BootstrapError, "CODE head write graph emission is not supported"):
+            Backend(program, ABI).compile(run, [])
+
     def test_inline_graph_place_refuses_until_binding_supplies_physical_slot(self):
         program = analyze([("m1-graph.lm2", "P:\n    int: first := 11\n")], abi=ABI, target_os="linux")
         field = program.roots[0].fields["first"]

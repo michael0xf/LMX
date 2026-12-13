@@ -664,6 +664,10 @@ class GraphEmitter:
         if self.program.data_head_writes:
             _, expression = next(iter(self.program.data_head_writes.values()))
             raise BootstrapError('DATA head write execution is not supported', expression.token)
+        for steps in self.program.code_head_steps.values():
+            for kind, _, expression in steps:
+                if kind == 'write':
+                    raise BootstrapError('CODE head write graph emission is not supported', expression.token)
         scopes = self.program.scopes
         position = {id(scope): index for index, scope in enumerate(scopes)}
         places = [(position[id(scope.parent)] + 1 if scope.parent else 0,

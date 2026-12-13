@@ -131,6 +131,16 @@ class WrittenHeadFields(unittest.TestCase):
         self.assertIs(first.expression.args[1], earlier)
         self.assertEqual(second.expression.args[1].value, "3")
 
+    def test_cache_keeps_distinct_expressions_sharing_a_start(self):
+        head = parse_source("int: x := 1 + 2\n")[0]
+        program = Program(NumericABI.for_model("lp64"))
+        name = program.expression(head.tokens[2:3])
+        whole = program.expression(head.tokens[2:])
+        self.assertEqual(name.kind, "name")
+        self.assertEqual(whole.kind, "binary")
+        self.assertIs(program.head_fields(head)[0].expression, whole)
+        self.assertIs(program.expression(head.tokens[2:3]), name)
+
     def test_cached_suffix_does_not_change_operator_precedence(self):
         head = parse_source("int: x := a * b + c\n")[0]
         program = Program(NumericABI.for_model("lp64"))

@@ -265,6 +265,23 @@ class M1Declarations(unittest.TestCase):
         self.assertTrue(all(place.owner is method and place.container_slot == 0 for place in places))
         self.assertIs(y.physical_place, places[1])
 
+    def test_direct_vertical_code_head_has_places_for_write_and_field(self):
+        source = ("P:\n    int: x := 3\n    return: int\n"
+                  "    run:\n        int:\n            x := 9\n            y := x\n        return: y\n")
+        program = analyze([(SOURCE, source)], abi=ABI, target_os="linux", entry="P\\run")
+        method = program.roots[0].children["run"]
+        head = method.node.children[0]
+        occurrences = program.head_fields(head)
+        self.assertEqual([item.statement for item in occurrences], head.children)
+        target, expression = program.code_head_writes[(id(head), occurrences[0].ordinal)]
+        field = program.fields_by_occurrence[(id(head), occurrences[1].ordinal)]
+        places = [program.head_occurrence_places[(id(head), item.ordinal)] for item in occurrences]
+        self.assertIs(target, program.roots[0].fields["x"])
+        self.assertIs(expression, occurrences[0].expression)
+        self.assertIs(field.physical_place, places[1])
+        self.assertEqual([(place.owner, place.container_slot, place.field_slot) for place in places],
+                         [(method, 0, 0), (method, 0, 1)])
+
     def test_single_and_grouped_code_heads_reject_write_to_lexical_structure(self):
         for form in ("int: clash := 1", "int: clash := 1, y := 2"):
             with self.subTest(form=form):

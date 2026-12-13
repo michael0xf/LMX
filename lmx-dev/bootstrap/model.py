@@ -946,7 +946,9 @@ def bind_simple_graph_places(program: Program) -> None:
             if id(head) in program.by_node:
                 continue
             inline = fields_for(head)
-            if inline is not None and all(occurrence.statement is head for occurrence, _ in inline):
+            head_body = head.children if head.written_children is None else head.written_children
+            direct_statements = {id(head), *(id(statement) for statement in head_body)}
+            if inline is not None and all(id(occurrence.statement) in direct_statements for occurrence, _ in inline):
                 assign(head, inline, scope, container_slot)
 
 

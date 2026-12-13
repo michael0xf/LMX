@@ -72,6 +72,30 @@ class M1GraphOperations(unittest.TestCase):
         self.assertEqual([graph.simple_head_name(head) for head in heads],
                          ["@int", "@@int", None, None, "@"])
 
+    def test_direct_vertical_code_head_keeps_physical_write_and_field_slots(self):
+        source = ("P:\n    @int: x := 0\n    return: int\n    run:\n"
+                  "        @int:\n            x := 0\n            y := x\n        return: 0\n")
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
+        method = program.roots[0].children["run"]
+        head = method.node.children[0]
+        occurrences = program.head_fields(head)
+        self.assertEqual([occurrence.statement for occurrence in occurrences], head.children)
+        places = [program.head_occurrence_places[(id(head), item.ordinal)] for item in occurrences]
+        self.assertEqual([(place.owner, place.container_slot, place.field_slot) for place in places],
+                         [(method, 0, 0), (method, 0, 1)])
+        backend = Backend(program, ABI)
+        with patch.object(graph.GraphEmitter, "render", statements):
+            writer = graph.GraphEmitter(program, backend).emit()
+        self.assertIn("@int", backend.static_names)
+        self.assertIn("y", backend.static_names)
+        data = export_graph([("m1-graph.lm2", source)], program=program, phase="static")["files"][0]
+        container = next(row for row in data["nodes"] if row["head"] == "@int" and row["line"] == 5)
+        children = sorted((row for row in data["nodes"] if row["parent"] == container["id"]),
+                          key=lambda row: row["idx"])
+        self.assertEqual([(row["idx"], row["type"]) for row in children],
+                         [(0, "Expression"), (1, "Structure")])
+        self.assertIn(f"lm_names[{backend.static_names['@int']}]", writer)
+
     def test_deferred_name_is_source_structure_in_graph_and_catalogue(self):
         source = "P:\n    int: x := 3, y := x\n"
         program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")

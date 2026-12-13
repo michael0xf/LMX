@@ -820,7 +820,7 @@ Numeric conversion preserves the destination-range contract: `u16(255) → u8` i
 
 Транслятор и интерпретатор работают в отдельных L3 Thread и используют общие для процесса таблицы типов. Они подготавливают канонические описания примитивов, указателей и массивов. До передачи графа на компиляцию должны быть доступны описания, на которые ссылаются его готовые записи. При появлении нового требования, например `[n]int` после получения `n`, тот же механизм находит или создаёт описание полного типа. Для `[]int` общим является тип. Каждый экземпляр имеет свой `storage` и свою длину.
 
-Пользовательская структура сама служит типом в своём графе. В общую таблицу её не помещают. У двух независимо построенных структур могут совпасть все нужные потребителю поля. При [допуске](#admission) `satisfies` проверяет их содержание по требованиям этого потребителя. Точное тождество ключа при [выборе ветви](#choose-type-branch) проверяется отдельно.
+Пользовательская Structure `D` сама служит точным типом в своём графе, в том числе при самоссылке, наличии `return` или методов. Повторный TYPE `D` указывает на ту же Structure. Описания `@D` и `[]D` сохраняют её как конечную цель. Саму `D` в общую таблицу не помещают. У двух независимо построенных структур могут совпасть все нужные потребителю поля. При [допуске](#admission) `satisfies` проверяет их содержание по требованиям этого потребителя. Точное тождество ключа при [выборе ветви](#choose-type-branch) проверяется отдельно.
 
 ### Преобразования в текущем L3 Thread
 
@@ -839,7 +839,7 @@ Numeric conversion preserves the destination-range contract: `u16(255) → u8` i
 
 The translator and interpreter run in separate L3 Threads and use the process-wide type tables. They prepare canonical descriptions for primitives, pointers and Arrays. Before a graph enters compilation, the descriptions referenced by its finished records must be available. When a new requirement becomes known, for example `[n]int` once `n` has a value, the same mechanism finds or creates its complete type description. Instances of `[]int` share a type. Each instance has its own `storage` and length.
 
-A user Structure serves as its own type in its graph. It has no entry in the process-wide type table. Two independently constructed Structures may supply all the same fields required by a consumer. For [admission](#admission), `satisfies` checks their contents against that consumer's requirements. [Branch selection](#choose-type-branch) checks exact key identity separately.
+A user Structure `D` serves as its own exact type in its graph, including when it refers to itself or contains `return` or methods. A repeated use of the TYPE `D` points to the same Structure. The descriptions of `@D` and `[]D` retain it as their ultimate target. `D` itself has no entry in the process-wide type table. Two independently constructed Structures may supply all the same fields required by a consumer. For [admission](#admission), `satisfies` checks their contents against that consumer's requirements. [Branch selection](#choose-type-branch) checks exact key identity separately.
 
 ### Conversions in the current L3 Thread
 

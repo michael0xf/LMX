@@ -55,7 +55,7 @@
 
   const introductionUrl = entryUrl("introduction", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v50</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v51</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>

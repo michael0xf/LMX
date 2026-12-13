@@ -14,9 +14,12 @@ permissions:
   pages: write
   id-token: write
 
+# Do not cancel in-flight deploys: rapid main pushes previously left Pages in
+# deployment_queued then "Deployment failed, try again later" while the next
+# run superseded the artifact. Queue instead so one deploy finishes cleanly.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -38,8 +41,8 @@ jobs:
           total = sum(p.stat().st_size for p in files)
           print(f"files={len(files)} bytes={total}")
           # Hard budget: deploy-pages aborts after 10m stuck in syncing_files.
-          # Keep well under the ~540MB tree that flaked after the first curated fix.
-          limit = 400 * 1024 * 1024
+          # Keep under the ~406MB tree that still flaked in deployment_queued.
+          limit = 390 * 1024 * 1024
           if total > limit:
               raise SystemExit(f"staged site {total} bytes exceeds {limit} budget")
           for child in sorted(root.iterdir(), key=lambda p: (-sum(f.stat().st_size for f in p.rglob("*") if f.is_file()) if p.is_dir() else -p.stat().st_size, p.name)):

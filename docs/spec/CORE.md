@@ -323,7 +323,7 @@ merely to make a known direct call.
 
 The graph builder uses the common grouper and knows every kernel operator. Across DATA and CODE it folds every subexpression whose operands are known and whose built-in operations give a defined result. A finished primitive occupies a `{type value}` record. Thus `int: x := 2 + 2` yields a leaf `x` holding `{int 4}`. Both `x := 2 + 2` and `f(2 + 2)` already contain `4`. The write to `x` and the call to `f` await execution. In `f() + (2 + 2)` the remaining addition uses the call result and `4`. Variables and user operators are handled at execution. [Primitives in the graph](LMX_semantics.en.md#primitive-graph-values).
 
-The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The ordinary `[i]name` selector distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
+The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The ordinary `(i)name` selector distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
 
 The interpreter and translator in separate L3 Threads prepare process-wide tables for primitive, pointer and Array types. The descriptors used by finished graph records must be available before compilation. Each user Structure serves as its own type in its graph. For Structures, `satisfies` checks the contents required by the consumer. [Shared descriptions and local Structures](LMX_semantics.en.md#process-type-context).
 
@@ -405,7 +405,7 @@ contract, rather than retaining a stale backing-storage address. An L2 pointer
 remains a raw address under its existing lifetime and memory contract.
 
 `a[i][j]` indexes a rectangular Array. `a[i]\[j]` follows ordinary indexed Structure fields through their stored
-references; it does not introduce another array-of-arrays entity. `S\[N]field` selects the Nth occurrence of a declared name in DATA; it is
+references; it does not introduce another array-of-arrays entity. `S\(N)field` selects the Nth occurrence of a declared name; it is
 a different operation from either Array-index form.
 
 `sys\descriptor` returns the actual header-field addresses for an ordinary
@@ -525,9 +525,11 @@ Explicit arguments, lexical access, node and graph paths retain their contracts.
 **Write permission.** Receiving `context` permits lookup. Source `context` permits a direct contextual write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source `context`. A write into the clean graph `S\int\x := v` assigns a value to the field, and the field keeps its declared type; it differs from a write of a frame variable in that the latter is not published to the graph. `slots[n] := p`, with `slots` explicitly viewed as `[]@`, stores the raw address held in a storage slot under the array rules of the execution mode. Use as an lmx element requires an address of a valid arena value record; writing an arbitrary or null address into a raw view does not establish that validity. An assignment does not change the type of the place; the translator, the interpreter and native L3 track it by `satisfies`.
 
 Only declarations introduce names into the namespace, including named Structure declarations in DATA. DATA variables, const, named Structures and callables become visible from their declaration onward in their DATA scope and below. CODE locals remain within that activation and its nested control blocks; bare-name two-way visibility is removed. A name is visible at a use when the walker has passed its declaration by the time that use is reached. The walker passes the whole DATA of an owner before it calls its CODE, and the translator builds the code accordingly; so a method may call by its short name a sibling method described later in that DATA. A reference atom inside DATA, such as `A: B` before the declaration of B, does not get the later B. A nested declaration
-shadows the outer same-name declaration. Two distinct declarations of the same
-variable name at one level of a call's DATA or CODE are an error; reaching the same
-source declaration again in a loop or a later call is not a second declaration.
+shadows the outer same-name declaration. Same-name declarations at one level of
+DATA or CODE retain separate places. An ambiguous reference uses an explicit
+[occurrence prefix](EXPRESSION_ALGORITHM.md#occurrence-selection), including in
+a frame or named actual. Reaching one source declaration again follows its own
+initialization and place rules.
 
 An early use before a later own declaration can resolve through the ordinary
 outer context. A pre-scan of future declarations must not suppress that use.
@@ -551,10 +553,9 @@ declarations do not become assignments to their names.
 
 Known writable places use `:=`. A reference variable may be assigned a new
 reference; an intrinsically constant structural declaration is not made into
-a variable by this syntax. Same-named ordinary Structures remain separate
-occurrences selected by an index. Two distinct declarations of one variable name
-at one level of a call's DATA or CODE are an error; a source declaration that is
-reached again keeps its place and its ordinary initialization rules.
+a variable by this syntax. Same-name variables, heads and methods remain separate
+occurrences. In an assignment, `(1)a := 9` writes to the selected existing place.
+Two declarations `int: a := 1` and `int: a := 2` introduce separate initialized places.
 
 ### 4.2 Named signatures and structural templates
 
@@ -623,11 +624,11 @@ declaration head is not a blanket rule turning calls into unevaluated DATA.
 
 ### 4.4 Target resolution and DATA filling
 
-Resolve the explicit target first. Same-named Structures require an occurrence index, such as `S\[1]func()`; actual types do not choose a declaration. Extract its DATA variable places in their known order, including computed declarations such as `int: x := f()` and excluding ordinary Structure definitions. Allocate the invocation’s own formal places.
+Resolve the explicit target first. An ambiguous target name requires an occurrence prefix, as in `S\(1)func()`. The actual types do not choose a declaration. Extract its DATA variable places in their known order, including computed declarations such as `int: x := f()` and excluding ordinary Structure definitions. Allocate the invocation’s own formal places.
 
 The call has no actuals or one ordered actual sequence. Each expression retains its boundary. An lmx operator follows its template; an lmx used as a value is grouped within its target Array, including after computation. Producers run once when demanded. Named and anonymous groups are LMX Arrays; explicit `@Struct` supplies a whole pointer. There is no second actual reading or overload search.
 
-Fill the known places positionally. A named actual at the current position still advances the positional counter; naming another position disables later positional supply. Unknown names, duplicate supply and excess actuals fail. The selected target retains its default, required and `context` contracts. A write to an own formal affects only the current invocation.
+Fill the known places positionally. With two inputs named `a`, `f(10,20)` and `f((0)a := 10, (1)a := 20)` select the same positions. Apply the ordinary positional counter after choosing the position for a named actual. Unknown names, duplicate supply and excess actuals fail. The selected target retains its default, required and `context` contracts. A write to an own formal affects only the current invocation.
 
 Checks available before effects run first. The operation's contract determines VALUE/PLACE/DATA/retained-expression consumption; unneeded occurrences are not evaluated and obtained values are not recomputed. Common `satisfies`, explicit tests and the existing interpreter/native admission rules remain in effect. Build tests still run in their separate established phase, not during graph construction.
 
@@ -655,7 +656,7 @@ Use explicit whole sources such as `copy(@A)` and `merge(@A @B)`. Copy requires 
 
 Copy copies addresses held in storage slots into distinct receiving slots. It does not copy slot addresses, clone `{type value}` records, recursively clone target graphs or reparent methods. The target remains shared. A replaced destination slot keeps its own name and leaves the source slot unchanged. A permitted write to their shared record is visible through either alias.
 
-One merge retains its model positions, replaces admitted matching slot values and appends unmatched fields in source order. The surrounding namespace is not an implicit model. The output field stream may contain repeated names. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE; replacing a model slot within the merge is not a second declaration. Same-named ordinary Structures remain explicit indexed occurrences.
+One merge retains its model positions, replaces admitted matching slot values and appends unmatched fields in source order. The surrounding namespace is not an implicit model. The output field stream may contain repeated names. Same-name declarations remain distinct where the composition retains distinct places. Replacing a model slot within a merge updates that slot. An ambiguous reference requires an explicit occurrence prefix.
 
 Merge deeply copies the complete used graph, including required referenced values and lexical chains to a zero parent, with one common source-to-copy map across all its admitted sources. Shared targets remain shared within the result, cycles remain cycles, and ordinary references and parent links are redirected through that map. Mutable copied material has distinct storage. Required ancestors do not become extra visible fields. A collector has its own slots and does not become a copied method's DATA merely by receiving its reference. Qualified `independent: immutable` branches retain their original physical references under the existing preflight and lifetime rules; reusable native implementation references retain their terminal implementation role. This graph-copying contract belongs to merge, not copy.
 

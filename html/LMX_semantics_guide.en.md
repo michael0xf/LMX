@@ -59,7 +59,7 @@ int: x := 5
 x := 8
 ```
 
-Here the declaration introduces one place and the assignment changes its value to 8. In code being compiled or executed, another distinct `int: x` at the same lexical level would declare a duplicate variable; the clean graph itself may store repeated forms. Executing the same source declaration again in a loop or a later call is ordinary repeated execution.
+The declaration introduces a place and the assignment sets its value to 8. Another written `int: x` at the same level introduces a separate place. When both declarations are visible, a reference to `x` needs an `(i)` prefix. A loop or later call may execute the same source declaration again.
 
 The order of the parts matters. In `x: int: 5`, x appears before the first colon: as data, this describes a Structure named x; in executable code, it calls the resolved method x. An integer variable is declared in the order shown above, `int: x := 5`.
 
@@ -168,7 +168,7 @@ Backticks belong to an exact name, so `x` and `` `x` `` differ. The double quote
 In a method call, the **NAME** role requests the identifier itself, rather than its bound value. A string can supply a name when the method supports it. For example, `sys\priority("+")` finds the operation by the bytes of the string `+` and returns its priority. This governs argument use; grammar retains identifiers and strings as distinct kinds of data. [Querying priority](LMX_semantics.en.md#expression-priority)
 
 <a id="graph-field-occurrences"></a>
-Any field can repeat in the clean graph, including Structures and numbers. The path `struct\[index]field` selects an occurrence of the name `field`. Each name has its own sequence of occurrences starting at zero. The index can be any expression returning `size_t`.
+Fields, Structures and numbers can repeat in the graph. `struct\(i)field` selects an occurrence of `field`. Each name has its own sequence starting at zero.
 
 In this example `S` points to a Structure with four named fields. Two have the name `int` and two have the name `7` under the [rule for numbers](LMX_semantics.en.md#primitive-graph-values).
 
@@ -180,10 +180,10 @@ In this example `S` points to a Structure with four named fields. Two have the n
     7
 )
 size_t: i := 1
-int: selected := S\[i]int\field
+int: selected := S\(i)int\field
 ```
 
-The first `int` and the first `7` each have occurrence number 0. The second `int` and the second `7` each have occurrence number 1. `S\[0]int\field` gives 10 and `S\[i]int\field` gives 20 for `i = 1`. In `S\[nextIndex()]int\field` the call returning `size_t` runs once. Preparing [call DATA](#graph-data-and-call-validation) checks declarations separately.
+The first `int` and the first `7` each have number 0. The second `int` and the second `7` each have number 1. `S\(0)int\field` gives 10 and `S\(i)int\field` gives 20 for `i = 1`.
 
 <a id="blocks-and-visibility"></a>
 <a id="source-level-completion"></a>
@@ -461,12 +461,12 @@ For an ordinary pointer, `@state` addresses the pointer’s own place. For an `l
 <a id="whole-arguments"></a>
 ### 4.2 Argument order
 
-The call resolves one target by name or reference before filling its inputs. Same-named methods require an explicit occurrence, such as `S\[selectIndex()]func()` with a size_t-valued selectIndex; argument types do not choose among those declarations.
+The call resolves one target by name or reference before filling its inputs. Same-named methods require an explicit occurrence, such as `S\(1)func()`; argument types do not choose among those declarations.
 
 Variable declarations in the selected target's DATA specify its input places and their order. An ordinary nested Structure remains a data description; it does not by itself add an argument position.
 
 <a id="graph-data-and-call-validation"></a>
-The same stored data can be valid for a direct read and unsuitable for preparing a particular call:
+The same declarations can be selected through a graph path and used as a call's DATA places:
 
 ```lmx
 Model:
@@ -474,10 +474,10 @@ Model:
     int: x := 8
     return: int
     read:
-        return: x
+        return: (1)x
 ```
 
-The clean graph may hold both x fields. `Model\[0]int\x` reads 5 and `Model\[1]int\x` reads 8 without calling read. But `Model\read()` does not compile: its actual DATA is Model, whose preparation would introduce two variables named x at one lexical level. `Model\read(x := 5)` gives the same error before the argument is bound or the body runs. The restriction applies to this call's working places. Another method that does not use Model can compile with both records present.
+`Model\(0)int\x` reads 5, and `Model\(1)int\x` reads 8. Both `Model\read(5,8)` and `Model\read((0)x := 5, (1)x := 8)` fill both places and return 8. `Model\read(x := 5)` is ambiguous. Supplying `(0)x := …` twice targets the same place.
 
 Once the input places are determined, arguments are matched to them in source order. Several separate occurrences must be distinguished from one group:
 
@@ -614,7 +614,7 @@ Compare reading local from the current frame with reading its initial value thro
 CodeGraph:
     return: int
     readSource:
-        return: CodeGraph\run\[0]int\local
+        return: CodeGraph\run\(0)int\local
     run:
         int: local := 5
         local := 9
@@ -746,7 +746,7 @@ Without special permission, a name is resolved **lexically**, following the writ
 
 A nested block can declare a variable with the same name. The inner declaration is visible inside the block. On leaving it, the outer declaration becomes visible again. This is called **shadowing**.
 
-A variable can have only one declaration in a block. Another loop iteration executes the same declaration again. Stored data can contain two fields of the same name. Compare the [two cases](#graph-data-and-call-validation).
+A block may contain multiple declarations of one name. If several occurrences are visible, the reference needs `(i)` even inside a frame expression. For example, `b := (1)a` reads the second `a`. A later loop iteration executes the same source declaration. [Two DATA inputs](#graph-data-and-call-validation).
 
 During execution, the operator `node` supplies the start of a path in the lexical space above the selected method. This starting point stays fixed throughout the activation, including control bodies. The path `D\int\x` addresses the explicitly named graph object D. [§5.5](#context-binding) describes access to the caller's context.
 
@@ -1134,7 +1134,7 @@ HeaderProbe:
         return: length(@Data)
 ```
 
-`Data\[0]int\length` gives 40. `HeaderProbe\count()` returns 2. The immediate elements of `Data` are the two occurrences of `int`.
+`Data\(0)int\length` gives 40. `HeaderProbe\count()` returns 2. The immediate elements of `Data` are the two occurrences of `int`.
 
 <a id="get-type-descriptor"></a>
 ### 6.5 Inspecting a type
@@ -1350,9 +1350,9 @@ The example uses two kinds of write: `destination\x := 9` preserves the selected
 `@Source\int` supplies the source Structure’s address as one argument. If the lmx source is computed, the method reads the resulting Structure’s fields as data. A raw `[]@` does not automatically become lmx. `copy` requires one source, merge at least two and import at least one; grouping does not change those counts.
 
 <a id="import-selection"></a>
-With `import` the source’s root constants keep their targets and parents. A call fails if two sources introduce two variables with the same name into the same scope. This applies to DATA and CODE alike.
+With `import`, the source's root constants keep their targets and parents. Same-name declarations retain distinct occurrences and require explicit selection in a reference.
 
-In stored data names can repeat. Select an occurrence with `struct\[index]field`. The task of `merge` is different. It can replace a compatible model field.
+In the graph, select a named occurrence with `struct\(i)field`. The task of `merge` is to replace a compatible model field.
 
 <a id="copy-relations"></a>
 A copied method pointer still calls the original target with its actual DATA owner. Putting it in another container does not reparent it or capture its activation. An explicit `sys\changeParent` changes the one existing target observed through all its aliases.

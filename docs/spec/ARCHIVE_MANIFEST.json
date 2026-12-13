@@ -67,8 +67,8 @@
     },
     {
       "path": "CORE.md",
-      "bytes": 76163,
-      "sha256": "f940af5109f28f3e772464fd36a223abf90ec3a10bcee4ecb474d6275ed5d7ed"
+      "bytes": 76229,
+      "sha256": "30f540aa2754e1ea2317ddaabbd174384b1332b9a3e2ed885b451f218749bb69"
     },
     {
       "path": "CORE_FUNCTIONS.md",
@@ -92,13 +92,13 @@
     },
     {
       "path": "EXPRESSION_ALGORITHM.md",
-      "bytes": 44401,
-      "sha256": "1856d9fb4276633dc0ae120eedf1d76802b2ebe425f056988c037e76a2a474dd"
+      "bytes": 48163,
+      "sha256": "18fc1c53dbfcc535bda202ac61243f8d5afe7bcc63ff5273534488b22fe17c09"
     },
     {
       "path": "EXPRESSION_GROUPING.md",
-      "bytes": 24297,
-      "sha256": "d7c2ac6a8f318c922b4fd8ec3dc3b34717090465d3e256e50bb867b22223bda5"
+      "bytes": 24146,
+      "sha256": "9f35182205111a6d926c467bfe647385b29bac51f3120c28c85f163b04a5e9c6"
     },
     {
       "path": "FABLE_CLARIFICATIONS.md",
@@ -122,8 +122,8 @@
     },
     {
       "path": "GENERIC_OPERATIONS.md",
-      "bytes": 87832,
-      "sha256": "e837cd004f6823c21a85a2f629ca7632d232f643f0f2b5b2d9a98aaf7b3e8616"
+      "bytes": 87822,
+      "sha256": "4041cf39c952401a2e2365375b4fef8548d7a3f35a59e3cdfa465a2b3c4c8ee2"
     },
     {
       "path": "INTEGRATION_REPORT.md",
@@ -147,8 +147,8 @@
     },
     {
       "path": "L2_L3_CODING_INSTRUCTION.md",
-      "bytes": 84709,
-      "sha256": "5d40db4375996e86dd1f0344a0267a5aea1c36b638c6c5b48a31715b83312ea0"
+      "bytes": 84359,
+      "sha256": "94979c6a6d736349a241d69af4435ade35b752397045b0ba5537b158ebdd06cb"
     },
     {
       "path": "L2_spec_en.md",
@@ -272,8 +272,8 @@
     },
     {
       "path": "SIGNATURE_EXPRESSION_REVIEW.md",
-      "bytes": 8256,
-      "sha256": "c50d15c0f469a37e480708d1abbd10fe0935d0fbc64a94e6506fdf84eee8f309"
+      "bytes": 8241,
+      "sha256": "115c2a5fb2d3a8a3f85d3928b17ea2b6332adb6c03d68a3db9d13a03fd851c5e"
     },
     {
       "path": "TENSOR_EXPRESSIONS.md",
@@ -11292,8 +11292,8 @@
     },
     {
       "path": "reference/field-name-keys.md",
-      "bytes": 9851,
-      "sha256": "0eadeee0bcab43fcbc2568491cea5ed6e191d2cf193a05f30a3dc4e0b1ae7796"
+      "bytes": 9912,
+      "sha256": "b41ca1b400159b2531b371dee9576e0bcd1bbdee26d91d96e8ecfcaa4d4dcca5"
     },
     {
       "path": "reference/operation_forms/README.md",

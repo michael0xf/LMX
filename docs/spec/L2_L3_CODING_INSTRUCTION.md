@@ -426,7 +426,7 @@ actually contradict one another, with both clauses and the distinguishing case.
 
 The graph builder uses the common grouper and knows every kernel operator. Across DATA and CODE it folds every subexpression whose operands are known and whose built-in operations give a defined result. A finished primitive occupies a `{type value}` record. Thus `int: x := 2 + 2` yields a leaf `x` holding `{int 4}`. Both `x := 2 + 2` and `f(2 + 2)` already contain `4`. The write to `x` and the call to `f` await execution. In `f() + (2 + 2)` the remaining addition uses the call result and `4`. Variables and user operators are handled at execution. [Primitives in the graph](LMX_semantics.en.md#primitive-graph-values).
 
-The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The ordinary `[i]name` selector distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
+The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The ordinary `(i)name` selector distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
 
 The interpreter and translator in separate L3 Threads prepare process-wide tables for primitive, pointer and Array types. The descriptors used by finished graph records must be available before compilation. Each user Structure serves as its own type in its graph. For Structures, `satisfies` checks the contents required by the consumer. [Shared descriptions and local Structures](LMX_semantics.en.md#process-type-context).
 
@@ -546,9 +546,9 @@ Frame; it is not an alternative spelling of the typed declaration's candidate.
 does not become assignable merely because an expression appears after its colon.
 The name of a declared Structure is bound permanently with or without `const:`. Use a declared reference variable to rebind a reference in the frame. To write into the clean graph, select the field by an explicit path and assign the value: `S\int\x := v` gives the field the value and keeps its declared type. A bare `x := v` is a write of a frame variable and is not published to the graph. `slots[n] := p`, with `slots` explicitly viewed as `[]@`, stores the raw address held in a storage slot under the array rules of the execution mode. Use as an lmx element requires an address of a valid arena value record; writing an arbitrary or null address into a raw view does not establish that validity. The assignment stores a value and does not change the type of the place; the translator, the interpreter and native L3 track it by `satisfies`, native L2 does not do this automatically, and such a store checks no modifiers. A store by index is the physical write by the array rules: the value is assigned into the cell as is. `S\int\x := (k)` is a write into the clean graph, not into an array cell, so its right side is an expression and the value of `k` is stored. [Graph assignment](../../html/LMX_semantics.en.md#graph-fragment-assignment).
 
-Compiling or executing a call checks declarations in its DATA and CODE. Two distinct declarations of the same variable name at one level are an error. The pure graph retains both occurrences. Reaching the same source declaration again in a loop or a later call is not a second declaration; its ordinary initialization and place rules still apply. Same-named ordinary Structures remain separate occurrences and require explicit indexed selection.
+DATA and CODE retain distinct declarations at one level even when names repeat. A reference to an ambiguous name uses an explicit [occurrence prefix](EXPRESSION_ALGORITHM.md#occurrence-selection) in the graph, frame, call or named actual. Reaching one source declaration again follows its ordinary initialization and place rules.
 
-`S\[N]field` selects a same-name DATA occurrence. `a[i][j]` and `a[i]\[j]`
+`S\(N)field` selects a same-name DATA occurrence. `a[i][j]` and `a[i]\[j]`
 have their distinct rectangular-index and reference-following meanings. Do not
 repair one operation by changing the syntax or storage meaning of another.
 
@@ -645,11 +645,11 @@ merely by checking it. `return` is not an input.
 
 ## 6. Resolve a target and fill known DATA places
 
-The target is resolved explicitly by name/reference, including an occurrence index for same-named Structures. Do not select a declaration by arity or alternate readings of supplied material. Its DATA variables define the places and their order; computed declarations still contribute their declared type, while ordinary Structure definitions do not.
+The target is resolved explicitly by name/reference, including an occurrence prefix for an ambiguous target name. Do not select a declaration by arity or alternate readings of supplied material. Its DATA variables define the places and their order; computed declarations still contribute their declared type, while ordinary Structure definitions do not.
 
 Process no actuals or one ordered actual sequence. The common grouper first identifies Expression boundaries and then processes each group within its own region. A data lmx link and a computed result retain their occurrence. During runtime Expression evaluation, remove single-element wrappers until an atom or the empty or multi-field group itself is reached. The source graph stores everything as written. Every group is an LMX Structure and Array. Map the resulting actuals to the known DATA places without turning inner fields into extra actuals. A whole structural pointer is `@Struct`. Obtain demanded values once under their consuming roles and retain completed effects.
 
-Fill positions in order. A named actual at its current position advances the positional cursor; naming another position disables it. Unknown names, duplicate supply and excess actuals are errors. Apply the selected target's admission, default, required and `context` policies. Bind each invocation’s own inputs. An error never retries another target or argument interpretation.
+Fill positions in order. Positional actuals can fill same-name places. A named actual selects a repeated name with `(i)name`. A named actual at its current position advances the positional cursor; naming another position disables it. Unknown names, duplicate supply and excess actuals are errors. Apply the selected target's admission, default, required and `context` policies. Bind each invocation’s own inputs. An error never retries another target or argument interpretation.
 
 ## 7. Passed declarations
 
@@ -672,7 +672,7 @@ When the accepted declaration is executed, its root declaration logically
 supplements the executing code's root namespace. Physical source parents are not
 rewritten; no fields are inserted into source code. Each reached invocation of the retained declaration executes
 it again. The first creates the receiving local, and later executions update
-the same place under repeated execution of that one source form. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE.
+the same place under repeated execution of that one source form.
 
 The associated body uses that receiving place. Entering the body must not
 construct another independent item or evaluate the iterator initializer again.
@@ -722,7 +722,7 @@ A reference atom inside DATA, such as `A: B` before the declaration of B, does n
 R0 has no DATA: its declarations are CODE and appear as execution reaches them.
 
 A nested declaration shadows the outer same-name declaration and may have a
-different type. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE. Repeated execution of one source declaration follows its existing place rules. Leaving the nested
+different type. Repeated execution of one source declaration follows its existing place rules. Leaving the nested
 scope restores the earlier visible binding and its write and receiving-binding properties.
 
 Before an own declaration begins, a use can resolve by the ordinary outer path.
@@ -765,7 +765,7 @@ Copy takes one source, merge at least two, import at least one. Their ordinary s
 
 Copy creates receiving slots containing the addresses held in source slots. It does not copy the slot addresses, clone `{type value}` records, traverse/clone target graphs, or change parent. A destination-slot replacement leaves the source slot unchanged; a write to the shared record remains shared. Names stay associated with receiving-slot addresses.
 
-Merge's model overlay occurs within that one operation; the destination is not an implicit model. The pure graph retains all repeated Structures and literals. For same-named fields, `struct\[index]field` accepts any expression returning `size_t`. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE. Same-named ordinary Structures remain explicitly indexed. Import retains its root-constant filter and original identities/parents.
+Merge's model overlay occurs within that one operation; the destination is not an implicit model. The graph retains repeated Structures and literals. `struct\(i)field` selects a same-name occurrence. At one lexical level, same-name declarations retain distinct places. Import retains its root-constant filter and original identities/parents.
 
 Merge deeply copies the complete used graph, including required referenced values and lexical chains to a zero parent, with one common source-to-copy map across all its admitted sources. Shared targets remain shared within the result, cycles remain cycles, and ordinary references and parent links are redirected through that map. Mutable copied material has distinct storage. Required ancestors do not become extra visible fields. A collector has its own slots and does not become a copied method's DATA merely by receiving its reference. Qualified `independent: immutable` branches retain their original physical references under the existing preflight and lifetime rules; reusable native implementation references retain their terminal implementation role. This graph-copying contract belongs to merge, not copy.
 

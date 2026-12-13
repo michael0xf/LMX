@@ -1069,7 +1069,7 @@ Now compare `[f(x)]` with `[f: x]`. Both contain the same Frame. For an operator
 
 Each part of a slice can be computed independently. In `values[lo():hi():step()]` three methods supply the start, end and step. The extra parentheses in `a[(f(x))]` explicitly group the contents as one expression.
 
-**Order of interpretation.** The graph records the head `[` or `arr[` according to the [adjacency rule](#bounded). In the path `STRUCT\[index]field`, `[index]field` [selects a field occurrence](#field-paths-and-updates). Once the name is resolved, the [matrix operator template](../docs/spec/TENSOR_EXPRESSIONS.md#matrix-operator-template) reads the operation arguments. Otherwise the expression grouper identifies the index or slice expressions.
+**Order of interpretation.** The graph records the head `[` or `arr[` according to the [adjacency rule](#bounded). Once the name is resolved, the [matrix operator template](../docs/spec/TENSOR_EXPRESSIONS.md#matrix-operator-template) reads the operation arguments. The expression grouper identifies index or slice expressions. A [same-name occurrence prefix](#field-paths-and-updates) uses parentheses.
 
 An empty group `()` and an absent group are retained separately. An output part `->` or setting field does not supply an empty group in place of an absent one.
 
@@ -1087,19 +1087,19 @@ result\harvest
 struct\struct2\field
 struct[i]\[j]
 struct[ii] \ [i] \ [j] \ [k]
-s\[2]field
-s\[myIndex()]field
+s\(2)field
+s\(myIndex())field
 ```
 
 In the path through nested Arrays, `struct[ii]` selects the Array for the `\ [i]` step. The `\ [j]` step indexes the result of `\ [i]`, and `\ [k]` indexes the result of `\ [j]`.
 
-To select one of several fields with the same name, put the occurrence index **before the name**. Both `struct\[i]field` and `struct\ [i]field` select occurrence `i` of `field`. A space after `\` is allowed. The name must immediately follow `]`, so `struct\[i] field` is an error for this selection.
+In `struct\(i)field` and `struct\ (i)field`, the prefix `(i)` selects occurrence `i` of `field`. A space after `\` is allowed. The name must immediately follow `)`. In `struct\(i) field`, `field` has no such prefix.
 
-P0 stores `[i]field` as a Structure with one system name `[n0]field` and an editable field holding the expression graph for `i`. In `s\[myIndex()]field`, the original call remains editable. The same syntax describes a requirement in a TYPE position. In field selection the expression supplies the occurrence number. A written literal such as `4` in `[4]char` also remains a field; the source head is `[n0]char`. The Builder can then obtain the concrete TYPE `[4]char`.
+The target P0 stores `(i)field` as a Structure with one system name `(n0)field` and a separate editable field containing the graph of `i`. Printing reconstructs adjacency from this name. TYPE counts follow the same principle. The written literal in `[4]char` occupies a field and its source head is `[n0]char`. Builder can then obtain the concrete TYPE `[4]char`.
 
 A head with more than one count expression, such as `[n]@(m)T`, has the name `[n0]@(n1)T` and fields for `n` and `m` in source order. `[]@char` keeps that name and has zero count fields. In `[n]@A\B: v`, the first segment `[n0]@A` holds `n`, followed by a separate `\` and a Frame named `B` with body `v`. In the TYPE role the prefix applies to the complete base `A\B`.
 
-The earlier P0 uses a separate final `]field` atom. Acceptance of the new representation is open. [Counting field occurrences](LMX_semantics.en.md#graph-field-occurrences)
+The earlier P0 uses a separate final `]field` atom. Acceptance of the new representation is open. [Selecting same-name declarations in paths, frames and calls](LMX_semantics.en.md#graph-field-occurrences).
 
 An occurrence index distinguishes repeated names in data:
 
@@ -1110,15 +1110,15 @@ Record:
     int: x := 30
 end: Record
 
-Record\[0]int\x
-Record\[2]int\x
+Record\(0)int\x
+Record\(2)int\x
 ```
 
 The name `int` occurs three times in `Record`. The step `[0]int` selects the first occurrence and `[2]int` selects the third. The following step `x` selects a field in each. The results are 10 and 30.
 
 The step `T` in `math\T\id()` is a literal name. In `math\choose(T)\id()` the expression `choose(T)` selects a branch by complete type. Writing `choose(T)(args)` adds a call of the selected branch.
 
-The index position determines what is selected. `товар\[i]цена` finds occurrence `i` among the fields named `цена`. If one field holds an array of prices, `товар\цена[i]` reads an element of that array. An expression can replace `i`.
+The index position determines what is selected. `товар\(i)цена` finds occurrence `i` among the fields named `цена`. If one field holds an array of prices, `товар\цена[i]` reads an element of that array. An expression can replace `i`.
 
 #### Path notation details
 

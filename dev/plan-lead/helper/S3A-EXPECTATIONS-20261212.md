@@ -193,6 +193,18 @@ written form itself, and the re-read gives the equal graph.
 | s2 `@(a)[](b)int: v` | `@(a)[](b)int: v` |
 | s3 `[5][n]int: v` | `[5][n]int: v` |
 | s4 `[](2)@(3): v` | `[][]@@@: v` (placed: the TYPE by description, as the printer spells it today) |
+| s5 `@@@@int: v` | `@(4)int: v` (the internal name: the tie of pointers, at equality the counted one) |
+| s6 `[][][]int: v` | `[](3)int: v` (the internal name: three absent axes, the counted form shorter) |
+
+The c2 inventory (13 December, before the code): the printer spells a TYPE from a descriptor at ONE
+place (`Printer\state_value\type`, printer.lm2:537–561, the chain only, never `internal_name`,
+which had no users outside types.lm2); the two test helpers spell it the same chain way
+(`ExpressionCheck\arena_type_written_used\spelled`, tests/expression.lm2:415–452;
+`type_text`, tests/graph_dump.lm2:607+). The census of the corpus and the references finds NO line
+whose text would change (every existing form is within three pointers and two absent axes, where
+the chain and the internal name agree); s4's `[][]@@@` stays (the repeated form wins at two).
+OPEN POINT for S3b: a template TYPE VALUE (the name with the fields substituted) has no input in
+S3a — declarations of a template TYPE stay Frames.
 
 ## The machine cases of F3: the descriptor, the identity, the names
 

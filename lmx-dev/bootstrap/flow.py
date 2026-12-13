@@ -403,12 +403,13 @@ class _Analysis:
         if not entries:
             return None
         table = _number_table(state, context)
+        resolved: dict = {}
         for memo in entries:
             if self.stack_targets & memo.off:
                 continue
             if any(bool(self.call_positions.get(key)) != on_stack for key, on_stack in memo.deps):
                 continue
-            if self._memo_matches(memo, state, context, table):
+            if self._memo_matches(memo, state, context, table, resolved):
                 return memo
         return None
 
@@ -418,12 +419,23 @@ class _Analysis:
         if not groups:
             return None
         table = _number_table(state, context)
+        resolved: dict = {}   # a place symbol -> the symbol of its cell in this state, or _NoMatch where it does not resolve
         for order, owner_order, entries in groups.values():
             try:
                 cells = []
                 for place_symbol in order:
-                    cell = state.cells.get(_concrete_place(place_symbol, state, context, None))
-                    cells.append(None if cell is None else _sym_cell(cell, table))
+                    if place_symbol in resolved:
+                        symbol = resolved[place_symbol]
+                    else:
+                        try:
+                            cell = state.cells.get(_concrete_place(place_symbol, state, context, None))
+                        except _NoMatch:
+                            cell = _NoMatch
+                        symbol = _NoMatch if cell is _NoMatch else (None if cell is None else _sym_cell(cell, table))
+                        resolved[place_symbol] = symbol
+                    if symbol is _NoMatch:
+                        raise _NoMatch()
+                    cells.append(symbol)
                 owners = []
                 for owner in owner_order:
                     current = state.active.get(owner)
@@ -452,22 +464,32 @@ class _Analysis:
         except TypeError:   # a pending initializer is an unhashable Expr
             return False
 
-    def _memo_matches(self, memo: _Memo, state: State, context: Context, table: dict) -> bool:
+    def _memo_matches(self, memo: _Memo, state: State, context: Context, table: dict, resolved: dict) -> bool:
         for owner, symbol in memo.owners:
             current = state.active.get(owner)
             now = None if current is None else table.get(current, ("raw", current))
             if now != symbol:
                 return False
         for place_symbol, cell_symbol in memo.footprint:
-            try:
-                place = _concrete_place(place_symbol, state, context, None)
-            except _NoMatch:
-                return False
-            cell = state.cells.get(place)
-            if cell_symbol is None:
-                if cell is not None:
+            if place_symbol in resolved:
+                now = resolved[place_symbol]
+                if now is _NoMatch:
                     return False
-            elif cell is None or _sym_cell(cell, table) != cell_symbol:
+            else:
+                try:
+                    place = _concrete_place(place_symbol, state, context, None)
+                except _NoMatch:
+                    now = _NoMatch
+                else:
+                    cell = state.cells.get(place)
+                    now = None if cell is None else _sym_cell(cell, table)
+                resolved[place_symbol] = now
+                if now is _NoMatch:
+                    return False
+            if cell_symbol is None:
+                if now is not None:
+                    return False
+            elif now is None or now != cell_symbol:
                 return False
         return True
 

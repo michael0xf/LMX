@@ -59,16 +59,15 @@ class M1RecordReferenceNative(unittest.TestCase):
                          ("Probe", "Verify", "run")} <= paths)
         validate_entry(parsed, entry)
 
-    @unittest.expectedFailure
     def test_both_real_methods_translate_to_c(self):
-        # Current Backend refuses the callable self model at Requirements._plain:
-        # "canonical record requirements ... need a plain field model".
-        # This remains a failing real translation, never a stub or runtime PASS.
         parsed, entry = program()
         validate_entry(parsed, entry)
         backend = Backend(parsed, ABI)
         c_text = backend.compile(entry, [])
         self.assertIn("lm_build_graph", c_text)
+        self.assertNotIn("instance_" + backend.name(parsed.roots[0].children["D"]) + "(", c_text)
+        for slot in (0, 1):
+            self.assertRegex(c_text, r"\(\(Lmx \*\)\(v_\d+\)->storage\[0\]\)->storage\[" + str(slot) + r"\]")
         for path in ("Probe\\D\\run", "Probe\\Referenced\\read", ENTRY):
             target = resolve(parsed.roots[0], path, parsed)
             name = "body_" + backend.name(target)

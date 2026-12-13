@@ -85,7 +85,8 @@ SquareParts:
                 return: SquareParts\status\invalid
             \output := 0
             size_t: end := 0U
-            int: status := SquareParts\arena_square_end_to_int\view(arena square @end)
+            int: status
+            status := SquareParts\arena_square_end_to_int\view(arena square @end)
             if: status = SquareParts\status\absent
                 return: 1
             if: status != SquareParts\status\present

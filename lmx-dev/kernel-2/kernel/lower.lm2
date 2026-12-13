@@ -1176,7 +1176,8 @@ Lower:
                     if: Printer\arena_name_word\equals(arena receiver "bindNatives") != 0
                         return: LowerRef\job_root_indent_to_int\natives(job item indent)
             if: form = Expression\forms\infix
-                size_t: compound := Lower\arena_lmx_to_int\compound_priority(arena Names\arena_slot\lookup(arena slot))
+                size_t: compound
+                compound := Lower\arena_lmx_to_int\compound_priority(arena Names\arena_slot\lookup(arena slot))
                 if: compound != 0U
                     return: Lower\job_root_indent_to_int\compound(job item indent)
                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ":=") = 0

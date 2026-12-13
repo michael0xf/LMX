@@ -96,13 +96,15 @@ PhysicalCheck:
                 return: 38
             int: expected_int := -217
             before := chunk\used
-            @byte: integer := Records\arena_description_source\write(arena int_type @expected_int)
+            @byte: integer
+            integer := Records\arena_description_source\write(arena int_type @expected_int)
             if: integer = 0 || arena\last != chunk || chunk\used - before != sizeof(@) + sizeof(int)
                 return: 39
             if: integer != chunk\bytes + before + sizeof(@) || Records\value\type_of(integer) != int_type
                 return: 40
             double: expected_real := 9.25
-            @byte: real := Records\arena_description_source\write(arena double_type @expected_real)
+            @byte: real
+            real := Records\arena_description_source\write(arena double_type @expected_real)
             if: real = 0 || Records\value\type_of(real) != double_type || arena\last != chunk
                 return: 41
             if: real + sizeof(double) != chunk\bytes + chunk\used
@@ -422,7 +424,8 @@ PhysicalCheck:
             # "Only then the first ordinary record is issued."
             # The same section: "At no moment is there a numeric registry of types, a second writer of a leaf or
             # a separate world of C metadata." The evidence row is in lmx-dev/redesign/haiku/stage-1/EVIDENCE.md.
-            @KernelArena: arena := Arena\chunk_size\create(65536U)
+            @KernelArena: arena
+            arena := Arena\chunk_size\create(65536U)
             if: arena = 0
                 return: 90
             if: Types\arena_to_int\start(arena) != 0
@@ -482,7 +485,8 @@ PhysicalCheck:
         if: order_result != 0
             Platform\text_code\line("physical order: FAIL" order_result)
             return: order_result
-        @KernelArena: arena := Arena\chunk_size\create(65536U)
+        @KernelArena: arena
+        arena := Arena\chunk_size\create(65536U)
         if: arena = 0
             return: 1
         if: Types\arena_to_int\start(arena) != 0

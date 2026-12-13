@@ -14,6 +14,7 @@ from .new_sources import source_set,settings
 from .process import execute
 from .runner import Runner,Unavailable,machine_lock,sha,snapshot,write_json
 from .source_catalogue import SourceCatalogue,producer_hash,page
+from .tree_selection import DEFAULT_TREE,KERNEL2_TREE,select_tree
 
 
 class GraphTools:
@@ -37,13 +38,22 @@ class GraphTools:
         if result.returncode:raise ValueError('Unknown git revision: '+value)
         return result.stdout.strip()
 
-    def _scope(self,scope):
-        values=[scope] if isinstance(scope,str) else list(scope or ['src/','lmx-dev/'])
+    def _scope(self,scope,tree_root=DEFAULT_TREE):
+        tree=select_tree(self.root,tree_root,require_exists=(tree_root != DEFAULT_TREE))
+        kernel2=self.root/KERNEL2_TREE
+        values=[scope] if isinstance(scope,str) else list(scope or ([tree.name] if tree.name == KERNEL2_TREE else ['src/','lmx-dev/']))
         files=set();entry='';model={'data_model':'lp64','target_os':'linux'}; manifests=[]
         for value in values:
+            lexical=Path(os.path.abspath(self.root/value)) if isinstance(value,str) else self.root
             path=self._path(value)
+            if tree.name == KERNEL2_TREE and (not lexical.is_relative_to(tree.path) or not path.is_relative_to(tree.path)):
+                raise ValueError('Catalogue scope must stay in the selected tree')
+            if tree.name == DEFAULT_TREE and (lexical.is_relative_to(kernel2) or path.is_relative_to(kernel2)):
+                raise ValueError('Select kernel-2 to index its sources')
             manifest=path if path.name=='bootstrap-check.json' else path/'bootstrap-check.json' if path.is_dir() else None
             if manifest and manifest.is_file():
+                if tree.name == KERNEL2_TREE and (manifest != tree.manifest or manifest.resolve() != tree.manifest):
+                    raise ValueError('The selected tree must use its own bootstrap-check manifest')
                 data=json.loads(manifest.read_text(encoding='utf-8-sig'))
                 candidates=[]
                 for item in data.get('inputs',[]):
@@ -54,12 +64,17 @@ class GraphTools:
                 selected=source_set(self.root,candidates[0],entry)
                 files.update(Path(p) for p in selected['sources']);entry=selected['entry'];model={'data_model':selected['data_model'],'target_os':selected['target_os']};manifests.append(manifest)
             elif path.is_dir():
-                files.update(p for p in path.rglob('*') if p.is_file() and p.suffix.lower() in ('.lm2','.lm3','.lmx','.lm1'))
+                files.update(p for p in path.rglob('*') if p.is_file() and p.suffix.lower() in ('.lm2','.lm3','.lmx','.lm1')
+                             and not (tree.name == DEFAULT_TREE and (p.is_relative_to(kernel2) or p.resolve().is_relative_to(kernel2))))
             else:files.add(path)
         if not files:raise ValueError('No source files in scope')
         names=[]
         for path in sorted(files):
             actual=self._path(path.relative_to(self.root).as_posix())
+            if tree.name == KERNEL2_TREE and not actual.is_relative_to(tree.path):
+                raise ValueError('Catalogue input escapes the selected tree')
+            if tree.name == DEFAULT_TREE and actual.is_relative_to(kernel2):
+                raise ValueError('Another kernel tree requires its own catalogue')
             names.append(actual.relative_to(self.root).as_posix())
         return names,entry,model,manifests
 
@@ -74,7 +89,9 @@ class GraphTools:
         producer=request.get('producer')
         if not producer or producer!=producer_hash(self.root):raise ValueError('Bootstrap producer changed before catalogue publication')
         phase=export['files'][0]['phase'] if export['files'] else request.get('phase','syntax')
-        return self.catalogue.ingest(export,mapping,hashes,producer,phase,request)
+        selected=request.get('treeRoot',DEFAULT_TREE)
+        catalogue=self.catalogue if selected == DEFAULT_TREE else SourceCatalogue(self.root,selected)
+        return catalogue.ingest(export,mapping,hashes,producer,phase,request)
 
     def _work(self,operation,sources,extra=None,watch_extra=(),cancel=None,offset=0,limit=100):
         page([],offset,limit)
@@ -85,6 +102,11 @@ class GraphTools:
                 producer=producer_hash(self.root)
                 watched=[self._path(name) for name in sources] if operation!='graph_diff' else []
                 watched+=list((self.root/'lmx-dev/bootstrap').glob('*.py'))+list((self.root/'tools/lmx_dev').glob('*.py'))+list(watch_extra)
+                ledger=None
+                if operation=='catalogue_build':
+                    selected=select_tree(self.root,(extra or {}).get('treeRoot',DEFAULT_TREE),require_exists=False)
+                    ledger=selected.member(selected.ledger)
+                    watched.append(ledger)
                 if self.runner.config.is_file():watched.append(self.runner.config)
                 before=snapshot(watched)
                 run_dir=self.root/'build/lmx_dev/graph_runs'/(time.strftime('%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:12])
@@ -92,6 +114,8 @@ class GraphTools:
                 request={'root':str(self.root),'operation':operation,'sources':sources,'producer':producer,
                          'sourceHashes':{name:sha(self.root/name) for name in sources} if operation!='graph_diff' else {},
                          'sourceMapping':{name:name for name in sources},'output':str(run_dir/'result.json'),**(extra or {})}
+                if ledger is not None:
+                    request['ledgerHash']=before[str(ledger)]
                 write_json(run_dir/'request.json',request);write_json(run_dir/'inputs-before.json',before)
                 state,code=execute([sys.executable,'-B',str(Path(__file__).with_name('graph_worker.py')),str(run_dir/'request.json')],
                     self.root,dict(os.environ,PYTHONDONTWRITEBYTECODE='1'),run_dir/'output.log',config['_bootstrap_timeout'],
@@ -100,11 +124,13 @@ class GraphTools:
                 after=snapshot(watched);write_json(run_dir/'inputs-after.json',after)
                 membership_changed=False
                 if operation=='catalogue_build' and request.get('scope') is not None:
-                    try:membership_changed=self._scope(request['scope'])[0]!=sources
+                    try:membership_changed=self._scope(request['scope'],request.get('treeRoot',DEFAULT_TREE))[0]!=sources
                     except (ValueError,OSError):membership_changed=True
                 result={'operation':operation,'execution':state,'exitCode':code,'result':'indeterminate','executesProgram':False,
                         'producer':producer,'revision':self._revision(),'stale':before!=after or membership_changed,
                         'runDirectory':run_dir.relative_to(self.root).as_posix()}
+                if ledger is not None:
+                    result.update(treeRoot=request['treeRoot'],ledgerHash=request['ledgerHash'])
                 if state=='completed' and code in (0,2) and (run_dir/'result.json').is_file():
                     payload=json.loads((run_dir/'result.json').read_bytes())
                     if result['stale']:result['message']='Inputs changed during the graph operation; no current catalogue was published.'
@@ -122,17 +148,22 @@ class GraphTools:
         except (ValueError,OSError,Unavailable) as error:
             return {'result':'notRun','execution':'unavailable','message':str(error),'items':[],'truncated':False,'nextOffset':None,'executesProgram':False}
 
-    def catalogue_build(self,scope=None,phase='syntax',entry='',offset=0,limit=100):
+    def catalogue_build(self,scope=None,phase='syntax',entry='',offset=0,limit=100,tree_root=DEFAULT_TREE):
         if phase not in ('syntax','static','translate'):raise ValueError('phase must be syntax, static or translate')
-        sources,manifest_entry,model,manifests=self._scope(scope)
+        tree=select_tree(self.root,tree_root,require_exists=(tree_root != DEFAULT_TREE))
+        sources,manifest_entry,model,manifests=self._scope(scope,tree.name)
         if phase!='syntax' and not (entry or manifest_entry):
             return {'result':'notRun','message':'Static/translate inventory needs an explicit entry or a closure manifest entry.','items':[],'truncated':False,'nextOffset':None}
-        return self._work('catalogue_build',sources,{'phase':phase,'entry':entry or manifest_entry,**model,'scope':scope or ['src/','lmx-dev/']},manifests,offset=offset,limit=limit)
+        actual_scope=scope or ([tree.name] if tree.name == KERNEL2_TREE else ['src/','lmx-dev/'])
+        return self._work('catalogue_build',sources,{'phase':phase,'entry':entry or manifest_entry,**model,'scope':actual_scope,'treeRoot':tree.name},manifests,offset=offset,limit=limit)
 
-    def query_catalogue(self,query='',parameters=None,sql='',offset=0,limit=100,timeout_ms=1000):
+    def query_catalogue(self,query='',parameters=None,sql='',offset=0,limit=100,timeout_ms=1000,tree_root=DEFAULT_TREE):
         if bool(query)==bool(sql):raise ValueError('Choose exactly one of query or sql')
-        result=(self.catalogue.query(sql,parameters,offset,limit,timeout_ms) if sql else
-                self.catalogue.named(query,parameters,offset=offset,limit=limit,timeout_ms=timeout_ms))
+        tree=select_tree(self.root,tree_root,require_exists=(tree_root != DEFAULT_TREE))
+        catalogue=self.catalogue if tree.name == DEFAULT_TREE else SourceCatalogue(self.root,tree.name)
+        result=(catalogue.query(sql,parameters,offset,limit,timeout_ms) if sql else
+                catalogue.named(query,parameters,offset=offset,limit=limit,timeout_ms=timeout_ms))
+        result['treeRoot']=tree.name
         result['revision']=self._revision();return result
 
     def check_doc_examples(self,files,offset=0,limit=100):

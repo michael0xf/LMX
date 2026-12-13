@@ -63,6 +63,17 @@ class AcceptanceTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Use --toolchain"):
             acceptance.acceptance_options("checked", ["--profile=fast"])
 
+    def test_tree_root_is_forwarded_to_the_shared_checker(self):
+        args = ["--tree-root", "lmx-dev/kernel-2", "--case", "base"]
+        with patch.object(acceptance, "tool_settings", return_value=self.settings), \
+                patch.object(acceptance.os, "execv") as execv:
+            acceptance.main("/machine/config.json", "tinycc", args)
+        argv = execv.call_args.args[1]
+        self.assertIn("--config", argv)
+        at = argv.index("--tree-root")
+        self.assertEqual(argv[at:at + 2], args[:2])
+        self.assertEqual(argv[-2:], args[-2:])
+
 
 if __name__ == "__main__":
     unittest.main()

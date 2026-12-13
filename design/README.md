@@ -68,9 +68,8 @@ corrected in the text of `leaf-writer/DESIGN-LEAF-WRITER.md` (11.1, 11.2, 11.3) 
 ## The author's revision of 1 December (lmx, expressions, arguments, copy/merge)
 
 The map is `docs/spec/REVISION_2026-12-01_LMX.md`; the kernel work is plan item 29.11 (`work_plan.md`,
-`#revision-20261201`). Where a design here states a rule the revision replaces, the revision wins:
-- a repeated declaration of the same variable on one level is forbidden (it no longer uses the former place):
-  corrected in `pointer-forms/DESIGN-TYPE-CONSUMER.md`;
+`#revision-20261201`). Where a design here states a rule the revision replaces, the revision wins, subject to later author decisions:
+- the 1 December prohibition on repeated variable declarations was superseded by ASTRA-OCC-1213: declarations of any kind may repeat at one level. If the relevant set has multiple declarations with the same name, a reference selects an occurrence explicitly with `(i)`; see [P3 binding](stage-3-translator/P3-BINDING.md). Earlier design notes and receipts describe their own revisions;
 - a written Structure mention has type `lmx` (now precisely **lmx-link**, distinct from an ordinary pointer); `[]@` is an Array of void addresses:
   corrected in `pointer-forms/DESIGN-TYPE-CONSUMER.md`;
 - `copy` copies the address stored in a slot; only `merge` deep-copies through the source-to-clone map:

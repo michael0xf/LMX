@@ -176,19 +176,17 @@ class M1RootRequirements(unittest.TestCase):
         self.assertIs(b.fields["back"].type.target, a)
         validate_construction([a, b])
 
-    def test_reference_does_not_skip_a_later_eager_cycle(self):
+    def test_reference_and_later_self_requirement_do_not_create(self):
         source = ("P:\n    A:\n        B: next := @P\\B\n        A: extra\n"
                   "    B:\n        A: back := @P\\A\n")
         program = analyze([(SOURCE, source)], abi=ABI, target_os="linux")
-        with self.assertRaisesRegex(BootstrapError, "by-value record construction cycle"):
-            validate_construction([program.roots[0].children["A"]])
+        validate_construction([program.roots[0].children["A"]])
 
-    def test_actual_eager_self_construction_still_refuses(self):
+    def test_bare_self_requirement_does_not_create(self):
         source = "P:\n    D:\n        D: a\n        return: int\n        C:\n            return: 0\n"
         program = read(source)
         _, data, _ = owners(program)
-        with self.assertRaisesRegex(BootstrapError, "by-value record construction cycle"):
-            validate_construction([data])
+        validate_construction([data])
 
     def test_address_of_field_is_not_treated_as_structure_reference(self):
         source = ("P:\n    D:\n        @int: p := 0\n        D: a := @p\n"

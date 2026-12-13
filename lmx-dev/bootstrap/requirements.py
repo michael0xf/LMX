@@ -182,47 +182,28 @@ class Requirements:
 
 
 def validate_construction(models: list[Scope]) -> None:
-    """Reject infinite eager record construction; pointer cycles stay valid.
+    """Validate the supported record declarations without inventing construction.
 
-    A direct record field can construct another record by value. An explicit
-    reference to a bound Structure does not create that target. A pointer
-    field also stores a reference. Dense record elements are outside the
-    backend's Array subset, so no Array construction edge is introduced here.
+    A bare requirement and a reference to an existing Structure add no eager
+    construction edge. Other record initializers have no construction contract
+    in this bootstrap subset and are refused rather than treated as creation.
     """
-    complete: set[Scope] = set()
-    active: list[Scope] = []
-
-    def explicit_structure_reference(item) -> bool:
+    def structure_reference(item) -> None:
         if item.init is None:
-            return False
+            return
         initializer = bare(item.init)
-        if initializer.kind != "unary" or initializer.value != "@" or len(initializer.args) != 1:
-            return False
-        operand = bare(initializer.args[0])
+        if initializer.kind == "unary" and initializer.value == "@" and len(initializer.args) == 1:
+            operand = bare(initializer.args[0])
+        else:
+            operand = initializer
         path = _expr_path(operand)
         if path is None:
-            raise BootstrapError("record reference initializer needs a bound Structure", initializer.token)
+            raise BootstrapError("record initializer is outside the supported bound Structure subset", initializer.token)
         target = resolve(item.scope, path, item.scope.program, operand.token, record=False)
         if not isinstance(target, Scope):
             raise BootstrapError("record reference initializer needs a bound Structure", operand.token)
-        return True
-
-    def visit(scope: Scope) -> None:
-        if scope in complete:
-            return
-        if scope in active:
-            start = active.index(scope)
-            cycle = active[start:] + [scope]
-            names = " -> ".join("\\".join(item.path) for item in cycle)
-            raise BootstrapError(f"by-value record construction cycle: {names}", _token(scope))
-        active.append(scope)
-        try:
-            for item in scope.fields.values():
-                if item.type.kind == "record" and not explicit_structure_reference(item):
-                    visit(_owner(item.type))
-        finally:
-            active.pop()
-        complete.add(scope)
 
     for model in models:
-        visit(model)
+        for item in model.fields.values():
+            if item.type.kind == "record":
+                structure_reference(item)

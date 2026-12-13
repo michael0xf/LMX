@@ -992,7 +992,14 @@ def bind_simple_graph_places(program: Program) -> None:
             head_body = head.children if head.written_children is None else head.written_children
             direct_statements = {id(head), *(id(statement) for statement in head_body)}
             direct = inline is not None and all(id(occurrence.statement) in direct_statements for occurrence, _ in inline)
-            qualified = qualified_type_head(head) if direct and not scope.is_method else None
+            code_local = False
+            if direct and scope.is_method:
+                steps = program.code_head_steps.get(id(head), ())
+                code_local = (len(steps) == len(inline) and all(
+                    kind == 'field' and field is item and field.scope is scope
+                    and field.type.kind == 'pointer' and expression is field.init
+                    for (occurrence, item), (kind, field, expression) in zip(inline, steps)))
+            qualified = qualified_type_head(head) if direct and (not scope.is_method or code_local) else None
             width = 3 if qualified is not None else 1
             contains_qualified |= qualified is not None
             spans[id(head)] = PhysicalSpan(cursor, width, qualified)

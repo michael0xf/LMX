@@ -173,10 +173,9 @@ class QualifiedHeads(unittest.TestCase):
         children = sorted((n for n in backend.graph_result.nodes if n.parent == owner_id), key=lambda n: n.idx)
         self.assertEqual([(n.value, n.head) for n in children[:3]], [('@A', ''), ('\\', ''), (None, 'Host')])
 
-    def test_unproven_spaced_and_code_head_remain_refused(self):
+    def test_unproven_spaced_head_remains_refused(self):
         for name, source in (
             ('spaced', 'P:\n    @ A\\Host: entry\n    return: int\n    run:\n        return: 0\n'),
-            ('code', 'P:\n    return: int\n    run:\n        @A\\Host: entry\n        return: 0\n'),
         ):
             with self.subTest(name=name):
                 program = analyze([SOURCES[0], ('p.lm2', source)], abi=NumericABI.for_model('lp64'),

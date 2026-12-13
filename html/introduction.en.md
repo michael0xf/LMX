@@ -32,7 +32,9 @@ In the [Observer example](../docs/spec/patterns/05_observer_comparison.en.md), `
 
 **A unified syntax for all data.** With a minimal set of rules and markup symbols, the LMX grammar supports the description of hierarchical and tabular structures, as well as overlapping sets — which is particularly useful for complex text markup. As a result, LMX applications do not need external formats such as JSON, XML, or CSV: configurations, knowledge bases, and user data can all be described directly in the language itself.
 
-**Types and algorithms.** White can be the integer `255` or the fraction `1.0`. LMX has no catch-all `any` type. An abstract type can express a common requirement even for primitives. When the algorithms differ, the type of a value selects a branch.
+**Analytical typing.** Abstract types express common requirements for data, including primitive values. LMX has no catch-all types such as `any`. In a generic algorithm, the type is a parameter. In overload resolution, it is the key to selecting an implementation.
+
+For example, the white level is `255` on an 8-bit scale and `1.0` on a normalized scale.
 
 ```lmx
 light:
@@ -46,7 +48,9 @@ light:
             return: 1.0
 ```
 
-The expression `light\choose(type(pixel))\white()` returns `255` for `int: pixel` and `1.0` for `double: pixel`. Selection uses the exact type. For compatibility, `satisfies` checks the fields a consumer uses or the permitted primitive conversions, runs any specified `test` and caches the result.
+The expression `light\choose(type(pixel))\white()` returns `255` for `int: pixel` and `1.0` for `double: pixel`.
+
+`satisfies` checks the used fields at every nesting level explicitly accessed by the receiving expression (`Consumer`) and primitive compatibility under the actor’s conversion table. A child actor inherits that table. `satisfies` then runs the specified `test`, the analytical check of behavior. The `satisfies` result is cached, including checks made during compilation.
 
 **Two levels of abstraction and hybrid execution.** The language combines two subsets:
 
